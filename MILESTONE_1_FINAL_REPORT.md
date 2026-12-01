@@ -1,3 +1,5 @@
+> Historical report: completion and deployment claims below predate independent verification. See [the audit](docs/OVERHAUL_AUDIT.md) and [the verified 0.2 release report](docs/RELEASE_0_2.md) for current evidence.
+
 # Wortopia Milestone 1 - FINAL COMPLETION REPORT
 
 **Status:** ✅ COMPLETE & DEPLOYED  

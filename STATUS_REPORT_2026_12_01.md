@@ -1,3 +1,5 @@
+> Historical report: completion and deployment claims below predate independent verification. See [the audit](docs/OVERHAUL_AUDIT.md) and [the verified 0.2 release report](docs/RELEASE_0_2.md) for current evidence.
+
 # Wortopia 3D Migration — Final Status Report
 **Date:** 2026-12-01  
 **Session:** Autonomous 3D Development Session  

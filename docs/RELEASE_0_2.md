@@ -1,5 +1,22 @@
 # Lindenhof 0.2 — implementation and validation
 
+## Verified public build
+
+[Play Wortopia](https://arjunselvakumar93.github.io/Wortopia/?release=13dede2) · [Successful Pages deployment](https://github.com/arjunselvakumar93/Wortopia/actions/runs/46755512308) · [Successful main validation](https://github.com/arjunselvakumar93/Wortopia/actions/runs/46755515409)
+
+The live manifest reports `0.2.0-lindenhof`, built from game source `6d610efba52cbeff0610a4f121eef9bcc4216cd2` and published by commit `13dede2dc974d35f5b7342e25cb5faa18d1387c4`. The actual live PCK and WebAssembly SHA-256 hashes match the validated files exactly:
+
+```text
+index.pck   2a772eeadee3ff2945ebbc6f61207b75b7a04d70821d00a092dc61eb8240a8d7
+index.wasm  fc74679e3b97f76878947fcd4fbe1268cbfa6188182a2e33bbc3f5dc9bfa57d0
+```
+
+Actual deployed screenshots: [menu](screenshots/deployed-menu.png), [mood selection](screenshots/deployed-mood.png), [arrival](screenshots/deployed-cinematic.png), [gameplay](screenshots/deployed-gameplay.png), [Monica dialogue](screenshots/deployed-monica-dialogue.png), [inventory](screenshots/deployed-inventory.png), [journal](screenshots/deployed-journal.png), [Continue after reload](screenshots/deployed-continued.png).
+
+The live browser journey passed actual input, key receipt, inventory/journal, IndexedDB checkpoint inspection and reload/Continue. The saved checkpoint retained stage 1, the apartment key, 25 coins, 25 XP and position. There were **zero console errors, JavaScript exceptions or failed network requests**.
+
+Live timing on the Windows/Intel Iris Xe Chromium test host: engine-ready signal **15.3 s** after navigation; **86** frame samples, mean **58.32 ms** (about **17.1 FPS**), median **50.1 ms**, 95th percentile **116.7 ms**. The first captured menu arrived at 95.7 s including explicit waits and screenshot readback; that is not the engine-ready time. These results remain below the desired smoothness target. Performance and final visual acceptance remain open work, rather than being declared complete because the game renders.
+
 ## Baseline and replacement
 
 The baseline Godot project at `a90443d` did not parse its main scene. The public website served a separate 2D canvas game. [The independent audit](OVERHAUL_AUDIT.md) records the source defects and observed deployment discrepancy.
