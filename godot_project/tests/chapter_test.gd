@@ -123,4 +123,7 @@ func run() -> void:
 	game.state.data=saved
 	game.state.save()
 	print("RESULT: %d checks; %d failures" % [checks,failures.size()])
+	game.queue_free()
+	await process_frame
+	await process_frame
 	quit(0 if failures.is_empty() else 1)

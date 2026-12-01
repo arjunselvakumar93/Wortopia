@@ -38,19 +38,26 @@ var metrics: Array[float] = []
 var portrait_nodes: Array[Node] = []
 var sun_light: DirectionalLight3D
 var performance_reported = false
+var cinema_spoken = false
 
 func _ready() -> void:
-	Engine.max_fps = 60
+	Engine.max_fps = 0 if OS.has_feature("web") else 60
 	if OS.has_feature("web"):
 		get_viewport().msaa_3d = Viewport.MSAA_DISABLED
-		get_viewport().scaling_3d_scale = 0.75
 	print("Wortopia "+VERSION+": loading village")
 	state.load_save()
 	lighting()
-	village = Village.new()
-	village.game = self
-	add_child(village)
-	village.build()
+	if ResourceLoader.exists("res://scenes/village_baked.scn") and "--bake-village" not in OS.get_cmdline_user_args():
+		village = Village.new()
+		village.game = self
+		add_child(village)
+		village.add_child(load("res://scenes/village_baked.scn").instantiate())
+		village.register_targets()
+	else:
+		village = Village.new()
+		village.game = self
+		add_child(village)
+		village.build()
 	print("Village ready")
 	spawn_npcs()
 	print("Characters ready")
@@ -70,12 +77,35 @@ func _ready() -> void:
 	ui.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	ui.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	canvas.add_child(ui)
+	if OS.has_feature("web"):
+		setup_browser_viewport()
 	build_theme()
 	build_hud()
 	main_menu()
 	print("WORTOPIA_READY "+VERSION)
 	if "--qa" in OS.get_cmdline_user_args():
 		qa_suite.call_deferred()
+
+func setup_browser_viewport() -> void:
+	# Compatibility does not support scaling_3d_scale. Render the shared
+	# world through a smaller viewport while keeping the interface sharp.
+	var view = SubViewport.new()
+	view.name = "BrowserWorld"
+	add_child(view)
+	view.world_3d = get_world_3d()
+	view.size = Vector2i(960,540)
+	view.render_target_update_mode = SubViewport.UPDATE_ALWAYS
+	view.msaa_3d = Viewport.MSAA_DISABLED
+	scene_camera.reparent(view)
+	player.pivot.reparent(view)
+	get_viewport().disable_3d = true
+	var background = TextureRect.new()
+	ui.add_child(background)
+	background.texture = view.get_texture()
+	background.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	background.stretch_mode = TextureRect.STRETCH_SCALE
+	background.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	background.mouse_filter = Control.MOUSE_FILTER_IGNORE
 
 func lighting() -> void:
 	var environment = WorldEnvironment.new()
@@ -403,6 +433,7 @@ func start_cinematic() -> void:
 	screen = "cinema"
 	hud.hide()
 	cinematic_time = 0
+	cinema_spoken = false
 	room = "town"
 	player.position = Vector3(0,0.2,18)
 	player.visual.rotation.y = PI
@@ -438,6 +469,9 @@ func _process(delta: float) -> void:
 		if cinematic_time<4:
 			cinema_label.text = "A new town. One suitcase. Approximately three German words.\nLeo has arrived in Wortopia."
 		elif cinematic_time<8:
+			if not cinema_spoken:
+				cinema_spoken = true
+				speak("Willkommen in Wortopia!")
 			cinema_label.text = "MSD: Willkommen in Wortopia! Der Zug hat heute nur zwei Minuten Verspätung.\nWelcome! The train is only two minutes late today. A personal record."
 			var a = find_animator(actors.msd.visual)
 			if a.current_animation != "interact-right": a.play("interact-right",0.2)
@@ -590,7 +624,7 @@ func dialogue(id: String, german: String, english: String, choices: Array) -> vo
 	text(modal,german,Rect2(178,58,725,83),25)
 	if state.data.translation:
 		text(modal,english,Rect2(178,147,725,78),17,Color("647260"))
-	button(modal,"Audio Listen",Rect2(22,207,130,44),func(): speak(german))
+	button(modal,"Listen",Rect2(22,207,130,44),func(): speak(german))
 	for i in choices.size():
 		button(modal,choices[i][0],Rect2(178+i*360,248,345,48),choices[i][1])
 
@@ -764,6 +798,8 @@ func qa_suite() -> void:
 	await qa_capture("main-menu")
 	mood_screen()
 	await qa_capture("mood")
+	resume_game()
+	scene_camera.current = true
 	scene_camera.position = Vector3(16,11,40)
 	scene_camera.look_at(Vector3(0,1.5,29))
 	await qa_capture("railway-station")

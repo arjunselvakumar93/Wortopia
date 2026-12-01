@@ -176,6 +176,10 @@ func build() -> void:
 	box(self,Vector3(0,1.4,-7.5),Vector3(0.15,3,0.15),Color("665345"))
 	interior(Vector3(66,0,0),false)
 	interior(Vector3(96,0,0),true)
+	register_targets()
+	batch_static_geometry()
+
+func register_targets() -> void:
 	game.add_target("apartment","Lindenhof · your apartment",Vector3(-13,0,-4.5))
 	game.add_target("bakery","Joseph's bakery · enter",Vector3(13,0,-4.5))
 	game.add_target("exit_home","Return to Lindenstraße",apartment_spawn)
@@ -185,31 +189,49 @@ func build() -> void:
 	game.add_target("fridge","der Kühlschrank · the refrigerator",Vector3(70,0,-3))
 	# Licensed furniture replaces the initial blockout; collision remains simple.
 	# The room shells are deliberately open above for camera readability.
-	batch_static_geometry()
 
 func batch_static_geometry() -> void:
 	# Merge static triangles by material and neighbourhood, retaining simple
 	# collision bodies. Characters stay separate and keep their skeletal rigs.
 	var batches: Dictionary = {}
+	var vertex_material = StandardMaterial3D.new()
+	vertex_material.vertex_color_use_as_albedo = true
+	vertex_material.roughness = 0.9
 	var sources = find_children("*","MeshInstance3D",true,false)
 	for node in sources:
 		var relative: Transform3D = global_transform.affine_inverse()*node.global_transform
 		var zone = int(node.global_position.x/50.0)
 		for surface in node.mesh.get_surface_count():
 			var mat = node.get_active_material(surface)
+			var source_mesh: Mesh = node.mesh
+			var source_surface = surface
 			var material_key = str(mat.get_instance_id())
 			if mat is StandardMaterial3D:
 				# Imported pack pieces often contain separate, identical atlas
 				# materials. They can safely share a single render batch.
 				material_key = str(mat.albedo_color)+":"+str(mat.roughness)+":"+str(mat.metallic)+":"+str(mat.cull_mode)
 				if mat.albedo_texture: material_key += ":"+mat.albedo_texture.resource_path
+				elif mat.transparency == BaseMaterial3D.TRANSPARENCY_DISABLED:
+					# Bake flat palette colours into vertices so the many tiny
+					# garden/furniture surfaces share one material and draw call.
+					var arrays = node.mesh.surface_get_arrays(surface)
+					var colors = PackedColorArray()
+					colors.resize(arrays[Mesh.ARRAY_VERTEX].size())
+					colors.fill(mat.albedo_color)
+					arrays[Mesh.ARRAY_COLOR] = colors
+					var colored = ArrayMesh.new()
+					colored.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES,arrays)
+					source_mesh = colored
+					source_surface = 0
+					mat = vertex_material
+					material_key = "flat_palette"
 			var key = material_key+":"+str(zone)
 			if not batches.has(key):
 				var tool = SurfaceTool.new()
 				tool.begin(Mesh.PRIMITIVE_TRIANGLES)
 				tool.set_material(mat)
 				batches[key] = tool
-			batches[key].append_from(node.mesh,surface,relative)
+			batches[key].append_from(source_mesh,source_surface,relative)
 		node.visible = false
 	for key in batches:
 		var merged = MeshInstance3D.new()

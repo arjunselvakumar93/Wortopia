@@ -3,7 +3,7 @@ extends RefCounted
 const SAVE_PATH = "user://chapter_one_v2.json"
 const OBJECTIVES = [
 	"Find Monica by the fountain · receive your apartment keys",
-	"Enter your apartment · the blue door on Lindenstraße",
+	"Enter your apartment · the front door on Lindenstraße",
 	"Explore three household objects · E near an object",
 	"Meet Angel outside · practise a German greeting",
 	"Visit Joseph at the bakery · order a Brötchen",

@@ -24,6 +24,16 @@ func _ready() -> void:
 	add_child(shape)
 	visual = game.make_character("character-male-d",self,Vector3.ZERO,1.9)
 	visual.rotation.y = PI
+	# Recolour the imported outfit and soften facial hair for Leo's younger
+	# adventurer design, retaining the source rig and all animation clips.
+	for part in visual.find_children("*","MeshInstance3D",true,false):
+		var shader = Shader.new()
+		var body = part.mesh.resource_name.contains("body") or part.name.to_lower().contains("body")
+		shader.code = "shader_type spatial; uniform sampler2D atlas : source_color, filter_nearest; varying vec3 local_p; void vertex(){local_p=VERTEX;} void fragment(){vec3 c=texture(atlas,UV).rgb; " + ("if(c.r<0.35 && c.g<0.35 && c.b<0.35 && local_p.y>0.09){c=local_p.y>0.19?vec3(0.13,0.43,0.65):vec3(0.18,0.27,0.38);}" if body else "if(c.r<0.35 && c.g<0.35 && c.b<0.35 && local_p.y<0.49 && local_p.z>0.10 && abs(local_p.x)<0.14){c=texture(atlas,vec2(0.1875,0.5625)).rgb;}") + " ALBEDO=c; ROUGHNESS=0.9;}"
+		var costume = ShaderMaterial.new()
+		costume.shader = shader
+		costume.set_shader_parameter("atlas",load("res://assets/kenney/characters/Textures/colormap.png"))
+		part.material_override = costume
 	game.village.contact_shadow(self,Vector3(0,0.13,0),0.48)
 	# A small canvas backpack and shoulder straps distinguish Leo's silhouette.
 	game.village.box(visual,Vector3(0,0.42,-0.22),Vector3(0.28,0.32,0.15),Color("a46a42"))
@@ -86,7 +96,8 @@ func _physics_process(delta: float) -> void:
 		visual.rotation.y = lerp_angle(visual.rotation.y,atan2(direction.x,direction.z),1-exp(-12*delta))
 		animate("sprint" if running else "walk")
 	else:
-		animate("idle")
+		if game.screen != "cinema":
+			animate("idle")
 	pivot.global_position = pivot.global_position.lerp(global_position+Vector3(0,2.1,0),1-exp(-9*delta))
 	pivot.rotation = Vector3(pitch,yaw,0)
 	if global_position.y < -10:
