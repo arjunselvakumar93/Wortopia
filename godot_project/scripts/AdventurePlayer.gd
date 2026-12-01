@@ -88,8 +88,8 @@ func _physics_process(delta: float) -> void:
 		direction = Vector3(horizontal,0,vertical).rotated(Vector3.UP,yaw).normalized()
 		running = Input.is_physical_key_pressed(KEY_SHIFT)
 	var speed = 5.3 if running else 3.2
-	velocity.x = move_toward(velocity.x,direction.x*speed,14*delta)
-	velocity.z = move_toward(velocity.z,direction.z*speed,14*delta)
+	velocity.x = move_toward(velocity.x,direction.x*speed,14*delta) if enabled else 0.0
+	velocity.z = move_toward(velocity.z,direction.z*speed,14*delta) if enabled else 0.0
 	velocity.y = -0.2 if is_on_floor() else velocity.y-20*delta
 	move_and_slide()
 	if direction.length_squared() > 0.01:
@@ -101,4 +101,4 @@ func _physics_process(delta: float) -> void:
 	pivot.global_position = pivot.global_position.lerp(global_position+Vector3(0,2.1,0),1-exp(-9*delta))
 	pivot.rotation = Vector3(pitch,yaw,0)
 	if global_position.y < -10:
-		global_position = Vector3(0,1,15)
+		game.teleport(Vector3(0,1,15),"town")

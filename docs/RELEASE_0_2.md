@@ -41,7 +41,7 @@ Browser renders: [main menu](screenshots/web-menu.png), [mood screen](screenshot
 
 ## Functional validation
 
-The scene-based Godot suite passes **32 checks with zero failures**, including main menu, mood selection, skippable arrival, locked apartment, keys, unique rewards, household vocabulary, greeting, incorrect order and retry, chapter completion, inventory, coins/XP, checkpoint round-trip, all three activities, reward duplication prevention, floor collision, physical movement, skeletal locomotion and malformed-save rejection.
+The scene-based Godot suite passes **34 checks with zero failures**, including main menu, mood selection, skippable arrival, locked apartment, keys, unique rewards, household vocabulary, greeting, incorrect order and retry, chapter completion, inventory, coins/XP, checkpoint round-trip, all three activities, reward duplication prevention, floor collision, physical movement, skeletal locomotion and malformed-save rejection. Walking through either interior's doorway automatically returns to town, and opening a panel stops movement immediately. The Wortopedia notebook scrolls to accommodate longer mistake histories.
 
 The browser journey uses actual mouse and keyboard events. It starts a new story, skips the arrival, walks to Monica, interacts using E, receives keys, opens inventory and journal, checks a smaller viewport, reads the game's IndexedDB checkpoint, reloads the page and continues. The recorded checkpoint contains stage 1, apartment keys, 25 coins, 25 XP and Leo's saved position. Browser resource requests and JavaScript errors are checked separately from native script tests.
 

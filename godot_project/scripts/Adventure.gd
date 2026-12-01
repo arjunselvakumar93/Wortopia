@@ -485,6 +485,12 @@ func _process(delta: float) -> void:
 			finish_cinematic()
 	if screen != "play":
 		return
+	if room == "home" and player.position.z>5.2:
+		teleport(Vector3(-13,0,-2.5),"town")
+		return
+	if room == "bakery" and player.position.z>5.2:
+		teleport(Vector3(13,0,-2.5),"town")
+		return
 	metrics.append(delta*1000)
 	if metrics.size()>1800: metrics.pop_front()
 	nearest = {}
@@ -743,7 +749,16 @@ func town_map() -> void:
 
 func wortopedia() -> void:
 	var p = overlay("Wortopedia","A1 field notes · Learn the noun together with its article.")
-	text(p,"DER · masculine        DIE · feminine        DAS · neuter\nder Tisch · table       die Tür · door           das Bett · bed\nder Schlüssel · key                             das Brot · bread\n\nHallo! · Hello!     Guten Tag! · Good day!\nIch heiße Leo. · My name is Leo.\nEin Brötchen, bitte. · One bread roll, please.\nEins, zwei, drei · one, two, three\n\nCollected words: %d    Activities: %d / 3\nMistake notebook: %s" % [state.data.vocabulary.size(),state.data.activities.size(),"; ".join(state.data.mistakes)],Rect2(30,151,680,330),20)
+	var notes = RichTextLabel.new()
+	p.add_child(notes)
+	notes.position = Vector2(30,151)
+	notes.size = Vector2(680,330)
+	notes.add_theme_color_override("default_color",Color("24483d"))
+	notes.add_theme_font_override("normal_font",ui.theme.default_font)
+	notes.add_theme_font_size_override("normal_font_size",20)
+	notes.selection_enabled = true
+	notes.scroll_active = true
+	notes.text = "DER · masculine        DIE · feminine        DAS · neuter\nder Tisch · table       die Tür · door           das Bett · bed\nder Schlüssel · key                             das Brot · bread\n\nHallo! · Hello!     Guten Tag! · Good day!\nIch heiße Leo. · My name is Leo.\nEin Brötchen, bitte. · One bread roll, please.\nEins, zwei, drei · one, two, three\n\nCollected words: %d    Activities: %d / 3\nMistake notebook: %s" % [state.data.vocabulary.size(),state.data.activities.size(),"; ".join(state.data.mistakes)]
 	if screen == "overlay" and not hud.visible:
 		button(p,"Main menu",Rect2(500,496,190,48),main_menu)
 
@@ -823,5 +838,7 @@ func qa_suite() -> void:
 	await qa_capture("joseph-dialogue")
 	activity("listening")
 	await qa_capture("listening")
+	wortopedia()
+	await qa_capture("wortopedia")
 	print("QA_SCREENSHOTS_COMPLETE")
 	get_tree().quit()

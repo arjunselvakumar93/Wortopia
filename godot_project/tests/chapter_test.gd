@@ -57,7 +57,9 @@ func run() -> void:
 	check(game.state.data.stage==3,"Household vocabulary completes exploration")
 	game.interact("bed")
 	check(game.state.data.objects.size()==3,"Vocabulary inspection is idempotent")
-	game.interact("exit_home")
+	game.player.position.z=5.4
+	await process_frame
+	check(game.room=="town","Walking through apartment doorway returns to town")
 	game.interact("angel")
 	await process_frame
 	choose("Ich heiße Leo. Freut mich!")
@@ -78,6 +80,10 @@ func run() -> void:
 	check("Food: Fresh Brötchen" in game.state.data.items,"Bread reward granted")
 	check(game.state.data.xp==125 and game.state.data.coins==55,"Chapter rewards have exact totals")
 	game.resume_game()
+	game.player.position.z=5.4
+	await process_frame
+	check(game.room=="town","Walking through bakery doorway returns to town")
+	game.interact("bakery")
 	game.checkpoint()
 	var saved = game.state.data.duplicate(true)
 	game.state.data = game.State.fresh()
@@ -118,7 +124,9 @@ func run() -> void:
 	check(game.player.position.distance_to(start)>0.5,"WASD moves player at runtime")
 	check(game.player.animator.current_animation in ["walk","sprint"],"Movement drives skeletal animation")
 	game.pause_menu()
-	check(not game.player.enabled,"Menu stops player movement")
+	var paused_position = Vector2(game.player.position.x,game.player.position.z)
+	await create_timer(0.25).timeout
+	check(not game.player.enabled and paused_position.distance_to(Vector2(game.player.position.x,game.player.position.z))<0.01,"Menu stops player movement")
 	var file = FileAccess.open(game.State.SAVE_PATH,FileAccess.WRITE)
 	file.store_string('{"version":2,"stage":999}')
 	file.close()

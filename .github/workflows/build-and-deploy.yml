@@ -27,6 +27,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - name: Install pinned Godot and web templates
         shell: bash
         run: |
@@ -53,7 +55,7 @@ jobs:
         run: |
           set -euo pipefail
           godot --headless --path godot_project --script tests/chapter_test.gd 2>&1 | tee /tmp/tests.log
-          grep '32 checks; 0 failures' /tmp/tests.log
+          grep '34 checks; 0 failures' /tmp/tests.log
       - name: Export single-threaded WebGL game
         shell: bash
         run: |
@@ -81,3 +83,5 @@ jobs:
           grep -q '0.2.0-lindenhof' docs/index.html
           jq -e '.version == "0.2.0-lindenhof"' docs/build.json > /dev/null
           cmp docs/index.wasm build/web/index.wasm
+          source_commit=$(jq -r '.commit' docs/build.json)
+          git diff --exit-code "$source_commit" HEAD -- godot_project
