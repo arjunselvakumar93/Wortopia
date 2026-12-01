@@ -47,7 +47,7 @@ godot --headless --path godot_project --script tests/bake_village.gd -- --bake-v
 
 The chapter test exercises the actual scene and UI callbacks, rewards, activities, save/load, movement and floor collision. Browser exports are single-threaded WebGL 2 and do not require cross-origin isolation headers. The browser profile reduces 3D resolution and defaults to contact shadows; detailed sun shadows can be enabled in Settings.
 
-One GitHub Actions workflow imports, tests and exports feature branches. Only a validated `main` build is eligible to deploy through GitHub Pages. Browser performance and visual acceptance are separate gates; a successful export alone does not establish release quality.
+The validation workflow imports, tests and exports feature branches. The repository retains its existing branch-based GitHub Pages publishing source: validated web export files live in `docs/`, and GitHub's Pages Actions pipeline builds and deploys them after main is updated. Browser performance and visual acceptance are separate gates; a successful export alone does not establish release quality.
 
 ## Scope
 

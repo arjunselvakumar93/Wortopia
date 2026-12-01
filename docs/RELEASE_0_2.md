@@ -28,7 +28,7 @@ The scene-based Godot suite passes **32 checks with zero failures**, including m
 
 The browser journey uses actual mouse and keyboard events. It starts a new story, skips the arrival, walks to Monica, interacts using E, receives keys, opens inventory and journal, checks a smaller viewport, reads the game's IndexedDB checkpoint, reloads the page and continues. The recorded checkpoint contains stage 1, apartment keys, 25 coins, 25 XP and Leo's saved position. Browser resource requests and JavaScript errors are checked separately from native script tests.
 
-GitHub Actions imports the clean source checkout, runs the same chapter suite and exports the single-threaded web build. The source branch is validated before main becomes eligible to deploy.
+GitHub Actions imports the clean source checkout, runs the same chapter suite and exports the single-threaded web build. The source branch is validated before main is updated. The existing branch-based Pages Actions pipeline serves the validated static export from `docs/`; the repository's Pages publishing settings remain unchanged.
 
 ## Opening walkthrough
 

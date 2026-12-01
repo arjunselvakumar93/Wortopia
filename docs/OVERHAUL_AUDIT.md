@@ -17,6 +17,6 @@ Baseline: commit `a90443d`, matched to `origin/main` before changes. Local worki
 
 Baseline screenshots and raw runtime/browser logs are retained locally under `evidence/`. The public screenshots in the release notes are rendered gameplay, not concept art.
 
-The replacement uses one valid Godot scene, modular state/controller/world scripts, licensed models with skeletal clips, static render batching, actual static-body collisions, checkpoint persistence through `user://`, a gated five-objective chapter, and one CI workflow that validates the feature branch before deploying main.
+The replacement uses one valid Godot scene, modular state/controller/world scripts, licensed models with skeletal clips, static render batching, actual static-body collisions, checkpoint persistence through `user://`, and a gated five-objective chapter. A source-validation workflow checks the feature branch; the repository's existing Pages Actions pipeline publishes the validated static export from main.
 
 Visual and browser performance review remains a separate release gate. Passing script tests alone is not visual acceptance.
