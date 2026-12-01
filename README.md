@@ -11,10 +11,65 @@ Learn German naturally by living in a fictional German town. Meet characters, co
 - **Learning Focus:** German CEFR A1 and A2 (absolute beginner to elementary)
 - **Game Type:** 2D pixel-art, top-down exploration, life simulation with RPG elements
 - **Platform:** Browser-first, desktop-compatible
-- **Status:** Early development (Milestone 0–1)
+- **Status:** Milestone 1 - First Playable Game (In Development)
 - **License:** MIT (see LICENSE file)
+- **Play Online:** https://arjunselvakumar93.github.io/Wortopia/ (Coming soon)
 
-## 📋 Features (Planned)
+## 🎮 Milestone 1: First Playable Game (Current)
+
+**Status:** In Development
+
+### Implemented Features
+- ✅ Main menu (New Game, Continue, Settings, Quit)
+- ✅ Mood-based learning selection (Hören, Lesen, Schreiben, Abenteuer, Überraschung)
+- ✅ Session duration options (5, 15, 30 min, unlimited)
+- ✅ Explorable town with multiple locations
+- ✅ Leo character controller with 4-directional movement
+- ✅ NPC interaction system (Monica, Angel, Joseph)
+- ✅ Dialogue system with character names and portraits
+- ✅ Mission tracking system
+- ✅ Inventory management
+- ✅ Virtual currency (€100 starting balance)
+- ✅ XP and reward system
+- ✅ Automatic save/load
+- ✅ Responsive UI
+- ✅ Keyboard controls (Arrow Keys / WASD, E to interact, I for inventory, P to pause)
+
+### Game Controls
+
+| Key | Action |
+|-----|--------|
+| **Arrow Keys / WASD** | Move Leo |
+| **E / Space** | Interact with NPCs |
+| **I / Tab** | Open inventory |
+| **P** | Pause game |
+| **Esc** | Return to main menu |
+
+### Opening Sequence
+
+The first playable mission introduces Leo to Wortopia:
+
+1. **Arrive in Town** - Leo steps off the train into Wortopia
+2. **Meet Monica** - Your landlord shows you to your apartment
+3. **Receive Keys** - Get your first key item and €100 starting money
+4. **Meet Angel** - Your friendly neighbor Angel welcomes you to town
+5. **First Dialogue** - Learn basic German greetings (Hallo, Guten Tag, etc.)
+6. **Explore Locations** - Visit the bakery, supermarket, and other areas
+7. **Meet Joseph** - The baker teaches you about German bread culture
+8. **Complete First Mission** - Earn XP and coins for your first interactions
+
+### Locations (Milestone 1)
+
+| Location | NPCs | Activities |
+|----------|------|-----------|
+| Apartment | Monica | Home base, save point |
+| Town Center | Angel | Hub, information source |
+| Bakery | Joseph | First dialogue, food vocabulary |
+| Supermarket | (future) | Shopping mechanics |
+| Railway Station | (future) | Travel system |
+| Park | (future) | Relaxation, character encounters |
+
+## 📋 Features (Planned - Future Milestones)
 
 ### Learning Modes
 - **Hören** — Listening activities
@@ -75,24 +130,51 @@ Learn German naturally by living in a fictional German town. Meet characters, co
 - Python 3.11+
 - Git
 
-### Quick Start
+### Play Online
+
+The game is deployed to GitHub Pages and playable in your browser:
+**https://arjunselvakumar93.github.io/Wortopia/**
+
+### Local Development Setup
+
+#### Prerequisites
+- Godot 4.3 or later (download from https://godotengine.org)
+- Git
+
+#### Setup
 
 ```bash
-git clone https://github.com/yourusername/wortopia.git
-cd wortopia
-# Launch Godot and open game/project.godot
+git clone https://github.com/arjunselvakumar93/Wortopia.git
+cd Wortopia
 ```
 
-See [DEVELOPMENT.md](docs/DEVELOPMENT.md) for detailed setup instructions.
+**Opening in Godot:**
+1. Launch Godot 4.3
+2. Click "Open"
+3. Navigate to `Wortopia/game/project.godot`
+4. Click "Open"
+
+**Running the Game:**
+1. Press **F5** in Godot to run
+2. Use arrow keys to move Leo
+3. Press **E** to talk to NPCs
+
+**Detailed Setup Instructions:**
+See `game/GODOT_SETUP.md` for step-by-step scene creation and configuration.
 
 ## 📚 Documentation
 
-- [Project Vision](docs/PROJECT_VISION.md)
-- [Game Design](docs/GAME_DESIGN.md)
-- [Architecture](docs/ARCHITECTURE.md)
-- [Development Roadmap](docs/DEVELOPMENT_ROADMAP.md)
-- [Curriculum Schema](docs/CURRICULUM.md)
-- [Claude Instructions](CLAUDE.md)
+### Project Documentation
+- [Project Vision](docs/PROJECT_VISION.md) — High-level vision and philosophy
+- [Game Design](docs/GAME_DESIGN.md) — Game mechanics, locations, and story
+- [Characters](docs/CHARACTERS.md) — 15 character profiles with learning integration
+- [Architecture](docs/ARCHITECTURE.md) — System design and technical architecture
+- [Development Roadmap](docs/DEVELOPMENT_ROADMAP.md) — Timeline and future milestones
+- [Technical Decisions](docs/DECISIONS.md) — Why each technology was chosen
+
+### Development Documentation
+- [Godot Setup Guide](game/GODOT_SETUP.md) — How to set up and run the game locally
+- [Contributing Guide](CONTRIBUTING.md) — How to contribute to the project
 
 ## 🎓 Curriculum
 
@@ -108,11 +190,14 @@ See [docs/CURRICULUM.md](docs/CURRICULUM.md) for detailed coverage.
 
 Contributions are welcome! This is an open-source educational project.
 
-- File issues for bugs and feature requests
-- Create feature branches for substantial changes
-- Follow the conventions in [CLAUDE.md](CLAUDE.md)
-- Write tests for new functionality
-- Maintain commit message quality
+- **Report Issues** — File bugs or suggest features on GitHub
+- **Submit Changes** — Create a feature branch and pull request
+- **Code Style** — Follow GDScript conventions in existing code
+- **Testing** — Test your changes locally in Godot before submitting
+- **Documentation** — Update docs when adding features
+- **Commits** — Use clear, descriptive commit messages
+
+See [Contributing Guide](CONTRIBUTING.md) for detailed instructions.
 
 ## 📄 License
 
@@ -126,5 +211,18 @@ MIT License — see [LICENSE](LICENSE) file
 
 ---
 
-**Current Status:** Milestone 0 (Foundation) in progress  
-**Last Updated:** 2026-12-01
+## 📊 Development Status
+
+| Milestone | Status | Focus |
+|-----------|--------|-------|
+| **0** | ✅ Complete | Foundation & Architecture |
+| **1** | 🔧 In Progress | First Playable Game |
+| **2** | ⏳ Planned | A1 Content Vertical |
+| **3-4** | ⏳ Planned | Complete A1 & A2 |
+| **5** | ⏳ Planned | Backend & AI Tutoring |
+| **6** | ⏳ Planned | Analytics & ML |
+| **7** | ⏳ Planned | Speaking System |
+| **8** | ⏳ Planned | Production Release |
+
+**Last Updated:** 2026-12-01  
+**Current Status:** Milestone 1 - First Playable Game

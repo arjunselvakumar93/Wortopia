@@ -1,0 +1,59 @@
+{
+  "mission_01": {
+    "id": "mission_01",
+    "title": "A New Beginning",
+    "chapter": 1,
+    "cefr_level": "A1",
+    "description": "Arrive in Wortopia and find your apartment",
+    "objectives": [
+      "Meet Monica at the apartment",
+      "Get keys to your apartment",
+      "Enter your apartment"
+    ],
+    "reward_xp": 50,
+    "reward_coins": 0,
+    "vocabulary": [
+      "willkommen",
+      "apartment",
+      "schlüssel"
+    ]
+  },
+  "mission_02": {
+    "id": "mission_02",
+    "title": "Meet the Neighbor",
+    "chapter": 1,
+    "cefr_level": "A1",
+    "description": "Meet Angel in the town center",
+    "objectives": [
+      "Go to town center",
+      "Talk to Angel",
+      "Learn about the town"
+    ],
+    "reward_xp": 50,
+    "reward_coins": 20,
+    "vocabulary": [
+      "hallo",
+      "stadt",
+      "nachbarin"
+    ]
+  },
+  "mission_03": {
+    "id": "mission_03",
+    "title": "The Angry Baker",
+    "chapter": 2,
+    "cefr_level": "A1",
+    "description": "Meet Joseph the baker",
+    "objectives": [
+      "Go to the bakery",
+      "Talk to Joseph",
+      "Learn about German bread"
+    ],
+    "reward_xp": 75,
+    "reward_coins": 30,
+    "vocabulary": [
+      "bäckerei",
+      "brot",
+      "kuchen"
+    ]
+  }
+}

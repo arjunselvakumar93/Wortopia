@@ -1,0 +1,32 @@
+{
+  "C09": {
+    "intro_monica": [
+      "Willkommen! Ich bin Monica, deine Vermieterin.",
+      "Welcome! I'm Monica, your landlord.",
+      "Deine Miete ist 50€ pro Woche. Die erste Woche ist bezahlt.",
+      "Your rent is €50 per week. The first week is paid.",
+      "Wenn du fragen hast, bin ich immer hier.",
+      "If you have questions, I'm always here."
+    ]
+  },
+  "C02": {
+    "intro_angel": [
+      "Hallo Leo! Willkommen in Wortopia!",
+      "Hello Leo! Welcome to Wortopia!",
+      "Ich bin Angel, deine Nachbarin. Ich kenne hier jeden!",
+      "I'm Angel, your neighbor. I know everyone here!",
+      "Wenn du etwas brauchst, frag mich. Ich helfe gerne!",
+      "If you need anything, ask me. I'm happy to help!"
+    ]
+  },
+  "C03": {
+    "intro_joseph": [
+      "Was willst du? Ich bin sehr beschäftigt!",
+      "What do you want? I'm very busy!",
+      "Mein Brot ist perfekt. Jede Scheibe ist ein Meisterwerk.",
+      "My bread is perfect. Every slice is a masterpiece.",
+      "Wenn du was brauchst... naja, vielleicht kann ich dir helfen.",
+      "If you need something... well, maybe I can help you."
+    ]
+  }
+}
