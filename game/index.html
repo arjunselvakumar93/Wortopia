@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wortopia - Learn German, Live It</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Arial', sans-serif;
+            overflow: hidden;
+            background: #222;
+        }
+        canvas {
+            display: block;
+            background: #87CEEB;
+            border: 3px solid #333;
+        }
+        .container {
+            width: 100%;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        #gameCanvas {
+            max-width: 100%;
+            max-height: 100%;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <canvas id="gameCanvas" width="1280" height="720"></canvas>
+    </div>
+
+    <script>
+        // ============ WORTOPIA GAME ENGINE ============
+
+        const canvas = document.getElementById('gameCanvas');
+        const ctx = canvas.getContext('2d');
+
+        // Game constants
+        const TILE_SIZE = 32;
+        const WORLD_WIDTH = 20 * TILE_SIZE;
+        const WORLD_HEIGHT = 15 * TILE_SIZE;
+
+        // Global game state
+        let gameState = {
+            scene: 'menu',
+            playerName: 'Leo',
+            playerLevel: 'beginner',
+            playerCoins: 100,
+            playerXP: 0,
+            playerPos: { x: 320, y: 240 },
+            playerDirection: 'down',
+            activeMissions: [],
+            completedMissions: [],
+            inventory: {},
+            dialogueActive: false,
+            dialogueChar: '',
+            dialogueText: [],
+            dialogueIndex: 0,
+            currentLocation: 'town',
+            gameStarted: false,
+            selectedMood: null,
+            showTutorial: true
+        };
+
+        // Assets
+        let assets = {
+            tiles: null,
+            leo: null,
+            monica: null,
+            angel: null,
+            joseph: null,
+            portraits: {}
+        };
+
+        // Input
+        const keys = {};
+        const TileType = {
+            GRASS: 0,
+            ROAD: 1,
+            TREE: 2,
+            FLOWER: 3,
+            BUILDING: 4,
+            DOOR: 5,
+            WINDOW: 6
+        };
+
+        // NPCs
+        const NPCs = {
+            monica: { x: 320, y: 300, sprite: 'monica', name: 'Monica', dialogue: ['Willkommen Leo!', 'Deine Miete ist 50 Euro pro Woche.', 'Viel Erfolg in Wortopia!'] },
+            angel: { x: 640, y: 300, sprite: 'angel', name: 'Angel', dialogue: ['Hallo Leo!', 'Ich bin deine Nachbarin Angel.', 'Ich helfe gerne!'] },
+            joseph: { x: 960, y: 300, sprite: 'joseph', name: 'Joseph', dialogue: ['Was willst du?', 'Mein Brot ist perfekt!', 'Willkommen in der Baeckerei!'] }
+        };
+
+        // Missions
+        const Missions = {
+            mission_01: {
+                id: 'mission_01',
+                title: 'A New Beginning',
+                description: 'Meet Monica and get your apartment',
+                objectives: ['Talk to Monica', 'Receive keys', 'Enter apartment'],
+                reward_xp: 50,
+                reward_coins: 0
+            },
+            mission_02: {
+                id: 'mission_02',
+                title: 'Meet the Neighbor',
+                description: 'Meet Angel in town',
+                objectives: ['Find Angel', 'Learn greetings', 'Make a friend'],
+                reward_xp: 50,
+                reward_coins: 20
+            },
+            mission_03: {
+                id: 'mission_03',
+                title: 'The Angry Baker',
+                description: 'Visit Joseph\'s bakery',
+                objectives: ['Find the bakery', 'Talk to Joseph', 'Learn German'],
+                reward_xp: 75,
+                reward_coins: 30
+            }
+        };
+
+        // Learning activities
+        const LearningActivities = {
+            horen: [
+                { type: 'listening', text: 'Hallo! Wie heisst du?', hint: 'German greeting', en: 'Hello! What is your name?' }
+            ],
+            lesen: [
+                { type: 'reading', text: 'Willkommen in Wortopia!', hint: 'Welcome to Wortopia', en: 'Welcome to Wortopia!' }
+            ],
+            schreiben: [
+                { type: 'writing', prompt: 'Write your name in German:', hint: 'Example: Ich heisse Leo', en: 'Write: My name is...' }
+            ]
+        };
+
+        // ============ LOAD ASSETS ============
+        function loadAssets() {
+            return new Promise((resolve) => {
+                // Create simple asset images from canvas
+                const createTileset = () => {
+                    const img = document.createElement('canvas');
+                    img.width = 256;
+                    img.height = 32;
+                    const c = img.getContext('2d');
+                    c.fillStyle = '#649050';
+                    c.fillRect(0, 0, 32, 32);
+                    c.fillStyle = '#888';
+                    c.fillRect(32, 0, 32, 32);
+                    c.fillStyle = '#228B22';
+                    c.fillRect(64, 0, 32, 32);
+                    return img;
+                };
+
+                const createSprite = (hairColor, skinColor) => {
+                    const img = document.createElement('canvas');
+                    img.width = 128;
+                    img.height = 48;
+                    const c = img.getContext('2d');
+
+                    for (let i = 0; i < 4; i++) {
+                        const x = i * 32;
+                        c.fillStyle = skinColor;
+                        c.fillRect(x + 10, 4, 12, 12);
+                        c.fillStyle = hairColor;
+                        c.fillRect(x + 10, 4, 12, 6);
+                        c.fillStyle = '#6464B4';
+                        c.fillRect(x + 10, 16, 12, 16);
+                        c.fillStyle = '#000';
+                        c.fillRect(x + 13, 10, 2, 2);
+                        c.fillRect(x + 19, 10, 2, 2);
+                    }
+                    return img;
+                };
+
+                const createPortrait = (hairColor, skinColor, name) => {
+                    const img = document.createElement('canvas');
+                    img.width = 128;
+                    img.height = 160;
+                    const c = img.getContext('2d');
+                    c.fillStyle = '#ccc';
+                    c.fillRect(0, 0, 128, 160);
+                    c.strokeStyle = '#000';
+                    c.lineWidth = 2;
+                    c.strokeRect(0, 0, 128, 160);
+                    c.fillStyle = skinColor;
+                    c.beginPath();
+                    c.arc(64, 50, 30, 0, Math.PI * 2);
+                    c.fill();
+                    c.fillStyle = hairColor;
+                    c.fillRect(35, 25, 58, 30);
+                    c.fillStyle = '#6464B4';
+                    c.fillRect(30, 85, 68, 50);
+                    c.fillStyle = '#000';
+                    c.font = 'bold 14px Arial';
+                    c.textAlign = 'center';
+                    c.fillText(name, 64, 150);
+                    return img;
+                };
+
+                assets.tiles = createTileset();
+                assets.leo = createSprite('#654321', '#ffdcb1');
+                assets.monica = createSprite('#888', '#ffdcb1');
+                assets.angel = createSprite('#ffc864', '#ffdcb1');
+                assets.joseph = createSprite('#ff6464', '#ffdcb1');
+                assets.portraits = {
+                    leo: createPortrait('#654321', '#ffdcb1', 'Leo'),
+                    monica: createPortrait('#888', '#ffdcb1', 'Monica'),
+                    angel: createPortrait('#ffc864', '#ffdcb1', 'Angel'),
+                    joseph: createPortrait('#ff6464', '#ffdcb1', 'Joseph')
+                };
+                resolve();
+            });
+        }
+
+        // ============ RENDERING ============
+        function drawTile(x, y, type) {
+            ctx.fillStyle = ['#649050', '#888', '#228B22', '#ffcc99', '#8B4513', '#654321', '#87CEEB'][type];
+            ctx.fillRect(x, y, TILE_SIZE, TILE_SIZE);
+        }
+
+        function drawSprite(sprite, x, y, direction = 'down') {
+            if (sprite) {
+                const frameIdx = { up: 3, down: 0, left: 1, right: 2 }[direction] || 0;
+                ctx.drawImage(sprite, frameIdx * 32, 0, 32, 48, Math.floor(x - 16), Math.floor(y - 24), 32, 48);
+            }
+        }
+
+        function drawTown() {
+            // Background
+            ctx.fillStyle = '#87CEEB';
+            ctx.fillRect(0, 0, 1280, 720);
+
+            // Grid-based town
+            const tileTypes = [
+                [0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+                [0, 4, 4, 0, 4, 4, 0, 4, 4, 0],
+                [0, 4, 4, 0, 4, 4, 0, 4, 4, 0],
+                [1, 1, 1, 1, 1, 1, 1, 1, 1, 1],
+                [0, 2, 0, 0, 2, 0, 0, 2, 0, 0],
+                [0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+            ];
+
+            for (let y = 0; y < 6; y++) {
+                for (let x = 0; x < 10; x++) {
+                    drawTile(x * TILE_SIZE * 4, y * TILE_SIZE * 4, tileTypes[y][x]);
+                }
+            }
+
+            // Draw NPCs
+            Object.values(NPCs).forEach(npc => {
+                drawSprite(assets[npc.sprite], npc.x, npc.y);
+                ctx.fillStyle = '#000';
+                ctx.font = '14px Arial';
+                ctx.textAlign = 'center';
+                ctx.fillText(npc.name, npc.x, npc.y - 40);
+            });
+
+            // Draw player
+            drawSprite(assets.leo, gameState.playerPos.x, gameState.playerPos.y, gameState.playerDirection);
+
+            // HUD
+            ctx.fillStyle = 'rgba(0, 0, 0, 0.5)';
+            ctx.fillRect(0, 0, 350, 100);
+            ctx.fillStyle = '#fff';
+            ctx.font = 'bold 16px Arial';
+            ctx.textAlign = 'left';
+            ctx.fillText(`Coins: €${gameState.playerCoins}`, 20, 30);
+            ctx.fillText(`XP: ${gameState.playerXP}`, 20, 60);
+            ctx.fillText(`Location: Town`, 20, 90);
+        }
+
+        function drawMenu() {
+            ctx.fillStyle = '#1a1a2e';
+            ctx.fillRect(0, 0, 1280, 720);
+
+            ctx.fillStyle = '#fff';
+            ctx.font = 'bold 72px Arial';
+            ctx.textAlign = 'center';
+            ctx.fillText('WORTOPIA', 640, 150);
+
+            ctx.font = 'italic 32px Arial';
+            ctx.fillStyle = '#aaa';
+            ctx.fillText('Don\'t just learn German. Live it.', 640, 220);
+
+            // Buttons
+            const buttons = [
+                { text: 'New Game', y: 350 },
+                { text: 'Continue', y: 450 },
+                { text: 'Settings', y: 550 }
+            ];
+
+            buttons.forEach((btn, i) => {
+                ctx.fillStyle = '#4a4a6a';
+                ctx.fillRect(440, btn.y, 400, 60);
+                ctx.strokeStyle = '#fff';
+                ctx.lineWidth = 3;
+                ctx.strokeRect(440, btn.y, 400, 60);
+
+                ctx.fillStyle = '#fff';
+                ctx.font = 'bold 24px Arial';
+                ctx.textAlign = 'center';
+                ctx.fillText(btn.text, 640, btn.y + 42);
+
+                btn.rect = { x: 440, y: btn.y, w: 400, h: 60 };
+            });
+
+            gameState.menuButtons = buttons;
+        }
+
+        function drawMoodSelection() {
+            ctx.fillStyle = '#1a1a2e';
+            ctx.fillRect(0, 0, 1280, 720);
+
+            ctx.fillStyle = '#fff';
+            ctx.font = 'bold 48px Arial';
+            ctx.textAlign = 'center';
+            ctx.fillText('What are you in the mood for?', 640, 100);
+
+            const moods = [
+                { text: 'Horen\n(Listening)', y: 200 },
+                { text: 'Lesen\n(Reading)', y: 200 },
+                { text: 'Schreiben\n(Writing)', y: 200 },
+                { text: 'Abenteuer\n(Story)', y: 350 },
+                { text: 'Uberraschung\n(Surprise)', y: 350 }
+            ];
+
+            const positions = [200, 400, 600, 800, 1000];
+            gameState.moodButtons = [];
+
+            moods.forEach((mood, i) => {
+                ctx.fillStyle = '#4a4a6a';
+                ctx.fillRect(positions[i], mood.y, 150, 100);
+                ctx.strokeStyle = '#fff';
+                ctx.lineWidth = 2;
+                ctx.strokeRect(positions[i], mood.y, 150, 100);
+
+                ctx.fillStyle = '#fff';
+                ctx.font = 'bold 14px Arial';
+                ctx.textAlign = 'center';
+                ctx.fillText(mood.text, positions[i] + 75, mood.y + 50);
+
+                gameState.moodButtons.push({ rect: { x: positions[i], y: mood.y, w: 150, h: 100 }, mood: ['horen', 'lesen', 'schreiben', 'abenteuer', 'uberraschung'][i] });
+            });
+        }
+
+        function drawDialogue() {
+            if (!gameState.dialogueActive) return;
+
+            // Semi-transparent background
+            ctx.fillStyle = 'rgba(0, 0, 0, 0.7)';
+            ctx.fillRect(0, 450, 1280, 270);
+
+            // Portrait
+            const portrait = assets.portraits[gameState.dialogueChar] || assets.portraits.leo;
+            ctx.drawImage(portrait, 50, 480, 128, 160);
+
+            // Character name
+            ctx.fillStyle = '#fff';
+            ctx.font = 'bold 20px Arial';
+            ctx.textAlign = 'left';
+            ctx.fillText(gameState.dialogueChar.toUpperCase(), 200, 500);
+
+            // Dialogue text
+            ctx.font = '16px Arial';
+            ctx.fillStyle = '#ccc';
+            const text = gameState.dialogueText[gameState.dialogueIndex] || '';
+
+            const maxWidth = 1000;
+            const lines = [];
+            let currentLine = '';
+            const words = text.split(' ');
+
+            words.forEach(word => {
+                const testLine = currentLine + word + ' ';
+                if (ctx.measureText(testLine).width > maxWidth) {
+                    if (currentLine) lines.push(currentLine);
+                    currentLine = word + ' ';
+                } else {
+                    currentLine = testLine;
+                }
+            });
+            if (currentLine) lines.push(currentLine);
+
+            lines.forEach((line, i) => {
+                ctx.fillText(line, 200, 530 + i * 25);
+            });
+
+            // Continue prompt
+            ctx.fillStyle = '#aaa';
+            ctx.font = '12px Arial';
+            ctx.textAlign = 'right';
+            ctx.fillText('[SPACE to continue]', 1250, 650);
+        }
+
+        function render() {
+            switch (gameState.scene) {
+                case 'menu':
+                    drawMenu();
+                    break;
+                case 'moodSelection':
+                    drawMoodSelection();
+                    break;
+                case 'game':
+                    drawTown();
+                    drawDialogue();
+
+                    if (gameState.showTutorial) {
+                        ctx.fillStyle = 'rgba(0, 0, 0, 0.6)';
+                        ctx.fillRect(50, 50, 400, 150);
+                        ctx.fillStyle = '#fff';
+                        ctx.font = 'bold 16px Arial';
+                        ctx.fillText('Controls:', 70, 80);
+                        ctx.font = '12px Arial';
+                        ctx.fillText('Arrow Keys - Move', 70, 100);
+                        ctx.fillText('E - Interact', 70, 120);
+                        ctx.fillText('S - Save', 70, 140);
+                        ctx.fillText('L - Load', 70, 160);
+                    }
+                    break;
+            }
+        }
+
+        // ============ INPUT ============
+        document.addEventListener('keydown', (e) => {
+            keys[e.key.toLowerCase()] = true;
+
+            if (gameState.scene === 'menu') {
+                if (e.key === 'Enter' || e.key === ' ') {
+                    gameState.scene = 'moodSelection';
+                    gameState.dialogueActive = false;
+                }
+            } else if (gameState.scene === 'moodSelection') {
+                if (e.key === 'Escape') gameState.scene = 'menu';
+            } else if (gameState.scene === 'game') {
+                if (e.key === ' ' && gameState.dialogueActive) {
+                    e.preventDefault();
+                    gameState.dialogueIndex++;
+                    if (gameState.dialogueIndex >= gameState.dialogueText.length) {
+                        gameState.dialogueActive = false;
+                        gameState.dialogueIndex = 0;
+                    }
+                } else if (e.key === 's') {
+                    saveGame();
+                } else if (e.key === 'l') {
+                    loadGame();
+                } else if (e.key === 't') {
+                    gameState.showTutorial = !gameState.showTutorial;
+                }
+            }
+        });
+
+        document.addEventListener('keyup', (e) => {
+            keys[e.key.toLowerCase()] = false;
+        });
+
+        canvas.addEventListener('click', (e) => {
+            const rect = canvas.getBoundingClientRect();
+            const x = e.clientX - rect.left;
+            const y = e.clientY - rect.top;
+
+            if (gameState.scene === 'menu' && gameState.menuButtons) {
+                gameState.menuButtons.forEach((btn, i) => {
+                    if (x > btn.rect.x && x < btn.rect.x + btn.rect.w &&
+                        y > btn.rect.y && y < btn.rect.y + btn.rect.h) {
+                        if (i === 0) {
+                            gameState.scene = 'moodSelection';
+                        } else if (i === 1) {
+                            loadGame();
+                            gameState.scene = 'game';
+                        }
+                    }
+                });
+            } else if (gameState.scene === 'moodSelection' && gameState.moodButtons) {
+                gameState.moodButtons.forEach(btn => {
+                    if (x > btn.rect.x && x < btn.rect.x + btn.rect.w &&
+                        y > btn.rect.y && y < btn.rect.y + btn.rect.h) {
+                        gameState.selectedMood = btn.mood;
+                        gameState.scene = 'game';
+                        gameState.gameStarted = true;
+                        if (!gameState.activeMissions.includes('mission_01')) {
+                            gameState.activeMissions.push('mission_01');
+                        }
+                    }
+                });
+            }
+        });
+
+        // ============ GAME LOGIC ============
+        function update() {
+            if (gameState.scene !== 'game') return;
+
+            // Player movement
+            const moveSpeed = 3;
+            let moved = false;
+
+            if (keys['arrowup'] || keys['w']) {
+                gameState.playerPos.y = Math.max(80, gameState.playerPos.y - moveSpeed);
+                gameState.playerDirection = 'up';
+                moved = true;
+            }
+            if (keys['arrowdown'] || keys['s']) {
+                gameState.playerPos.y = Math.min(650, gameState.playerPos.y + moveSpeed);
+                gameState.playerDirection = 'down';
+                moved = true;
+            }
+            if (keys['arrowleft'] || keys['a']) {
+                gameState.playerPos.x = Math.max(50, gameState.playerPos.x - moveSpeed);
+                gameState.playerDirection = 'left';
+                moved = true;
+            }
+            if (keys['arrowright'] || keys['d']) {
+                gameState.playerPos.x = Math.min(1230, gameState.playerPos.x + moveSpeed);
+                gameState.playerDirection = 'right';
+                moved = true;
+            }
+
+            // Interaction detection
+            if (keys['e'] && !gameState.dialogueActive) {
+                Object.entries(NPCs).forEach(([key, npc]) => {
+                    const dist = Math.hypot(gameState.playerPos.x - npc.x, gameState.playerPos.y - npc.y);
+                    if (dist < 60) {
+                        gameState.dialogueActive = true;
+                        gameState.dialogueChar = key;
+                        gameState.dialogueText = npc.dialogue;
+                        gameState.dialogueIndex = 0;
+                        delete keys['e'];
+                    }
+                });
+            }
+        }
+
+        // ============ SAVE/LOAD ============
+        function saveGame() {
+            const save = {
+                playerCoins: gameState.playerCoins,
+                playerXP: gameState.playerXP,
+                playerPos: gameState.playerPos,
+                activeMissions: gameState.activeMissions,
+                completedMissions: gameState.completedMissions
+            };
+            localStorage.setItem('wortopia_save', JSON.stringify(save));
+            console.log('Game saved!');
+        }
+
+        function loadGame() {
+            const save = localStorage.getItem('wortopia_save');
+            if (save) {
+                const data = JSON.parse(save);
+                gameState.playerCoins = data.playerCoins;
+                gameState.playerXP = data.playerXP;
+                gameState.playerPos = data.playerPos;
+                gameState.activeMissions = data.activeMissions;
+                gameState.completedMissions = data.completedMissions;
+                console.log('Game loaded!');
+            }
+        }
+
+        // ============ MAIN LOOP ============
+        async function gameLoop() {
+            await loadAssets();
+
+            function loop() {
+                update();
+                render();
+                requestAnimationFrame(loop);
+            }
+
+            loop();
+        }
+
+        // Start game
+        gameLoop();
+    </script>
+</body>
+</html>
