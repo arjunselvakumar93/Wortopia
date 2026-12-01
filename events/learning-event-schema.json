@@ -1,0 +1,164 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Learning Event Schema",
+  "type": "object",
+  "description": "Schema for learning events logged by Wortopia game and backend",
+  "properties": {
+    "event_id": {
+      "type": "string",
+      "format": "uuid",
+      "description": "Unique event identifier"
+    },
+    "learner_id": {
+      "type": "string",
+      "description": "Pseudonymous learner identifier (hashed, not PII)"
+    },
+    "session_id": {
+      "type": "string",
+      "format": "uuid",
+      "description": "Session identifier (links related events)"
+    },
+    "timestamp": {
+      "type": "string",
+      "format": "date-time",
+      "description": "When event occurred (UTC ISO 8601)"
+    },
+    "event_type": {
+      "type": "string",
+      "enum": [
+        "session_started",
+        "session_ended",
+        "learning_mode_selected",
+        "mission_started",
+        "mission_completed",
+        "question_answered",
+        "hint_requested",
+        "vocabulary_discovered",
+        "grammar_lesson_viewed",
+        "audio_played",
+        "writing_submitted",
+        "mini_game_started",
+        "mini_game_completed",
+        "tutor_question_asked",
+        "tutor_response_received",
+        "character_interaction",
+        "achievement_unlocked",
+        "revision_session_started"
+      ],
+      "description": "Type of learning event"
+    },
+    "metadata": {
+      "type": "object",
+      "description": "Event-specific data",
+      "properties": {
+        "objective_id": {
+          "type": "string",
+          "description": "Learning objective ID (if applicable)"
+        },
+        "exercise_id": {
+          "type": "string",
+          "description": "Exercise ID (if applicable)"
+        },
+        "cefr_level": {
+          "type": "string",
+          "enum": ["A1", "A2"],
+          "description": "CEFR level"
+        },
+        "skill": {
+          "type": "string",
+          "enum": ["listening", "reading", "writing", "speaking", "grammar", "vocabulary"],
+          "description": "Learning skill"
+        },
+        "question": {
+          "type": "string",
+          "description": "Question or prompt shown"
+        },
+        "correct_answer": {
+          "type": "string",
+          "description": "Correct answer or expected response"
+        },
+        "user_answer": {
+          "type": "string",
+          "description": "What learner submitted"
+        },
+        "is_correct": {
+          "type": "boolean",
+          "description": "Whether response was correct"
+        },
+        "attempts": {
+          "type": "integer",
+          "description": "Number of attempts for this question"
+        },
+        "response_time_ms": {
+          "type": "integer",
+          "description": "Time spent on question (milliseconds)"
+        },
+        "hints_used": {
+          "type": "integer",
+          "description": "Number of hints requested"
+        },
+        "difficulty_level": {
+          "type": "string",
+          "enum": ["beginner", "learning", "immersion", "exam"],
+          "description": "Selected difficulty level"
+        },
+        "learning_mode": {
+          "type": "string",
+          "enum": ["horen", "lesen", "schreiben", "sprechen", "abenteuer", "uberraschung"],
+          "description": "Learning mode selected"
+        },
+        "session_duration_minutes": {
+          "type": "integer",
+          "description": "Selected session duration target"
+        }
+      }
+    }
+  },
+  "required": [
+    "event_id",
+    "learner_id",
+    "session_id",
+    "timestamp",
+    "event_type"
+  ],
+  "examples": [
+    {
+      "event_id": "550e8400-e29b-41d4-a716-446655440000",
+      "learner_id": "learner_hash_xyz123",
+      "session_id": "550e8400-e29b-41d4-a716-446655440001",
+      "timestamp": "2026-12-01T14:30:00Z",
+      "event_type": "question_answered",
+      "metadata": {
+        "objective_id": "greeting-01",
+        "exercise_id": "ex-greeting-001",
+        "cefr_level": "A1",
+        "skill": "listening",
+        "question": "Select the correct greeting for morning",
+        "correct_answer": "Guten Morgen",
+        "user_answer": "Guten Morgen",
+        "is_correct": true,
+        "attempts": 1,
+        "response_time_ms": 3500,
+        "hints_used": 0,
+        "difficulty_level": "beginner"
+      }
+    },
+    {
+      "event_id": "550e8400-e29b-41d4-a716-446655440002",
+      "learner_id": "learner_hash_xyz123",
+      "session_id": "550e8400-e29b-41d4-a716-446655440001",
+      "timestamp": "2026-12-01T14:35:00Z",
+      "event_type": "mini_game_completed",
+      "metadata": {
+        "objective_id": "food-articles-01",
+        "exercise_id": "game-bakery-boss-001",
+        "cefr_level": "A1",
+        "skill": "listening",
+        "score": 85,
+        "accuracy_percentage": 85,
+        "response_time_ms": 180000,
+        "difficulty_level": "learning"
+      }
+    }
+  ]
+}

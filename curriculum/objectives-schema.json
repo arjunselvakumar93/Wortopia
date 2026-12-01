@@ -1,0 +1,126 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Learning Objective Schema",
+  "type": "object",
+  "description": "Machine-readable schema for Wortopia learning objectives",
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9_-]+$",
+      "description": "Unique identifier (kebab-case)"
+    },
+    "cefr_level": {
+      "type": "string",
+      "enum": ["A1", "A2"],
+      "description": "CEFR proficiency level"
+    },
+    "topic": {
+      "type": "string",
+      "description": "Main topic (e.g., 'greetings', 'food', 'travel')"
+    },
+    "skill": {
+      "type": "string",
+      "enum": ["listening", "reading", "writing", "speaking", "grammar", "vocabulary"],
+      "description": "Primary learning skill"
+    },
+    "title": {
+      "type": "string",
+      "description": "Human-readable title"
+    },
+    "description": {
+      "type": "string",
+      "description": "What learner will be able to do"
+    },
+    "vocabulary": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Associated vocabulary items (German words, kebab-case)"
+    },
+    "grammar_topics": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Grammar concepts involved (e.g., 'articles', 'present-tense')"
+    },
+    "prerequisites": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Required learning objectives to complete first"
+    },
+    "related_missions": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Mission IDs where this objective appears"
+    },
+    "related_mini_games": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Mini-game IDs for practice"
+    },
+    "assessment_criteria": {
+      "type": "string",
+      "description": "How learner demonstrates mastery (e.g., '80%+ accuracy on comprehension questions')"
+    },
+    "revision_schedule": {
+      "type": "string",
+      "description": "Spaced repetition schedule (e.g., 'daily_first_week,weekly_month_1,monthly_month_2plus')"
+    },
+    "source_reference": {
+      "type": "string",
+      "description": "URL or reference to Goethe-Institut source material"
+    },
+    "validation_status": {
+      "type": "string",
+      "enum": ["draft", "reviewed", "validated", "deprecated"],
+      "description": "Validation status"
+    },
+    "created_date": {
+      "type": "string",
+      "format": "date-time",
+      "description": "When this objective was created"
+    },
+    "last_modified": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Last modification date"
+    }
+  },
+  "required": [
+    "id",
+    "cefr_level",
+    "topic",
+    "skill",
+    "title",
+    "description",
+    "assessment_criteria",
+    "validation_status"
+  ],
+  "example": {
+    "id": "greeting-01",
+    "cefr_level": "A1",
+    "topic": "greetings",
+    "skill": "listening",
+    "title": "Basic Greetings",
+    "description": "Understand and use basic German greetings in social situations",
+    "vocabulary": ["hallo", "guten-tag", "guten-morgen", "wie-geht-es-dir", "gut", "mir-geht-es-gut"],
+    "grammar_topics": ["pronouns-informal"],
+    "prerequisites": [],
+    "related_missions": ["mission-01"],
+    "related_mini_games": [],
+    "assessment_criteria": "Identify greetings in audio 80%+ accuracy; produce appropriate greeting in dialogue",
+    "revision_schedule": "daily_first_week,weekly_month_1,monthly_month_2plus",
+    "source_reference": "https://www.goethe.de/en/spr/prf/ueb/pa1.html",
+    "validation_status": "validated",
+    "created_date": "2026-12-01T00:00:00Z",
+    "last_modified": "2026-12-01T00:00:00Z"
+  }
+}

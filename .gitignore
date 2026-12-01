@@ -1,0 +1,58 @@
+# Godot
+*.import
+*.pdb
+*.psd
+*.psx
+*.psx.import
+
+# Godot generated files
+/project_cache_dir/
+**/DebugOutput/
+.godot/
+.venv/
+venv/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+.Python
+*.egg
+.env
+.env.local
+.env.*.local
+pip-log.txt
+pip-delete-this-directory.txt
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+.claude/
+
+# Testing
+.pytest_cache/
+htmlcov/
+.coverage
+*.lcov
+coverage.xml
+
+# Data
+data/raw/
+data/processed/
+*.db
+*.sqlite
+
+# Logs
+logs/
+*.log
+
+# OS
+Thumbs.db
+.DS_Store
