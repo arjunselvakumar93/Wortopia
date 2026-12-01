@@ -2,16 +2,16 @@
 
 **Don't just learn German. Live it.**
 
-Wortopia is a 2D cozy life-simulation adventure RPG that teaches German language (CEFR A1–A2 levels) through immersive gameplay inspired by Stardew Valley, Animal Crossing, and Duolingo.
+Wortopia is a 3D cartoon life-simulation adventure RPG that teaches German language (CEFR A1–A2 levels) through immersive gameplay inspired by Animal Crossing: New Horizons, Disney Dreamlight Valley, and The Sims 4.
 
 ## 🎯 Vision
 
-Learn German naturally by living in a fictional German town. Meet characters, complete quests, run mini-games, and gradually master beginner German vocabulary and grammar—all while having fun.
+Learn German naturally by living in a beautiful 3D German town. Explore stylized architecture, meet expressive cartoon characters, complete quests, play mini-games, and gradually master beginner German vocabulary and grammar—all while having fun.
 
 - **Learning Focus:** German CEFR A1 and A2 (absolute beginner to elementary)
-- **Game Type:** 2D pixel-art, top-down exploration, life simulation with RPG elements
+- **Game Type:** 3D cartoon life simulation with educational gameplay
 - **Platform:** Browser-first, desktop-compatible
-- **Status:** Milestone 1 - First Playable Game (In Development)
+- **Status:** Milestone 1 - 3D Migration (In Development)
 - **License:** MIT (see LICENSE file)
 - **Play Online:** https://arjunselvakumar93.github.io/Wortopia/ (Coming soon)
 

@@ -59,23 +59,23 @@
 
 ## Component Breakdown
 
-### 1. Game Client (Godot)
+### 1. Game Client (Godot 4 — 3D)
 
-**Technology:** Godot 4, GDScript, WebGL renderer
+**Technology:** Godot 4, GDScript, 3D (Compatibility + Forward+ renderers)
 
 **Responsibilities:**
-- Render 2D pixel-art graphics
-- Handle player input and character movement
-- Manage NPC interactions and dialogue
-- Track local gameplay state (position, inventory, missions)
+- Render 3D cartoon environment with stylized characters
+- Handle third-person camera and player movement (WASD, arrows)
+- Manage NPC interactions, dialogue, and character animations
+- Track local gameplay state (position, inventory, missions, XP/coins)
 - Persist save files locally (IndexedDB for web)
-- Display UI (menus, dialogue boxes, inventory)
-- Play audio (background music, SFX, dialogue)
+- Display polished UI (main menu, HUD, dialogue, inventory)
+- Play audio (background music, SFX, German dialogue audio)
 
 **Does NOT:**
 - Store secrets or API keys
-- Make backend calls unless necessary
 - Require internet connection (fully playable offline)
+- Depend on backend for core gameplay
 
 **Key Systems:**
 ```
