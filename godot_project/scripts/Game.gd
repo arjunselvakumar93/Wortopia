@@ -29,7 +29,46 @@ var game_state = {
 func _ready():
 	# Load saved game if it exists
 	load_game()
+
+	# Generate town if it doesn't exist
+	if not has_node("TownGenerator"):
+		var town_gen = preload("res://scripts/TownGenerator.gd").new()
+		add_child(town_gen)
+		town_gen.name = "TownGenerator"
+
+	# Find or create player
 	player = get_node_or_null("Town/Leo")
+	if not player:
+		# Create player if not found
+		player = CharacterBody3D.new()
+		player.name = "Leo"
+		if has_node("Town"):
+			get_node("Town").add_child(player)
+		else:
+			var town = Node3D.new()
+			town.name = "Town"
+			add_child(town)
+			town.add_child(player)
+
+		# Add player script
+		var player_script = preload("res://scripts/Player3D.gd").new()
+		player.add_script(player_script)
+
+		# Add collision shape
+		var collision = CollisionShape3D.new()
+		collision.shape = CapsuleShape3D.new()
+		player.add_child(collision)
+
+		# Add mesh for visibility
+		var mesh = MeshInstance3D.new()
+		mesh.mesh = BoxMesh.new()
+		mesh.mesh.size = Vector3(0.5, 1.6, 0.4)
+		player.add_child(mesh)
+
+		# Color the player
+		var material = StandardMaterial3D.new()
+		material.albedo_color = Color(0.95, 0.75, 0.65, 1.0)
+		mesh.set_surface_override_material(0, material)
 
 	# Initialize UI
 	update_hud()

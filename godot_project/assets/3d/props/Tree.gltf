@@ -1,0 +1,111 @@
+{
+  "asset": {
+    "version": "2.0",
+    "generator": "Wortopia Asset Generator"
+  },
+  "scene": 0,
+  "scenes": [
+    {
+      "nodes": [
+        0
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "mesh": 0,
+      "translation": [
+        0,
+        0,
+        0
+      ]
+    }
+  ],
+  "meshes": [
+    {
+      "primitives": [
+        {
+          "attributes": {
+            "POSITION": 0
+          },
+          "indices": 1,
+          "material": 0
+        }
+      ],
+      "name": "Tree"
+    }
+  ],
+  "materials": [
+    {
+      "name": "TreeTrunk",
+      "pbrMetallicRoughness": {
+        "baseColorFactor": [
+          0.4,
+          0.2,
+          0.0,
+          1.0
+        ],
+        "metallicFactor": 0.0,
+        "roughnessFactor": 0.95
+      }
+    },
+    {
+      "name": "TreeFoliage",
+      "pbrMetallicRoughness": {
+        "baseColorFactor": [
+          0.2,
+          0.6,
+          0.1,
+          1.0
+        ],
+        "metallicFactor": 0.0,
+        "roughnessFactor": 0.85
+      }
+    }
+  ],
+  "accessors": [
+    {
+      "bufferView": 0,
+      "componentType": 5126,
+      "count": 16,
+      "max": [
+        5,
+        5,
+        5
+      ],
+      "min": [
+        -5,
+        -5,
+        -5
+      ],
+      "type": "VEC3"
+    },
+    {
+      "bufferView": 1,
+      "componentType": 5125,
+      "count": 48,
+      "type": "SCALAR"
+    }
+  ],
+  "bufferViews": [
+    {
+      "buffer": 0,
+      "byteLength": 192,
+      "byteOffset": 0,
+      "byteStride": 12,
+      "target": 34962
+    },
+    {
+      "buffer": 0,
+      "byteLength": 192,
+      "byteOffset": 192,
+      "target": 34963
+    }
+  ],
+  "buffers": [
+    {
+      "byteLength": 384,
+      "uri": "data:application/octet-stream;base64,mpmZvgAAAACamZm+mpmZPgAAAACamZm+mpmZPgAAQECamZm+mpmZvgAAQECamZm+mpmZvgAAAACamZk+mpmZPgAAAACamZk+mpmZPgAAQECamZk+mpmZvgAAQECamZk+AAAAwAAAIEAAAADAAAAAQAAAIEAAAADAAAAAQAAAsEAAAADAAAAAwAAAsEAAAADAAAAAwAAAIEAAAABAAAAAQAAAIEAAAABAAAAAQAAAsEAAAABAAAAAwAAAsEAAAABAAAAAAAEAAAACAAAAAAAAAAIAAAADAAAABAAAAAcAAAAGAAAABAAAAAYAAAAFAAAAAAAAAAQAAAAFAAAAAAAAAAUAAAABAAAAAgAAAAYAAAAHAAAAAgAAAAcAAAADAAAACAAAAAkAAAAKAAAACAAAAAoAAAALAAAADAAAAA8AAAAOAAAADAAAAA4AAAANAAAACAAAAAwAAAANAAAACAAAAA0AAAAJAAAACgAAAA4AAAAPAAAACgAAAA8AAAALAAAA"
+    }
+  ]
+}

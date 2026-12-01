@@ -1,0 +1,159 @@
+name: Build and Deploy Wortopia 3D
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+env:
+  GODOT_VERSION: 4.3-stable
+  GODOT_MONO_VERSION: 4.3-stable
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Download Godot executable
+        run: |
+          mkdir -p godot_bin
+          cd godot_bin
+          wget -q https://github.com/godotengine/godot-releases/releases/download/${GODOT_VERSION}/Godot_v${GODOT_VERSION}_linux.x86_64 -O godot
+          chmod +x godot
+          ./godot --version
+
+      - name: Download export templates
+        run: |
+          mkdir -p ~/.local/share/godot/export_templates/${GODOT_VERSION}
+          cd ~/.local/share/godot/export_templates/${GODOT_VERSION}
+          wget -q https://github.com/godotengine/godot-releases/releases/download/${GODOT_VERSION}/Godot_v${GODOT_VERSION}_export-templates.tpz -O templates.tpz
+          unzip -q templates.tpz
+          rm templates.tpz
+
+      - name: Import Godot project
+        run: |
+          ./godot_bin/godot --path godot_project --headless --import 2>&1 | tee import.log
+
+      - name: Validate project import
+        run: |
+          if grep -q "ERROR" import.log; then
+            echo "Import failed"
+            cat import.log
+            exit 1
+          fi
+          echo "Project imported successfully"
+
+      - name: Create export presets
+        run: |
+          mkdir -p godot_project
+          cat > godot_project/export_presets.cfg << 'EOF'
+          [preset.0]
+          name="Web"
+          platform="Web"
+          runnable=true
+          dedicated_server=false
+          custom_features=""
+          export_filter="all_resources"
+          include_filter=""
+          exclude_filter=""
+          export_path="../../docs/index.html"
+          encryption_include_filters=""
+          encryption_exclude_filters=""
+          encrypt_pck=false
+          encrypt_directory=false
+          script_export_mode=1
+          script_encryption_key=""
+
+          [preset.0.options]
+          compression/formats_filter="*"
+          web/export_icon=true
+          web/export_icon_icon="res://assets/icon.svg"
+          web/export_icon_apple_touch_icon=""
+          web/custom_html_shell=""
+          web/head_include=""
+          web/canvas_resize_policy=2
+          web/focus_canvas_on_start=true
+          web/experimental_virtual_keyboard=false
+          web/increment_version=true
+          web/file_version_md5="auto"
+          progressive_web_app/enabled=true
+          progressive_web_app/offline_page=""
+          progressive_web_app/offline_fallback=""
+          progressive_web_app/offline_fallback_audio=""
+          html5/export_icon=true
+          html5/export_icon_icon=""
+          vram_texture_compression/for_desktop=true
+          vram_texture_compression/for_mobile=false
+          EOF
+
+      - name: Build 3D game (export to HTML5)
+        run: |
+          mkdir -p docs
+          ./godot_bin/godot --path godot_project --headless --export-release "Web" docs/index.html 2>&1 | tee export.log
+
+      - name: Validate export
+        run: |
+          if [ ! -f "docs/index.html" ]; then
+            echo "Export failed - index.html not created"
+            cat export.log
+            exit 1
+          fi
+          echo "✓ Export successful"
+          ls -lh docs/
+
+      - name: Create build info
+        run: |
+          cat > docs/BUILD_INFO.txt << EOF
+          Wortopia 3D Build Information
+          ==============================
+          Build Date: $(date)
+          Build Number: ${{ github.run_number }}
+          Commit: ${{ github.sha }}
+          Branch: ${{ github.ref }}
+          Godot Version: ${GODOT_VERSION}
+          Platform: Web (HTML5)
+
+          This is an automatically built 3D Godot game.
+          Game Source: https://github.com/arjunselvakumar93/Wortopia
+
+          Browser Requirements:
+          - WebGL 2.0 support
+          - 512MB memory
+          - Broadband connection recommended
+          EOF
+
+      - name: Setup Pages
+        uses: actions/configure-pages@v4
+
+      - name: Upload artifacts to Pages
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: 'docs'
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
+
+      - name: Verify deployment
+        run: |
+          echo "✓ Deployment initiated"
+          echo "Game will be available at: https://arjunselvakumar93.github.io/Wortopia/"
+          echo "Deployment ID: ${{ steps.deployment.outputs.page_url }}"
+
+  verify:
+    needs: build
+    runs-on: ubuntu-latest
+    if: always()
+
+    steps:
+      - name: Check deployment status
+        run: |
+          echo "Build and deployment workflow completed"
+          echo "Check GitHub Pages at: https://arjunselvakumar93.github.io/Wortopia/"

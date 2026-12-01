@@ -1,6 +1,7 @@
 {
   "asset": {
-    "version": "2.0"
+    "version": "2.0",
+    "generator": "Wortopia Asset Generator"
   },
   "scene": 0,
   "scenes": [
@@ -12,7 +13,12 @@
   ],
   "nodes": [
     {
-      "mesh": 0
+      "mesh": 0,
+      "translation": [
+        0,
+        0,
+        0
+      ]
     }
   ],
   "meshes": [
@@ -25,19 +31,22 @@
           "indices": 1,
           "material": 0
         }
-      ]
+      ],
+      "name": "Leo"
     }
   ],
   "materials": [
     {
-      "name": "Skin",
+      "name": "LeoSkin",
       "pbrMetallicRoughness": {
         "baseColorFactor": [
-          0.9,
-          0.7,
-          0.6,
+          0.95,
+          0.75,
+          0.65,
           1.0
-        ]
+        ],
+        "metallicFactor": 0.0,
+        "roughnessFactor": 0.9
       }
     }
   ],
@@ -46,29 +55,44 @@
       "bufferView": 0,
       "componentType": 5126,
       "count": 32,
+      "max": [
+        5,
+        5,
+        5
+      ],
+      "min": [
+        -5,
+        -5,
+        -5
+      ],
       "type": "VEC3"
     },
     {
       "bufferView": 1,
       "componentType": 5125,
-      "count": 96,
+      "count": 84,
       "type": "SCALAR"
     }
   ],
   "bufferViews": [
     {
       "buffer": 0,
+      "byteLength": 384,
       "byteOffset": 0,
-      "byteStride": 12
+      "byteStride": 12,
+      "target": 34962
     },
     {
       "buffer": 0,
-      "byteOffset": 384
+      "byteLength": 336,
+      "byteOffset": 384,
+      "target": 34963
     }
   ],
   "buffers": [
     {
-      "byteLength": 768
+      "byteLength": 720,
+      "uri": "data:application/octet-stream;base64,AACAvgAAwD8AAIC+AACAPgAAwD8AAIC+AACAPjMz8z8AAIC+AACAvjMz8z8AAIC+AACAvgAAwD8AAIA+AACAPgAAwD8AAIA+AACAPjMz8z8AAIA+AACAvjMz8z8AAIA+MzOzvmZmZj8AAIC+MzOzPmZmZj8AAIC+MzOzPgAAwD8AAIC+MzOzvgAAwD8AAIC+MzOzvmZmZj8AAIA+MzOzPmZmZj8AAIA+MzOzPgAAwD8AAIA+MzOzvgAAwD8AAIA+mpkZv5qZmT8AAAAAMzOzvpqZmT8K16O9MzOzvs3MTD8K16O9mpkZv83MTD8AAAAAmpkZP5qZmT8AAAAAMzOzPpqZmT8K16O9MzOzPs3MTD8K16O9mpkZP83MTD8AAAAAmpkZvgAAAACamRm+AAAAAAAAAACamRm+AAAAAGZmZj+amRm+mpkZvmZmZj+amRm+AAAAAAAAAACamRm+mpkZPgAAAACamRm+mpkZPmZmZj+amRm+AAAAAGZmZj+amRm+AAAAAAEAAAACAAAAAAAAAAIAAAADAAAABAAAAAcAAAAGAAAABAAAAAYAAAAFAAAAAAAAAAQAAAAFAAAAAAAAAAUAAAABAAAAAgAAAAYAAAAHAAAAAgAAAAcAAAADAAAAAAAAAAMAAAAHAAAAAAAAAAcAAAAEAAAAAQAAAAUAAAAGAAAAAQAAAAYAAAACAAAACAAAAAkAAAAKAAAACAAAAAoAAAALAAAADAAAAA8AAAAOAAAADAAAAA4AAAANAAAACAAAAAwAAAANAAAACAAAAA0AAAAJAAAACgAAAA4AAAAPAAAACgAAAA8AAAALAAAAEAAAABEAAAASAAAAEAAAABIAAAATAAAAFAAAABcAAAAWAAAAFAAAABYAAAAVAAAAGAAAABkAAAAaAAAAGAAAABoAAAAbAAAAHAAAAB8AAAAeAAAAHAAAAB4AAAAdAAAA"
     }
   ]
 }

@@ -1,0 +1,21 @@
+Wortopia 3D Assets - Download Instructions
+==================================================
+
+Asset: Leo Character
+Source: https://quaternius.com/index.html
+Category: characters
+License: CC0
+Note: Download humanoid character from Quaternius
+
+Asset: Generic Buildings
+Source: https://quaternius.com/index.html
+Category: buildings
+License: CC0
+Note: Download building pack from Quaternius
+
+Asset: Trees and Plants
+Source: https://kenney.nl/assets
+Category: props
+License: CC0
+Note: Download nature asset pack from Kenney
+
