@@ -93,7 +93,10 @@ func run() -> void:
 			game.check_writing()
 		else:
 			game.mark_activity(true)
-		check(mode in game.state.data.activities,mode+" completion persists")
+		var audio_ready = true
+		if mode=="listening":
+			audio_ready = load("res://assets/audio/order.mp3").get_length()>0.5
+		check(mode in game.state.data.activities and audio_ready,mode+" completion persists")
 	var xp = game.state.data.xp
 	game.mark_activity(true)
 	check(game.state.data.xp==xp,"Learning rewards cannot be farmed")

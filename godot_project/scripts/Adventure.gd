@@ -112,6 +112,8 @@ func lighting() -> void:
 	var e = Environment.new()
 	e.background_mode = Environment.BG_SKY
 	var sky = Sky.new()
+	sky.radiance_size = Sky.RADIANCE_SIZE_32
+	sky.process_mode = Sky.PROCESS_MODE_QUALITY
 	var sm = ProceduralSkyMaterial.new()
 	sm.sky_top_color = Color("83b9cc")
 	sm.sky_horizon_color = Color("e4dfc5")
@@ -120,6 +122,7 @@ func lighting() -> void:
 	sky.sky_material = sm
 	e.sky = sky
 	e.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
+	e.reflected_light_source = Environment.REFLECTION_SOURCE_DISABLED
 	e.ambient_light_color = Color("e3e5d6")
 	e.ambient_light_energy = 0.45
 	e.tonemap_mode = Environment.TONE_MAPPER_LINEAR

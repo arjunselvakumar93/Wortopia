@@ -3,6 +3,9 @@ name: Validate and deploy Wortopia
 on:
   push:
     branches: [main, feature/3d-visual-gameplay-overhaul]
+    paths:
+      - 'godot_project/**'
+      - '.github/workflows/**'
   pull_request:
   workflow_dispatch:
 
@@ -82,6 +85,16 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
+      - name: Use Actions as the Pages publishing source
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          source_type=$(gh api "repos/${GITHUB_REPOSITORY}/pages" --jq '.build_type')
+          if [ "$source_type" != workflow ]; then
+            gh api --method PUT "repos/${GITHUB_REPOSITORY}/pages" -f build_type=workflow --silent
+          fi
       - name: Configure Pages
         uses: actions/configure-pages@v5
       - name: Deploy validated build

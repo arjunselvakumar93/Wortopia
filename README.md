@@ -1,8 +1,8 @@
 # Wortopia
 
-A German A1–A2 learning adventure built with Godot 4.7.2. The `feature/3d-visual-gameplay-overhaul` branch develops the Lindenhof 3D vertical slice. The previously deployed game remains in place until the replacement clears its release checks.
+A German A1–A2 learning adventure built with Godot 4.7.2. Lindenhof 0.2 is a small 3D opening chapter, developed and validated on `feature/3d-visual-gameplay-overhaul` before release.
 
-[Public game](https://arjunselvakumar93.github.io/Wortopia/) · [Baseline audit](docs/OVERHAUL_AUDIT.md) · [Asset licenses](docs/ASSET_LICENSES.md) · [Architecture and roadmap](docs/OVERHAUL_ROADMAP.md)
+[Public game](https://arjunselvakumar93.github.io/Wortopia/) · [Release report and screenshots](docs/RELEASE_0_2.md) · [Baseline audit](docs/OVERHAUL_AUDIT.md) · [Asset licenses](docs/ASSET_LICENSES.md) · [Architecture and roadmap](docs/OVERHAUL_ROADMAP.md)
 
 ## The opening chapter
 

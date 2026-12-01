@@ -107,31 +107,30 @@ func sign_text(text: String, at: Vector3, width: float = 4, parent: Node3D = sel
 
 func build() -> void:
 	seed(1602)
-	box(self,Vector3(0,-0.35,0),Vector3(85,0.7,85),Color("7c9a64"),true)
+	box(self,Vector3(0,-0.35,0),Vector3(85,0.7,100),Color("7c9a64"),true)
 	# A small connected neighbourhood, bordered by gardens and soft hills.
 	box(self,Vector3(0,-0.03,0),Vector3(21,0.12,19),Color("b0a994"))
 	box(self,Vector3(0,-0.01,15),Vector3(7,0.12,18),Color("b0a994"))
 	box(self,Vector3(-15,-0.01,1),Vector3(13,0.12,5),Color("b0a994"))
 	box(self,Vector3(15,-0.01,1),Vector3(13,0.12,5),Color("b0a994"))
-	# Instanced cobbles share one mesh and material (one draw per colour).
+	# Static cobble meshes preserve their geometry in headless scene baking.
 	for tone in range(3):
-		var instance = MultiMeshInstance3D.new()
-		var mm = MultiMesh.new()
-		mm.transform_format = MultiMesh.TRANSFORM_3D
+		var instance = MeshInstance3D.new()
 		var stone = BoxMesh.new()
 		stone.size = Vector3(0.71,0.07,0.43)
 		stone.material = material([Color("bbb6a5"),Color("aaa798"),Color("c7beab")][tone])
-		mm.mesh = stone
 		var points: Array[Vector3] = []
 		for x in range(-27,28):
 			for z in range(-19,48):
 				var p = Vector3(x*0.77+fmod(abs(z),2)*0.38,0.07,z*0.49)
 				if (abs(p.x)<10.3 and abs(p.z)<9.2 or abs(p.x)<3.35 and p.z>=9.2 or abs(p.z)<2.3) and posmod(x+z,3)==tone:
 					points.append(p)
-		mm.instance_count = points.size()
-		for i in points.size():
-			mm.set_instance_transform(i,Transform3D(Basis.IDENTITY,points[i]))
-		instance.multimesh = mm
+		var surface = SurfaceTool.new()
+		surface.begin(Mesh.PRIMITIVE_TRIANGLES)
+		surface.set_material(stone.material)
+		for point in points:
+			surface.append_from(stone,0,Transform3D(Basis.IDENTITY,point))
+		instance.mesh = surface.commit()
 		add_child(instance)
 	house(Vector3(-13,0,-8),"LINDENHOF · 4",Color("e3c798"),0)
 	house(Vector3(13,0,-8),"JOSEPHS BÄCKEREI",Color("e5ba86"),0)
@@ -253,9 +252,22 @@ func house(at: Vector3, title: String, plaster: Color, angle: float) -> void:
 		box(root,Vector3(x,2.65,2.84),Vector3(0.14,5.1,0.18),Color("674c36"))
 	for y in [0.6,2.9,5.1]:
 		box(root,Vector3(0,y,2.85),Vector3(7.8,0.18,0.2),Color("674c36"))
+	for side in [-1,1]:
+		for z in [-1.4,1.4]:
+			for y in [0.5,2.9]:
+				asset("wall-wood-window-shutters",Vector3(side*3.9,y,z),Vector3(0.28,2.25,2.4),root,0 if side==1 else PI)
+	for x in [-2.5,0,2.5]:
+		for y in [0.5,2.9]:
+			asset("wall-wood-window-shutters",Vector3(x,y,-2.75),Vector3(0.28,2.25,2.4),root,PI/2)
 	asset("roof-gable",Vector3(0,5.1,0),Vector3(8.7,3.1,6.4),root,PI/2)
 	asset("chimney",Vector3(2,6.4,-1),Vector3(0.65,2.5,0.65),root)
 	sign_text(title,Vector3(0,2.8,3.03),6.5,root)
+	if title.contains("BAHNHOF"):
+		var clock_face = cylinder(root,Vector3(0,4.35,2.98),0.46,0.08,Color("ede2be"))
+		clock_face.rotation.x = PI/2
+		box(root,Vector3(0,4.49,3.05),Vector3(0.05,0.3,0.04),Color("344f45"))
+		var hand = box(root,Vector3(0.1,4.29,3.06),Vector3(0.3,0.05,0.04),Color("344f45"))
+		hand.rotation.z = -0.5
 	for x in [-2.5,2.5]:
 		flower_bed(Vector3(x,0.1,3.2),Vector3(1.7,0.35,0.65),root)
 	if title.contains("BÄCKEREI"):
@@ -299,8 +311,8 @@ func station() -> void:
 	house(Vector3(0,0,29),"WORTOPIA · BAHNHOF",Color("dbcca6"),PI)
 	box(self,Vector3(0,0.25,23),Vector3(20,0.5,3),Color("a5a59b"),true)
 	for x in [-0.8,0.8]:
-		box(self,Vector3(x,0.18,36),Vector3(0.12,0.15,12),Color("616b65"))
-	for z in range(30,43):
+		box(self,Vector3(x,0.18,39.5),Vector3(0.12,0.15,20),Color("616b65"))
+	for z in range(30,50):
 		box(self,Vector3(0,0.08,z),Vector3(2.4,0.12,0.22),Color("7b674d"))
 	asset("train/train-electric-city-a",Vector3(0,0.3,36),Vector3(2.8,3.3,8))
 	asset("train/train-electric-city-b",Vector3(0,0.3,44),Vector3(2.8,3.3,8))
