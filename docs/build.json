@@ -1,6 +1,6 @@
 {
-    "commit":  "d141bc3b66772f010a4fd5c92319a0a82eee7c5f",
-    "validation":  "34 scene checks passed before export",
-    "version":  "0.2.0-lindenhof",
+    "commit":  "b5367e35568a9e3351a2652996b26ebf83164ee4",
+    "validation":  "37 scene checks passed before export",
+    "version":  "0.2.1-lindenhof",
     "publishing":  "existing Pages Actions pipeline"
 }
