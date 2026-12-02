@@ -1,6 +1,6 @@
 {
-    "commit":  "2927eb780474a0862c3cdbec6b710d40a9147a02",
-    "validation":  "37 scene checks passed before export",
-    "version":  "0.2.1-lindenhof",
+    "commit":  "e76d756065281d8a6fe2955513be591863504d73",
+    "validation":  "37 chapter checks and 29 curriculum checks passed before export",
+    "version":  "0.3.0-a1-learning",
     "publishing":  "existing Pages Actions pipeline"
 }
