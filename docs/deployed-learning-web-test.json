@@ -1,0 +1,131 @@
+{
+  "url": "https://arjunselvakumar93.github.io/Wortopia/?release=5570c6c",
+  "readyMs": 13489,
+  "errors": [],
+  "failed": [],
+  "logs": [
+    {
+      "type": "log",
+      "text": "Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org"
+    },
+    {
+      "type": "log",
+      "text": "OpenGL API OpenGL ES 3.0 (WebGL 2.0 (OpenGL ES 3.0 Chromium)) - Compatibility - Using Device: WebKit - WebKit WebGL"
+    },
+    {
+      "type": "log",
+      "text": "Build configuration: Emscripten 4.0.20, single-threaded, no GDExtension support."
+    },
+    {
+      "type": "log",
+      "text": "Wortopia 0.3.0 · A1 Learning Expansion: loading village"
+    },
+    {
+      "type": "log",
+      "text": "CURRICULUM_READY {\"errors\":[],\"exercises\":170,\"grammar\":20,\"mini_games\":4,\"topics\":26,\"vocabulary\":130}"
+    },
+    {
+      "type": "log",
+      "text": "Village ready"
+    },
+    {
+      "type": "log",
+      "text": "Characters ready"
+    },
+    {
+      "type": "log",
+      "text": "GRAPHICS_QUALITY Low resolution=(640, 360) shadows=false"
+    },
+    {
+      "type": "log",
+      "text": "WORTOPIA_READY 0.3.0 · A1 Learning Expansion"
+    },
+    {
+      "type": "log",
+      "text": "Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org"
+    },
+    {
+      "type": "log",
+      "text": "OpenGL API OpenGL ES 3.0 (WebGL 2.0 (OpenGL ES 3.0 Chromium)) - Compatibility - Using Device: WebKit - WebKit WebGL"
+    },
+    {
+      "type": "log",
+      "text": "Build configuration: Emscripten 4.0.20, single-threaded, no GDExtension support."
+    },
+    {
+      "type": "log",
+      "text": "Wortopia 0.3.0 · A1 Learning Expansion: loading village"
+    },
+    {
+      "type": "log",
+      "text": "CURRICULUM_READY {\"errors\":[],\"exercises\":170,\"grammar\":20,\"mini_games\":4,\"topics\":26,\"vocabulary\":130}"
+    },
+    {
+      "type": "log",
+      "text": "Village ready"
+    },
+    {
+      "type": "log",
+      "text": "Characters ready"
+    },
+    {
+      "type": "log",
+      "text": "GRAPHICS_QUALITY Low resolution=(640, 360) shadows=false"
+    },
+    {
+      "type": "log",
+      "text": "WORTOPIA_READY 0.3.0 · A1 Learning Expansion"
+    }
+  ],
+  "persistedSave": {
+    "activities": [],
+    "bookmarks": [],
+    "coins": 20,
+    "graphics_quality": "Low",
+    "items": [
+      "Bag: Suitcase"
+    ],
+    "learning": {
+      "listen-059": {
+        "attempts": 1,
+        "correct": 0,
+        "hints": 0,
+        "incorrect": 1,
+        "last_practice": 1796204227,
+        "modes": [
+          "listening"
+        ],
+        "next_revision": 1796290627,
+        "state": "needs_revision"
+      }
+    },
+    "mistakes": [
+      {
+        "answer": "healthy",
+        "expected": "bed",
+        "id": "listen-059",
+        "mode": "listening",
+        "time": 1796204227
+      }
+    ],
+    "objects": [],
+    "position": [
+      0,
+      0,
+      17
+    ],
+    "rewarded_exercises": [],
+    "room": "town",
+    "sensitivity": 0.003,
+    "session_history": [],
+    "source_import_status": "supplied document pending",
+    "stage": 0,
+    "sun_shadows": false,
+    "text_scale": 1,
+    "translation": true,
+    "version": 3,
+    "vocabulary": [],
+    "xp": 0
+  },
+  "learningRecords": 1
+}
