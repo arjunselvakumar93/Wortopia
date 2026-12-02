@@ -1,13 +1,13 @@
-# Lindenhof 0.2 — implementation and validation
+# Lindenhof 0.2.1 — implementation and validation
 
 ## Verified public build
 
-[Play Wortopia](https://arjunselvakumar93.github.io/Wortopia/?release=13dede2) · [Successful Pages deployment](https://github.com/arjunselvakumar93/Wortopia/actions/runs/46755512308) · [Successful main validation](https://github.com/arjunselvakumar93/Wortopia/actions/runs/46755515409)
+[Play Wortopia](https://arjunselvakumar93.github.io/Wortopia/?release=7cb444a) · [Successful Pages deployment](https://github.com/arjunselvakumar93/Wortopia/actions/runs/46801963323) · [Successful main validation](https://github.com/arjunselvakumar93/Wortopia/actions/runs/46801964916)
 
-The live manifest reports `0.2.0-lindenhof`, built from game source `6d610efba52cbeff0610a4f121eef9bcc4216cd2` and published by commit `13dede2dc974d35f5b7342e25cb5faa18d1387c4`. The actual live PCK and WebAssembly SHA-256 hashes match the validated files exactly:
+The live manifest reports `0.2.1-lindenhof`, built from game source `b5367e35568a9e3351a2652996b26ebf83164ee4` and published by commit `7cb444afb051b61020b01b80c732e8ffbce57f9e`. The actual live PCK and WebAssembly SHA-256 hashes match the validated files exactly:
 
 ```text
-index.pck   2a772eeadee3ff2945ebbc6f61207b75b7a04d70821d00a092dc61eb8240a8d7
+index.pck   324d7530947cc1b87436b718e84be415353316fbfc2045d3b0097b68a7859622
 index.wasm  fc74679e3b97f76878947fcd4fbe1268cbfa6188182a2e33bbc3f5dc9bfa57d0
 ```
 
@@ -15,7 +15,7 @@ Actual deployed screenshots: [menu](screenshots/deployed-menu.png), [mood select
 
 The live browser journey passed actual input, key receipt, inventory/journal, IndexedDB checkpoint inspection and reload/Continue. The saved checkpoint retained stage 1, the apartment key, 25 coins, 25 XP and position. There were **zero console errors, JavaScript exceptions or failed network requests**.
 
-Live timing on the Windows/Intel Iris Xe Chromium test host: engine-ready signal **15.3 s** after navigation; **86** frame samples, mean **58.32 ms** (about **17.1 FPS**), median **50.1 ms**, 95th percentile **116.7 ms**. The first captured menu arrived at 95.7 s including explicit waits and screenshot readback; that is not the engine-ready time. These results remain below the desired smoothness target. Performance and final visual acceptance remain open work, rather than being declared complete because the game renders.
+Live timing on the Windows/Intel Iris Xe Chromium test host with the new Low preset: engine-ready signal **13.8 s** after navigation; **161** frame samples, mean **31.26 ms** (about **32.0 FPS**), median **33.3 ms**, 95th percentile **49.9 ms**. The first captured menu arrived at 83.7 s including explicit waits and screenshot readback; that is not the engine-ready time. This clears the 30 FPS target on this test host, but is not a universal hardware guarantee. Final visual acceptance remains with the project owner.
 
 ## Baseline and replacement
 
@@ -41,7 +41,7 @@ Browser renders: [main menu](screenshots/web-menu.png), [mood screen](screenshot
 
 ## Functional validation
 
-The scene-based Godot suite passes **34 checks with zero failures**, including main menu, mood selection, skippable arrival, locked apartment, keys, unique rewards, household vocabulary, greeting, incorrect order and retry, chapter completion, inventory, coins/XP, checkpoint round-trip, all three activities, reward duplication prevention, floor collision, physical movement, skeletal locomotion and malformed-save rejection. Walking through either interior's doorway automatically returns to town, and opening a panel stops movement immediately. The Wortopedia notebook scrolls to accommodate longer mistake histories.
+The scene-based Godot suite passes **37 checks with zero failures**, including main menu, mood selection, skippable arrival, locked apartment, keys, unique rewards, household vocabulary, greeting, incorrect order and retry, chapter completion, inventory, coins/XP, checkpoint round-trip, all three activities, reward duplication prevention, floor collision, physical movement, skeletal locomotion, malformed-save rejection and all three graphics presets. Walking through either interior's doorway automatically returns to town, and opening a panel stops movement immediately. The Wortopedia notebook scrolls to accommodate longer mistake histories.
 
 The browser journey uses actual mouse and keyboard events. It starts a new story, skips the arrival, walks to Monica, interacts using E, receives keys, opens inventory and journal, checks a smaller viewport, reads the game's IndexedDB checkpoint, reloads the page and continues. The recorded checkpoint contains stage 1, apartment keys, 25 coins, 25 XP and Leo's saved position. Browser resource requests and JavaScript errors are checked separately from native script tests.
 
@@ -63,21 +63,21 @@ Controls: WASD/arrows move, Shift runs, held right mouse rotates the camera, whe
 
 The character models are small stylized pack characters customized with clothing materials and accessories. They are a substantial change from primitive placeholder bodies; they are not bespoke cinematic-quality rigs. Expressions and reactions use the supplied skeletal clips. The environment is stylized, rather than a photorealistic European town. Interiors use open-top camera-friendly room shells. The station train is decorative, the market is a small outdoor interaction, and the town guide is textual rather than an interactive minimap.
 
-The browser renders 3D through a 960×540 viewport while retaining sharp interface text. Contact shadows are the default; detailed sun shadows are available in Settings and cost more GPU time. Performance measurements are taken from requestAnimationFrame samples in Chromium on this Windows/Intel Iris Xe host and describe that test environment only. They are not a universal laptop FPS guarantee. Further optimization remains necessary, particularly cold-start time and slower browser/driver combinations.
+The browser offers Low (640×360), Medium (800×450) and High (960×540) 3D profiles while retaining full-resolution interface text. Low is the web default and keeps the complete scene while disabling MSAA and detailed sun shadows; High enables detailed shadows. Performance measurements are taken from requestAnimationFrame samples in Chromium on this Windows/Intel Iris Xe host and describe that test environment only. They are not a universal laptop FPS guarantee. Cold-start time and slower browser/driver combinations remain optimization work.
 
-Recorded local browser journey before final live verification:
+Performance comparison using the same hardware-accelerated browser harness:
 
 | Measurement | Actual result |
 |---|---|
 | Browser | Chromium new headless, Direct3D 11, Intel Iris Xe |
-| Sampling | 84 frame intervals while standing in the playable scene after movement |
-| Mean frame interval | 60.11 ms (about 16.6 FPS) |
-| Median / 95th percentile | 66.5 ms / 83.4 ms |
-| Navigation to first captured menu | 91.7 s, including a deliberate warm-up wait and screenshot readback; not a pure network/loading measurement |
+| Before optimization | 86 live samples; 58.32 ms mean (about 17.1 FPS); ready in 15.3 s |
+| After optimization | 161 live samples; 31.26 ms mean (about 32.0 FPS); ready in 13.8 s |
+| After median / 95th percentile | 33.3 ms / 49.9 ms |
+| Navigation to first captured menu | 83.7 s, including deliberate waits and screenshot readback; not a pure network/loading measurement |
 | JavaScript exceptions / failed resource requests | 0 / 0 |
 | Reloaded checkpoint | Stage 1, key, 25 coins, 25 XP, saved position |
 
-These timings remain below the desired smoothness target. The build is a playable visual-review milestone, not a claim that performance or the final art bar is finished.
+The Low preset clears the 30 FPS target on the test host without removing the authored town, characters or gameplay. The build remains a playable visual-review milestone, not a claim that every device will achieve that rate or that the final art bar is finished.
 
 Listening, reading and writing each have one small functional taught exercise. Speaking, the remaining nineteen chapters, full Goethe examination coverage, Ask John AI tutoring and adaptive analytics are future work. Device/browser speech voices vary; the first listening order is bundled audio.
 
