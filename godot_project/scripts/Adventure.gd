@@ -1,6 +1,6 @@
 extends Node3D
 
-const VERSION = "0.2.0 · Lindenhof"
+const VERSION = "0.2.1 · Lindenhof"
 const State = preload("res://scripts/ChapterState.gd")
 const Player = preload("res://scripts/AdventurePlayer.gd")
 const Village = preload("res://scripts/Village.gd")
@@ -39,6 +39,7 @@ var portrait_nodes: Array[Node] = []
 var sun_light: DirectionalLight3D
 var performance_reported = false
 var cinema_spoken = false
+var browser_view: SubViewport
 
 func _ready() -> void:
 	Engine.max_fps = 0 if OS.has_feature("web") else 60
@@ -90,6 +91,7 @@ func setup_browser_viewport() -> void:
 	# Compatibility does not support scaling_3d_scale. Render the shared
 	# world through a smaller viewport while keeping the interface sharp.
 	var view = SubViewport.new()
+	browser_view = view
 	view.name = "BrowserWorld"
 	add_child(view)
 	view.world_3d = get_world_3d()
@@ -106,6 +108,21 @@ func setup_browser_viewport() -> void:
 	background.stretch_mode = TextureRect.STRETCH_SCALE
 	background.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	background.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	apply_graphics_quality(str(state.data.get("graphics_quality","Low")),false)
+
+func apply_graphics_quality(value: String, persist: bool = true) -> void:
+	var quality = value if value in ["Low","Medium","High"] else ("Low" if OS.has_feature("web") else "High")
+	if OS.has_feature("web") and is_instance_valid(browser_view):
+		browser_view.size = {"Low":Vector2i(640,360),"Medium":Vector2i(800,450),"High":Vector2i(960,540)}[quality]
+		browser_view.msaa_3d = Viewport.MSAA_DISABLED
+	else:
+		get_viewport().msaa_3d = {"Low":Viewport.MSAA_DISABLED,"Medium":Viewport.MSAA_2X,"High":Viewport.MSAA_4X}[quality]
+	sun_light.shadow_enabled = quality == "High"
+	state.data.graphics_quality = quality
+	state.data.sun_shadows = sun_light.shadow_enabled
+	if persist:
+		state.save()
+	print("GRAPHICS_QUALITY %s resolution=%s shadows=%s" % [quality,str(browser_view.size) if is_instance_valid(browser_view) else "window",sun_light.shadow_enabled])
 
 func lighting() -> void:
 	var environment = WorldEnvironment.new()
@@ -764,10 +781,19 @@ func wortopedia() -> void:
 
 func settings() -> void:
 	var p = overlay("Make yourself comfortable","Camera and learning preferences are saved on this device.")
-	text(p,"Mouse sensitivity",Rect2(30,170,660,40),24)
+	text(p,"Graphics quality",Rect2(30,150,260,36),22)
+	var quality = OptionButton.new()
+	p.add_child(quality)
+	quality.position = Vector2(300,145)
+	quality.size = Vector2(380,46)
+	for value in ["Low Â· faster web play","Medium Â· balanced","High Â· shadows and detail"]:
+		quality.add_item(value)
+	quality.select(["Low","Medium","High"].find(str(state.data.get("graphics_quality","Low"))))
+	quality.item_selected.connect(func(index): apply_graphics_quality(["Low","Medium","High"][index]))
+	text(p,"Mouse sensitivity",Rect2(30,210,660,36),22)
 	var slider = HSlider.new()
 	p.add_child(slider)
-	slider.position = Vector2(30,225)
+	slider.position = Vector2(30,250)
 	slider.size = Vector2(650,40)
 	slider.min_value = 0.001
 	slider.max_value = 0.008
@@ -776,14 +802,14 @@ func settings() -> void:
 	slider.value_changed.connect(func(value): state.data.sensitivity=value; state.save())
 	var toggle = CheckButton.new()
 	p.add_child(toggle)
-	toggle.position = Vector2(30,300)
+	toggle.position = Vector2(30,315)
 	toggle.text = "Show English dialogue translations"
 	toggle.button_pressed = state.data.translation
 	toggle.toggled.connect(func(value): state.data.translation=value; state.save())
 	var shadows = CheckButton.new()
 	p.add_child(shadows)
-	shadows.position = Vector2(30,362)
-	shadows.text = "Detailed sun shadows (higher GPU cost)"
+	shadows.position = Vector2(30,375)
+	shadows.text = "Detailed sun shadows (custom override)"
 	shadows.button_pressed = sun_light.shadow_enabled
 	shadows.toggled.connect(func(value): sun_light.shadow_enabled=value; state.data.sun_shadows=value; state.save())
 	button(p,"Main menu",Rect2(500,496,190,48),main_menu)

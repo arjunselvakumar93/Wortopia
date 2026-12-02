@@ -55,7 +55,7 @@ jobs:
         run: |
           set -euo pipefail
           godot --headless --path godot_project --script tests/chapter_test.gd 2>&1 | tee /tmp/tests.log
-          grep '34 checks; 0 failures' /tmp/tests.log
+          grep '37 checks; 0 failures' /tmp/tests.log
       - name: Export single-threaded WebGL game
         shell: bash
         run: |
@@ -65,7 +65,7 @@ jobs:
           test -s build/web/index.html
           test -s build/web/index.wasm
           test -s build/web/index.pck
-          printf '{"version":"0.2.0-lindenhof","commit":"%s","run":"%s"}\n' "$GITHUB_SHA" "$GITHUB_RUN_ID" > build/web/build.json
+          printf '{"version":"0.2.1-lindenhof","commit":"%s","run":"%s"}\n' "$GITHUB_SHA" "$GITHUB_RUN_ID" > build/web/build.json
           touch build/web/.nojekyll
       - name: Preserve validated web build
         uses: actions/upload-artifact@v4
@@ -80,8 +80,8 @@ jobs:
           test -s docs/index.html
           test -s docs/index.pck
           test -s docs/index.wasm
-          grep -q '0.2.0-lindenhof' docs/index.html
-          jq -e '.version == "0.2.0-lindenhof"' docs/build.json > /dev/null
+          grep -q '0.2.1-lindenhof' docs/index.html
+          jq -e '.version == "0.2.1-lindenhof"' docs/build.json > /dev/null
           cmp docs/index.wasm build/web/index.wasm
           source_commit=$(jq -r '.commit' docs/build.json)
           git diff --exit-code "$source_commit" HEAD -- godot_project

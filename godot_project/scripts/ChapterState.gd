@@ -12,7 +12,7 @@ const OBJECTIVES = [
 var data: Dictionary = fresh()
 
 static func fresh() -> Dictionary:
-	return {"version":2,"stage":0,"coins":20,"xp":0,"items":["Bag: Suitcase"],"vocabulary":[],"objects":[],"activities":[],"mistakes":[],"position":[0,0,17],"room":"town","sensitivity":0.003,"translation":true,"sun_shadows":false}
+	return {"version":2,"stage":0,"coins":20,"xp":0,"items":["Bag: Suitcase"],"vocabulary":[],"objects":[],"activities":[],"mistakes":[],"position":[0,0,17],"room":"town","sensitivity":0.003,"translation":true,"sun_shadows":false,"graphics_quality":"Low" if OS.has_feature("web") else "High"}
 
 func reset() -> void:
 	data = fresh()

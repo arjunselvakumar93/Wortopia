@@ -127,6 +127,9 @@ func run() -> void:
 	var paused_position = Vector2(game.player.position.x,game.player.position.z)
 	await create_timer(0.25).timeout
 	check(not game.player.enabled and paused_position.distance_to(Vector2(game.player.position.x,game.player.position.z))<0.01,"Menu stops player movement")
+	for quality in ["Low","Medium","High"]:
+		game.apply_graphics_quality(quality,false)
+		check(game.state.data.graphics_quality==quality and game.sun_light.shadow_enabled==(quality=="High"),quality+" graphics preset applies")
 	var file = FileAccess.open(game.State.SAVE_PATH,FileAccess.WRITE)
 	file.store_string('{"version":2,"stage":999}')
 	file.close()
