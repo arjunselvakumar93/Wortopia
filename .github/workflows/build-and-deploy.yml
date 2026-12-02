@@ -2,7 +2,7 @@ name: Validate and export Wortopia
 
 on:
   push:
-    branches: [main, feature/3d-visual-gameplay-overhaul]
+    branches: [main, 'feature/**']
     paths:
       - 'godot_project/**'
       - '.github/workflows/**'
