@@ -2,9 +2,9 @@
 
 ## Verified public build
 
-[Play Wortopia](https://arjunselvakumar93.github.io/Wortopia/?release=7cb444a) · [Successful Pages deployment](https://github.com/arjunselvakumar93/Wortopia/actions/runs/46801963323) · [Successful main validation](https://github.com/arjunselvakumar93/Wortopia/actions/runs/46801964916)
+[Play Wortopia](https://arjunselvakumar93.github.io/Wortopia/?release=dc78f58) · [Successful Pages deployment](https://github.com/arjunselvakumar93/Wortopia/actions/runs/46801963323) · [Successful main validation](https://github.com/arjunselvakumar93/Wortopia/actions/runs/46801964916)
 
-The live manifest reports `0.2.1-lindenhof`, built from game source `b5367e35568a9e3351a2652996b26ebf83164ee4` and published by commit `7cb444afb051b61020b01b80c732e8ffbce57f9e`. The actual live PCK and WebAssembly SHA-256 hashes match the validated files exactly:
+The live manifest reports `0.2.1-lindenhof`, built from game source `2927eb780474a0862c3cdbec6b710d40a9147a02` and published by commit `dc78f5863c18ed54d7d51c22a52947837954e7e2`. The actual live PCK and WebAssembly SHA-256 hashes match the validated files exactly:
 
 ```text
 index.pck   324d7530947cc1b87436b718e84be415353316fbfc2045d3b0097b68a7859622
