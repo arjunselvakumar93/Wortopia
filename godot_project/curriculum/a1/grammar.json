@@ -1,0 +1,262 @@
+[
+  {
+    "id": "grammar-01",
+    "title": "Personal pronouns",
+    "category": "A1 foundation",
+    "explanation": "ich, du, er, sie, es, wir, ihr, sie/Sie",
+    "example_de": "Ich wohne in Wortopia.",
+    "example_en": "See the explanation and related vocabulary.",
+    "common_mistake": "Do not confuse sie (she/they) with formal Sie.",
+    "related_topics": [
+      "personal"
+    ],
+    "validation": "reviewed"
+  },
+  {
+    "id": "grammar-02",
+    "title": "Definite articles",
+    "category": "A1 foundation",
+    "explanation": "Use der, die and das with known nouns.",
+    "example_de": "Der Tisch ist neu.",
+    "example_en": "See the explanation and related vocabulary.",
+    "common_mistake": "Learn each noun together with its article.",
+    "related_topics": [
+      "family"
+    ],
+    "validation": "reviewed"
+  },
+  {
+    "id": "grammar-03",
+    "title": "Indefinite articles",
+    "category": "A1 foundation",
+    "explanation": "Use ein/eine for a non-specific singular noun.",
+    "example_de": "Ich kaufe ein Brot.",
+    "example_en": "See the explanation and related vocabulary.",
+    "common_mistake": "There is no plural form of ein.",
+    "related_topics": [
+      "greetings"
+    ],
+    "validation": "reviewed"
+  },
+  {
+    "id": "grammar-04",
+    "title": "Noun gender",
+    "category": "A1 foundation",
+    "explanation": "German nouns have grammatical gender.",
+    "example_de": "die Wohnung, der Tisch, das Bett",
+    "example_en": "See the explanation and related vocabulary.",
+    "common_mistake": "Natural gender does not always predict noun gender.",
+    "related_topics": [
+      "pronouns"
+    ],
+    "validation": "reviewed"
+  },
+  {
+    "id": "grammar-05",
+    "title": "Plurals",
+    "category": "A1 foundation",
+    "explanation": "German plural forms vary and must be learned with the noun.",
+    "example_de": "die Wohnung – die Wohnungen",
+    "example_en": "See the explanation and related vocabulary.",
+    "common_mistake": "Do not invent a universal plural ending.",
+    "related_topics": [
+      "questions"
+    ],
+    "validation": "reviewed"
+  },
+  {
+    "id": "grammar-06",
+    "title": "Sein",
+    "category": "A1 foundation",
+    "explanation": "sein means to be: ich bin, du bist, er/sie ist.",
+    "example_de": "Ich bin Leo.",
+    "example_en": "See the explanation and related vocabulary.",
+    "common_mistake": "Use bin, not ist, with ich.",
+    "related_topics": [
+      "numbers"
+    ],
+    "validation": "reviewed"
+  },
+  {
+    "id": "grammar-07",
+    "title": "Haben",
+    "category": "A1 foundation",
+    "explanation": "haben means to have: ich habe, du hast.",
+    "example_de": "Ich habe einen Schlüssel.",
+    "example_en": "See the explanation and related vocabulary.",
+    "common_mistake": "Use hast with du.",
+    "related_topics": [
+      "time"
+    ],
+    "validation": "reviewed"
+  },
+  {
+    "id": "grammar-08",
+    "title": "Present tense",
+    "category": "A1 foundation",
+    "explanation": "The finite verb usually agrees with the subject.",
+    "example_de": "Wir lernen Deutsch.",
+    "example_en": "See the explanation and related vocabulary.",
+    "common_mistake": "Check the verb ending.",
+    "related_topics": [
+      "calendar"
+    ],
+    "validation": "reviewed"
+  },
+  {
+    "id": "grammar-09",
+    "title": "Common irregular verbs",
+    "category": "A1 foundation",
+    "explanation": "Some verbs change their stem with du and er/sie/es.",
+    "example_de": "Du fährst mit dem Zug.",
+    "example_en": "See the explanation and related vocabulary.",
+    "common_mistake": "The stem change does not occur with wir.",
+    "related_topics": [
+      "verbs"
+    ],
+    "validation": "reviewed"
+  },
+  {
+    "id": "grammar-10",
+    "title": "Sentence order",
+    "category": "A1 foundation",
+    "explanation": "In a statement, the finite verb is in position two.",
+    "example_de": "Heute lerne ich Deutsch.",
+    "example_en": "See the explanation and related vocabulary.",
+    "common_mistake": "Position two means the second element, not always the second word.",
+    "related_topics": [
+      "modal"
+    ],
+    "validation": "reviewed"
+  },
+  {
+    "id": "grammar-11",
+    "title": "W-questions",
+    "category": "A1 foundation",
+    "explanation": "A W-word is followed by the finite verb.",
+    "example_de": "Wo wohnst du?",
+    "example_en": "See the explanation and related vocabulary.",
+    "common_mistake": "Do not use statement order after the W-word.",
+    "related_topics": [
+      "food"
+    ],
+    "validation": "reviewed"
+  },
+  {
+    "id": "grammar-12",
+    "title": "Yes/no questions",
+    "category": "A1 foundation",
+    "explanation": "Put the finite verb first.",
+    "example_de": "Kommst du aus Berlin?",
+    "example_en": "See the explanation and related vocabulary.",
+    "common_mistake": "No question word is needed.",
+    "related_topics": [
+      "home"
+    ],
+    "validation": "reviewed"
+  },
+  {
+    "id": "grammar-13",
+    "title": "Negation",
+    "category": "A1 foundation",
+    "explanation": "nicht negates verbs/adjectives; kein negates many nouns.",
+    "example_de": "Ich trinke keinen Kaffee.",
+    "example_en": "See the explanation and related vocabulary.",
+    "common_mistake": "Choose nicht and kein according to what is negated.",
+    "related_topics": [
+      "shopping"
+    ],
+    "validation": "reviewed"
+  },
+  {
+    "id": "grammar-14",
+    "title": "Accusative",
+    "category": "A1 foundation",
+    "explanation": "The masculine article changes: der → den, ein → einen.",
+    "example_de": "Ich kaufe einen Apfel.",
+    "example_en": "See the explanation and related vocabulary.",
+    "common_mistake": "Feminine and neuter articles do not change in the accusative.",
+    "related_topics": [
+      "clothes"
+    ],
+    "validation": "reviewed"
+  },
+  {
+    "id": "grammar-15",
+    "title": "Basic dative",
+    "category": "A1 foundation",
+    "explanation": "Dative often marks an indirect object or follows certain prepositions.",
+    "example_de": "Ich fahre mit dem Bus.",
+    "example_en": "See the explanation and related vocabulary.",
+    "common_mistake": "mit always takes the dative.",
+    "related_topics": [
+      "travel"
+    ],
+    "validation": "reviewed"
+  },
+  {
+    "id": "grammar-16",
+    "title": "Possessive articles",
+    "category": "A1 foundation",
+    "explanation": "mein/dein behave like ein-words.",
+    "example_de": "Das ist meine Wohnung.",
+    "example_en": "See the explanation and related vocabulary.",
+    "common_mistake": "Match the ending to the following noun.",
+    "related_topics": [
+      "education"
+    ],
+    "validation": "reviewed"
+  },
+  {
+    "id": "grammar-17",
+    "title": "Modal verbs",
+    "category": "A1 foundation",
+    "explanation": "The modal is finite; the other verb goes to the end.",
+    "example_de": "Ich möchte Deutsch lernen.",
+    "example_en": "See the explanation and related vocabulary.",
+    "common_mistake": "Do not conjugate both verbs.",
+    "related_topics": [
+      "work"
+    ],
+    "validation": "reviewed"
+  },
+  {
+    "id": "grammar-18",
+    "title": "Separable verbs",
+    "category": "A1 foundation",
+    "explanation": "The prefix moves to the end in a main clause.",
+    "example_de": "Ich rufe Monica an.",
+    "example_en": "See the explanation and related vocabulary.",
+    "common_mistake": "Keep the infinitive together after a modal.",
+    "related_topics": [
+      "health"
+    ],
+    "validation": "reviewed"
+  },
+  {
+    "id": "grammar-19",
+    "title": "Basic prepositions",
+    "category": "A1 foundation",
+    "explanation": "Prepositions express place, time or relationships.",
+    "example_de": "Das Buch liegt auf dem Tisch.",
+    "example_en": "See the explanation and related vocabulary.",
+    "common_mistake": "Case can change with the preposition and meaning.",
+    "related_topics": [
+      "weather"
+    ],
+    "validation": "reviewed"
+  },
+  {
+    "id": "grammar-20",
+    "title": "Conjunctions",
+    "category": "A1 foundation",
+    "explanation": "und, aber and oder connect equal clauses.",
+    "example_de": "Ich lerne Deutsch, aber es ist schwer.",
+    "example_en": "See the explanation and related vocabulary.",
+    "common_mistake": "The verb order stays normal after these conjunctions.",
+    "related_topics": [
+      "hobbies"
+    ],
+    "validation": "reviewed"
+  }
+]

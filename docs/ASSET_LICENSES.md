@@ -14,7 +14,7 @@ The Train Kit notice also credits Guus Vermeulen and Tony Schaer. CC0 permits us
 
 [Noto Sans](https://github.com/google/fonts/tree/main/ofl/notosans) and [Noto Sans Symbols 2](https://github.com/google/fonts/tree/main/ofl/notosanssymbols2) use the SIL Open Font License 1.1. Both license texts are included in `assets/fonts/`.
 
-The short listening recording says “Ein Brötchen, bitte.” It is synthesized speech of project-authored lesson text, generated using Google's public text-to-speech endpoint. It is not a recorded third-party performance. Other dialogue audio uses the device/browser German speech voice when available; availability varies by device.
+The listening recordings use synthesized speech of original, project-authored lesson text generated through Google's public text-to-speech endpoint. Version 0.3.0 includes 60 short reusable German MP3 clips under `assets/audio/a1/`, plus the original bakery clip. They are not recorded third-party performances and are not represented as CC0 assets. Dynamic story dialogue may use the device/browser German speech voice when available; availability varies by device.
 
 Godot uses the MIT license. Its license and third-party copyright notices are included as `assets/GODOT_LICENSE.txt` and `assets/GODOT_COPYRIGHT.txt`. Engine and asset notices are retained independently of the project license.
 

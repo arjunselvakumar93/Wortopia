@@ -1,0 +1,6267 @@
+{
+  "schema_version": 1,
+  "release": "0.3.0",
+  "source_status": "supplied vocabulary document not present",
+  "topics": [
+    {
+      "id": "personal",
+      "number": 1,
+      "title": "Personal information",
+      "cefr": "A1 supplementary",
+      "source": "Wortopia curated starter; supplied source document pending"
+    },
+    {
+      "id": "family",
+      "number": 2,
+      "title": "Family and people",
+      "cefr": "A1 supplementary",
+      "source": "Wortopia curated starter; supplied source document pending"
+    },
+    {
+      "id": "greetings",
+      "number": 3,
+      "title": "Greetings and expressions",
+      "cefr": "A1 supplementary",
+      "source": "Wortopia curated starter; supplied source document pending"
+    },
+    {
+      "id": "pronouns",
+      "number": 4,
+      "title": "Pronouns",
+      "cefr": "A1 supplementary",
+      "source": "Wortopia curated starter; supplied source document pending"
+    },
+    {
+      "id": "questions",
+      "number": 5,
+      "title": "Question words",
+      "cefr": "A1 supplementary",
+      "source": "Wortopia curated starter; supplied source document pending"
+    },
+    {
+      "id": "numbers",
+      "number": 6,
+      "title": "Numbers",
+      "cefr": "A1 supplementary",
+      "source": "Wortopia curated starter; supplied source document pending"
+    },
+    {
+      "id": "time",
+      "number": 7,
+      "title": "Time and dates",
+      "cefr": "A1 supplementary",
+      "source": "Wortopia curated starter; supplied source document pending"
+    },
+    {
+      "id": "calendar",
+      "number": 8,
+      "title": "Days and months",
+      "cefr": "A1 supplementary",
+      "source": "Wortopia curated starter; supplied source document pending"
+    },
+    {
+      "id": "verbs",
+      "number": 9,
+      "title": "Important verbs",
+      "cefr": "A1 supplementary",
+      "source": "Wortopia curated starter; supplied source document pending"
+    },
+    {
+      "id": "modal",
+      "number": 10,
+      "title": "Modal verbs",
+      "cefr": "A1 supplementary",
+      "source": "Wortopia curated starter; supplied source document pending"
+    },
+    {
+      "id": "food",
+      "number": 11,
+      "title": "Food and drinks",
+      "cefr": "A1 supplementary",
+      "source": "Wortopia curated starter; supplied source document pending"
+    },
+    {
+      "id": "home",
+      "number": 12,
+      "title": "House and furniture",
+      "cefr": "A1 supplementary",
+      "source": "Wortopia curated starter; supplied source document pending"
+    },
+    {
+      "id": "shopping",
+      "number": 13,
+      "title": "Shopping and money",
+      "cefr": "A1 supplementary",
+      "source": "Wortopia curated starter; supplied source document pending"
+    },
+    {
+      "id": "clothes",
+      "number": 14,
+      "title": "Clothes and colours",
+      "cefr": "A1 supplementary",
+      "source": "Wortopia curated starter; supplied source document pending"
+    },
+    {
+      "id": "travel",
+      "number": 15,
+      "title": "Travel and transportation",
+      "cefr": "A1 supplementary",
+      "source": "Wortopia curated starter; supplied source document pending"
+    },
+    {
+      "id": "education",
+      "number": 16,
+      "title": "Education",
+      "cefr": "A1 supplementary",
+      "source": "Wortopia curated starter; supplied source document pending"
+    },
+    {
+      "id": "work",
+      "number": 17,
+      "title": "Work and professions",
+      "cefr": "A1 supplementary",
+      "source": "Wortopia curated starter; supplied source document pending"
+    },
+    {
+      "id": "health",
+      "number": 18,
+      "title": "Body and health",
+      "cefr": "A1 supplementary",
+      "source": "Wortopia curated starter; supplied source document pending"
+    },
+    {
+      "id": "weather",
+      "number": 19,
+      "title": "Weather and nature",
+      "cefr": "A1 supplementary",
+      "source": "Wortopia curated starter; supplied source document pending"
+    },
+    {
+      "id": "hobbies",
+      "number": 20,
+      "title": "Hobbies and free time",
+      "cefr": "A1 supplementary",
+      "source": "Wortopia curated starter; supplied source document pending"
+    },
+    {
+      "id": "technology",
+      "number": 21,
+      "title": "Communication and technology",
+      "cefr": "A1 supplementary",
+      "source": "Wortopia curated starter; supplied source document pending"
+    },
+    {
+      "id": "adjectives",
+      "number": 22,
+      "title": "Adjectives",
+      "cefr": "A1 supplementary",
+      "source": "Wortopia curated starter; supplied source document pending"
+    },
+    {
+      "id": "prepositions",
+      "number": 23,
+      "title": "Prepositions",
+      "cefr": "A1 supplementary",
+      "source": "Wortopia curated starter; supplied source document pending"
+    },
+    {
+      "id": "connectors",
+      "number": 24,
+      "title": "Conjunctions and adverbs",
+      "cefr": "A1 supplementary",
+      "source": "Wortopia curated starter; supplied source document pending"
+    },
+    {
+      "id": "public",
+      "number": 25,
+      "title": "Public places and services",
+      "cefr": "A1 supplementary",
+      "source": "Wortopia curated starter; supplied source document pending"
+    },
+    {
+      "id": "sentences",
+      "number": 26,
+      "title": "Important everyday sentences",
+      "cefr": "A1 supplementary",
+      "source": "Wortopia curated starter; supplied source document pending"
+    }
+  ],
+  "vocabulary": [
+    {
+      "id": "a1-01-001",
+      "german": "Name",
+      "display_german": "der Name",
+      "english": "name",
+      "topic": "personal",
+      "cefr": "A1 supplementary",
+      "part_of_speech": "noun",
+      "article": "der",
+      "plural": "",
+      "example_de": "Heute lernen wir: der Name.",
+      "example_en": "Today we learn: name.",
+      "audio": "",
+      "grammar": [],
+      "characters": [],
+      "locations": [
+        "academy"
+      ],
+      "source": "Wortopia curated starter",
+      "validation": "supplementary-reviewed",
+      "bookmarked_default": false
+    },
+    {
+      "id": "a1-01-002",
+      "german": "Adresse",
+      "display_german": "die Adresse",
+      "english": "address",
+      "topic": "personal",
+      "cefr": "A1 supplementary",
+      "part_of_speech": "noun",
+      "article": "die",
+      "plural": "",
+      "example_de": "Heute lernen wir: die Adresse.",
+      "example_en": "Today we learn: address.",
+      "audio": "",
+      "grammar": [],
+      "characters": [],
+      "locations": [
+        "academy"
+      ],
+      "source": "Wortopia curated starter",
+      "validation": "supplementary-reviewed",
+      "bookmarked_default": false
+    },
+    {
+      "id": "a1-01-003",
+      "german": "wohnen",
+      "display_german": "wohnen",
+      "english": "to live",
+      "topic": "personal",
+      "cefr": "A1 supplementary",
+      "part_of_speech": "pending",
+      "article": "",
+      "plural": "",
+      "example_de": "Heute lernen wir: wohnen.",
+      "example_en": "Today we learn: to live.",
+      "audio": "",
+      "grammar": [],
+      "characters": [],
+      "locations": [
+        "academy"
+      ],
+      "source": "Wortopia curated starter",
+      "validation": "supplementary-reviewed",
+      "bookmarked_default": false
+    },
+    {
+      "id": "a1-01-004",
+      "german": "heißen",
+      "display_german": "heißen",
+      "english": "to be called",
+      "topic": "personal",
+      "cefr": "A1 supplementary",
+      "part_of_speech": "pending",
+      "article": "",
+      "plural": "",
+      "example_de": "Heute lernen wir: heißen.",
+      "example_en": "Today we learn: to be called.",
+      "audio": "",
+      "grammar": [],
+      "characters": [],
+      "locations": [
+        "academy"
+      ],
+      "source": "Wortopia curated starter",
+      "validation": "supplementary-reviewed",
+      "bookmarked_default": false
+    },
+    {
+      "id": "a1-01-005",
+      "german": "kommen",
+      "display_german": "kommen",
+      "english": "to come",
+      "topic": "personal",
+      "cefr": "A1 supplementary",
+      "part_of_speech": "pending",
+      "article": "",
+      "plural": "",
+      "example_de": "Heute lernen wir: kommen.",
+      "example_en": "Today we learn: to come.",
+      "audio": "",
+      "grammar": [],
+      "characters": [],
+      "locations": [
+        "academy"
+      ],
+      "source": "Wortopia curated starter",
+      "validation": "supplementary-reviewed",
+      "bookmarked_default": false
+    },
+    {
+      "id": "a1-02-001",
+      "german": "Familie",
+      "display_german": "die Familie",
+      "english": "family",
+      "topic": "family",
+      "cefr": "A1 supplementary",
+      "part_of_speech": "noun",
+      "article": "die",
+      "plural": "",
+      "example_de": "Heute lernen wir: die Familie.",
+      "example_en": "Today we learn: family.",
+      "audio": "",
+      "grammar": [],
+      "characters": [],
+      "locations": [
+        "academy"
+      ],
+      "source": "Wortopia curated starter",
+      "validation": "supplementary-reviewed",
+      "bookmarked_default": false
+    },
+    {
+      "id": "a1-02-002",
+      "german": "Mutter",
+      "display_german": "die Mutter",
+      "english": "mother",
+      "topic": "family",
+      "cefr": "A1 supplementary",
+      "part_of_speech": "noun",
+      "article": "die",
+      "plural": "",
+      "example_de": "Heute lernen wir: die Mutter.",
+      "example_en": "Today we learn: mother.",
+      "audio": "",
+      "grammar": [],
+      "characters": [],
+      "locations": [
+        "academy"
+      ],
+      "source": "Wortopia curated starter",
+      "validation": "supplementary-reviewed",
+      "bookmarked_default": false
+    },
+    {
+      "id": "a1-02-003",
+      "german": "Vater",
+      "display_german": "der Vater",
+      "english": "father",
+      "topic": "family",
+      "cefr": "A1 supplementary",
+      "part_of_speech": "noun",
+      "article": "der",
+      "plural": "",
+      "example_de": "Heute lernen wir: der Vater.",
+      "example_en": "Today we learn: father.",
+      "audio": "",
+      "grammar": [],
+      "characters": [],
+      "locations": [
+        "academy"
+      ],
+      "source": "Wortopia curated starter",
+      "validation": "supplementary-reviewed",
+      "bookmarked_default": false
+    },
+    {
+      "id": "a1-02-004",
+      "german": "Schwester",
+      "display_german": "die Schwester",
+      "english": "sister",
+      "topic": "family",
+      "cefr": "A1 supplementary",
+      "part_of_speech": "noun",
+      "article": "die",
+      "plural": "",
+      "example_de": "Heute lernen wir: die Schwester.",
+      "example_en": "Today we learn: sister.",
+      "audio": "",
+      "grammar": [],
+      "characters": [],
+      "locations": [
+        "academy"
+      ],
+      "source": "Wortopia curated starter",
+      "validation": "supplementary-reviewed",
+      "bookmarked_default": false
+    },
+    {
+      "id": "a1-02-005",
+      "german": "Bruder",
+      "display_german": "der Bruder",
+      "english": "brother",
+      "topic": "family",
+      "cefr": "A1 supplementary",
+      "part_of_speech": "noun",
+      "article": "der",
+      "plural": "",
+      "example_de": "Heute lernen wir: der Bruder.",
+      "example_en": "Today we learn: brother.",
+      "audio": "",
+      "grammar": [],
+      "characters": [],
+      "locations": [
+        "academy"
+      ],
+      "source": "Wortopia curated starter",
+      "validation": "supplementary-reviewed",
+      "bookmarked_default": false
+    },
+    {
+      "id": "a1-03-001",
+      "german": "Hallo",
+      "display_german": "Hallo",
+      "english": "hello",
+      "topic": "greetings",
+      "cefr": "A1 supplementary",
+      "part_of_speech": "pending",
+      "article": "",
+      "plural": "",
+      "example_de": "Heute lernen wir: Hallo.",
+      "example_en": "Today we learn: hello.",
+      "audio": "",
+      "grammar": [],
+      "characters": [],
+      "locations": [
+        "academy"
+      ],
+      "source": "Wortopia curated starter",
+      "validation": "supplementary-reviewed",
+      "bookmarked_default": false
+    },
+    {
+      "id": "a1-03-002",
+      "german": "Guten Morgen",
+      "display_german": "Guten Morgen",
+      "english": "good morning",
+      "topic": "greetings",
+      "cefr": "A1 supplementary",
+      "part_of_speech": "pending",
+      "article": "",
+      "plural": "",
+      "example_de": "Heute lernen wir: Guten Morgen.",
+      "example_en": "Today we learn: good morning.",
+      "audio": "",
+      "grammar": [],
+      "characters": [],
+      "locations": [
+        "academy"
+      ],
+      "source": "Wortopia curated starter",
+      "validation": "supplementary-reviewed",
+      "bookmarked_default": false
+    },
+    {
+      "id": "a1-03-003",
+      "german": "Guten Tag",
+      "display_german": "Guten Tag",
+      "english": "good day",
+      "topic": "greetings",
+      "cefr": "A1 supplementary",
+      "part_of_speech": "pending",
+      "article": "",
+      "plural": "",
+      "example_de": "Heute lernen wir: Guten Tag.",
+      "example_en": "Today we learn: good day.",
+      "audio": "",
+      "grammar": [],
+      "characters": [],
+      "locations": [
+        "academy"
+      ],
+      "source": "Wortopia curated starter",
+      "validation": "supplementary-reviewed",
+      "bookmarked_default": false
+    },
+    {
+      "id": "a1-03-004",
+      "german": "Auf Wiedersehen",
+      "display_german": "Auf Wiedersehen",
+      "english": "goodbye",
+      "topic": "greetings",
+      "cefr": "A1 supplementary",
+      "part_of_speech": "pending",
+      "article": "",
+      "plural": "",
+      "example_de": "Heute lernen wir: Auf Wiedersehen.",
+      "example_en": "Today we learn: goodbye.",
+      "audio": "",
+      "grammar": [],
+      "characters": [],
+      "locations": [
+        "academy"
+      ],
+      "source": "Wortopia curated starter",
+      "validation": "supplementary-reviewed",
+      "bookmarked_default": false
+    },
+    {
+      "id": "a1-03-005",
+      "german": "Danke",
+      "display_german": "Danke",
+      "english": "thank you",
+      "topic": "greetings",
+      "cefr": "A1 supplementary",
+      "part_of_speech": "pending",
+      "article": "",
+      "plural": "",
+      "example_de": "Heute lernen wir: Danke.",
+      "example_en": "Today we learn: thank you.",
+      "audio": "",
+      "grammar": [],
+      "characters": [],
+      "locations": [
+        "academy"
+      ],
+      "source": "Wortopia curated starter",
+      "validation": "supplementary-reviewed",
+      "bookmarked_default": false
+    },
+    {
+      "id": "a1-04-001",
+      "german": "ich",
+      "display_german": "ich",
+      "english": "I",
+      "topic": "pronouns",
+      "cefr": "A1 supplementary",
+      "part_of_speech": "pending",
+      "article": "",
+      "plural": "",
+      "example_de": "Heute lernen wir: ich.",
+      "example_en": "Today we learn: I.",
+      "audio": "",
+      "grammar": [],
+      "characters": [],
+      "locations": [
+        "academy"
+      ],
+      "source": "Wortopia curated starter",
+      "validation": "supplementary-reviewed",
+      "bookmarked_default": false
+    },
+    {
+      "id": "a1-04-002",
+      "german": "du",
+      "display_german": "du",
+      "english": "you (informal singular)",
+      "topic": "pronouns",
+      "cefr": "A1 supplementary",
+      "part_of_speech": "pending",
+      "article": "",
+      "plural": "",
+      "example_de": "Heute lernen wir: du.",
+      "example_en": "Today we learn: you (informal singular).",
+      "audio": "",
+      "grammar": [],
+      "characters": [],
+      "locations": [
+        "academy"
+      ],
+      "source": "Wortopia curated starter",
+      "validation": "supplementary-reviewed",
+      "bookmarked_default": false
+    },
+    {
+      "id": "a1-04-003",
+      "german": "er",
+      "display_german": "er",
+      "english": "he",
+      "topic": "pronouns",
+      "cefr": "A1 supplementary",
+      "part_of_speech": "pending",
+      "article": "",
+      "plural": "",
+      "example_de": "Heute lernen wir: er.",
+      "example_en": "Today we learn: he.",
+      "audio": "",
+      "grammar": [],
+      "characters": [],
+      "locations": [
+        "academy"
+      ],
+      "source": "Wortopia curated starter",
+      "validation": "supplementary-reviewed",
+      "bookmarked_default": false
+    },
+    {
+      "id": "a1-04-004",
+      "german": "sie",
+      "display_german": "sie",
+      "english": "she / they",
+      "topic": "pronouns",
+      "cefr": "A1 supplementary",
+      "part_of_speech": "pending",
+      "article": "",
+      "plural": "",
+      "example_de": "Heute lernen wir: sie.",
+      "example_en": "Today we learn: she / they.",
+      "audio": "",
+      "grammar": [],
+      "characters": [],
+      "locations": [
+        "academy"
+      ],
+      "source": "Wortopia curated starter",
+      "validation": "supplementary-reviewed",
+      "bookmarked_default": false
+    },
+    {
+      "id": "a1-04-005",
+      "german": "Sie",
+      "display_german": "Sie",
+      "english": "you (formal)",
+      "topic": "pronouns",
+      "cefr": "A1 supplementary",
+      "part_of_speech": "pending",
+      "article": "",
+      "plural": "",
+      "example_de": "Heute lernen wir: Sie.",
+      "example_en": "Today we learn: you (formal).",
+      "audio": "",
+      "grammar": [],
+      "characters": [],
+      "locations": [
+        "academy"
+      ],
+      "source": "Wortopia curated starter",
+      "validation": "supplementary-reviewed",
+      "bookmarked_default": false
+    },
+    {
+      "id": "a1-05-001",
+      "german": "wer",
+      "display_german": "wer",
+      "english": "who",
+      "topic": "questions",
+      "cefr": "A1 supplementary",
+      "part_of_speech": "pending",
+      "article": "",
+      "plural": "",
+      "example_de": "Heute lernen wir: wer.",
+      "example_en": "Today we learn: who.",
+      "audio": "",
+      "grammar": [],
+      "characters": [],
+      "locations": [
+        "academy"
+      ],
+      "source": "Wortopia curated starter",
+      "validation": "supplementary-reviewed",
+      "bookmarked_default": false
+    },
+    {
+      "id": "a1-05-002",
+      "german": "was",
+      "display_german": "was",
+      "english": "what",
+      "topic": "questions",
+      "cefr": "A1 supplementary",
+      "part_of_speech": "pending",
+      "article": "",
+      "plural": "",
+      "example_de": "Heute lernen wir: was.",
+      "example_en": "Today we learn: what.",
+      "audio": "",
+      "grammar": [],
+      "characters": [],
+      "locations": [
+        "academy"
+      ],
+      "source": "Wortopia curated starter",
+      "validation": "supplementary-reviewed",
+      "bookmarked_default": false
+    },
+    {
+      "id": "a1-05-003",
+      "german": "wo",
+      "display_german": "wo",
+      "english": "where",
+      "topic": "questions",
+      "cefr": "A1 supplementary",
+      "part_of_speech": "pending",
+      "article": "",
+      "plural": "",
+      "example_de": "Heute lernen wir: wo.",
+      "example_en": "Today we learn: where.",
+      "audio": "",
+      "grammar": [],
+      "characters": [],
+      "locations": [
+        "academy"
+      ],
+      "source": "Wortopia curated starter",
+      "validation": "supplementary-reviewed",
+      "bookmarked_default": false
+    },
+    {
+      "id": "a1-05-004",
+      "german": "wann",
+      "display_german": "wann",
+      "english": "when",
+      "topic": "questions",
+      "cefr": "A1 supplementary",
+      "part_of_speech": "pending",
+      "article": "",
+      "plural": "",
+      "example_de": "Heute lernen wir: wann.",
+      "example_en": "Today we learn: when.",
+      "audio": "",
+      "grammar": [],
+      "characters": [],
+      "locations": [
+        "academy"
+      ],
+      "source": "Wortopia curated starter",
+      "validation": "supplementary-reviewed",
+      "bookmarked_default": false
+    },
+    {
+      "id": "a1-05-005",
+      "german": "warum",
+      "display_german": "warum",
+      "english": "why",
+      "topic": "questions",
+      "cefr": "A1 supplementary",
+      "part_of_speech": "pending",
+      "article": "",
+      "plural": "",
+      "example_de": "Heute lernen wir: warum.",
+      "example_en": "Today we learn: why.",
+      "audio": "",
+      "grammar": [],
+      "characters": [],
+      "locations": [
+        "academy"
+      ],
+      "source": "Wortopia curated starter",
+      "validation": "supplementary-reviewed",
+      "bookmarked_default": false
+    },
+    {
+      "id": "a1-06-001",
+      "german": "eins",
+      "display_german": "eins",
+      "english": "one",
+      "topic": "numbers",
+      "cefr": "A1 supplementary",
+      "part_of_speech": "pending",
+      "article": "",
+      "plural": "",
+      "example_de": "Heute lernen wir: eins.",
+      "example_en": "Today we learn: one.",
+      "audio": "",
+      "grammar": [],
+      "characters": [],
+      "locations": [
+        "academy"
+      ],
+      "source": "Wortopia curated starter",
+      "validation": "supplementary-reviewed",
+      "bookmarked_default": false
+    },
+    {
+      "id": "a1-06-002",
+      "german": "zwei",
+      "display_german": "zwei",
+      "english": "two",
+      "topic": "numbers",
+      "cefr": "A1 supplementary",
+      "part_of_speech": "pending",
+      "article": "",
+      "plural": "",
+      "example_de": "Heute lernen wir: zwei.",
+      "example_en": "Today we learn: two.",
+      "audio": "",
+      "grammar": [],
+      "characters": [],
+      "locations": [
+        "academy"
+      ],
+      "source": "Wortopia curated starter",
+      "validation": "supplementary-reviewed",
+      "bookmarked_default": false
+    },
+    {
+      "id": "a1-06-003",
+      "german": "drei",
+      "display_german": "drei",
+      "english": "three",
+      "topic": "numbers",
+      "cefr": "A1 supplementary",
+      "part_of_speech": "pending",
+      "article": "",
+      "plural": "",
+      "example_de": "Heute lernen wir: drei.",
+      "example_en": "Today we learn: three.",
+      "audio": "",
+      "grammar": [],
+      "characters": [],
+      "locations": [
+        "academy"
+      ],
+      "source": "Wortopia curated starter",
+      "validation": "supplementary-reviewed",
+      "bookmarked_default": false
+    },
+    {
+      "id": "a1-06-004",
+      "german": "zehn",
+      "display_german": "zehn",
+      "english": "ten",
+      "topic": "numbers",
+      "cefr": "A1 supplementary",
+      "part_of_speech": "pending",
+      "article": "",
+      "plural": "",
+      "example_de": "Heute lernen wir: zehn.",
+      "example_en": "Today we learn: ten.",
+      "audio": "",
+      "grammar": [],
+      "characters": [],
+      "locations": [
+        "academy"
+      ],
+      "source": "Wortopia curated starter",
+      "validation": "supplementary-reviewed",
+      "bookmarked_default": false
+    },
+    {
+      "id": "a1-06-005",
+      "german": "hundert",
+      "display_german": "hundert",
+      "english": "one hundred",
+      "topic": "numbers",
+      "cefr": "A1 supplementary",
+      "part_of_speech": "pending",
+      "article": "",
+      "plural": "",
+      "example_de": "Heute lernen wir: hundert.",
+      "example_en": "Today we learn: one hundred.",
+      "audio": "",
+      "grammar": [],
+      "characters": [],
+      "locations": [
+        "academy"
+      ],
+      "source": "Wortopia curated starter",
+      "validation": "supplementary-reviewed",
+      "bookmarked_default": false
+    },
+    {
+      "id": "a1-07-001",
+      "german": "Uhr",
+      "display_german": "die Uhr",
+      "english": "clock / o'clock",
+      "topic": "time",
+      "cefr": "A1 supplementary",
+      "part_of_speech": "noun",
+      "article": "die",
+      "plural": "",
+      "example_de": "Heute lernen wir: die Uhr.",
+      "example_en": "Today we learn: clock / o'clock.",
+      "audio": "",
+      "grammar": [],
+      "characters": [],
+      "locations": [
+        "academy"
+      ],
+      "source": "Wortopia curated starter",
+      "validation": "supplementary-reviewed",
+      "bookmarked_default": false
+    },
+    {
+      "id": "a1-07-002",
+      "german": "Stunde",
+      "display_german": "die Stunde",
+      "english": "hour",
+      "topic": "time",
+      "cefr": "A1 supplementary",
+      "part_of_speech": "noun",
+      "article": "die",
+      "plural": "",
+      "example_de": "Heute lernen wir: die Stunde.",
+      "example_en": "Today we learn: hour.",
+      "audio": "",
+      "grammar": [],
+      "characters": [],
+      "locations": [
+        "academy"
+      ],
+      "source": "Wortopia curated starter",
+      "validation": "supplementary-reviewed",
+      "bookmarked_default": false
+    },
+    {
+      "id": "a1-07-003",
+      "german": "heute",
+      "display_german": "heute",
+      "english": "today",
+      "topic": "time",
+      "cefr": "A1 supplementary",
+      "part_of_speech": "pending",
+      "article": "",
+      "plural": "",
+      "example_de": "Heute lernen wir: heute.",
+      "example_en": "Today we learn: today.",
+      "audio": "",
+      "grammar": [],
+      "characters": [],
+      "locations": [
+        "academy"
+      ],
+      "source": "Wortopia curated starter",
+      "validation": "supplementary-reviewed",
+      "bookmarked_default": false
+    },
+    {
+      "id": "a1-07-004",
+      "german": "morgen",
+      "display_german": "morgen",
+      "english": "tomorrow",
+      "topic": "time",
+      "cefr": "A1 supplementary",
+      "part_of_speech": "pending",
+      "article": "",
+      "plural": "",
+      "example_de": "Heute lernen wir: morgen.",
+      "example_en": "Today we learn: tomorrow.",
+      "audio": "",
+      "grammar": [],
+      "characters": [],
+      "locations": [
+        "academy"
+      ],
+      "source": "Wortopia curated starter",
+      "validation": "supplementary-reviewed",
+      "bookmarked_default": false
+    },
+    {
+      "id": "a1-07-005",
+      "german": "Datum",
+      "display_german": "das Datum",
+      "english": "date",
+      "topic": "time",
+      "cefr": "A1 supplementary",
+      "part_of_speech": "noun",
+      "article": "das",
+      "plural": "",
+      "example_de": "Heute lernen wir: das Datum.",
+      "example_en": "Today we learn: date.",
+      "audio": "",
+      "grammar": [],
+      "characters": [],
+      "locations": [
+        "academy"
+      ],
+      "source": "Wortopia curated starter",
+      "validation": "supplementary-reviewed",
+      "bookmarked_default": false
+    },
+    {
+      "id": "a1-08-001",
+      "german": "Montag",
+      "display_german": "der Montag",
+      "english": "Monday",
+      "topic": "calendar",
+      "cefr": "A1 supplementary",
+      "part_of_speech": "noun",
+      "article": "der",
+      "plural": "",
+      "example_de": "Heute lernen wir: der Montag.",
+      "example_en": "Today we learn: Monday.",
+      "audio": "",
+      "grammar": [],
+      "characters": [],
+      "locations": [
+        "academy"
+      ],
+      "source": "Wortopia curated starter",
+      "validation": "supplementary-reviewed",
+      "bookmarked_default": false
+    },
+    {
+      "id": "a1-08-002",
+      "german": "Freitag",
+      "display_german": "der Freitag",
+      "english": "Friday",
+      "topic": "calendar",
+      "cefr": "A1 supplementary",
+      "part_of_speech": "noun",
+      "article": "der",
+      "plural": "",
+      "example_de": "Heute lernen wir: der Freitag.",
+      "example_en": "Today we learn: Friday.",
+      "audio": "",
+      "grammar": [],
+      "characters": [],
+      "locations": [
+        "academy"
+      ],
+      "source": "Wortopia curated starter",
+      "validation": "supplementary-reviewed",
+      "bookmarked_default": false
+    },
+    {
+      "id": "a1-08-003",
+      "german": "Januar",
+      "display_german": "der Januar",
+      "english": "January",
+      "topic": "calendar",
+      "cefr": "A1 supplementary",
+      "part_of_speech": "noun",
+      "article": "der",
+      "plural": "",
+      "example_de": "Heute lernen wir: der Januar.",
+      "example_en": "Today we learn: January.",
+      "audio": "",
+      "grammar": [],
+      "characters": [],
+      "locations": [
+        "academy"
+      ],
+      "source": "Wortopia curated starter",
+      "validation": "supplementary-reviewed",
+      "bookmarked_default": false
+    },
+    {
+      "id": "a1-08-004",
+      "german": "Mai",
+      "display_german": "der Mai",
+      "english": "May",
+      "topic": "calendar",
+      "cefr": "A1 supplementary",
+      "part_of_speech": "noun",
+      "article": "der",
+      "plural": "",
+      "example_de": "Heute lernen wir: der Mai.",
+      "example_en": "Today we learn: May.",
+      "audio": "",
+      "grammar": [],
+      "characters": [],
+      "locations": [
+        "academy"
+      ],
+      "source": "Wortopia curated starter",
+      "validation": "supplementary-reviewed",
+      "bookmarked_default": false
+    },
+    {
+      "id": "a1-08-005",
+      "german": "Dezember",
+      "display_german": "der Dezember",
+      "english": "December",
+      "topic": "calendar",
+      "cefr": "A1 supplementary",
+      "part_of_speech": "noun",
+      "article": "der",
+      "plural": "",
+      "example_de": "Heute lernen wir: der Dezember.",
+      "example_en": "Today we learn: December.",
+      "audio": "",
+      "grammar": [],
+      "characters": [],
+      "locations": [
+        "academy"
+      ],
+      "source": "Wortopia curated starter",
+      "validation": "supplementary-reviewed",
+      "bookmarked_default": false
+    },
+    {
+      "id": "a1-09-001",
+      "german": "sein",
+      "display_german": "sein",
+      "english": "to be",
+      "topic": "verbs",
+      "cefr": "A1 supplementary",
+      "part_of_speech": "pending",
+      "article": "",
+      "plural": "",
+      "example_de": "Heute lernen wir: sein.",
+      "example_en": "Today we learn: to be.",
+      "audio": "",
+      "grammar": [],
+      "characters": [],
+      "locations": [
+        "academy"
+      ],
+      "source": "Wortopia curated starter",
+      "validation": "supplementary-reviewed",
+      "bookmarked_default": false
+    },
+    {
+      "id": "a1-09-002",
+      "german": "haben",
+      "display_german": "haben",
+      "english": "to have",
+      "topic": "verbs",
+      "cefr": "A1 supplementary",
+      "part_of_speech": "pending",
+      "article": "",
+      "plural": "",
+      "example_de": "Heute lernen wir: haben.",
+      "example_en": "Today we learn: to have.",
+      "audio": "",
+      "grammar": [],
+      "characters": [],
+      "locations": [
+        "academy"
+      ],
+      "source": "Wortopia curated starter",
+      "validation": "supplementary-reviewed",
+      "bookmarked_default": false
+    },
+    {
+      "id": "a1-09-003",
+      "german": "gehen",
+      "display_german": "gehen",
+      "english": "to go",
+      "topic": "verbs",
+      "cefr": "A1 supplementary",
+      "part_of_speech": "pending",
+      "article": "",
+      "plural": "",
+      "example_de": "Heute lernen wir: gehen.",
+      "example_en": "Today we learn: to go.",
+      "audio": "",
+      "grammar": [],
+      "characters": [],
+      "locations": [
+        "academy"
+      ],
+      "source": "Wortopia curated starter",
+      "validation": "supplementary-reviewed",
+      "bookmarked_default": false
+    },
+    {
+      "id": "a1-09-004",
+      "german": "machen",
+      "display_german": "machen",
+      "english": "to do / make",
+      "topic": "verbs",
+      "cefr": "A1 supplementary",
+      "part_of_speech": "pending",
+      "article": "",
+      "plural": "",
+      "example_de": "Heute lernen wir: machen.",
+      "example_en": "Today we learn: to do / make.",
+      "audio": "",
+      "grammar": [],
+      "characters": [],
+      "locations": [
+        "academy"
+      ],
+      "source": "Wortopia curated starter",
+      "validation": "supplementary-reviewed",
+      "bookmarked_default": false
+    },
+    {
+      "id": "a1-09-005",
+      "german": "brauchen",
+      "display_german": "brauchen",
+      "english": "to need",
+      "topic": "verbs",
+      "cefr": "A1 supplementary",
+      "part_of_speech": "pending",
+      "article": "",
+      "plural": "",
+      "example_de": "Heute lernen wir: brauchen.",
+      "example_en": "Today we learn: to need.",
+      "audio": "",
+      "grammar": [],
+      "characters": [],
+      "locations": [
+        "academy"
+      ],
+      "source": "Wortopia curated starter",
+      "validation": "supplementary-reviewed",
+      "bookmarked_default": false
+    },
+    {
+      "id": "a1-10-001",
+      "german": "können",
+      "display_german": "können",
+      "english": "can / to be able to",
+      "topic": "modal",
+      "cefr": "A1 supplementary",
+      "part_of_speech": "pending",
+      "article": "",
+      "plural": "",
+      "example_de": "Heute lernen wir: können.",
+      "example_en": "Today we learn: can / to be able to.",
+      "audio": "",
+      "grammar": [],
+      "characters": [],
+      "locations": [
+        "academy"
+      ],
+      "source": "Wortopia curated starter",
+      "validation": "supplementary-reviewed",
+      "bookmarked_default": false
+    },
+    {
+      "id": "a1-10-002",
+      "german": "müssen",
+      "display_german": "müssen",
+      "english": "must / to have to",
+      "topic": "modal",
+      "cefr": "A1 supplementary",
+      "part_of_speech": "pending",
+      "article": "",
+      "plural": "",
+      "example_de": "Heute lernen wir: müssen.",
+      "example_en": "Today we learn: must / to have to.",
+      "audio": "",
+      "grammar": [],
+      "characters": [],
+      "locations": [
+        "academy"
+      ],
+      "source": "Wortopia curated starter",
+      "validation": "supplementary-reviewed",
+      "bookmarked_default": false
+    },
+    {
+      "id": "a1-10-003",
+      "german": "wollen",
+      "display_german": "wollen",
+      "english": "to want",
+      "topic": "modal",
+      "cefr": "A1 supplementary",
+      "part_of_speech": "pending",
+      "article": "",
+      "plural": "",
+      "example_de": "Heute lernen wir: wollen.",
+      "example_en": "Today we learn: to want.",
+      "audio": "",
+      "grammar": [],
+      "characters": [],
+      "locations": [
+        "academy"
+      ],
+      "source": "Wortopia curated starter",
+      "validation": "supplementary-reviewed",
+      "bookmarked_default": false
+    },
+    {
+      "id": "a1-10-004",
+      "german": "dürfen",
+      "display_german": "dürfen",
+      "english": "may / to be allowed",
+      "topic": "modal",
+      "cefr": "A1 supplementary",
+      "part_of_speech": "pending",
+      "article": "",
+      "plural": "",
+      "example_de": "Heute lernen wir: dürfen.",
+      "example_en": "Today we learn: may / to be allowed.",
+      "audio": "",
+      "grammar": [],
+      "characters": [],
+      "locations": [
+        "academy"
+      ],
+      "source": "Wortopia curated starter",
+      "validation": "supplementary-reviewed",
+      "bookmarked_default": false
+    },
+    {
+      "id": "a1-10-005",
+      "german": "möchten",
+      "display_german": "möchten",
+      "english": "would like",
+      "topic": "modal",
+      "cefr": "A1 supplementary",
+      "part_of_speech": "pending",
+      "article": "",
+      "plural": "",
+      "example_de": "Heute lernen wir: möchten.",
+      "example_en": "Today we learn: would like.",
+      "audio": "",
+      "grammar": [],
+      "characters": [],
+      "locations": [
+        "academy"
+      ],
+      "source": "Wortopia curated starter",
+      "validation": "supplementary-reviewed",
+      "bookmarked_default": false
+    },
+    {
+      "id": "a1-11-001",
+      "german": "Brot",
+      "display_german": "das Brot",
+      "english": "bread",
+      "topic": "food",
+      "cefr": "A1 supplementary",
+      "part_of_speech": "noun",
+      "article": "das",
+      "plural": "",
+      "example_de": "Heute lernen wir: das Brot.",
+      "example_en": "Today we learn: bread.",
+      "audio": "",
+      "grammar": [],
+      "characters": [],
+      "locations": [
+        "academy"
+      ],
+      "source": "Wortopia curated starter",
+      "validation": "supplementary-reviewed",
+      "bookmarked_default": false
+    },
+    {
+      "id": "a1-11-002",
+      "german": "Brötchen",
+      "display_german": "das Brötchen",
+      "english": "bread roll",
+      "topic": "food",
+      "cefr": "A1 supplementary",
+      "part_of_speech": "noun",
+      "article": "das",
+      "plural": "",
+      "example_de": "Heute lernen wir: das Brötchen.",
+      "example_en": "Today we learn: bread roll.",
+      "audio": "",
+      "grammar": [],
+      "characters": [],
+      "locations": [
+        "academy"
+      ],
+      "source": "Wortopia curated starter",
+      "validation": "supplementary-reviewed",
+      "bookmarked_default": false
+    },
+    {
+      "id": "a1-11-003",
+      "german": "Apfel",
+      "display_german": "der Apfel",
+      "english": "apple",
+      "topic": "food",
+      "cefr": "A1 supplementary",
+      "part_of_speech": "noun",
+      "article": "der",
+      "plural": "",
+      "example_de": "Heute lernen wir: der Apfel.",
+      "example_en": "Today we learn: apple.",
+      "audio": "",
+      "grammar": [],
+      "characters": [],
+      "locations": [
+        "academy"
+      ],
+      "source": "Wortopia curated starter",
+      "validation": "supplementary-reviewed",
+      "bookmarked_default": false
+    },
+    {
+      "id": "a1-11-004",
+      "german": "Wasser",
+      "display_german": "das Wasser",
+      "english": "water",
+      "topic": "food",
+      "cefr": "A1 supplementary",
+      "part_of_speech": "noun",
+      "article": "das",
+      "plural": "",
+      "example_de": "Heute lernen wir: das Wasser.",
+      "example_en": "Today we learn: water.",
+      "audio": "",
+      "grammar": [],
+      "characters": [],
+      "locations": [
+        "academy"
+      ],
+      "source": "Wortopia curated starter",
+      "validation": "supplementary-reviewed",
+      "bookmarked_default": false
+    },
+    {
+      "id": "a1-11-005",
+      "german": "Kaffee",
+      "display_german": "der Kaffee",
+      "english": "coffee",
+      "topic": "food",
+      "cefr": "A1 supplementary",
+      "part_of_speech": "noun",
+      "article": "der",
+      "plural": "",
+      "example_de": "Heute lernen wir: der Kaffee.",
+      "example_en": "Today we learn: coffee.",
+      "audio": "",
+      "grammar": [],
+      "characters": [],
+      "locations": [
+        "academy"
+      ],
+      "source": "Wortopia curated starter",
+      "validation": "supplementary-reviewed",
+      "bookmarked_default": false
+    },
+    {
+      "id": "a1-12-001",
+      "german": "Haus",
+      "display_german": "das Haus",
+      "english": "house",
+      "topic": "home",
+      "cefr": "A1 supplementary",
+      "part_of_speech": "noun",
+      "article": "das",
+      "plural": "",
+      "example_de": "Heute lernen wir: das Haus.",
+      "example_en": "Today we learn: house.",
+      "audio": "",
+      "grammar": [],
+      "characters": [],
+      "locations": [
+        "academy"
+      ],
+      "source": "Wortopia curated starter",
+      "validation": "supplementary-reviewed",
+      "bookmarked_default": false
+    },
+    {
+      "id": "a1-12-002",
+      "german": "Wohnung",
+      "display_german": "die Wohnung",
+      "english": "apartment",
+      "topic": "home",
+      "cefr": "A1 supplementary",
+      "part_of_speech": "noun",
+      "article": "die",
+      "plural": "",
+      "example_de": "Heute lernen wir: die Wohnung.",
+      "example_en": "Today we learn: apartment.",
+      "audio": "",
+      "grammar": [],
+      "characters": [],
+      "locations": [
+        "academy"
+      ],
+      "source": "Wortopia curated starter",
+      "validation": "supplementary-reviewed",
+      "bookmarked_default": false
+    },
+    {
+      "id": "a1-12-003",
+      "german": "Tisch",
+      "display_german": "der Tisch",
+      "english": "table",
+      "topic": "home",
+      "cefr": "A1 supplementary",
+      "part_of_speech": "noun",
+      "article": "der",
+      "plural": "",
+      "example_de": "Heute lernen wir: der Tisch.",
+      "example_en": "Today we learn: table.",
+      "audio": "",
+      "grammar": [],
+      "characters": [],
+      "locations": [
+        "academy"
+      ],
+      "source": "Wortopia curated starter",
+      "validation": "supplementary-reviewed",
+      "bookmarked_default": false
+    },
+    {
+      "id": "a1-12-004",
+      "german": "Bett",
+      "display_german": "das Bett",
+      "english": "bed",
+      "topic": "home",
+      "cefr": "A1 supplementary",
+      "part_of_speech": "noun",
+      "article": "das",
+      "plural": "",
+      "example_de": "Heute lernen wir: das Bett.",
+      "example_en": "Today we learn: bed.",
+      "audio": "",
+      "grammar": [],
+      "characters": [],
+      "locations": [
+        "academy"
+      ],
+      "source": "Wortopia curated starter",
+      "validation": "supplementary-reviewed",
+      "bookmarked_default": false
+    },
+    {
+      "id": "a1-12-005",
+      "german": "Kühlschrank",
+      "display_german": "der Kühlschrank",
+      "english": "refrigerator",
+      "topic": "home",
+      "cefr": "A1 supplementary",
+      "part_of_speech": "noun",
+      "article": "der",
+      "plural": "",
+      "example_de": "Heute lernen wir: der Kühlschrank.",
+      "example_en": "Today we learn: refrigerator.",
+      "audio": "",
+      "grammar": [],
+      "characters": [],
+      "locations": [
+        "academy"
+      ],
+      "source": "Wortopia curated starter",
+      "validation": "supplementary-reviewed",
+      "bookmarked_default": false
+    },
+    {
+      "id": "a1-13-001",
+      "german": "Euro",
+      "display_german": "der Euro",
+      "english": "euro",
+      "topic": "shopping",
+      "cefr": "A1 supplementary",
+      "part_of_speech": "noun",
+      "article": "der",
+      "plural": "",
+      "example_de": "Heute lernen wir: der Euro.",
+      "example_en": "Today we learn: euro.",
+      "audio": "",
+      "grammar": [],
+      "characters": [],
+      "locations": [
+        "academy"
+      ],
+      "source": "Wortopia curated starter",
+      "validation": "supplementary-reviewed",
+      "bookmarked_default": false
+    },
+    {
+      "id": "a1-13-002",
+      "german": "Preis",
+      "display_german": "der Preis",
+      "english": "price",
+      "topic": "shopping",
+      "cefr": "A1 supplementary",
+      "part_of_speech": "noun",
+      "article": "der",
+      "plural": "",
+      "example_de": "Heute lernen wir: der Preis.",
+      "example_en": "Today we learn: price.",
+      "audio": "",
+      "grammar": [],
+      "characters": [],
+      "locations": [
+        "academy"
+      ],
+      "source": "Wortopia curated starter",
+      "validation": "supplementary-reviewed",
+      "bookmarked_default": false
+    },
+    {
+      "id": "a1-13-003",
+      "german": "kaufen",
+      "display_german": "kaufen",
+      "english": "to buy",
+      "topic": "shopping",
+      "cefr": "A1 supplementary",
+      "part_of_speech": "pending",
+      "article": "",
+      "plural": "",
+      "example_de": "Heute lernen wir: kaufen.",
+      "example_en": "Today we learn: to buy.",
+      "audio": "",
+      "grammar": [],
+      "characters": [],
+      "locations": [
+        "academy"
+      ],
+      "source": "Wortopia curated starter",
+      "validation": "supplementary-reviewed",
+      "bookmarked_default": false
+    },
+    {
+      "id": "a1-13-004",
+      "german": "bezahlen",
+      "display_german": "bezahlen",
+      "english": "to pay",
+      "topic": "shopping",
+      "cefr": "A1 supplementary",
+      "part_of_speech": "pending",
+      "article": "",
+      "plural": "",
+      "example_de": "Heute lernen wir: bezahlen.",
+      "example_en": "Today we learn: to pay.",
+      "audio": "",
+      "grammar": [],
+      "characters": [],
+      "locations": [
+        "academy"
+      ],
+      "source": "Wortopia curated starter",
+      "validation": "supplementary-reviewed",
+      "bookmarked_default": false
+    },
+    {
+      "id": "a1-13-005",
+      "german": "billig",
+      "display_german": "billig",
+      "english": "inexpensive",
+      "topic": "shopping",
+      "cefr": "A1 supplementary",
+      "part_of_speech": "pending",
+      "article": "",
+      "plural": "",
+      "example_de": "Heute lernen wir: billig.",
+      "example_en": "Today we learn: inexpensive.",
+      "audio": "",
+      "grammar": [],
+      "characters": [],
+      "locations": [
+        "academy"
+      ],
+      "source": "Wortopia curated starter",
+      "validation": "supplementary-reviewed",
+      "bookmarked_default": false
+    },
+    {
+      "id": "a1-14-001",
+      "german": "Jacke",
+      "display_german": "die Jacke",
+      "english": "jacket",
+      "topic": "clothes",
+      "cefr": "A1 supplementary",
+      "part_of_speech": "noun",
+      "article": "die",
+      "plural": "",
+      "example_de": "Heute lernen wir: die Jacke.",
+      "example_en": "Today we learn: jacket.",
+      "audio": "",
+      "grammar": [],
+      "characters": [],
+      "locations": [
+        "academy"
+      ],
+      "source": "Wortopia curated starter",
+      "validation": "supplementary-reviewed",
+      "bookmarked_default": false
+    },
+    {
+      "id": "a1-14-002",
+      "german": "Hose",
+      "display_german": "die Hose",
+      "english": "trousers",
+      "topic": "clothes",
+      "cefr": "A1 supplementary",
+      "part_of_speech": "noun",
+      "article": "die",
+      "plural": "",
+      "example_de": "Heute lernen wir: die Hose.",
+      "example_en": "Today we learn: trousers.",
+      "audio": "",
+      "grammar": [],
+      "characters": [],
+      "locations": [
+        "academy"
+      ],
+      "source": "Wortopia curated starter",
+      "validation": "supplementary-reviewed",
+      "bookmarked_default": false
+    },
+    {
+      "id": "a1-14-003",
+      "german": "Hemd",
+      "display_german": "das Hemd",
+      "english": "shirt",
+      "topic": "clothes",
+      "cefr": "A1 supplementary",
+      "part_of_speech": "noun",
+      "article": "das",
+      "plural": "",
+      "example_de": "Heute lernen wir: das Hemd.",
+      "example_en": "Today we learn: shirt.",
+      "audio": "",
+      "grammar": [],
+      "characters": [],
+      "locations": [
+        "academy"
+      ],
+      "source": "Wortopia curated starter",
+      "validation": "supplementary-reviewed",
+      "bookmarked_default": false
+    },
+    {
+      "id": "a1-14-004",
+      "german": "rot",
+      "display_german": "rot",
+      "english": "red",
+      "topic": "clothes",
+      "cefr": "A1 supplementary",
+      "part_of_speech": "pending",
+      "article": "",
+      "plural": "",
+      "example_de": "Heute lernen wir: rot.",
+      "example_en": "Today we learn: red.",
+      "audio": "",
+      "grammar": [],
+      "characters": [],
+      "locations": [
+        "academy"
+      ],
+      "source": "Wortopia curated starter",
+      "validation": "supplementary-reviewed",
+      "bookmarked_default": false
+    },
+    {
+      "id": "a1-14-005",
+      "german": "blau",
+      "display_german": "blau",
+      "english": "blue",
+      "topic": "clothes",
+      "cefr": "A1 supplementary",
+      "part_of_speech": "pending",
+      "article": "",
+      "plural": "",
+      "example_de": "Heute lernen wir: blau.",
+      "example_en": "Today we learn: blue.",
+      "audio": "",
+      "grammar": [],
+      "characters": [],
+      "locations": [
+        "academy"
+      ],
+      "source": "Wortopia curated starter",
+      "validation": "supplementary-reviewed",
+      "bookmarked_default": false
+    },
+    {
+      "id": "a1-15-001",
+      "german": "Zug",
+      "display_german": "der Zug",
+      "english": "train",
+      "topic": "travel",
+      "cefr": "A1 supplementary",
+      "part_of_speech": "noun",
+      "article": "der",
+      "plural": "",
+      "example_de": "Heute lernen wir: der Zug.",
+      "example_en": "Today we learn: train.",
+      "audio": "",
+      "grammar": [],
+      "characters": [],
+      "locations": [
+        "academy"
+      ],
+      "source": "Wortopia curated starter",
+      "validation": "supplementary-reviewed",
+      "bookmarked_default": false
+    },
+    {
+      "id": "a1-15-002",
+      "german": "Bahnhof",
+      "display_german": "der Bahnhof",
+      "english": "railway station",
+      "topic": "travel",
+      "cefr": "A1 supplementary",
+      "part_of_speech": "noun",
+      "article": "der",
+      "plural": "",
+      "example_de": "Heute lernen wir: der Bahnhof.",
+      "example_en": "Today we learn: railway station.",
+      "audio": "",
+      "grammar": [],
+      "characters": [],
+      "locations": [
+        "academy"
+      ],
+      "source": "Wortopia curated starter",
+      "validation": "supplementary-reviewed",
+      "bookmarked_default": false
+    },
+    {
+      "id": "a1-15-003",
+      "german": "Bus",
+      "display_german": "der Bus",
+      "english": "bus",
+      "topic": "travel",
+      "cefr": "A1 supplementary",
+      "part_of_speech": "noun",
+      "article": "der",
+      "plural": "",
+      "example_de": "Heute lernen wir: der Bus.",
+      "example_en": "Today we learn: bus.",
+      "audio": "",
+      "grammar": [],
+      "characters": [],
+      "locations": [
+        "academy"
+      ],
+      "source": "Wortopia curated starter",
+      "validation": "supplementary-reviewed",
+      "bookmarked_default": false
+    },
+    {
+      "id": "a1-15-004",
+      "german": "Fahrkarte",
+      "display_german": "die Fahrkarte",
+      "english": "ticket",
+      "topic": "travel",
+      "cefr": "A1 supplementary",
+      "part_of_speech": "noun",
+      "article": "die",
+      "plural": "",
+      "example_de": "Heute lernen wir: die Fahrkarte.",
+      "example_en": "Today we learn: ticket.",
+      "audio": "",
+      "grammar": [],
+      "characters": [],
+      "locations": [
+        "academy"
+      ],
+      "source": "Wortopia curated starter",
+      "validation": "supplementary-reviewed",
+      "bookmarked_default": false
+    },
+    {
+      "id": "a1-15-005",
+      "german": "fahren",
+      "display_german": "fahren",
+      "english": "to travel / drive",
+      "topic": "travel",
+      "cefr": "A1 supplementary",
+      "part_of_speech": "pending",
+      "article": "",
+      "plural": "",
+      "example_de": "Heute lernen wir: fahren.",
+      "example_en": "Today we learn: to travel / drive.",
+      "audio": "",
+      "grammar": [],
+      "characters": [],
+      "locations": [
+        "academy"
+      ],
+      "source": "Wortopia curated starter",
+      "validation": "supplementary-reviewed",
+      "bookmarked_default": false
+    },
+    {
+      "id": "a1-16-001",
+      "german": "Schule",
+      "display_german": "die Schule",
+      "english": "school",
+      "topic": "education",
+      "cefr": "A1 supplementary",
+      "part_of_speech": "noun",
+      "article": "die",
+      "plural": "",
+      "example_de": "Heute lernen wir: die Schule.",
+      "example_en": "Today we learn: school.",
+      "audio": "",
+      "grammar": [],
+      "characters": [],
+      "locations": [
+        "academy"
+      ],
+      "source": "Wortopia curated starter",
+      "validation": "supplementary-reviewed",
+      "bookmarked_default": false
+    },
+    {
+      "id": "a1-16-002",
+      "german": "Lehrer",
+      "display_german": "der Lehrer",
+      "english": "male teacher",
+      "topic": "education",
+      "cefr": "A1 supplementary",
+      "part_of_speech": "noun",
+      "article": "der",
+      "plural": "",
+      "example_de": "Heute lernen wir: der Lehrer.",
+      "example_en": "Today we learn: male teacher.",
+      "audio": "",
+      "grammar": [],
+      "characters": [],
+      "locations": [
+        "academy"
+      ],
+      "source": "Wortopia curated starter",
+      "validation": "supplementary-reviewed",
+      "bookmarked_default": false
+    },
+    {
+      "id": "a1-16-003",
+      "german": "Lehrerin",
+      "display_german": "die Lehrerin",
+      "english": "female teacher",
+      "topic": "education",
+      "cefr": "A1 supplementary",
+      "part_of_speech": "noun",
+      "article": "die",
+      "plural": "",
+      "example_de": "Heute lernen wir: die Lehrerin.",
+      "example_en": "Today we learn: female teacher.",
+      "audio": "",
+      "grammar": [],
+      "characters": [],
+      "locations": [
+        "academy"
+      ],
+      "source": "Wortopia curated starter",
+      "validation": "supplementary-reviewed",
+      "bookmarked_default": false
+    },
+    {
+      "id": "a1-16-004",
+      "german": "lernen",
+      "display_german": "lernen",
+      "english": "to learn",
+      "topic": "education",
+      "cefr": "A1 supplementary",
+      "part_of_speech": "pending",
+      "article": "",
+      "plural": "",
+      "example_de": "Heute lernen wir: lernen.",
+      "example_en": "Today we learn: to learn.",
+      "audio": "",
+      "grammar": [],
+      "characters": [],
+      "locations": [
+        "academy"
+      ],
+      "source": "Wortopia curated starter",
+      "validation": "supplementary-reviewed",
+      "bookmarked_default": false
+    },
+    {
+      "id": "a1-16-005",
+      "german": "Aufgabe",
+      "display_german": "die Aufgabe",
+      "english": "exercise / task",
+      "topic": "education",
+      "cefr": "A1 supplementary",
+      "part_of_speech": "noun",
+      "article": "die",
+      "plural": "",
+      "example_de": "Heute lernen wir: die Aufgabe.",
+      "example_en": "Today we learn: exercise / task.",
+      "audio": "",
+      "grammar": [],
+      "characters": [],
+      "locations": [
+        "academy"
+      ],
+      "source": "Wortopia curated starter",
+      "validation": "supplementary-reviewed",
+      "bookmarked_default": false
+    },
+    {
+      "id": "a1-17-001",
+      "german": "Arbeit",
+      "display_german": "die Arbeit",
+      "english": "work",
+      "topic": "work",
+      "cefr": "A1 supplementary",
+      "part_of_speech": "noun",
+      "article": "die",
+      "plural": "",
+      "example_de": "Heute lernen wir: die Arbeit.",
+      "example_en": "Today we learn: work.",
+      "audio": "",
+      "grammar": [],
+      "characters": [],
+      "locations": [
+        "academy"
+      ],
+      "source": "Wortopia curated starter",
+      "validation": "supplementary-reviewed",
+      "bookmarked_default": false
+    },
+    {
+      "id": "a1-17-002",
+      "german": "Beruf",
+      "display_german": "der Beruf",
+      "english": "profession",
+      "topic": "work",
+      "cefr": "A1 supplementary",
+      "part_of_speech": "noun",
+      "article": "der",
+      "plural": "",
+      "example_de": "Heute lernen wir: der Beruf.",
+      "example_en": "Today we learn: profession.",
+      "audio": "",
+      "grammar": [],
+      "characters": [],
+      "locations": [
+        "academy"
+      ],
+      "source": "Wortopia curated starter",
+      "validation": "supplementary-reviewed",
+      "bookmarked_default": false
+    },
+    {
+      "id": "a1-17-003",
+      "german": "Arzt",
+      "display_german": "der Arzt",
+      "english": "male doctor",
+      "topic": "work",
+      "cefr": "A1 supplementary",
+      "part_of_speech": "noun",
+      "article": "der",
+      "plural": "",
+      "example_de": "Heute lernen wir: der Arzt.",
+      "example_en": "Today we learn: male doctor.",
+      "audio": "",
+      "grammar": [],
+      "characters": [],
+      "locations": [
+        "academy"
+      ],
+      "source": "Wortopia curated starter",
+      "validation": "supplementary-reviewed",
+      "bookmarked_default": false
+    },
+    {
+      "id": "a1-17-004",
+      "german": "Verkäuferin",
+      "display_german": "die Verkäuferin",
+      "english": "female salesperson",
+      "topic": "work",
+      "cefr": "A1 supplementary",
+      "part_of_speech": "noun",
+      "article": "die",
+      "plural": "",
+      "example_de": "Heute lernen wir: die Verkäuferin.",
+      "example_en": "Today we learn: female salesperson.",
+      "audio": "",
+      "grammar": [],
+      "characters": [],
+      "locations": [
+        "academy"
+      ],
+      "source": "Wortopia curated starter",
+      "validation": "supplementary-reviewed",
+      "bookmarked_default": false
+    },
+    {
+      "id": "a1-17-005",
+      "german": "arbeiten",
+      "display_german": "arbeiten",
+      "english": "to work",
+      "topic": "work",
+      "cefr": "A1 supplementary",
+      "part_of_speech": "pending",
+      "article": "",
+      "plural": "",
+      "example_de": "Heute lernen wir: arbeiten.",
+      "example_en": "Today we learn: to work.",
+      "audio": "",
+      "grammar": [],
+      "characters": [],
+      "locations": [
+        "academy"
+      ],
+      "source": "Wortopia curated starter",
+      "validation": "supplementary-reviewed",
+      "bookmarked_default": false
+    },
+    {
+      "id": "a1-18-001",
+      "german": "Kopf",
+      "display_german": "der Kopf",
+      "english": "head",
+      "topic": "health",
+      "cefr": "A1 supplementary",
+      "part_of_speech": "noun",
+      "article": "der",
+      "plural": "",
+      "example_de": "Heute lernen wir: der Kopf.",
+      "example_en": "Today we learn: head.",
+      "audio": "",
+      "grammar": [],
+      "characters": [],
+      "locations": [
+        "academy"
+      ],
+      "source": "Wortopia curated starter",
+      "validation": "supplementary-reviewed",
+      "bookmarked_default": false
+    },
+    {
+      "id": "a1-18-002",
+      "german": "Hand",
+      "display_german": "die Hand",
+      "english": "hand",
+      "topic": "health",
+      "cefr": "A1 supplementary",
+      "part_of_speech": "noun",
+      "article": "die",
+      "plural": "",
+      "example_de": "Heute lernen wir: die Hand.",
+      "example_en": "Today we learn: hand.",
+      "audio": "",
+      "grammar": [],
+      "characters": [],
+      "locations": [
+        "academy"
+      ],
+      "source": "Wortopia curated starter",
+      "validation": "supplementary-reviewed",
+      "bookmarked_default": false
+    },
+    {
+      "id": "a1-18-003",
+      "german": "Bauch",
+      "display_german": "der Bauch",
+      "english": "stomach",
+      "topic": "health",
+      "cefr": "A1 supplementary",
+      "part_of_speech": "noun",
+      "article": "der",
+      "plural": "",
+      "example_de": "Heute lernen wir: der Bauch.",
+      "example_en": "Today we learn: stomach.",
+      "audio": "",
+      "grammar": [],
+      "characters": [],
+      "locations": [
+        "academy"
+      ],
+      "source": "Wortopia curated starter",
+      "validation": "supplementary-reviewed",
+      "bookmarked_default": false
+    },
+    {
+      "id": "a1-18-004",
+      "german": "krank",
+      "display_german": "krank",
+      "english": "ill",
+      "topic": "health",
+      "cefr": "A1 supplementary",
+      "part_of_speech": "pending",
+      "article": "",
+      "plural": "",
+      "example_de": "Heute lernen wir: krank.",
+      "example_en": "Today we learn: ill.",
+      "audio": "",
+      "grammar": [],
+      "characters": [],
+      "locations": [
+        "academy"
+      ],
+      "source": "Wortopia curated starter",
+      "validation": "supplementary-reviewed",
+      "bookmarked_default": false
+    },
+    {
+      "id": "a1-18-005",
+      "german": "gesund",
+      "display_german": "gesund",
+      "english": "healthy",
+      "topic": "health",
+      "cefr": "A1 supplementary",
+      "part_of_speech": "pending",
+      "article": "",
+      "plural": "",
+      "example_de": "Heute lernen wir: gesund.",
+      "example_en": "Today we learn: healthy.",
+      "audio": "",
+      "grammar": [],
+      "characters": [],
+      "locations": [
+        "academy"
+      ],
+      "source": "Wortopia curated starter",
+      "validation": "supplementary-reviewed",
+      "bookmarked_default": false
+    },
+    {
+      "id": "a1-19-001",
+      "german": "Wetter",
+      "display_german": "das Wetter",
+      "english": "weather",
+      "topic": "weather",
+      "cefr": "A1 supplementary",
+      "part_of_speech": "noun",
+      "article": "das",
+      "plural": "",
+      "example_de": "Heute lernen wir: das Wetter.",
+      "example_en": "Today we learn: weather.",
+      "audio": "",
+      "grammar": [],
+      "characters": [],
+      "locations": [
+        "academy"
+      ],
+      "source": "Wortopia curated starter",
+      "validation": "supplementary-reviewed",
+      "bookmarked_default": false
+    },
+    {
+      "id": "a1-19-002",
+      "german": "Sonne",
+      "display_german": "die Sonne",
+      "english": "sun",
+      "topic": "weather",
+      "cefr": "A1 supplementary",
+      "part_of_speech": "noun",
+      "article": "die",
+      "plural": "",
+      "example_de": "Heute lernen wir: die Sonne.",
+      "example_en": "Today we learn: sun.",
+      "audio": "",
+      "grammar": [],
+      "characters": [],
+      "locations": [
+        "academy"
+      ],
+      "source": "Wortopia curated starter",
+      "validation": "supplementary-reviewed",
+      "bookmarked_default": false
+    },
+    {
+      "id": "a1-19-003",
+      "german": "Regen",
+      "display_german": "der Regen",
+      "english": "rain",
+      "topic": "weather",
+      "cefr": "A1 supplementary",
+      "part_of_speech": "noun",
+      "article": "der",
+      "plural": "",
+      "example_de": "Heute lernen wir: der Regen.",
+      "example_en": "Today we learn: rain.",
+      "audio": "",
+      "grammar": [],
+      "characters": [],
+      "locations": [
+        "academy"
+      ],
+      "source": "Wortopia curated starter",
+      "validation": "supplementary-reviewed",
+      "bookmarked_default": false
+    },
+    {
+      "id": "a1-19-004",
+      "german": "kalt",
+      "display_german": "kalt",
+      "english": "cold",
+      "topic": "weather",
+      "cefr": "A1 supplementary",
+      "part_of_speech": "pending",
+      "article": "",
+      "plural": "",
+      "example_de": "Heute lernen wir: kalt.",
+      "example_en": "Today we learn: cold.",
+      "audio": "",
+      "grammar": [],
+      "characters": [],
+      "locations": [
+        "academy"
+      ],
+      "source": "Wortopia curated starter",
+      "validation": "supplementary-reviewed",
+      "bookmarked_default": false
+    },
+    {
+      "id": "a1-19-005",
+      "german": "warm",
+      "display_german": "warm",
+      "english": "warm",
+      "topic": "weather",
+      "cefr": "A1 supplementary",
+      "part_of_speech": "pending",
+      "article": "",
+      "plural": "",
+      "example_de": "Heute lernen wir: warm.",
+      "example_en": "Today we learn: warm.",
+      "audio": "",
+      "grammar": [],
+      "characters": [],
+      "locations": [
+        "academy"
+      ],
+      "source": "Wortopia curated starter",
+      "validation": "supplementary-reviewed",
+      "bookmarked_default": false
+    },
+    {
+      "id": "a1-20-001",
+      "german": "Hobby",
+      "display_german": "das Hobby",
+      "english": "hobby",
+      "topic": "hobbies",
+      "cefr": "A1 supplementary",
+      "part_of_speech": "noun",
+      "article": "das",
+      "plural": "",
+      "example_de": "Heute lernen wir: das Hobby.",
+      "example_en": "Today we learn: hobby.",
+      "audio": "",
+      "grammar": [],
+      "characters": [],
+      "locations": [
+        "academy"
+      ],
+      "source": "Wortopia curated starter",
+      "validation": "supplementary-reviewed",
+      "bookmarked_default": false
+    },
+    {
+      "id": "a1-20-002",
+      "german": "lesen",
+      "display_german": "lesen",
+      "english": "to read",
+      "topic": "hobbies",
+      "cefr": "A1 supplementary",
+      "part_of_speech": "pending",
+      "article": "",
+      "plural": "",
+      "example_de": "Heute lernen wir: lesen.",
+      "example_en": "Today we learn: to read.",
+      "audio": "",
+      "grammar": [],
+      "characters": [],
+      "locations": [
+        "academy"
+      ],
+      "source": "Wortopia curated starter",
+      "validation": "supplementary-reviewed",
+      "bookmarked_default": false
+    },
+    {
+      "id": "a1-20-003",
+      "german": "schwimmen",
+      "display_german": "schwimmen",
+      "english": "to swim",
+      "topic": "hobbies",
+      "cefr": "A1 supplementary",
+      "part_of_speech": "pending",
+      "article": "",
+      "plural": "",
+      "example_de": "Heute lernen wir: schwimmen.",
+      "example_en": "Today we learn: to swim.",
+      "audio": "",
+      "grammar": [],
+      "characters": [],
+      "locations": [
+        "academy"
+      ],
+      "source": "Wortopia curated starter",
+      "validation": "supplementary-reviewed",
+      "bookmarked_default": false
+    },
+    {
+      "id": "a1-20-004",
+      "german": "Musik hören",
+      "display_german": "Musik hören",
+      "english": "to listen to music",
+      "topic": "hobbies",
+      "cefr": "A1 supplementary",
+      "part_of_speech": "pending",
+      "article": "",
+      "plural": "",
+      "example_de": "Heute lernen wir: Musik hören.",
+      "example_en": "Today we learn: to listen to music.",
+      "audio": "",
+      "grammar": [],
+      "characters": [],
+      "locations": [
+        "academy"
+      ],
+      "source": "Wortopia curated starter",
+      "validation": "supplementary-reviewed",
+      "bookmarked_default": false
+    },
+    {
+      "id": "a1-20-005",
+      "german": "Fußball spielen",
+      "display_german": "Fußball spielen",
+      "english": "to play football",
+      "topic": "hobbies",
+      "cefr": "A1 supplementary",
+      "part_of_speech": "pending",
+      "article": "",
+      "plural": "",
+      "example_de": "Heute lernen wir: Fußball spielen.",
+      "example_en": "Today we learn: to play football.",
+      "audio": "",
+      "grammar": [],
+      "characters": [],
+      "locations": [
+        "academy"
+      ],
+      "source": "Wortopia curated starter",
+      "validation": "supplementary-reviewed",
+      "bookmarked_default": false
+    },
+    {
+      "id": "a1-21-001",
+      "german": "Handy",
+      "display_german": "das Handy",
+      "english": "mobile phone",
+      "topic": "technology",
+      "cefr": "A1 supplementary",
+      "part_of_speech": "noun",
+      "article": "das",
+      "plural": "",
+      "example_de": "Heute lernen wir: das Handy.",
+      "example_en": "Today we learn: mobile phone.",
+      "audio": "",
+      "grammar": [],
+      "characters": [],
+      "locations": [
+        "academy"
+      ],
+      "source": "Wortopia curated starter",
+      "validation": "supplementary-reviewed",
+      "bookmarked_default": false
+    },
+    {
+      "id": "a1-21-002",
+      "german": "E-Mail",
+      "display_german": "die E-Mail",
+      "english": "email",
+      "topic": "technology",
+      "cefr": "A1 supplementary",
+      "part_of_speech": "noun",
+      "article": "die",
+      "plural": "",
+      "example_de": "Heute lernen wir: die E-Mail.",
+      "example_en": "Today we learn: email.",
+      "audio": "",
+      "grammar": [],
+      "characters": [],
+      "locations": [
+        "academy"
+      ],
+      "source": "Wortopia curated starter",
+      "validation": "supplementary-reviewed",
+      "bookmarked_default": false
+    },
+    {
+      "id": "a1-21-003",
+      "german": "anrufen",
+      "display_german": "anrufen",
+      "english": "to call",
+      "topic": "technology",
+      "cefr": "A1 supplementary",
+      "part_of_speech": "pending",
+      "article": "",
+      "plural": "",
+      "example_de": "Heute lernen wir: anrufen.",
+      "example_en": "Today we learn: to call.",
+      "audio": "",
+      "grammar": [],
+      "characters": [],
+      "locations": [
+        "academy"
+      ],
+      "source": "Wortopia curated starter",
+      "validation": "supplementary-reviewed",
+      "bookmarked_default": false
+    },
+    {
+      "id": "a1-21-004",
+      "german": "schreiben",
+      "display_german": "schreiben",
+      "english": "to write",
+      "topic": "technology",
+      "cefr": "A1 supplementary",
+      "part_of_speech": "pending",
+      "article": "",
+      "plural": "",
+      "example_de": "Heute lernen wir: schreiben.",
+      "example_en": "Today we learn: to write.",
+      "audio": "",
+      "grammar": [],
+      "characters": [],
+      "locations": [
+        "academy"
+      ],
+      "source": "Wortopia curated starter",
+      "validation": "supplementary-reviewed",
+      "bookmarked_default": false
+    },
+    {
+      "id": "a1-21-005",
+      "german": "Internet",
+      "display_german": "das Internet",
+      "english": "internet",
+      "topic": "technology",
+      "cefr": "A1 supplementary",
+      "part_of_speech": "noun",
+      "article": "das",
+      "plural": "",
+      "example_de": "Heute lernen wir: das Internet.",
+      "example_en": "Today we learn: internet.",
+      "audio": "",
+      "grammar": [],
+      "characters": [],
+      "locations": [
+        "academy"
+      ],
+      "source": "Wortopia curated starter",
+      "validation": "supplementary-reviewed",
+      "bookmarked_default": false
+    },
+    {
+      "id": "a1-22-001",
+      "german": "gut",
+      "display_german": "gut",
+      "english": "good",
+      "topic": "adjectives",
+      "cefr": "A1 supplementary",
+      "part_of_speech": "pending",
+      "article": "",
+      "plural": "",
+      "example_de": "Heute lernen wir: gut.",
+      "example_en": "Today we learn: good.",
+      "audio": "",
+      "grammar": [],
+      "characters": [],
+      "locations": [
+        "academy"
+      ],
+      "source": "Wortopia curated starter",
+      "validation": "supplementary-reviewed",
+      "bookmarked_default": false
+    },
+    {
+      "id": "a1-22-002",
+      "german": "schlecht",
+      "display_german": "schlecht",
+      "english": "bad",
+      "topic": "adjectives",
+      "cefr": "A1 supplementary",
+      "part_of_speech": "pending",
+      "article": "",
+      "plural": "",
+      "example_de": "Heute lernen wir: schlecht.",
+      "example_en": "Today we learn: bad.",
+      "audio": "",
+      "grammar": [],
+      "characters": [],
+      "locations": [
+        "academy"
+      ],
+      "source": "Wortopia curated starter",
+      "validation": "supplementary-reviewed",
+      "bookmarked_default": false
+    },
+    {
+      "id": "a1-22-003",
+      "german": "groß",
+      "display_german": "groß",
+      "english": "big / tall",
+      "topic": "adjectives",
+      "cefr": "A1 supplementary",
+      "part_of_speech": "pending",
+      "article": "",
+      "plural": "",
+      "example_de": "Heute lernen wir: groß.",
+      "example_en": "Today we learn: big / tall.",
+      "audio": "",
+      "grammar": [],
+      "characters": [],
+      "locations": [
+        "academy"
+      ],
+      "source": "Wortopia curated starter",
+      "validation": "supplementary-reviewed",
+      "bookmarked_default": false
+    },
+    {
+      "id": "a1-22-004",
+      "german": "klein",
+      "display_german": "klein",
+      "english": "small",
+      "topic": "adjectives",
+      "cefr": "A1 supplementary",
+      "part_of_speech": "pending",
+      "article": "",
+      "plural": "",
+      "example_de": "Heute lernen wir: klein.",
+      "example_en": "Today we learn: small.",
+      "audio": "",
+      "grammar": [],
+      "characters": [],
+      "locations": [
+        "academy"
+      ],
+      "source": "Wortopia curated starter",
+      "validation": "supplementary-reviewed",
+      "bookmarked_default": false
+    },
+    {
+      "id": "a1-22-005",
+      "german": "neu",
+      "display_german": "neu",
+      "english": "new",
+      "topic": "adjectives",
+      "cefr": "A1 supplementary",
+      "part_of_speech": "pending",
+      "article": "",
+      "plural": "",
+      "example_de": "Heute lernen wir: neu.",
+      "example_en": "Today we learn: new.",
+      "audio": "",
+      "grammar": [],
+      "characters": [],
+      "locations": [
+        "academy"
+      ],
+      "source": "Wortopia curated starter",
+      "validation": "supplementary-reviewed",
+      "bookmarked_default": false
+    },
+    {
+      "id": "a1-23-001",
+      "german": "in",
+      "display_german": "in",
+      "english": "in",
+      "topic": "prepositions",
+      "cefr": "A1 supplementary",
+      "part_of_speech": "pending",
+      "article": "",
+      "plural": "",
+      "example_de": "Heute lernen wir: in.",
+      "example_en": "Today we learn: in.",
+      "audio": "",
+      "grammar": [],
+      "characters": [],
+      "locations": [
+        "academy"
+      ],
+      "source": "Wortopia curated starter",
+      "validation": "supplementary-reviewed",
+      "bookmarked_default": false
+    },
+    {
+      "id": "a1-23-002",
+      "german": "auf",
+      "display_german": "auf",
+      "english": "on",
+      "topic": "prepositions",
+      "cefr": "A1 supplementary",
+      "part_of_speech": "pending",
+      "article": "",
+      "plural": "",
+      "example_de": "Heute lernen wir: auf.",
+      "example_en": "Today we learn: on.",
+      "audio": "",
+      "grammar": [],
+      "characters": [],
+      "locations": [
+        "academy"
+      ],
+      "source": "Wortopia curated starter",
+      "validation": "supplementary-reviewed",
+      "bookmarked_default": false
+    },
+    {
+      "id": "a1-23-003",
+      "german": "unter",
+      "display_german": "unter",
+      "english": "under",
+      "topic": "prepositions",
+      "cefr": "A1 supplementary",
+      "part_of_speech": "pending",
+      "article": "",
+      "plural": "",
+      "example_de": "Heute lernen wir: unter.",
+      "example_en": "Today we learn: under.",
+      "audio": "",
+      "grammar": [],
+      "characters": [],
+      "locations": [
+        "academy"
+      ],
+      "source": "Wortopia curated starter",
+      "validation": "supplementary-reviewed",
+      "bookmarked_default": false
+    },
+    {
+      "id": "a1-23-004",
+      "german": "neben",
+      "display_german": "neben",
+      "english": "next to",
+      "topic": "prepositions",
+      "cefr": "A1 supplementary",
+      "part_of_speech": "pending",
+      "article": "",
+      "plural": "",
+      "example_de": "Heute lernen wir: neben.",
+      "example_en": "Today we learn: next to.",
+      "audio": "",
+      "grammar": [],
+      "characters": [],
+      "locations": [
+        "academy"
+      ],
+      "source": "Wortopia curated starter",
+      "validation": "supplementary-reviewed",
+      "bookmarked_default": false
+    },
+    {
+      "id": "a1-23-005",
+      "german": "mit",
+      "display_german": "mit",
+      "english": "with",
+      "topic": "prepositions",
+      "cefr": "A1 supplementary",
+      "part_of_speech": "pending",
+      "article": "",
+      "plural": "",
+      "example_de": "Heute lernen wir: mit.",
+      "example_en": "Today we learn: with.",
+      "audio": "",
+      "grammar": [],
+      "characters": [],
+      "locations": [
+        "academy"
+      ],
+      "source": "Wortopia curated starter",
+      "validation": "supplementary-reviewed",
+      "bookmarked_default": false
+    },
+    {
+      "id": "a1-24-001",
+      "german": "und",
+      "display_german": "und",
+      "english": "and",
+      "topic": "connectors",
+      "cefr": "A1 supplementary",
+      "part_of_speech": "pending",
+      "article": "",
+      "plural": "",
+      "example_de": "Heute lernen wir: und.",
+      "example_en": "Today we learn: and.",
+      "audio": "",
+      "grammar": [],
+      "characters": [],
+      "locations": [
+        "academy"
+      ],
+      "source": "Wortopia curated starter",
+      "validation": "supplementary-reviewed",
+      "bookmarked_default": false
+    },
+    {
+      "id": "a1-24-002",
+      "german": "aber",
+      "display_german": "aber",
+      "english": "but",
+      "topic": "connectors",
+      "cefr": "A1 supplementary",
+      "part_of_speech": "pending",
+      "article": "",
+      "plural": "",
+      "example_de": "Heute lernen wir: aber.",
+      "example_en": "Today we learn: but.",
+      "audio": "",
+      "grammar": [],
+      "characters": [],
+      "locations": [
+        "academy"
+      ],
+      "source": "Wortopia curated starter",
+      "validation": "supplementary-reviewed",
+      "bookmarked_default": false
+    },
+    {
+      "id": "a1-24-003",
+      "german": "oder",
+      "display_german": "oder",
+      "english": "or",
+      "topic": "connectors",
+      "cefr": "A1 supplementary",
+      "part_of_speech": "pending",
+      "article": "",
+      "plural": "",
+      "example_de": "Heute lernen wir: oder.",
+      "example_en": "Today we learn: or.",
+      "audio": "",
+      "grammar": [],
+      "characters": [],
+      "locations": [
+        "academy"
+      ],
+      "source": "Wortopia curated starter",
+      "validation": "supplementary-reviewed",
+      "bookmarked_default": false
+    },
+    {
+      "id": "a1-24-004",
+      "german": "auch",
+      "display_german": "auch",
+      "english": "also",
+      "topic": "connectors",
+      "cefr": "A1 supplementary",
+      "part_of_speech": "pending",
+      "article": "",
+      "plural": "",
+      "example_de": "Heute lernen wir: auch.",
+      "example_en": "Today we learn: also.",
+      "audio": "",
+      "grammar": [],
+      "characters": [],
+      "locations": [
+        "academy"
+      ],
+      "source": "Wortopia curated starter",
+      "validation": "supplementary-reviewed",
+      "bookmarked_default": false
+    },
+    {
+      "id": "a1-24-005",
+      "german": "nicht",
+      "display_german": "nicht",
+      "english": "not",
+      "topic": "connectors",
+      "cefr": "A1 supplementary",
+      "part_of_speech": "pending",
+      "article": "",
+      "plural": "",
+      "example_de": "Heute lernen wir: nicht.",
+      "example_en": "Today we learn: not.",
+      "audio": "",
+      "grammar": [],
+      "characters": [],
+      "locations": [
+        "academy"
+      ],
+      "source": "Wortopia curated starter",
+      "validation": "supplementary-reviewed",
+      "bookmarked_default": false
+    },
+    {
+      "id": "a1-25-001",
+      "german": "Post",
+      "display_german": "die Post",
+      "english": "post office",
+      "topic": "public",
+      "cefr": "A1 supplementary",
+      "part_of_speech": "noun",
+      "article": "die",
+      "plural": "",
+      "example_de": "Heute lernen wir: die Post.",
+      "example_en": "Today we learn: post office.",
+      "audio": "",
+      "grammar": [],
+      "characters": [],
+      "locations": [
+        "academy"
+      ],
+      "source": "Wortopia curated starter",
+      "validation": "supplementary-reviewed",
+      "bookmarked_default": false
+    },
+    {
+      "id": "a1-25-002",
+      "german": "Bank",
+      "display_german": "die Bank",
+      "english": "bank",
+      "topic": "public",
+      "cefr": "A1 supplementary",
+      "part_of_speech": "noun",
+      "article": "die",
+      "plural": "",
+      "example_de": "Heute lernen wir: die Bank.",
+      "example_en": "Today we learn: bank.",
+      "audio": "",
+      "grammar": [],
+      "characters": [],
+      "locations": [
+        "academy"
+      ],
+      "source": "Wortopia curated starter",
+      "validation": "supplementary-reviewed",
+      "bookmarked_default": false
+    },
+    {
+      "id": "a1-25-003",
+      "german": "Apotheke",
+      "display_german": "die Apotheke",
+      "english": "pharmacy",
+      "topic": "public",
+      "cefr": "A1 supplementary",
+      "part_of_speech": "noun",
+      "article": "die",
+      "plural": "",
+      "example_de": "Heute lernen wir: die Apotheke.",
+      "example_en": "Today we learn: pharmacy.",
+      "audio": "",
+      "grammar": [],
+      "characters": [],
+      "locations": [
+        "academy"
+      ],
+      "source": "Wortopia curated starter",
+      "validation": "supplementary-reviewed",
+      "bookmarked_default": false
+    },
+    {
+      "id": "a1-25-004",
+      "german": "Rathaus",
+      "display_german": "das Rathaus",
+      "english": "town hall",
+      "topic": "public",
+      "cefr": "A1 supplementary",
+      "part_of_speech": "noun",
+      "article": "das",
+      "plural": "",
+      "example_de": "Heute lernen wir: das Rathaus.",
+      "example_en": "Today we learn: town hall.",
+      "audio": "",
+      "grammar": [],
+      "characters": [],
+      "locations": [
+        "academy"
+      ],
+      "source": "Wortopia curated starter",
+      "validation": "supplementary-reviewed",
+      "bookmarked_default": false
+    },
+    {
+      "id": "a1-25-005",
+      "german": "Supermarkt",
+      "display_german": "der Supermarkt",
+      "english": "supermarket",
+      "topic": "public",
+      "cefr": "A1 supplementary",
+      "part_of_speech": "noun",
+      "article": "der",
+      "plural": "",
+      "example_de": "Heute lernen wir: der Supermarkt.",
+      "example_en": "Today we learn: supermarket.",
+      "audio": "",
+      "grammar": [],
+      "characters": [],
+      "locations": [
+        "academy"
+      ],
+      "source": "Wortopia curated starter",
+      "validation": "supplementary-reviewed",
+      "bookmarked_default": false
+    },
+    {
+      "id": "a1-26-001",
+      "german": "Wie geht es Ihnen?",
+      "display_german": "Wie geht es Ihnen?",
+      "english": "How are you? (formal)",
+      "topic": "sentences",
+      "cefr": "A1 supplementary",
+      "part_of_speech": "pending",
+      "article": "",
+      "plural": "",
+      "example_de": "Heute lernen wir: Wie geht es Ihnen?.",
+      "example_en": "Today we learn: How are you? (formal).",
+      "audio": "",
+      "grammar": [],
+      "characters": [],
+      "locations": [
+        "academy"
+      ],
+      "source": "Wortopia curated starter",
+      "validation": "supplementary-reviewed",
+      "bookmarked_default": false
+    },
+    {
+      "id": "a1-26-002",
+      "german": "Ich verstehe nicht.",
+      "display_german": "Ich verstehe nicht.",
+      "english": "I do not understand.",
+      "topic": "sentences",
+      "cefr": "A1 supplementary",
+      "part_of_speech": "pending",
+      "article": "",
+      "plural": "",
+      "example_de": "Heute lernen wir: Ich verstehe nicht..",
+      "example_en": "Today we learn: I do not understand..",
+      "audio": "",
+      "grammar": [],
+      "characters": [],
+      "locations": [
+        "academy"
+      ],
+      "source": "Wortopia curated starter",
+      "validation": "supplementary-reviewed",
+      "bookmarked_default": false
+    },
+    {
+      "id": "a1-26-003",
+      "german": "Bitte sprechen Sie langsam.",
+      "display_german": "Bitte sprechen Sie langsam.",
+      "english": "Please speak slowly.",
+      "topic": "sentences",
+      "cefr": "A1 supplementary",
+      "part_of_speech": "pending",
+      "article": "",
+      "plural": "",
+      "example_de": "Heute lernen wir: Bitte sprechen Sie langsam..",
+      "example_en": "Today we learn: Please speak slowly..",
+      "audio": "",
+      "grammar": [],
+      "characters": [],
+      "locations": [
+        "academy"
+      ],
+      "source": "Wortopia curated starter",
+      "validation": "supplementary-reviewed",
+      "bookmarked_default": false
+    },
+    {
+      "id": "a1-26-004",
+      "german": "Wie viel kostet das?",
+      "display_german": "Wie viel kostet das?",
+      "english": "How much does that cost?",
+      "topic": "sentences",
+      "cefr": "A1 supplementary",
+      "part_of_speech": "pending",
+      "article": "",
+      "plural": "",
+      "example_de": "Heute lernen wir: Wie viel kostet das?.",
+      "example_en": "Today we learn: How much does that cost?.",
+      "audio": "",
+      "grammar": [],
+      "characters": [],
+      "locations": [
+        "academy"
+      ],
+      "source": "Wortopia curated starter",
+      "validation": "supplementary-reviewed",
+      "bookmarked_default": false
+    },
+    {
+      "id": "a1-26-005",
+      "german": "Wo ist der Bahnhof?",
+      "display_german": "Wo ist der Bahnhof?",
+      "english": "Where is the railway station?",
+      "topic": "sentences",
+      "cefr": "A1 supplementary",
+      "part_of_speech": "pending",
+      "article": "",
+      "plural": "",
+      "example_de": "Heute lernen wir: Wo ist der Bahnhof?.",
+      "example_en": "Today we learn: Where is the railway station?.",
+      "audio": "",
+      "grammar": [],
+      "characters": [],
+      "locations": [
+        "academy"
+      ],
+      "source": "Wortopia curated starter",
+      "validation": "supplementary-reviewed",
+      "bookmarked_default": false
+    }
+  ],
+  "listening": [
+    {
+      "id": "listen-001",
+      "topic": "personal",
+      "script": "Hören Sie gut zu. Das Wort ist: der Name.",
+      "audio": "res://assets/audio/a1/listen-001.mp3",
+      "question": "Which meaning matches the word you heard?",
+      "options": [
+        "name",
+        "father",
+        "you (formal)",
+        "hour"
+      ],
+      "answer": "name",
+      "transcript": "Hören Sie gut zu. Das Wort ist: der Name.",
+      "translation": "Listen carefully. The word is: name.",
+      "kind": "multiple_choice",
+      "validation": "reviewed"
+    },
+    {
+      "id": "listen-002",
+      "topic": "personal",
+      "script": "Hören Sie gut zu. Das Wort ist: die Adresse.",
+      "audio": "res://assets/audio/a1/listen-002.mp3",
+      "question": "Which meaning matches the word you heard?",
+      "options": [
+        "address",
+        "sister",
+        "who",
+        "today"
+      ],
+      "answer": "address",
+      "transcript": "Hören Sie gut zu. Das Wort ist: die Adresse.",
+      "translation": "Listen carefully. The word is: address.",
+      "kind": "multiple_choice",
+      "validation": "reviewed"
+    },
+    {
+      "id": "listen-003",
+      "topic": "personal",
+      "script": "Hören Sie gut zu. Das Wort ist: wohnen.",
+      "audio": "res://assets/audio/a1/listen-003.mp3",
+      "question": "Which meaning matches the word you heard?",
+      "options": [
+        "to live",
+        "brother",
+        "what",
+        "tomorrow"
+      ],
+      "answer": "to live",
+      "transcript": "Hören Sie gut zu. Das Wort ist: wohnen.",
+      "translation": "Listen carefully. The word is: to live.",
+      "kind": "multiple_choice",
+      "validation": "reviewed"
+    },
+    {
+      "id": "listen-004",
+      "topic": "personal",
+      "script": "Hören Sie gut zu. Das Wort ist: heißen.",
+      "audio": "res://assets/audio/a1/listen-004.mp3",
+      "question": "Which meaning matches the word you heard?",
+      "options": [
+        "to be called",
+        "hello",
+        "where",
+        "date"
+      ],
+      "answer": "to be called",
+      "transcript": "Hören Sie gut zu. Das Wort ist: heißen.",
+      "translation": "Listen carefully. The word is: to be called.",
+      "kind": "multiple_choice",
+      "validation": "reviewed"
+    },
+    {
+      "id": "listen-005",
+      "topic": "personal",
+      "script": "Hören Sie gut zu. Das Wort ist: kommen.",
+      "audio": "res://assets/audio/a1/listen-005.mp3",
+      "question": "Which meaning matches the word you heard?",
+      "options": [
+        "to come",
+        "good morning",
+        "when",
+        "Monday"
+      ],
+      "answer": "to come",
+      "transcript": "Hören Sie gut zu. Das Wort ist: kommen.",
+      "translation": "Listen carefully. The word is: to come.",
+      "kind": "multiple_choice",
+      "validation": "reviewed"
+    },
+    {
+      "id": "listen-006",
+      "topic": "family",
+      "script": "Hören Sie gut zu. Das Wort ist: die Familie.",
+      "audio": "res://assets/audio/a1/listen-006.mp3",
+      "question": "Which meaning matches the word you heard?",
+      "options": [
+        "family",
+        "good day",
+        "why",
+        "Friday"
+      ],
+      "answer": "family",
+      "transcript": "Hören Sie gut zu. Das Wort ist: die Familie.",
+      "translation": "Listen carefully. The word is: family.",
+      "kind": "multiple_choice",
+      "validation": "reviewed"
+    },
+    {
+      "id": "listen-007",
+      "topic": "family",
+      "script": "Hören Sie gut zu. Das Wort ist: die Mutter.",
+      "audio": "res://assets/audio/a1/listen-007.mp3",
+      "question": "Which meaning matches the word you heard?",
+      "options": [
+        "mother",
+        "goodbye",
+        "one",
+        "January"
+      ],
+      "answer": "mother",
+      "transcript": "Hören Sie gut zu. Das Wort ist: die Mutter.",
+      "translation": "Listen carefully. The word is: mother.",
+      "kind": "multiple_choice",
+      "validation": "reviewed"
+    },
+    {
+      "id": "listen-008",
+      "topic": "family",
+      "script": "Hören Sie gut zu. Das Wort ist: der Vater.",
+      "audio": "res://assets/audio/a1/listen-008.mp3",
+      "question": "Which meaning matches the word you heard?",
+      "options": [
+        "father",
+        "thank you",
+        "two",
+        "May"
+      ],
+      "answer": "father",
+      "transcript": "Hören Sie gut zu. Das Wort ist: der Vater.",
+      "translation": "Listen carefully. The word is: father.",
+      "kind": "multiple_choice",
+      "validation": "reviewed"
+    },
+    {
+      "id": "listen-009",
+      "topic": "family",
+      "script": "Hören Sie gut zu. Das Wort ist: die Schwester.",
+      "audio": "res://assets/audio/a1/listen-009.mp3",
+      "question": "Which meaning matches the word you heard?",
+      "options": [
+        "sister",
+        "I",
+        "three",
+        "December"
+      ],
+      "answer": "sister",
+      "transcript": "Hören Sie gut zu. Das Wort ist: die Schwester.",
+      "translation": "Listen carefully. The word is: sister.",
+      "kind": "multiple_choice",
+      "validation": "reviewed"
+    },
+    {
+      "id": "listen-010",
+      "topic": "family",
+      "script": "Hören Sie gut zu. Das Wort ist: der Bruder.",
+      "audio": "res://assets/audio/a1/listen-010.mp3",
+      "question": "Which meaning matches the word you heard?",
+      "options": [
+        "brother",
+        "you (informal singular)",
+        "ten",
+        "to be"
+      ],
+      "answer": "brother",
+      "transcript": "Hören Sie gut zu. Das Wort ist: der Bruder.",
+      "translation": "Listen carefully. The word is: brother.",
+      "kind": "multiple_choice",
+      "validation": "reviewed"
+    },
+    {
+      "id": "listen-011",
+      "topic": "greetings",
+      "script": "Hören Sie gut zu. Das Wort ist: Hallo.",
+      "audio": "res://assets/audio/a1/listen-011.mp3",
+      "question": "Which meaning matches the word you heard?",
+      "options": [
+        "hello",
+        "he",
+        "one hundred",
+        "to have"
+      ],
+      "answer": "hello",
+      "transcript": "Hören Sie gut zu. Das Wort ist: Hallo.",
+      "translation": "Listen carefully. The word is: hello.",
+      "kind": "multiple_choice",
+      "validation": "reviewed"
+    },
+    {
+      "id": "listen-012",
+      "topic": "greetings",
+      "script": "Hören Sie gut zu. Das Wort ist: Guten Morgen.",
+      "audio": "res://assets/audio/a1/listen-012.mp3",
+      "question": "Which meaning matches the word you heard?",
+      "options": [
+        "good morning",
+        "she / they",
+        "clock / o'clock",
+        "to go"
+      ],
+      "answer": "good morning",
+      "transcript": "Hören Sie gut zu. Das Wort ist: Guten Morgen.",
+      "translation": "Listen carefully. The word is: good morning.",
+      "kind": "multiple_choice",
+      "validation": "reviewed"
+    },
+    {
+      "id": "listen-013",
+      "topic": "greetings",
+      "script": "Hören Sie gut zu. Das Wort ist: Guten Tag.",
+      "audio": "res://assets/audio/a1/listen-013.mp3",
+      "question": "Which meaning matches the word you heard?",
+      "options": [
+        "good day",
+        "you (formal)",
+        "hour",
+        "to do / make"
+      ],
+      "answer": "good day",
+      "transcript": "Hören Sie gut zu. Das Wort ist: Guten Tag.",
+      "translation": "Listen carefully. The word is: good day.",
+      "kind": "multiple_choice",
+      "validation": "reviewed"
+    },
+    {
+      "id": "listen-014",
+      "topic": "greetings",
+      "script": "Hören Sie gut zu. Das Wort ist: Auf Wiedersehen.",
+      "audio": "res://assets/audio/a1/listen-014.mp3",
+      "question": "Which meaning matches the word you heard?",
+      "options": [
+        "goodbye",
+        "who",
+        "today",
+        "to need"
+      ],
+      "answer": "goodbye",
+      "transcript": "Hören Sie gut zu. Das Wort ist: Auf Wiedersehen.",
+      "translation": "Listen carefully. The word is: goodbye.",
+      "kind": "multiple_choice",
+      "validation": "reviewed"
+    },
+    {
+      "id": "listen-015",
+      "topic": "greetings",
+      "script": "Hören Sie gut zu. Das Wort ist: Danke.",
+      "audio": "res://assets/audio/a1/listen-015.mp3",
+      "question": "Which meaning matches the word you heard?",
+      "options": [
+        "thank you",
+        "what",
+        "tomorrow",
+        "can / to be able to"
+      ],
+      "answer": "thank you",
+      "transcript": "Hören Sie gut zu. Das Wort ist: Danke.",
+      "translation": "Listen carefully. The word is: thank you.",
+      "kind": "multiple_choice",
+      "validation": "reviewed"
+    },
+    {
+      "id": "listen-016",
+      "topic": "pronouns",
+      "script": "Hören Sie gut zu. Das Wort ist: ich.",
+      "audio": "res://assets/audio/a1/listen-016.mp3",
+      "question": "Which meaning matches the word you heard?",
+      "options": [
+        "I",
+        "where",
+        "date",
+        "must / to have to"
+      ],
+      "answer": "I",
+      "transcript": "Hören Sie gut zu. Das Wort ist: ich.",
+      "translation": "Listen carefully. The word is: I.",
+      "kind": "multiple_choice",
+      "validation": "reviewed"
+    },
+    {
+      "id": "listen-017",
+      "topic": "pronouns",
+      "script": "Hören Sie gut zu. Das Wort ist: du.",
+      "audio": "res://assets/audio/a1/listen-017.mp3",
+      "question": "Which meaning matches the word you heard?",
+      "options": [
+        "you (informal singular)",
+        "when",
+        "Monday",
+        "to want"
+      ],
+      "answer": "you (informal singular)",
+      "transcript": "Hören Sie gut zu. Das Wort ist: du.",
+      "translation": "Listen carefully. The word is: you (informal singular).",
+      "kind": "multiple_choice",
+      "validation": "reviewed"
+    },
+    {
+      "id": "listen-018",
+      "topic": "pronouns",
+      "script": "Hören Sie gut zu. Das Wort ist: er.",
+      "audio": "res://assets/audio/a1/listen-018.mp3",
+      "question": "Which meaning matches the word you heard?",
+      "options": [
+        "he",
+        "why",
+        "Friday",
+        "may / to be allowed"
+      ],
+      "answer": "he",
+      "transcript": "Hören Sie gut zu. Das Wort ist: er.",
+      "translation": "Listen carefully. The word is: he.",
+      "kind": "multiple_choice",
+      "validation": "reviewed"
+    },
+    {
+      "id": "listen-019",
+      "topic": "pronouns",
+      "script": "Hören Sie gut zu. Das Wort ist: sie.",
+      "audio": "res://assets/audio/a1/listen-019.mp3",
+      "question": "Which meaning matches the word you heard?",
+      "options": [
+        "she / they",
+        "one",
+        "January",
+        "would like"
+      ],
+      "answer": "she / they",
+      "transcript": "Hören Sie gut zu. Das Wort ist: sie.",
+      "translation": "Listen carefully. The word is: she / they.",
+      "kind": "multiple_choice",
+      "validation": "reviewed"
+    },
+    {
+      "id": "listen-020",
+      "topic": "pronouns",
+      "script": "Hören Sie gut zu. Das Wort ist: Sie.",
+      "audio": "res://assets/audio/a1/listen-020.mp3",
+      "question": "Which meaning matches the word you heard?",
+      "options": [
+        "you (formal)",
+        "two",
+        "May",
+        "bread"
+      ],
+      "answer": "you (formal)",
+      "transcript": "Hören Sie gut zu. Das Wort ist: Sie.",
+      "translation": "Listen carefully. The word is: you (formal).",
+      "kind": "multiple_choice",
+      "validation": "reviewed"
+    },
+    {
+      "id": "listen-021",
+      "topic": "questions",
+      "script": "Hören Sie gut zu. Das Wort ist: wer.",
+      "audio": "res://assets/audio/a1/listen-021.mp3",
+      "question": "Which meaning matches the word you heard?",
+      "options": [
+        "who",
+        "three",
+        "December",
+        "bread roll"
+      ],
+      "answer": "who",
+      "transcript": "Hören Sie gut zu. Das Wort ist: wer.",
+      "translation": "Listen carefully. The word is: who.",
+      "kind": "multiple_choice",
+      "validation": "reviewed"
+    },
+    {
+      "id": "listen-022",
+      "topic": "questions",
+      "script": "Hören Sie gut zu. Das Wort ist: was.",
+      "audio": "res://assets/audio/a1/listen-022.mp3",
+      "question": "Which meaning matches the word you heard?",
+      "options": [
+        "what",
+        "ten",
+        "to be",
+        "apple"
+      ],
+      "answer": "what",
+      "transcript": "Hören Sie gut zu. Das Wort ist: was.",
+      "translation": "Listen carefully. The word is: what.",
+      "kind": "multiple_choice",
+      "validation": "reviewed"
+    },
+    {
+      "id": "listen-023",
+      "topic": "questions",
+      "script": "Hören Sie gut zu. Das Wort ist: wo.",
+      "audio": "res://assets/audio/a1/listen-023.mp3",
+      "question": "Which meaning matches the word you heard?",
+      "options": [
+        "where",
+        "one hundred",
+        "to have",
+        "water"
+      ],
+      "answer": "where",
+      "transcript": "Hören Sie gut zu. Das Wort ist: wo.",
+      "translation": "Listen carefully. The word is: where.",
+      "kind": "multiple_choice",
+      "validation": "reviewed"
+    },
+    {
+      "id": "listen-024",
+      "topic": "questions",
+      "script": "Hören Sie gut zu. Das Wort ist: wann.",
+      "audio": "res://assets/audio/a1/listen-024.mp3",
+      "question": "Which meaning matches the word you heard?",
+      "options": [
+        "when",
+        "clock / o'clock",
+        "to go",
+        "coffee"
+      ],
+      "answer": "when",
+      "transcript": "Hören Sie gut zu. Das Wort ist: wann.",
+      "translation": "Listen carefully. The word is: when.",
+      "kind": "multiple_choice",
+      "validation": "reviewed"
+    },
+    {
+      "id": "listen-025",
+      "topic": "questions",
+      "script": "Hören Sie gut zu. Das Wort ist: warum.",
+      "audio": "res://assets/audio/a1/listen-025.mp3",
+      "question": "Which meaning matches the word you heard?",
+      "options": [
+        "why",
+        "hour",
+        "to do / make",
+        "house"
+      ],
+      "answer": "why",
+      "transcript": "Hören Sie gut zu. Das Wort ist: warum.",
+      "translation": "Listen carefully. The word is: why.",
+      "kind": "multiple_choice",
+      "validation": "reviewed"
+    },
+    {
+      "id": "listen-026",
+      "topic": "numbers",
+      "script": "Hören Sie gut zu. Das Wort ist: eins.",
+      "audio": "res://assets/audio/a1/listen-026.mp3",
+      "question": "Which meaning matches the word you heard?",
+      "options": [
+        "one",
+        "today",
+        "to need",
+        "apartment"
+      ],
+      "answer": "one",
+      "transcript": "Hören Sie gut zu. Das Wort ist: eins.",
+      "translation": "Listen carefully. The word is: one.",
+      "kind": "multiple_choice",
+      "validation": "reviewed"
+    },
+    {
+      "id": "listen-027",
+      "topic": "numbers",
+      "script": "Hören Sie gut zu. Das Wort ist: zwei.",
+      "audio": "res://assets/audio/a1/listen-027.mp3",
+      "question": "Which meaning matches the word you heard?",
+      "options": [
+        "two",
+        "tomorrow",
+        "can / to be able to",
+        "table"
+      ],
+      "answer": "two",
+      "transcript": "Hören Sie gut zu. Das Wort ist: zwei.",
+      "translation": "Listen carefully. The word is: two.",
+      "kind": "multiple_choice",
+      "validation": "reviewed"
+    },
+    {
+      "id": "listen-028",
+      "topic": "numbers",
+      "script": "Hören Sie gut zu. Das Wort ist: drei.",
+      "audio": "res://assets/audio/a1/listen-028.mp3",
+      "question": "Which meaning matches the word you heard?",
+      "options": [
+        "three",
+        "date",
+        "must / to have to",
+        "bed"
+      ],
+      "answer": "three",
+      "transcript": "Hören Sie gut zu. Das Wort ist: drei.",
+      "translation": "Listen carefully. The word is: three.",
+      "kind": "multiple_choice",
+      "validation": "reviewed"
+    },
+    {
+      "id": "listen-029",
+      "topic": "numbers",
+      "script": "Hören Sie gut zu. Das Wort ist: zehn.",
+      "audio": "res://assets/audio/a1/listen-029.mp3",
+      "question": "Which meaning matches the word you heard?",
+      "options": [
+        "ten",
+        "Monday",
+        "to want",
+        "refrigerator"
+      ],
+      "answer": "ten",
+      "transcript": "Hören Sie gut zu. Das Wort ist: zehn.",
+      "translation": "Listen carefully. The word is: ten.",
+      "kind": "multiple_choice",
+      "validation": "reviewed"
+    },
+    {
+      "id": "listen-030",
+      "topic": "numbers",
+      "script": "Hören Sie gut zu. Das Wort ist: hundert.",
+      "audio": "res://assets/audio/a1/listen-030.mp3",
+      "question": "Which meaning matches the word you heard?",
+      "options": [
+        "one hundred",
+        "Friday",
+        "may / to be allowed",
+        "euro"
+      ],
+      "answer": "one hundred",
+      "transcript": "Hören Sie gut zu. Das Wort ist: hundert.",
+      "translation": "Listen carefully. The word is: one hundred.",
+      "kind": "multiple_choice",
+      "validation": "reviewed"
+    },
+    {
+      "id": "listen-031",
+      "topic": "time",
+      "script": "Hören Sie gut zu. Das Wort ist: die Uhr.",
+      "audio": "res://assets/audio/a1/listen-031.mp3",
+      "question": "Which meaning matches the word you heard?",
+      "options": [
+        "clock / o'clock",
+        "January",
+        "would like",
+        "price"
+      ],
+      "answer": "clock / o'clock",
+      "transcript": "Hören Sie gut zu. Das Wort ist: die Uhr.",
+      "translation": "Listen carefully. The word is: clock / o'clock.",
+      "kind": "multiple_choice",
+      "validation": "reviewed"
+    },
+    {
+      "id": "listen-032",
+      "topic": "time",
+      "script": "Hören Sie gut zu. Das Wort ist: die Stunde.",
+      "audio": "res://assets/audio/a1/listen-032.mp3",
+      "question": "Which meaning matches the word you heard?",
+      "options": [
+        "hour",
+        "May",
+        "bread",
+        "to buy"
+      ],
+      "answer": "hour",
+      "transcript": "Hören Sie gut zu. Das Wort ist: die Stunde.",
+      "translation": "Listen carefully. The word is: hour.",
+      "kind": "multiple_choice",
+      "validation": "reviewed"
+    },
+    {
+      "id": "listen-033",
+      "topic": "time",
+      "script": "Hören Sie gut zu. Das Wort ist: heute.",
+      "audio": "res://assets/audio/a1/listen-033.mp3",
+      "question": "Which meaning matches the word you heard?",
+      "options": [
+        "today",
+        "December",
+        "bread roll",
+        "to pay"
+      ],
+      "answer": "today",
+      "transcript": "Hören Sie gut zu. Das Wort ist: heute.",
+      "translation": "Listen carefully. The word is: today.",
+      "kind": "multiple_choice",
+      "validation": "reviewed"
+    },
+    {
+      "id": "listen-034",
+      "topic": "time",
+      "script": "Hören Sie gut zu. Das Wort ist: morgen.",
+      "audio": "res://assets/audio/a1/listen-034.mp3",
+      "question": "Which meaning matches the word you heard?",
+      "options": [
+        "tomorrow",
+        "to be",
+        "apple",
+        "inexpensive"
+      ],
+      "answer": "tomorrow",
+      "transcript": "Hören Sie gut zu. Das Wort ist: morgen.",
+      "translation": "Listen carefully. The word is: tomorrow.",
+      "kind": "multiple_choice",
+      "validation": "reviewed"
+    },
+    {
+      "id": "listen-035",
+      "topic": "time",
+      "script": "Hören Sie gut zu. Das Wort ist: das Datum.",
+      "audio": "res://assets/audio/a1/listen-035.mp3",
+      "question": "Which meaning matches the word you heard?",
+      "options": [
+        "date",
+        "to have",
+        "water",
+        "jacket"
+      ],
+      "answer": "date",
+      "transcript": "Hören Sie gut zu. Das Wort ist: das Datum.",
+      "translation": "Listen carefully. The word is: date.",
+      "kind": "multiple_choice",
+      "validation": "reviewed"
+    },
+    {
+      "id": "listen-036",
+      "topic": "calendar",
+      "script": "Hören Sie gut zu. Das Wort ist: der Montag.",
+      "audio": "res://assets/audio/a1/listen-036.mp3",
+      "question": "Which meaning matches the word you heard?",
+      "options": [
+        "Monday",
+        "to go",
+        "coffee",
+        "trousers"
+      ],
+      "answer": "Monday",
+      "transcript": "Hören Sie gut zu. Das Wort ist: der Montag.",
+      "translation": "Listen carefully. The word is: Monday.",
+      "kind": "multiple_choice",
+      "validation": "reviewed"
+    },
+    {
+      "id": "listen-037",
+      "topic": "calendar",
+      "script": "Hören Sie gut zu. Das Wort ist: der Freitag.",
+      "audio": "res://assets/audio/a1/listen-037.mp3",
+      "question": "Which meaning matches the word you heard?",
+      "options": [
+        "Friday",
+        "to do / make",
+        "house",
+        "shirt"
+      ],
+      "answer": "Friday",
+      "transcript": "Hören Sie gut zu. Das Wort ist: der Freitag.",
+      "translation": "Listen carefully. The word is: Friday.",
+      "kind": "multiple_choice",
+      "validation": "reviewed"
+    },
+    {
+      "id": "listen-038",
+      "topic": "calendar",
+      "script": "Hören Sie gut zu. Das Wort ist: der Januar.",
+      "audio": "res://assets/audio/a1/listen-038.mp3",
+      "question": "Which meaning matches the word you heard?",
+      "options": [
+        "January",
+        "to need",
+        "apartment",
+        "red"
+      ],
+      "answer": "January",
+      "transcript": "Hören Sie gut zu. Das Wort ist: der Januar.",
+      "translation": "Listen carefully. The word is: January.",
+      "kind": "multiple_choice",
+      "validation": "reviewed"
+    },
+    {
+      "id": "listen-039",
+      "topic": "calendar",
+      "script": "Hören Sie gut zu. Das Wort ist: der Mai.",
+      "audio": "res://assets/audio/a1/listen-039.mp3",
+      "question": "Which meaning matches the word you heard?",
+      "options": [
+        "May",
+        "can / to be able to",
+        "table",
+        "blue"
+      ],
+      "answer": "May",
+      "transcript": "Hören Sie gut zu. Das Wort ist: der Mai.",
+      "translation": "Listen carefully. The word is: May.",
+      "kind": "multiple_choice",
+      "validation": "reviewed"
+    },
+    {
+      "id": "listen-040",
+      "topic": "calendar",
+      "script": "Hören Sie gut zu. Das Wort ist: der Dezember.",
+      "audio": "res://assets/audio/a1/listen-040.mp3",
+      "question": "Which meaning matches the word you heard?",
+      "options": [
+        "December",
+        "must / to have to",
+        "bed",
+        "train"
+      ],
+      "answer": "December",
+      "transcript": "Hören Sie gut zu. Das Wort ist: der Dezember.",
+      "translation": "Listen carefully. The word is: December.",
+      "kind": "multiple_choice",
+      "validation": "reviewed"
+    },
+    {
+      "id": "listen-041",
+      "topic": "verbs",
+      "script": "Hören Sie gut zu. Das Wort ist: sein.",
+      "audio": "res://assets/audio/a1/listen-041.mp3",
+      "question": "Which meaning matches the word you heard?",
+      "options": [
+        "to be",
+        "to want",
+        "refrigerator",
+        "railway station"
+      ],
+      "answer": "to be",
+      "transcript": "Hören Sie gut zu. Das Wort ist: sein.",
+      "translation": "Listen carefully. The word is: to be.",
+      "kind": "multiple_choice",
+      "validation": "reviewed"
+    },
+    {
+      "id": "listen-042",
+      "topic": "verbs",
+      "script": "Hören Sie gut zu. Das Wort ist: haben.",
+      "audio": "res://assets/audio/a1/listen-042.mp3",
+      "question": "Which meaning matches the word you heard?",
+      "options": [
+        "to have",
+        "may / to be allowed",
+        "euro",
+        "bus"
+      ],
+      "answer": "to have",
+      "transcript": "Hören Sie gut zu. Das Wort ist: haben.",
+      "translation": "Listen carefully. The word is: to have.",
+      "kind": "multiple_choice",
+      "validation": "reviewed"
+    },
+    {
+      "id": "listen-043",
+      "topic": "verbs",
+      "script": "Hören Sie gut zu. Das Wort ist: gehen.",
+      "audio": "res://assets/audio/a1/listen-043.mp3",
+      "question": "Which meaning matches the word you heard?",
+      "options": [
+        "to go",
+        "would like",
+        "price",
+        "ticket"
+      ],
+      "answer": "to go",
+      "transcript": "Hören Sie gut zu. Das Wort ist: gehen.",
+      "translation": "Listen carefully. The word is: to go.",
+      "kind": "multiple_choice",
+      "validation": "reviewed"
+    },
+    {
+      "id": "listen-044",
+      "topic": "verbs",
+      "script": "Hören Sie gut zu. Das Wort ist: machen.",
+      "audio": "res://assets/audio/a1/listen-044.mp3",
+      "question": "Which meaning matches the word you heard?",
+      "options": [
+        "to do / make",
+        "bread",
+        "to buy",
+        "to travel / drive"
+      ],
+      "answer": "to do / make",
+      "transcript": "Hören Sie gut zu. Das Wort ist: machen.",
+      "translation": "Listen carefully. The word is: to do / make.",
+      "kind": "multiple_choice",
+      "validation": "reviewed"
+    },
+    {
+      "id": "listen-045",
+      "topic": "verbs",
+      "script": "Hören Sie gut zu. Das Wort ist: brauchen.",
+      "audio": "res://assets/audio/a1/listen-045.mp3",
+      "question": "Which meaning matches the word you heard?",
+      "options": [
+        "to need",
+        "bread roll",
+        "to pay",
+        "school"
+      ],
+      "answer": "to need",
+      "transcript": "Hören Sie gut zu. Das Wort ist: brauchen.",
+      "translation": "Listen carefully. The word is: to need.",
+      "kind": "multiple_choice",
+      "validation": "reviewed"
+    },
+    {
+      "id": "listen-046",
+      "topic": "modal",
+      "script": "Hören Sie gut zu. Das Wort ist: können.",
+      "audio": "res://assets/audio/a1/listen-046.mp3",
+      "question": "Which meaning matches the word you heard?",
+      "options": [
+        "can / to be able to",
+        "apple",
+        "inexpensive",
+        "male teacher"
+      ],
+      "answer": "can / to be able to",
+      "transcript": "Hören Sie gut zu. Das Wort ist: können.",
+      "translation": "Listen carefully. The word is: can / to be able to.",
+      "kind": "multiple_choice",
+      "validation": "reviewed"
+    },
+    {
+      "id": "listen-047",
+      "topic": "modal",
+      "script": "Hören Sie gut zu. Das Wort ist: müssen.",
+      "audio": "res://assets/audio/a1/listen-047.mp3",
+      "question": "Which meaning matches the word you heard?",
+      "options": [
+        "must / to have to",
+        "water",
+        "jacket",
+        "female teacher"
+      ],
+      "answer": "must / to have to",
+      "transcript": "Hören Sie gut zu. Das Wort ist: müssen.",
+      "translation": "Listen carefully. The word is: must / to have to.",
+      "kind": "multiple_choice",
+      "validation": "reviewed"
+    },
+    {
+      "id": "listen-048",
+      "topic": "modal",
+      "script": "Hören Sie gut zu. Das Wort ist: wollen.",
+      "audio": "res://assets/audio/a1/listen-048.mp3",
+      "question": "Which meaning matches the word you heard?",
+      "options": [
+        "to want",
+        "coffee",
+        "trousers",
+        "to learn"
+      ],
+      "answer": "to want",
+      "transcript": "Hören Sie gut zu. Das Wort ist: wollen.",
+      "translation": "Listen carefully. The word is: to want.",
+      "kind": "multiple_choice",
+      "validation": "reviewed"
+    },
+    {
+      "id": "listen-049",
+      "topic": "modal",
+      "script": "Hören Sie gut zu. Das Wort ist: dürfen.",
+      "audio": "res://assets/audio/a1/listen-049.mp3",
+      "question": "Which meaning matches the word you heard?",
+      "options": [
+        "may / to be allowed",
+        "house",
+        "shirt",
+        "exercise / task"
+      ],
+      "answer": "may / to be allowed",
+      "transcript": "Hören Sie gut zu. Das Wort ist: dürfen.",
+      "translation": "Listen carefully. The word is: may / to be allowed.",
+      "kind": "multiple_choice",
+      "validation": "reviewed"
+    },
+    {
+      "id": "listen-050",
+      "topic": "modal",
+      "script": "Hören Sie gut zu. Das Wort ist: möchten.",
+      "audio": "res://assets/audio/a1/listen-050.mp3",
+      "question": "Which meaning matches the word you heard?",
+      "options": [
+        "would like",
+        "apartment",
+        "red",
+        "work"
+      ],
+      "answer": "would like",
+      "transcript": "Hören Sie gut zu. Das Wort ist: möchten.",
+      "translation": "Listen carefully. The word is: would like.",
+      "kind": "multiple_choice",
+      "validation": "reviewed"
+    },
+    {
+      "id": "listen-051",
+      "topic": "food",
+      "script": "Hören Sie gut zu. Das Wort ist: das Brot.",
+      "audio": "res://assets/audio/a1/listen-051.mp3",
+      "question": "Which meaning matches the word you heard?",
+      "options": [
+        "bread",
+        "table",
+        "blue",
+        "profession"
+      ],
+      "answer": "bread",
+      "transcript": "Hören Sie gut zu. Das Wort ist: das Brot.",
+      "translation": "Listen carefully. The word is: bread.",
+      "kind": "multiple_choice",
+      "validation": "reviewed"
+    },
+    {
+      "id": "listen-052",
+      "topic": "food",
+      "script": "Hören Sie gut zu. Das Wort ist: das Brötchen.",
+      "audio": "res://assets/audio/a1/listen-052.mp3",
+      "question": "Which meaning matches the word you heard?",
+      "options": [
+        "bread roll",
+        "bed",
+        "train",
+        "male doctor"
+      ],
+      "answer": "bread roll",
+      "transcript": "Hören Sie gut zu. Das Wort ist: das Brötchen.",
+      "translation": "Listen carefully. The word is: bread roll.",
+      "kind": "multiple_choice",
+      "validation": "reviewed"
+    },
+    {
+      "id": "listen-053",
+      "topic": "food",
+      "script": "Hören Sie gut zu. Das Wort ist: der Apfel.",
+      "audio": "res://assets/audio/a1/listen-053.mp3",
+      "question": "Which meaning matches the word you heard?",
+      "options": [
+        "apple",
+        "refrigerator",
+        "railway station",
+        "female salesperson"
+      ],
+      "answer": "apple",
+      "transcript": "Hören Sie gut zu. Das Wort ist: der Apfel.",
+      "translation": "Listen carefully. The word is: apple.",
+      "kind": "multiple_choice",
+      "validation": "reviewed"
+    },
+    {
+      "id": "listen-054",
+      "topic": "food",
+      "script": "Hören Sie gut zu. Das Wort ist: das Wasser.",
+      "audio": "res://assets/audio/a1/listen-054.mp3",
+      "question": "Which meaning matches the word you heard?",
+      "options": [
+        "water",
+        "euro",
+        "bus",
+        "to work"
+      ],
+      "answer": "water",
+      "transcript": "Hören Sie gut zu. Das Wort ist: das Wasser.",
+      "translation": "Listen carefully. The word is: water.",
+      "kind": "multiple_choice",
+      "validation": "reviewed"
+    },
+    {
+      "id": "listen-055",
+      "topic": "food",
+      "script": "Hören Sie gut zu. Das Wort ist: der Kaffee.",
+      "audio": "res://assets/audio/a1/listen-055.mp3",
+      "question": "Which meaning matches the word you heard?",
+      "options": [
+        "coffee",
+        "price",
+        "ticket",
+        "head"
+      ],
+      "answer": "coffee",
+      "transcript": "Hören Sie gut zu. Das Wort ist: der Kaffee.",
+      "translation": "Listen carefully. The word is: coffee.",
+      "kind": "multiple_choice",
+      "validation": "reviewed"
+    },
+    {
+      "id": "listen-056",
+      "topic": "home",
+      "script": "Hören Sie gut zu. Das Wort ist: das Haus.",
+      "audio": "res://assets/audio/a1/listen-056.mp3",
+      "question": "Which meaning matches the word you heard?",
+      "options": [
+        "house",
+        "to buy",
+        "to travel / drive",
+        "hand"
+      ],
+      "answer": "house",
+      "transcript": "Hören Sie gut zu. Das Wort ist: das Haus.",
+      "translation": "Listen carefully. The word is: house.",
+      "kind": "multiple_choice",
+      "validation": "reviewed"
+    },
+    {
+      "id": "listen-057",
+      "topic": "home",
+      "script": "Hören Sie gut zu. Das Wort ist: die Wohnung.",
+      "audio": "res://assets/audio/a1/listen-057.mp3",
+      "question": "Which meaning matches the word you heard?",
+      "options": [
+        "apartment",
+        "to pay",
+        "school",
+        "stomach"
+      ],
+      "answer": "apartment",
+      "transcript": "Hören Sie gut zu. Das Wort ist: die Wohnung.",
+      "translation": "Listen carefully. The word is: apartment.",
+      "kind": "multiple_choice",
+      "validation": "reviewed"
+    },
+    {
+      "id": "listen-058",
+      "topic": "home",
+      "script": "Hören Sie gut zu. Das Wort ist: der Tisch.",
+      "audio": "res://assets/audio/a1/listen-058.mp3",
+      "question": "Which meaning matches the word you heard?",
+      "options": [
+        "table",
+        "inexpensive",
+        "male teacher",
+        "ill"
+      ],
+      "answer": "table",
+      "transcript": "Hören Sie gut zu. Das Wort ist: der Tisch.",
+      "translation": "Listen carefully. The word is: table.",
+      "kind": "multiple_choice",
+      "validation": "reviewed"
+    },
+    {
+      "id": "listen-059",
+      "topic": "home",
+      "script": "Hören Sie gut zu. Das Wort ist: das Bett.",
+      "audio": "res://assets/audio/a1/listen-059.mp3",
+      "question": "Which meaning matches the word you heard?",
+      "options": [
+        "bed",
+        "jacket",
+        "female teacher",
+        "healthy"
+      ],
+      "answer": "bed",
+      "transcript": "Hören Sie gut zu. Das Wort ist: das Bett.",
+      "translation": "Listen carefully. The word is: bed.",
+      "kind": "multiple_choice",
+      "validation": "reviewed"
+    },
+    {
+      "id": "listen-060",
+      "topic": "home",
+      "script": "Hören Sie gut zu. Das Wort ist: der Kühlschrank.",
+      "audio": "res://assets/audio/a1/listen-060.mp3",
+      "question": "Which meaning matches the word you heard?",
+      "options": [
+        "refrigerator",
+        "trousers",
+        "to learn",
+        "weather"
+      ],
+      "answer": "refrigerator",
+      "transcript": "Hören Sie gut zu. Das Wort ist: der Kühlschrank.",
+      "translation": "Listen carefully. The word is: refrigerator.",
+      "kind": "multiple_choice",
+      "validation": "reviewed"
+    }
+  ],
+  "reading": [
+    {
+      "id": "read-001",
+      "topic": "personal",
+      "document_type": "message",
+      "title": "Wortopia Academy · Personal information",
+      "text": "Heute lernen wir „der Name“. Das bedeutet „name“.",
+      "question": "What does “der Name” mean?",
+      "options": [
+        "name",
+        "father",
+        "you (formal)",
+        "hour"
+      ],
+      "answer": "name",
+      "vocabulary_ids": [
+        "a1-01-001"
+      ],
+      "validation": "reviewed"
+    },
+    {
+      "id": "read-002",
+      "topic": "personal",
+      "document_type": "email",
+      "title": "Wortopia Academy · Personal information",
+      "text": "Heute lernen wir „die Adresse“. Das bedeutet „address“.",
+      "question": "What does “die Adresse” mean?",
+      "options": [
+        "address",
+        "sister",
+        "who",
+        "today"
+      ],
+      "answer": "address",
+      "vocabulary_ids": [
+        "a1-01-002"
+      ],
+      "validation": "reviewed"
+    },
+    {
+      "id": "read-003",
+      "topic": "personal",
+      "document_type": "poster",
+      "title": "Wortopia Academy · Personal information",
+      "text": "Heute lernen wir „wohnen“. Das bedeutet „to live“.",
+      "question": "What does “wohnen” mean?",
+      "options": [
+        "to live",
+        "brother",
+        "what",
+        "tomorrow"
+      ],
+      "answer": "to live",
+      "vocabulary_ids": [
+        "a1-01-003"
+      ],
+      "validation": "reviewed"
+    },
+    {
+      "id": "read-004",
+      "topic": "personal",
+      "document_type": "advertisement",
+      "title": "Wortopia Academy · Personal information",
+      "text": "Heute lernen wir „heißen“. Das bedeutet „to be called“.",
+      "question": "What does “heißen” mean?",
+      "options": [
+        "to be called",
+        "hello",
+        "where",
+        "date"
+      ],
+      "answer": "to be called",
+      "vocabulary_ids": [
+        "a1-01-004"
+      ],
+      "validation": "reviewed"
+    },
+    {
+      "id": "read-005",
+      "topic": "personal",
+      "document_type": "timetable",
+      "title": "Wortopia Academy · Personal information",
+      "text": "Heute lernen wir „kommen“. Das bedeutet „to come“.",
+      "question": "What does “kommen” mean?",
+      "options": [
+        "to come",
+        "good morning",
+        "when",
+        "Monday"
+      ],
+      "answer": "to come",
+      "vocabulary_ids": [
+        "a1-01-005"
+      ],
+      "validation": "reviewed"
+    },
+    {
+      "id": "read-006",
+      "topic": "family",
+      "document_type": "noticeboard",
+      "title": "Wortopia Academy · Family and people",
+      "text": "Heute lernen wir „die Familie“. Das bedeutet „family“.",
+      "question": "What does “die Familie” mean?",
+      "options": [
+        "family",
+        "good day",
+        "why",
+        "Friday"
+      ],
+      "answer": "family",
+      "vocabulary_ids": [
+        "a1-02-001"
+      ],
+      "validation": "reviewed"
+    },
+    {
+      "id": "read-007",
+      "topic": "family",
+      "document_type": "message",
+      "title": "Wortopia Academy · Family and people",
+      "text": "Heute lernen wir „die Mutter“. Das bedeutet „mother“.",
+      "question": "What does “die Mutter” mean?",
+      "options": [
+        "mother",
+        "goodbye",
+        "one",
+        "January"
+      ],
+      "answer": "mother",
+      "vocabulary_ids": [
+        "a1-02-002"
+      ],
+      "validation": "reviewed"
+    },
+    {
+      "id": "read-008",
+      "topic": "family",
+      "document_type": "email",
+      "title": "Wortopia Academy · Family and people",
+      "text": "Heute lernen wir „der Vater“. Das bedeutet „father“.",
+      "question": "What does “der Vater” mean?",
+      "options": [
+        "father",
+        "thank you",
+        "two",
+        "May"
+      ],
+      "answer": "father",
+      "vocabulary_ids": [
+        "a1-02-003"
+      ],
+      "validation": "reviewed"
+    },
+    {
+      "id": "read-009",
+      "topic": "family",
+      "document_type": "poster",
+      "title": "Wortopia Academy · Family and people",
+      "text": "Heute lernen wir „die Schwester“. Das bedeutet „sister“.",
+      "question": "What does “die Schwester” mean?",
+      "options": [
+        "sister",
+        "I",
+        "three",
+        "December"
+      ],
+      "answer": "sister",
+      "vocabulary_ids": [
+        "a1-02-004"
+      ],
+      "validation": "reviewed"
+    },
+    {
+      "id": "read-010",
+      "topic": "family",
+      "document_type": "advertisement",
+      "title": "Wortopia Academy · Family and people",
+      "text": "Heute lernen wir „der Bruder“. Das bedeutet „brother“.",
+      "question": "What does “der Bruder” mean?",
+      "options": [
+        "brother",
+        "you (informal singular)",
+        "ten",
+        "to be"
+      ],
+      "answer": "brother",
+      "vocabulary_ids": [
+        "a1-02-005"
+      ],
+      "validation": "reviewed"
+    },
+    {
+      "id": "read-011",
+      "topic": "greetings",
+      "document_type": "timetable",
+      "title": "Wortopia Academy · Greetings and expressions",
+      "text": "Heute lernen wir „Hallo“. Das bedeutet „hello“.",
+      "question": "What does “Hallo” mean?",
+      "options": [
+        "hello",
+        "he",
+        "one hundred",
+        "to have"
+      ],
+      "answer": "hello",
+      "vocabulary_ids": [
+        "a1-03-001"
+      ],
+      "validation": "reviewed"
+    },
+    {
+      "id": "read-012",
+      "topic": "greetings",
+      "document_type": "noticeboard",
+      "title": "Wortopia Academy · Greetings and expressions",
+      "text": "Heute lernen wir „Guten Morgen“. Das bedeutet „good morning“.",
+      "question": "What does “Guten Morgen” mean?",
+      "options": [
+        "good morning",
+        "she / they",
+        "clock / o'clock",
+        "to go"
+      ],
+      "answer": "good morning",
+      "vocabulary_ids": [
+        "a1-03-002"
+      ],
+      "validation": "reviewed"
+    },
+    {
+      "id": "read-013",
+      "topic": "greetings",
+      "document_type": "message",
+      "title": "Wortopia Academy · Greetings and expressions",
+      "text": "Heute lernen wir „Guten Tag“. Das bedeutet „good day“.",
+      "question": "What does “Guten Tag” mean?",
+      "options": [
+        "good day",
+        "you (formal)",
+        "hour",
+        "to do / make"
+      ],
+      "answer": "good day",
+      "vocabulary_ids": [
+        "a1-03-003"
+      ],
+      "validation": "reviewed"
+    },
+    {
+      "id": "read-014",
+      "topic": "greetings",
+      "document_type": "email",
+      "title": "Wortopia Academy · Greetings and expressions",
+      "text": "Heute lernen wir „Auf Wiedersehen“. Das bedeutet „goodbye“.",
+      "question": "What does “Auf Wiedersehen” mean?",
+      "options": [
+        "goodbye",
+        "who",
+        "today",
+        "to need"
+      ],
+      "answer": "goodbye",
+      "vocabulary_ids": [
+        "a1-03-004"
+      ],
+      "validation": "reviewed"
+    },
+    {
+      "id": "read-015",
+      "topic": "greetings",
+      "document_type": "poster",
+      "title": "Wortopia Academy · Greetings and expressions",
+      "text": "Heute lernen wir „Danke“. Das bedeutet „thank you“.",
+      "question": "What does “Danke” mean?",
+      "options": [
+        "thank you",
+        "what",
+        "tomorrow",
+        "can / to be able to"
+      ],
+      "answer": "thank you",
+      "vocabulary_ids": [
+        "a1-03-005"
+      ],
+      "validation": "reviewed"
+    },
+    {
+      "id": "read-016",
+      "topic": "pronouns",
+      "document_type": "advertisement",
+      "title": "Wortopia Academy · Pronouns",
+      "text": "Heute lernen wir „ich“. Das bedeutet „I“.",
+      "question": "What does “ich” mean?",
+      "options": [
+        "I",
+        "where",
+        "date",
+        "must / to have to"
+      ],
+      "answer": "I",
+      "vocabulary_ids": [
+        "a1-04-001"
+      ],
+      "validation": "reviewed"
+    },
+    {
+      "id": "read-017",
+      "topic": "pronouns",
+      "document_type": "timetable",
+      "title": "Wortopia Academy · Pronouns",
+      "text": "Heute lernen wir „du“. Das bedeutet „you (informal singular)“.",
+      "question": "What does “du” mean?",
+      "options": [
+        "you (informal singular)",
+        "when",
+        "Monday",
+        "to want"
+      ],
+      "answer": "you (informal singular)",
+      "vocabulary_ids": [
+        "a1-04-002"
+      ],
+      "validation": "reviewed"
+    },
+    {
+      "id": "read-018",
+      "topic": "pronouns",
+      "document_type": "noticeboard",
+      "title": "Wortopia Academy · Pronouns",
+      "text": "Heute lernen wir „er“. Das bedeutet „he“.",
+      "question": "What does “er” mean?",
+      "options": [
+        "he",
+        "why",
+        "Friday",
+        "may / to be allowed"
+      ],
+      "answer": "he",
+      "vocabulary_ids": [
+        "a1-04-003"
+      ],
+      "validation": "reviewed"
+    },
+    {
+      "id": "read-019",
+      "topic": "pronouns",
+      "document_type": "message",
+      "title": "Wortopia Academy · Pronouns",
+      "text": "Heute lernen wir „sie“. Das bedeutet „she / they“.",
+      "question": "What does “sie” mean?",
+      "options": [
+        "she / they",
+        "one",
+        "January",
+        "would like"
+      ],
+      "answer": "she / they",
+      "vocabulary_ids": [
+        "a1-04-004"
+      ],
+      "validation": "reviewed"
+    },
+    {
+      "id": "read-020",
+      "topic": "pronouns",
+      "document_type": "email",
+      "title": "Wortopia Academy · Pronouns",
+      "text": "Heute lernen wir „Sie“. Das bedeutet „you (formal)“.",
+      "question": "What does “Sie” mean?",
+      "options": [
+        "you (formal)",
+        "two",
+        "May",
+        "bread"
+      ],
+      "answer": "you (formal)",
+      "vocabulary_ids": [
+        "a1-04-005"
+      ],
+      "validation": "reviewed"
+    },
+    {
+      "id": "read-021",
+      "topic": "questions",
+      "document_type": "poster",
+      "title": "Wortopia Academy · Question words",
+      "text": "Heute lernen wir „wer“. Das bedeutet „who“.",
+      "question": "What does “wer” mean?",
+      "options": [
+        "who",
+        "three",
+        "December",
+        "bread roll"
+      ],
+      "answer": "who",
+      "vocabulary_ids": [
+        "a1-05-001"
+      ],
+      "validation": "reviewed"
+    },
+    {
+      "id": "read-022",
+      "topic": "questions",
+      "document_type": "advertisement",
+      "title": "Wortopia Academy · Question words",
+      "text": "Heute lernen wir „was“. Das bedeutet „what“.",
+      "question": "What does “was” mean?",
+      "options": [
+        "what",
+        "ten",
+        "to be",
+        "apple"
+      ],
+      "answer": "what",
+      "vocabulary_ids": [
+        "a1-05-002"
+      ],
+      "validation": "reviewed"
+    },
+    {
+      "id": "read-023",
+      "topic": "questions",
+      "document_type": "timetable",
+      "title": "Wortopia Academy · Question words",
+      "text": "Heute lernen wir „wo“. Das bedeutet „where“.",
+      "question": "What does “wo” mean?",
+      "options": [
+        "where",
+        "one hundred",
+        "to have",
+        "water"
+      ],
+      "answer": "where",
+      "vocabulary_ids": [
+        "a1-05-003"
+      ],
+      "validation": "reviewed"
+    },
+    {
+      "id": "read-024",
+      "topic": "questions",
+      "document_type": "noticeboard",
+      "title": "Wortopia Academy · Question words",
+      "text": "Heute lernen wir „wann“. Das bedeutet „when“.",
+      "question": "What does “wann” mean?",
+      "options": [
+        "when",
+        "clock / o'clock",
+        "to go",
+        "coffee"
+      ],
+      "answer": "when",
+      "vocabulary_ids": [
+        "a1-05-004"
+      ],
+      "validation": "reviewed"
+    },
+    {
+      "id": "read-025",
+      "topic": "questions",
+      "document_type": "message",
+      "title": "Wortopia Academy · Question words",
+      "text": "Heute lernen wir „warum“. Das bedeutet „why“.",
+      "question": "What does “warum” mean?",
+      "options": [
+        "why",
+        "hour",
+        "to do / make",
+        "house"
+      ],
+      "answer": "why",
+      "vocabulary_ids": [
+        "a1-05-005"
+      ],
+      "validation": "reviewed"
+    },
+    {
+      "id": "read-026",
+      "topic": "numbers",
+      "document_type": "email",
+      "title": "Wortopia Academy · Numbers",
+      "text": "Heute lernen wir „eins“. Das bedeutet „one“.",
+      "question": "What does “eins” mean?",
+      "options": [
+        "one",
+        "today",
+        "to need",
+        "apartment"
+      ],
+      "answer": "one",
+      "vocabulary_ids": [
+        "a1-06-001"
+      ],
+      "validation": "reviewed"
+    },
+    {
+      "id": "read-027",
+      "topic": "numbers",
+      "document_type": "poster",
+      "title": "Wortopia Academy · Numbers",
+      "text": "Heute lernen wir „zwei“. Das bedeutet „two“.",
+      "question": "What does “zwei” mean?",
+      "options": [
+        "two",
+        "tomorrow",
+        "can / to be able to",
+        "table"
+      ],
+      "answer": "two",
+      "vocabulary_ids": [
+        "a1-06-002"
+      ],
+      "validation": "reviewed"
+    },
+    {
+      "id": "read-028",
+      "topic": "numbers",
+      "document_type": "advertisement",
+      "title": "Wortopia Academy · Numbers",
+      "text": "Heute lernen wir „drei“. Das bedeutet „three“.",
+      "question": "What does “drei” mean?",
+      "options": [
+        "three",
+        "date",
+        "must / to have to",
+        "bed"
+      ],
+      "answer": "three",
+      "vocabulary_ids": [
+        "a1-06-003"
+      ],
+      "validation": "reviewed"
+    },
+    {
+      "id": "read-029",
+      "topic": "numbers",
+      "document_type": "timetable",
+      "title": "Wortopia Academy · Numbers",
+      "text": "Heute lernen wir „zehn“. Das bedeutet „ten“.",
+      "question": "What does “zehn” mean?",
+      "options": [
+        "ten",
+        "Monday",
+        "to want",
+        "refrigerator"
+      ],
+      "answer": "ten",
+      "vocabulary_ids": [
+        "a1-06-004"
+      ],
+      "validation": "reviewed"
+    },
+    {
+      "id": "read-030",
+      "topic": "numbers",
+      "document_type": "noticeboard",
+      "title": "Wortopia Academy · Numbers",
+      "text": "Heute lernen wir „hundert“. Das bedeutet „one hundred“.",
+      "question": "What does “hundert” mean?",
+      "options": [
+        "one hundred",
+        "Friday",
+        "may / to be allowed",
+        "euro"
+      ],
+      "answer": "one hundred",
+      "vocabulary_ids": [
+        "a1-06-005"
+      ],
+      "validation": "reviewed"
+    },
+    {
+      "id": "read-031",
+      "topic": "time",
+      "document_type": "message",
+      "title": "Wortopia Academy · Time and dates",
+      "text": "Heute lernen wir „die Uhr“. Das bedeutet „clock / o'clock“.",
+      "question": "What does “die Uhr” mean?",
+      "options": [
+        "clock / o'clock",
+        "January",
+        "would like",
+        "price"
+      ],
+      "answer": "clock / o'clock",
+      "vocabulary_ids": [
+        "a1-07-001"
+      ],
+      "validation": "reviewed"
+    },
+    {
+      "id": "read-032",
+      "topic": "time",
+      "document_type": "email",
+      "title": "Wortopia Academy · Time and dates",
+      "text": "Heute lernen wir „die Stunde“. Das bedeutet „hour“.",
+      "question": "What does “die Stunde” mean?",
+      "options": [
+        "hour",
+        "May",
+        "bread",
+        "to buy"
+      ],
+      "answer": "hour",
+      "vocabulary_ids": [
+        "a1-07-002"
+      ],
+      "validation": "reviewed"
+    },
+    {
+      "id": "read-033",
+      "topic": "time",
+      "document_type": "poster",
+      "title": "Wortopia Academy · Time and dates",
+      "text": "Heute lernen wir „heute“. Das bedeutet „today“.",
+      "question": "What does “heute” mean?",
+      "options": [
+        "today",
+        "December",
+        "bread roll",
+        "to pay"
+      ],
+      "answer": "today",
+      "vocabulary_ids": [
+        "a1-07-003"
+      ],
+      "validation": "reviewed"
+    },
+    {
+      "id": "read-034",
+      "topic": "time",
+      "document_type": "advertisement",
+      "title": "Wortopia Academy · Time and dates",
+      "text": "Heute lernen wir „morgen“. Das bedeutet „tomorrow“.",
+      "question": "What does “morgen” mean?",
+      "options": [
+        "tomorrow",
+        "to be",
+        "apple",
+        "inexpensive"
+      ],
+      "answer": "tomorrow",
+      "vocabulary_ids": [
+        "a1-07-004"
+      ],
+      "validation": "reviewed"
+    },
+    {
+      "id": "read-035",
+      "topic": "time",
+      "document_type": "timetable",
+      "title": "Wortopia Academy · Time and dates",
+      "text": "Heute lernen wir „das Datum“. Das bedeutet „date“.",
+      "question": "What does “das Datum” mean?",
+      "options": [
+        "date",
+        "to have",
+        "water",
+        "jacket"
+      ],
+      "answer": "date",
+      "vocabulary_ids": [
+        "a1-07-005"
+      ],
+      "validation": "reviewed"
+    },
+    {
+      "id": "read-036",
+      "topic": "calendar",
+      "document_type": "noticeboard",
+      "title": "Wortopia Academy · Days and months",
+      "text": "Heute lernen wir „der Montag“. Das bedeutet „Monday“.",
+      "question": "What does “der Montag” mean?",
+      "options": [
+        "Monday",
+        "to go",
+        "coffee",
+        "trousers"
+      ],
+      "answer": "Monday",
+      "vocabulary_ids": [
+        "a1-08-001"
+      ],
+      "validation": "reviewed"
+    },
+    {
+      "id": "read-037",
+      "topic": "calendar",
+      "document_type": "message",
+      "title": "Wortopia Academy · Days and months",
+      "text": "Heute lernen wir „der Freitag“. Das bedeutet „Friday“.",
+      "question": "What does “der Freitag” mean?",
+      "options": [
+        "Friday",
+        "to do / make",
+        "house",
+        "shirt"
+      ],
+      "answer": "Friday",
+      "vocabulary_ids": [
+        "a1-08-002"
+      ],
+      "validation": "reviewed"
+    },
+    {
+      "id": "read-038",
+      "topic": "calendar",
+      "document_type": "email",
+      "title": "Wortopia Academy · Days and months",
+      "text": "Heute lernen wir „der Januar“. Das bedeutet „January“.",
+      "question": "What does “der Januar” mean?",
+      "options": [
+        "January",
+        "to need",
+        "apartment",
+        "red"
+      ],
+      "answer": "January",
+      "vocabulary_ids": [
+        "a1-08-003"
+      ],
+      "validation": "reviewed"
+    },
+    {
+      "id": "read-039",
+      "topic": "calendar",
+      "document_type": "poster",
+      "title": "Wortopia Academy · Days and months",
+      "text": "Heute lernen wir „der Mai“. Das bedeutet „May“.",
+      "question": "What does “der Mai” mean?",
+      "options": [
+        "May",
+        "can / to be able to",
+        "table",
+        "blue"
+      ],
+      "answer": "May",
+      "vocabulary_ids": [
+        "a1-08-004"
+      ],
+      "validation": "reviewed"
+    },
+    {
+      "id": "read-040",
+      "topic": "calendar",
+      "document_type": "advertisement",
+      "title": "Wortopia Academy · Days and months",
+      "text": "Heute lernen wir „der Dezember“. Das bedeutet „December“.",
+      "question": "What does “der Dezember” mean?",
+      "options": [
+        "December",
+        "must / to have to",
+        "bed",
+        "train"
+      ],
+      "answer": "December",
+      "vocabulary_ids": [
+        "a1-08-005"
+      ],
+      "validation": "reviewed"
+    },
+    {
+      "id": "read-041",
+      "topic": "verbs",
+      "document_type": "timetable",
+      "title": "Wortopia Academy · Important verbs",
+      "text": "Heute lernen wir „sein“. Das bedeutet „to be“.",
+      "question": "What does “sein” mean?",
+      "options": [
+        "to be",
+        "to want",
+        "refrigerator",
+        "railway station"
+      ],
+      "answer": "to be",
+      "vocabulary_ids": [
+        "a1-09-001"
+      ],
+      "validation": "reviewed"
+    },
+    {
+      "id": "read-042",
+      "topic": "verbs",
+      "document_type": "noticeboard",
+      "title": "Wortopia Academy · Important verbs",
+      "text": "Heute lernen wir „haben“. Das bedeutet „to have“.",
+      "question": "What does “haben” mean?",
+      "options": [
+        "to have",
+        "may / to be allowed",
+        "euro",
+        "bus"
+      ],
+      "answer": "to have",
+      "vocabulary_ids": [
+        "a1-09-002"
+      ],
+      "validation": "reviewed"
+    },
+    {
+      "id": "read-043",
+      "topic": "verbs",
+      "document_type": "message",
+      "title": "Wortopia Academy · Important verbs",
+      "text": "Heute lernen wir „gehen“. Das bedeutet „to go“.",
+      "question": "What does “gehen” mean?",
+      "options": [
+        "to go",
+        "would like",
+        "price",
+        "ticket"
+      ],
+      "answer": "to go",
+      "vocabulary_ids": [
+        "a1-09-003"
+      ],
+      "validation": "reviewed"
+    },
+    {
+      "id": "read-044",
+      "topic": "verbs",
+      "document_type": "email",
+      "title": "Wortopia Academy · Important verbs",
+      "text": "Heute lernen wir „machen“. Das bedeutet „to do / make“.",
+      "question": "What does “machen” mean?",
+      "options": [
+        "to do / make",
+        "bread",
+        "to buy",
+        "to travel / drive"
+      ],
+      "answer": "to do / make",
+      "vocabulary_ids": [
+        "a1-09-004"
+      ],
+      "validation": "reviewed"
+    },
+    {
+      "id": "read-045",
+      "topic": "verbs",
+      "document_type": "poster",
+      "title": "Wortopia Academy · Important verbs",
+      "text": "Heute lernen wir „brauchen“. Das bedeutet „to need“.",
+      "question": "What does “brauchen” mean?",
+      "options": [
+        "to need",
+        "bread roll",
+        "to pay",
+        "school"
+      ],
+      "answer": "to need",
+      "vocabulary_ids": [
+        "a1-09-005"
+      ],
+      "validation": "reviewed"
+    },
+    {
+      "id": "read-046",
+      "topic": "modal",
+      "document_type": "advertisement",
+      "title": "Wortopia Academy · Modal verbs",
+      "text": "Heute lernen wir „können“. Das bedeutet „can / to be able to“.",
+      "question": "What does “können” mean?",
+      "options": [
+        "can / to be able to",
+        "apple",
+        "inexpensive",
+        "male teacher"
+      ],
+      "answer": "can / to be able to",
+      "vocabulary_ids": [
+        "a1-10-001"
+      ],
+      "validation": "reviewed"
+    },
+    {
+      "id": "read-047",
+      "topic": "modal",
+      "document_type": "timetable",
+      "title": "Wortopia Academy · Modal verbs",
+      "text": "Heute lernen wir „müssen“. Das bedeutet „must / to have to“.",
+      "question": "What does “müssen” mean?",
+      "options": [
+        "must / to have to",
+        "water",
+        "jacket",
+        "female teacher"
+      ],
+      "answer": "must / to have to",
+      "vocabulary_ids": [
+        "a1-10-002"
+      ],
+      "validation": "reviewed"
+    },
+    {
+      "id": "read-048",
+      "topic": "modal",
+      "document_type": "noticeboard",
+      "title": "Wortopia Academy · Modal verbs",
+      "text": "Heute lernen wir „wollen“. Das bedeutet „to want“.",
+      "question": "What does “wollen” mean?",
+      "options": [
+        "to want",
+        "coffee",
+        "trousers",
+        "to learn"
+      ],
+      "answer": "to want",
+      "vocabulary_ids": [
+        "a1-10-003"
+      ],
+      "validation": "reviewed"
+    },
+    {
+      "id": "read-049",
+      "topic": "modal",
+      "document_type": "message",
+      "title": "Wortopia Academy · Modal verbs",
+      "text": "Heute lernen wir „dürfen“. Das bedeutet „may / to be allowed“.",
+      "question": "What does “dürfen” mean?",
+      "options": [
+        "may / to be allowed",
+        "house",
+        "shirt",
+        "exercise / task"
+      ],
+      "answer": "may / to be allowed",
+      "vocabulary_ids": [
+        "a1-10-004"
+      ],
+      "validation": "reviewed"
+    },
+    {
+      "id": "read-050",
+      "topic": "modal",
+      "document_type": "email",
+      "title": "Wortopia Academy · Modal verbs",
+      "text": "Heute lernen wir „möchten“. Das bedeutet „would like“.",
+      "question": "What does “möchten” mean?",
+      "options": [
+        "would like",
+        "apartment",
+        "red",
+        "work"
+      ],
+      "answer": "would like",
+      "vocabulary_ids": [
+        "a1-10-005"
+      ],
+      "validation": "reviewed"
+    },
+    {
+      "id": "read-051",
+      "topic": "food",
+      "document_type": "poster",
+      "title": "Wortopia Academy · Food and drinks",
+      "text": "Heute lernen wir „das Brot“. Das bedeutet „bread“.",
+      "question": "What does “das Brot” mean?",
+      "options": [
+        "bread",
+        "table",
+        "blue",
+        "profession"
+      ],
+      "answer": "bread",
+      "vocabulary_ids": [
+        "a1-11-001"
+      ],
+      "validation": "reviewed"
+    },
+    {
+      "id": "read-052",
+      "topic": "food",
+      "document_type": "advertisement",
+      "title": "Wortopia Academy · Food and drinks",
+      "text": "Heute lernen wir „das Brötchen“. Das bedeutet „bread roll“.",
+      "question": "What does “das Brötchen” mean?",
+      "options": [
+        "bread roll",
+        "bed",
+        "train",
+        "male doctor"
+      ],
+      "answer": "bread roll",
+      "vocabulary_ids": [
+        "a1-11-002"
+      ],
+      "validation": "reviewed"
+    },
+    {
+      "id": "read-053",
+      "topic": "food",
+      "document_type": "timetable",
+      "title": "Wortopia Academy · Food and drinks",
+      "text": "Heute lernen wir „der Apfel“. Das bedeutet „apple“.",
+      "question": "What does “der Apfel” mean?",
+      "options": [
+        "apple",
+        "refrigerator",
+        "railway station",
+        "female salesperson"
+      ],
+      "answer": "apple",
+      "vocabulary_ids": [
+        "a1-11-003"
+      ],
+      "validation": "reviewed"
+    },
+    {
+      "id": "read-054",
+      "topic": "food",
+      "document_type": "noticeboard",
+      "title": "Wortopia Academy · Food and drinks",
+      "text": "Heute lernen wir „das Wasser“. Das bedeutet „water“.",
+      "question": "What does “das Wasser” mean?",
+      "options": [
+        "water",
+        "euro",
+        "bus",
+        "to work"
+      ],
+      "answer": "water",
+      "vocabulary_ids": [
+        "a1-11-004"
+      ],
+      "validation": "reviewed"
+    },
+    {
+      "id": "read-055",
+      "topic": "food",
+      "document_type": "message",
+      "title": "Wortopia Academy · Food and drinks",
+      "text": "Heute lernen wir „der Kaffee“. Das bedeutet „coffee“.",
+      "question": "What does “der Kaffee” mean?",
+      "options": [
+        "coffee",
+        "price",
+        "ticket",
+        "head"
+      ],
+      "answer": "coffee",
+      "vocabulary_ids": [
+        "a1-11-005"
+      ],
+      "validation": "reviewed"
+    },
+    {
+      "id": "read-056",
+      "topic": "home",
+      "document_type": "email",
+      "title": "Wortopia Academy · House and furniture",
+      "text": "Heute lernen wir „das Haus“. Das bedeutet „house“.",
+      "question": "What does “das Haus” mean?",
+      "options": [
+        "house",
+        "to buy",
+        "to travel / drive",
+        "hand"
+      ],
+      "answer": "house",
+      "vocabulary_ids": [
+        "a1-12-001"
+      ],
+      "validation": "reviewed"
+    },
+    {
+      "id": "read-057",
+      "topic": "home",
+      "document_type": "poster",
+      "title": "Wortopia Academy · House and furniture",
+      "text": "Heute lernen wir „die Wohnung“. Das bedeutet „apartment“.",
+      "question": "What does “die Wohnung” mean?",
+      "options": [
+        "apartment",
+        "to pay",
+        "school",
+        "stomach"
+      ],
+      "answer": "apartment",
+      "vocabulary_ids": [
+        "a1-12-002"
+      ],
+      "validation": "reviewed"
+    },
+    {
+      "id": "read-058",
+      "topic": "home",
+      "document_type": "advertisement",
+      "title": "Wortopia Academy · House and furniture",
+      "text": "Heute lernen wir „der Tisch“. Das bedeutet „table“.",
+      "question": "What does “der Tisch” mean?",
+      "options": [
+        "table",
+        "inexpensive",
+        "male teacher",
+        "ill"
+      ],
+      "answer": "table",
+      "vocabulary_ids": [
+        "a1-12-003"
+      ],
+      "validation": "reviewed"
+    },
+    {
+      "id": "read-059",
+      "topic": "home",
+      "document_type": "timetable",
+      "title": "Wortopia Academy · House and furniture",
+      "text": "Heute lernen wir „das Bett“. Das bedeutet „bed“.",
+      "question": "What does “das Bett” mean?",
+      "options": [
+        "bed",
+        "jacket",
+        "female teacher",
+        "healthy"
+      ],
+      "answer": "bed",
+      "vocabulary_ids": [
+        "a1-12-004"
+      ],
+      "validation": "reviewed"
+    },
+    {
+      "id": "read-060",
+      "topic": "home",
+      "document_type": "noticeboard",
+      "title": "Wortopia Academy · House and furniture",
+      "text": "Heute lernen wir „der Kühlschrank“. Das bedeutet „refrigerator“.",
+      "question": "What does “der Kühlschrank” mean?",
+      "options": [
+        "refrigerator",
+        "trousers",
+        "to learn",
+        "weather"
+      ],
+      "answer": "refrigerator",
+      "vocabulary_ids": [
+        "a1-12-005"
+      ],
+      "validation": "reviewed"
+    }
+  ],
+  "writing": [
+    {
+      "id": "write-001",
+      "topic": "personal",
+      "kind": "structured",
+      "interface": "sms",
+      "prompt": "Write the German expression for: name",
+      "accepted": [
+        "der Name",
+        "Name"
+      ],
+      "model": "der Name",
+      "validation": "reviewed",
+      "sensitive_data": false
+    },
+    {
+      "id": "write-002",
+      "topic": "personal",
+      "kind": "structured",
+      "interface": "form",
+      "prompt": "Write the German expression for: address",
+      "accepted": [
+        "die Adresse",
+        "Adresse"
+      ],
+      "model": "die Adresse",
+      "validation": "reviewed",
+      "sensitive_data": false
+    },
+    {
+      "id": "write-003",
+      "topic": "personal",
+      "kind": "structured",
+      "interface": "postcard",
+      "prompt": "Write the German expression for: to live",
+      "accepted": [
+        "wohnen"
+      ],
+      "model": "wohnen",
+      "validation": "reviewed",
+      "sensitive_data": false
+    },
+    {
+      "id": "write-004",
+      "topic": "personal",
+      "kind": "structured",
+      "interface": "email",
+      "prompt": "Write the German expression for: to be called",
+      "accepted": [
+        "heißen"
+      ],
+      "model": "heißen",
+      "validation": "reviewed",
+      "sensitive_data": false
+    },
+    {
+      "id": "write-005",
+      "topic": "personal",
+      "kind": "structured",
+      "interface": "list",
+      "prompt": "Write the German expression for: to come",
+      "accepted": [
+        "kommen"
+      ],
+      "model": "kommen",
+      "validation": "reviewed",
+      "sensitive_data": false
+    },
+    {
+      "id": "write-006",
+      "topic": "family",
+      "kind": "structured",
+      "interface": "sms",
+      "prompt": "Write the German expression for: family",
+      "accepted": [
+        "die Familie",
+        "Familie"
+      ],
+      "model": "die Familie",
+      "validation": "reviewed",
+      "sensitive_data": false
+    },
+    {
+      "id": "write-007",
+      "topic": "family",
+      "kind": "structured",
+      "interface": "form",
+      "prompt": "Write the German expression for: mother",
+      "accepted": [
+        "die Mutter",
+        "Mutter"
+      ],
+      "model": "die Mutter",
+      "validation": "reviewed",
+      "sensitive_data": false
+    },
+    {
+      "id": "write-008",
+      "topic": "family",
+      "kind": "structured",
+      "interface": "postcard",
+      "prompt": "Write the German expression for: father",
+      "accepted": [
+        "der Vater",
+        "Vater"
+      ],
+      "model": "der Vater",
+      "validation": "reviewed",
+      "sensitive_data": false
+    },
+    {
+      "id": "write-009",
+      "topic": "family",
+      "kind": "structured",
+      "interface": "email",
+      "prompt": "Write the German expression for: sister",
+      "accepted": [
+        "die Schwester",
+        "Schwester"
+      ],
+      "model": "die Schwester",
+      "validation": "reviewed",
+      "sensitive_data": false
+    },
+    {
+      "id": "write-010",
+      "topic": "family",
+      "kind": "structured",
+      "interface": "list",
+      "prompt": "Write the German expression for: brother",
+      "accepted": [
+        "der Bruder",
+        "Bruder"
+      ],
+      "model": "der Bruder",
+      "validation": "reviewed",
+      "sensitive_data": false
+    },
+    {
+      "id": "write-011",
+      "topic": "greetings",
+      "kind": "structured",
+      "interface": "sms",
+      "prompt": "Write the German expression for: hello",
+      "accepted": [
+        "Hallo"
+      ],
+      "model": "Hallo",
+      "validation": "reviewed",
+      "sensitive_data": false
+    },
+    {
+      "id": "write-012",
+      "topic": "greetings",
+      "kind": "structured",
+      "interface": "form",
+      "prompt": "Write the German expression for: good morning",
+      "accepted": [
+        "Guten Morgen"
+      ],
+      "model": "Guten Morgen",
+      "validation": "reviewed",
+      "sensitive_data": false
+    },
+    {
+      "id": "write-013",
+      "topic": "greetings",
+      "kind": "structured",
+      "interface": "postcard",
+      "prompt": "Write the German expression for: good day",
+      "accepted": [
+        "Guten Tag"
+      ],
+      "model": "Guten Tag",
+      "validation": "reviewed",
+      "sensitive_data": false
+    },
+    {
+      "id": "write-014",
+      "topic": "greetings",
+      "kind": "structured",
+      "interface": "email",
+      "prompt": "Write the German expression for: goodbye",
+      "accepted": [
+        "Auf Wiedersehen"
+      ],
+      "model": "Auf Wiedersehen",
+      "validation": "reviewed",
+      "sensitive_data": false
+    },
+    {
+      "id": "write-015",
+      "topic": "greetings",
+      "kind": "structured",
+      "interface": "list",
+      "prompt": "Write the German expression for: thank you",
+      "accepted": [
+        "Danke"
+      ],
+      "model": "Danke",
+      "validation": "reviewed",
+      "sensitive_data": false
+    },
+    {
+      "id": "write-016",
+      "topic": "pronouns",
+      "kind": "structured",
+      "interface": "sms",
+      "prompt": "Write the German expression for: I",
+      "accepted": [
+        "ich"
+      ],
+      "model": "ich",
+      "validation": "reviewed",
+      "sensitive_data": false
+    },
+    {
+      "id": "write-017",
+      "topic": "pronouns",
+      "kind": "structured",
+      "interface": "form",
+      "prompt": "Write the German expression for: you (informal singular)",
+      "accepted": [
+        "du"
+      ],
+      "model": "du",
+      "validation": "reviewed",
+      "sensitive_data": false
+    },
+    {
+      "id": "write-018",
+      "topic": "pronouns",
+      "kind": "structured",
+      "interface": "postcard",
+      "prompt": "Write the German expression for: he",
+      "accepted": [
+        "er"
+      ],
+      "model": "er",
+      "validation": "reviewed",
+      "sensitive_data": false
+    },
+    {
+      "id": "write-019",
+      "topic": "pronouns",
+      "kind": "structured",
+      "interface": "email",
+      "prompt": "Write the German expression for: she / they",
+      "accepted": [
+        "sie"
+      ],
+      "model": "sie",
+      "validation": "reviewed",
+      "sensitive_data": false
+    },
+    {
+      "id": "write-020",
+      "topic": "pronouns",
+      "kind": "structured",
+      "interface": "list",
+      "prompt": "Write the German expression for: you (formal)",
+      "accepted": [
+        "Sie"
+      ],
+      "model": "Sie",
+      "validation": "reviewed",
+      "sensitive_data": false
+    },
+    {
+      "id": "write-021",
+      "topic": "questions",
+      "kind": "structured",
+      "interface": "sms",
+      "prompt": "Write the German expression for: who",
+      "accepted": [
+        "wer"
+      ],
+      "model": "wer",
+      "validation": "reviewed",
+      "sensitive_data": false
+    },
+    {
+      "id": "write-022",
+      "topic": "questions",
+      "kind": "structured",
+      "interface": "form",
+      "prompt": "Write the German expression for: what",
+      "accepted": [
+        "was"
+      ],
+      "model": "was",
+      "validation": "reviewed",
+      "sensitive_data": false
+    },
+    {
+      "id": "write-023",
+      "topic": "questions",
+      "kind": "structured",
+      "interface": "postcard",
+      "prompt": "Write the German expression for: where",
+      "accepted": [
+        "wo"
+      ],
+      "model": "wo",
+      "validation": "reviewed",
+      "sensitive_data": false
+    },
+    {
+      "id": "write-024",
+      "topic": "questions",
+      "kind": "structured",
+      "interface": "email",
+      "prompt": "Write the German expression for: when",
+      "accepted": [
+        "wann"
+      ],
+      "model": "wann",
+      "validation": "reviewed",
+      "sensitive_data": false
+    },
+    {
+      "id": "write-025",
+      "topic": "questions",
+      "kind": "structured",
+      "interface": "list",
+      "prompt": "Write the German expression for: why",
+      "accepted": [
+        "warum"
+      ],
+      "model": "warum",
+      "validation": "reviewed",
+      "sensitive_data": false
+    },
+    {
+      "id": "write-026",
+      "topic": "numbers",
+      "kind": "structured",
+      "interface": "sms",
+      "prompt": "Write the German expression for: one",
+      "accepted": [
+        "eins"
+      ],
+      "model": "eins",
+      "validation": "reviewed",
+      "sensitive_data": false
+    },
+    {
+      "id": "write-027",
+      "topic": "numbers",
+      "kind": "structured",
+      "interface": "form",
+      "prompt": "Write the German expression for: two",
+      "accepted": [
+        "zwei"
+      ],
+      "model": "zwei",
+      "validation": "reviewed",
+      "sensitive_data": false
+    },
+    {
+      "id": "write-028",
+      "topic": "numbers",
+      "kind": "structured",
+      "interface": "postcard",
+      "prompt": "Write the German expression for: three",
+      "accepted": [
+        "drei"
+      ],
+      "model": "drei",
+      "validation": "reviewed",
+      "sensitive_data": false
+    },
+    {
+      "id": "write-029",
+      "topic": "numbers",
+      "kind": "structured",
+      "interface": "email",
+      "prompt": "Write the German expression for: ten",
+      "accepted": [
+        "zehn"
+      ],
+      "model": "zehn",
+      "validation": "reviewed",
+      "sensitive_data": false
+    },
+    {
+      "id": "write-030",
+      "topic": "numbers",
+      "kind": "structured",
+      "interface": "list",
+      "prompt": "Write the German expression for: one hundred",
+      "accepted": [
+        "hundert"
+      ],
+      "model": "hundert",
+      "validation": "reviewed",
+      "sensitive_data": false
+    },
+    {
+      "id": "write-031",
+      "topic": "time",
+      "kind": "structured",
+      "interface": "sms",
+      "prompt": "Write the German expression for: clock / o'clock",
+      "accepted": [
+        "die Uhr",
+        "Uhr"
+      ],
+      "model": "die Uhr",
+      "validation": "reviewed",
+      "sensitive_data": false
+    },
+    {
+      "id": "write-032",
+      "topic": "time",
+      "kind": "structured",
+      "interface": "form",
+      "prompt": "Write the German expression for: hour",
+      "accepted": [
+        "die Stunde",
+        "Stunde"
+      ],
+      "model": "die Stunde",
+      "validation": "reviewed",
+      "sensitive_data": false
+    },
+    {
+      "id": "write-033",
+      "topic": "time",
+      "kind": "structured",
+      "interface": "postcard",
+      "prompt": "Write the German expression for: today",
+      "accepted": [
+        "heute"
+      ],
+      "model": "heute",
+      "validation": "reviewed",
+      "sensitive_data": false
+    },
+    {
+      "id": "write-034",
+      "topic": "time",
+      "kind": "structured",
+      "interface": "email",
+      "prompt": "Write the German expression for: tomorrow",
+      "accepted": [
+        "morgen"
+      ],
+      "model": "morgen",
+      "validation": "reviewed",
+      "sensitive_data": false
+    },
+    {
+      "id": "write-035",
+      "topic": "time",
+      "kind": "structured",
+      "interface": "list",
+      "prompt": "Write the German expression for: date",
+      "accepted": [
+        "das Datum",
+        "Datum"
+      ],
+      "model": "das Datum",
+      "validation": "reviewed",
+      "sensitive_data": false
+    },
+    {
+      "id": "write-036",
+      "topic": "calendar",
+      "kind": "structured",
+      "interface": "sms",
+      "prompt": "Write the German expression for: Monday",
+      "accepted": [
+        "der Montag",
+        "Montag"
+      ],
+      "model": "der Montag",
+      "validation": "reviewed",
+      "sensitive_data": false
+    },
+    {
+      "id": "write-037",
+      "topic": "calendar",
+      "kind": "structured",
+      "interface": "form",
+      "prompt": "Write the German expression for: Friday",
+      "accepted": [
+        "der Freitag",
+        "Freitag"
+      ],
+      "model": "der Freitag",
+      "validation": "reviewed",
+      "sensitive_data": false
+    },
+    {
+      "id": "write-038",
+      "topic": "calendar",
+      "kind": "structured",
+      "interface": "postcard",
+      "prompt": "Write the German expression for: January",
+      "accepted": [
+        "der Januar",
+        "Januar"
+      ],
+      "model": "der Januar",
+      "validation": "reviewed",
+      "sensitive_data": false
+    },
+    {
+      "id": "write-039",
+      "topic": "calendar",
+      "kind": "structured",
+      "interface": "email",
+      "prompt": "Write the German expression for: May",
+      "accepted": [
+        "der Mai",
+        "Mai"
+      ],
+      "model": "der Mai",
+      "validation": "reviewed",
+      "sensitive_data": false
+    },
+    {
+      "id": "write-040",
+      "topic": "calendar",
+      "kind": "structured",
+      "interface": "list",
+      "prompt": "Write the German expression for: December",
+      "accepted": [
+        "der Dezember",
+        "Dezember"
+      ],
+      "model": "der Dezember",
+      "validation": "reviewed",
+      "sensitive_data": false
+    },
+    {
+      "id": "write-041",
+      "topic": "verbs",
+      "kind": "structured",
+      "interface": "sms",
+      "prompt": "Write the German expression for: to be",
+      "accepted": [
+        "sein"
+      ],
+      "model": "sein",
+      "validation": "reviewed",
+      "sensitive_data": false
+    },
+    {
+      "id": "write-042",
+      "topic": "verbs",
+      "kind": "structured",
+      "interface": "form",
+      "prompt": "Write the German expression for: to have",
+      "accepted": [
+        "haben"
+      ],
+      "model": "haben",
+      "validation": "reviewed",
+      "sensitive_data": false
+    },
+    {
+      "id": "write-043",
+      "topic": "verbs",
+      "kind": "structured",
+      "interface": "postcard",
+      "prompt": "Write the German expression for: to go",
+      "accepted": [
+        "gehen"
+      ],
+      "model": "gehen",
+      "validation": "reviewed",
+      "sensitive_data": false
+    },
+    {
+      "id": "write-044",
+      "topic": "verbs",
+      "kind": "structured",
+      "interface": "email",
+      "prompt": "Write the German expression for: to do / make",
+      "accepted": [
+        "machen"
+      ],
+      "model": "machen",
+      "validation": "reviewed",
+      "sensitive_data": false
+    },
+    {
+      "id": "write-045",
+      "topic": "verbs",
+      "kind": "structured",
+      "interface": "list",
+      "prompt": "Write the German expression for: to need",
+      "accepted": [
+        "brauchen"
+      ],
+      "model": "brauchen",
+      "validation": "reviewed",
+      "sensitive_data": false
+    },
+    {
+      "id": "write-046",
+      "topic": "modal",
+      "kind": "structured",
+      "interface": "sms",
+      "prompt": "Write the German expression for: can / to be able to",
+      "accepted": [
+        "können"
+      ],
+      "model": "können",
+      "validation": "reviewed",
+      "sensitive_data": false
+    },
+    {
+      "id": "write-047",
+      "topic": "modal",
+      "kind": "structured",
+      "interface": "form",
+      "prompt": "Write the German expression for: must / to have to",
+      "accepted": [
+        "müssen"
+      ],
+      "model": "müssen",
+      "validation": "reviewed",
+      "sensitive_data": false
+    },
+    {
+      "id": "write-048",
+      "topic": "modal",
+      "kind": "structured",
+      "interface": "postcard",
+      "prompt": "Write the German expression for: to want",
+      "accepted": [
+        "wollen"
+      ],
+      "model": "wollen",
+      "validation": "reviewed",
+      "sensitive_data": false
+    },
+    {
+      "id": "write-049",
+      "topic": "modal",
+      "kind": "structured",
+      "interface": "email",
+      "prompt": "Write the German expression for: may / to be allowed",
+      "accepted": [
+        "dürfen"
+      ],
+      "model": "dürfen",
+      "validation": "reviewed",
+      "sensitive_data": false
+    },
+    {
+      "id": "write-050",
+      "topic": "modal",
+      "kind": "structured",
+      "interface": "list",
+      "prompt": "Write the German expression for: would like",
+      "accepted": [
+        "möchten"
+      ],
+      "model": "möchten",
+      "validation": "reviewed",
+      "sensitive_data": false
+    }
+  ],
+  "grammar": [
+    {
+      "id": "grammar-01",
+      "title": "Personal pronouns",
+      "category": "A1 foundation",
+      "explanation": "ich, du, er, sie, es, wir, ihr, sie/Sie",
+      "example_de": "Ich wohne in Wortopia.",
+      "example_en": "See the explanation and related vocabulary.",
+      "common_mistake": "Do not confuse sie (she/they) with formal Sie.",
+      "related_topics": [
+        "personal"
+      ],
+      "validation": "reviewed"
+    },
+    {
+      "id": "grammar-02",
+      "title": "Definite articles",
+      "category": "A1 foundation",
+      "explanation": "Use der, die and das with known nouns.",
+      "example_de": "Der Tisch ist neu.",
+      "example_en": "See the explanation and related vocabulary.",
+      "common_mistake": "Learn each noun together with its article.",
+      "related_topics": [
+        "family"
+      ],
+      "validation": "reviewed"
+    },
+    {
+      "id": "grammar-03",
+      "title": "Indefinite articles",
+      "category": "A1 foundation",
+      "explanation": "Use ein/eine for a non-specific singular noun.",
+      "example_de": "Ich kaufe ein Brot.",
+      "example_en": "See the explanation and related vocabulary.",
+      "common_mistake": "There is no plural form of ein.",
+      "related_topics": [
+        "greetings"
+      ],
+      "validation": "reviewed"
+    },
+    {
+      "id": "grammar-04",
+      "title": "Noun gender",
+      "category": "A1 foundation",
+      "explanation": "German nouns have grammatical gender.",
+      "example_de": "die Wohnung, der Tisch, das Bett",
+      "example_en": "See the explanation and related vocabulary.",
+      "common_mistake": "Natural gender does not always predict noun gender.",
+      "related_topics": [
+        "pronouns"
+      ],
+      "validation": "reviewed"
+    },
+    {
+      "id": "grammar-05",
+      "title": "Plurals",
+      "category": "A1 foundation",
+      "explanation": "German plural forms vary and must be learned with the noun.",
+      "example_de": "die Wohnung – die Wohnungen",
+      "example_en": "See the explanation and related vocabulary.",
+      "common_mistake": "Do not invent a universal plural ending.",
+      "related_topics": [
+        "questions"
+      ],
+      "validation": "reviewed"
+    },
+    {
+      "id": "grammar-06",
+      "title": "Sein",
+      "category": "A1 foundation",
+      "explanation": "sein means to be: ich bin, du bist, er/sie ist.",
+      "example_de": "Ich bin Leo.",
+      "example_en": "See the explanation and related vocabulary.",
+      "common_mistake": "Use bin, not ist, with ich.",
+      "related_topics": [
+        "numbers"
+      ],
+      "validation": "reviewed"
+    },
+    {
+      "id": "grammar-07",
+      "title": "Haben",
+      "category": "A1 foundation",
+      "explanation": "haben means to have: ich habe, du hast.",
+      "example_de": "Ich habe einen Schlüssel.",
+      "example_en": "See the explanation and related vocabulary.",
+      "common_mistake": "Use hast with du.",
+      "related_topics": [
+        "time"
+      ],
+      "validation": "reviewed"
+    },
+    {
+      "id": "grammar-08",
+      "title": "Present tense",
+      "category": "A1 foundation",
+      "explanation": "The finite verb usually agrees with the subject.",
+      "example_de": "Wir lernen Deutsch.",
+      "example_en": "See the explanation and related vocabulary.",
+      "common_mistake": "Check the verb ending.",
+      "related_topics": [
+        "calendar"
+      ],
+      "validation": "reviewed"
+    },
+    {
+      "id": "grammar-09",
+      "title": "Common irregular verbs",
+      "category": "A1 foundation",
+      "explanation": "Some verbs change their stem with du and er/sie/es.",
+      "example_de": "Du fährst mit dem Zug.",
+      "example_en": "See the explanation and related vocabulary.",
+      "common_mistake": "The stem change does not occur with wir.",
+      "related_topics": [
+        "verbs"
+      ],
+      "validation": "reviewed"
+    },
+    {
+      "id": "grammar-10",
+      "title": "Sentence order",
+      "category": "A1 foundation",
+      "explanation": "In a statement, the finite verb is in position two.",
+      "example_de": "Heute lerne ich Deutsch.",
+      "example_en": "See the explanation and related vocabulary.",
+      "common_mistake": "Position two means the second element, not always the second word.",
+      "related_topics": [
+        "modal"
+      ],
+      "validation": "reviewed"
+    },
+    {
+      "id": "grammar-11",
+      "title": "W-questions",
+      "category": "A1 foundation",
+      "explanation": "A W-word is followed by the finite verb.",
+      "example_de": "Wo wohnst du?",
+      "example_en": "See the explanation and related vocabulary.",
+      "common_mistake": "Do not use statement order after the W-word.",
+      "related_topics": [
+        "food"
+      ],
+      "validation": "reviewed"
+    },
+    {
+      "id": "grammar-12",
+      "title": "Yes/no questions",
+      "category": "A1 foundation",
+      "explanation": "Put the finite verb first.",
+      "example_de": "Kommst du aus Berlin?",
+      "example_en": "See the explanation and related vocabulary.",
+      "common_mistake": "No question word is needed.",
+      "related_topics": [
+        "home"
+      ],
+      "validation": "reviewed"
+    },
+    {
+      "id": "grammar-13",
+      "title": "Negation",
+      "category": "A1 foundation",
+      "explanation": "nicht negates verbs/adjectives; kein negates many nouns.",
+      "example_de": "Ich trinke keinen Kaffee.",
+      "example_en": "See the explanation and related vocabulary.",
+      "common_mistake": "Choose nicht and kein according to what is negated.",
+      "related_topics": [
+        "shopping"
+      ],
+      "validation": "reviewed"
+    },
+    {
+      "id": "grammar-14",
+      "title": "Accusative",
+      "category": "A1 foundation",
+      "explanation": "The masculine article changes: der → den, ein → einen.",
+      "example_de": "Ich kaufe einen Apfel.",
+      "example_en": "See the explanation and related vocabulary.",
+      "common_mistake": "Feminine and neuter articles do not change in the accusative.",
+      "related_topics": [
+        "clothes"
+      ],
+      "validation": "reviewed"
+    },
+    {
+      "id": "grammar-15",
+      "title": "Basic dative",
+      "category": "A1 foundation",
+      "explanation": "Dative often marks an indirect object or follows certain prepositions.",
+      "example_de": "Ich fahre mit dem Bus.",
+      "example_en": "See the explanation and related vocabulary.",
+      "common_mistake": "mit always takes the dative.",
+      "related_topics": [
+        "travel"
+      ],
+      "validation": "reviewed"
+    },
+    {
+      "id": "grammar-16",
+      "title": "Possessive articles",
+      "category": "A1 foundation",
+      "explanation": "mein/dein behave like ein-words.",
+      "example_de": "Das ist meine Wohnung.",
+      "example_en": "See the explanation and related vocabulary.",
+      "common_mistake": "Match the ending to the following noun.",
+      "related_topics": [
+        "education"
+      ],
+      "validation": "reviewed"
+    },
+    {
+      "id": "grammar-17",
+      "title": "Modal verbs",
+      "category": "A1 foundation",
+      "explanation": "The modal is finite; the other verb goes to the end.",
+      "example_de": "Ich möchte Deutsch lernen.",
+      "example_en": "See the explanation and related vocabulary.",
+      "common_mistake": "Do not conjugate both verbs.",
+      "related_topics": [
+        "work"
+      ],
+      "validation": "reviewed"
+    },
+    {
+      "id": "grammar-18",
+      "title": "Separable verbs",
+      "category": "A1 foundation",
+      "explanation": "The prefix moves to the end in a main clause.",
+      "example_de": "Ich rufe Monica an.",
+      "example_en": "See the explanation and related vocabulary.",
+      "common_mistake": "Keep the infinitive together after a modal.",
+      "related_topics": [
+        "health"
+      ],
+      "validation": "reviewed"
+    },
+    {
+      "id": "grammar-19",
+      "title": "Basic prepositions",
+      "category": "A1 foundation",
+      "explanation": "Prepositions express place, time or relationships.",
+      "example_de": "Das Buch liegt auf dem Tisch.",
+      "example_en": "See the explanation and related vocabulary.",
+      "common_mistake": "Case can change with the preposition and meaning.",
+      "related_topics": [
+        "weather"
+      ],
+      "validation": "reviewed"
+    },
+    {
+      "id": "grammar-20",
+      "title": "Conjunctions",
+      "category": "A1 foundation",
+      "explanation": "und, aber and oder connect equal clauses.",
+      "example_de": "Ich lerne Deutsch, aber es ist schwer.",
+      "example_en": "See the explanation and related vocabulary.",
+      "common_mistake": "The verb order stays normal after these conjunctions.",
+      "related_topics": [
+        "hobbies"
+      ],
+      "validation": "reviewed"
+    }
+  ],
+  "mini_games": [
+    {
+      "id": "bakery-boss",
+      "title": "Bakery Boss",
+      "mode": "meaning",
+      "topics": [
+        "food",
+        "shopping"
+      ]
+    },
+    {
+      "id": "article-challenge",
+      "title": "Article Challenge",
+      "mode": "article",
+      "topics": [
+        "food",
+        "home",
+        "public"
+      ]
+    },
+    {
+      "id": "sentence-express",
+      "title": "Sentence Express",
+      "mode": "word_order",
+      "topics": [
+        "sentences",
+        "verbs"
+      ]
+    },
+    {
+      "id": "vocabulary-hunt",
+      "title": "Vocabulary Hunt",
+      "mode": "meaning",
+      "topics": [
+        "personal",
+        "family",
+        "greetings",
+        "pronouns",
+        "questions",
+        "numbers",
+        "time",
+        "calendar",
+        "verbs",
+        "modal",
+        "food",
+        "home",
+        "shopping",
+        "clothes",
+        "travel",
+        "education",
+        "work",
+        "health",
+        "weather",
+        "hobbies",
+        "technology",
+        "adjectives",
+        "prepositions",
+        "connectors",
+        "public",
+        "sentences"
+      ]
+    }
+  ]
+}

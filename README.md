@@ -1,14 +1,14 @@
 # Wortopia
 
-A German A1–A2 learning adventure built with Godot 4.7.2. Lindenhof 0.2.1 is a small 3D opening chapter, developed and validated on `feature/3d-visual-gameplay-overhaul` before release.
+A German A1–A2 learning adventure built with Godot 4.7.2. Version 0.3.0 combines the existing 3D opening chapter with a persistent, data-driven A1 learning expansion developed on `feature/a1-learning-expansion`.
 
-[Public game](https://arjunselvakumar93.github.io/Wortopia/) · [Release report and screenshots](docs/RELEASE_0_2.md) · [Baseline audit](docs/OVERHAUL_AUDIT.md) · [Asset licenses](docs/ASSET_LICENSES.md) · [Architecture and roadmap](docs/OVERHAUL_ROADMAP.md)
+[Public game](https://arjunselvakumar93.github.io/Wortopia/) · [v0.3 release report and screenshots](docs/RELEASE_0_3.md) · [Curriculum reconciliation](docs/CURRICULUM_RECONCILIATION.md) · [Asset licenses](docs/ASSET_LICENSES.md) · [Architecture and roadmap](docs/OVERHAUL_ROADMAP.md)
 
 ## The opening chapter
 
 Arrive at the station, find Monica's keys, explore Leo's apartment, introduce yourself to Angel and order a bread roll from Joseph. The new scene uses licensed animated characters, modular timber buildings, a planted square, a passenger train, furnished interiors and a redesigned interface. Listening, reading and writing each have a small taught activity. Speaking is a future feature.
 
-Story checkpoints, inventory, vocabulary, activities, mistakes, coins and XP save locally on the device. Repeating an interaction does not duplicate its reward. No remote account or learning backend is connected.
+Story checkpoints, inventory, vocabulary, activities, mistakes, coins and XP save locally on the device. The Academy provides 26 topic categories, multi-question sessions, vocabulary discovery, listening, reading, structured writing, grammar and four mini-game mechanics. Repeating an interaction does not duplicate its reward. No remote account or learning backend is connected.
 
 ## Controls
 

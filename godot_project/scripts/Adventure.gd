@@ -1,10 +1,13 @@
 extends Node3D
 
-const VERSION = "0.2.1 · Lindenhof"
+const VERSION = "0.3.0 · A1 Learning Expansion"
 const State = preload("res://scripts/ChapterState.gd")
 const Player = preload("res://scripts/AdventurePlayer.gd")
 const Village = preload("res://scripts/Village.gd")
+const LearningEngine = preload("res://scripts/LearningEngine.gd")
+const LearningScreen = preload("res://scripts/LearningScreen.gd")
 var state = State.new()
+var curriculum = LearningEngine.new()
 var village: Node3D
 var player: CharacterBody3D
 var scene_camera: Camera3D
@@ -15,6 +18,7 @@ var hud: Control
 var money: Label
 var mission: Label
 var prompt: Label
+var prompt_panel: Panel
 var location_label: Label
 var navigation: Label
 var xp_bar: ProgressBar
@@ -47,6 +51,10 @@ func _ready() -> void:
 		get_viewport().msaa_3d = Viewport.MSAA_DISABLED
 	print("Wortopia "+VERSION+": loading village")
 	state.load_save()
+	if not curriculum.load_catalog():
+		push_error("A1 curriculum failed validation: "+str(curriculum.validate().errors))
+	else:
+		print("CURRICULUM_READY ",JSON.stringify(curriculum.validate()))
 	lighting()
 	if ResourceLoader.exists("res://scenes/village_baked.scn") and "--bake-village" not in OS.get_cmdline_user_args():
 		village = Village.new()
@@ -86,6 +94,8 @@ func _ready() -> void:
 	print("WORTOPIA_READY "+VERSION)
 	if "--qa" in OS.get_cmdline_user_args():
 		qa_suite.call_deferred()
+	if "--qa-learning" in OS.get_cmdline_user_args():
+		qa_learning_suite.call_deferred()
 
 func setup_browser_viewport() -> void:
 	# Compatibility does not support scaling_3d_scale. Render the shared
@@ -201,15 +211,30 @@ func npc(id: String, title: String, file: String, at: Vector3) -> Node3D:
 	actors[id] = {"root":root,"visual":visual,"file":file,"title":title}
 	add_target(id,title,at)
 	var label = Label3D.new()
-	label.text = title+"\n*"
-	label.font_size = 36
-	label.pixel_size = 0.006
-	label.position.y = 2.5
+	label.text = title
+	label.font_size = 34
+	label.pixel_size = 0.0058
+	label.position = Vector3(0,2.52,0.015)
 	label.billboard = BaseMaterial3D.BILLBOARD_ENABLED
 	label.modulate = Color("fff3d4")
-	label.outline_modulate = Color("294b40")
-	label.outline_size = 10
+	label.outline_modulate = Color("102e27")
+	label.outline_size = 14
+	label.visibility_range_end = 18.0
+	label.visibility_range_end_margin = 3.0
 	root.add_child(label)
+	var plate = MeshInstance3D.new()
+	plate.name = "Nameplate"
+	var quad = QuadMesh.new(); quad.size = Vector2(2.6,0.58); plate.mesh = quad
+	var plate_material = StandardMaterial3D.new()
+	plate_material.albedo_color = Color(0.035,0.12,0.10,0.82)
+	plate_material.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	plate_material.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	plate_material.billboard_mode = BaseMaterial3D.BILLBOARD_ENABLED
+	plate.material_override = plate_material
+	plate.position = Vector3(0,2.52,0)
+	plate.visibility_range_end = 18.0
+	plate.visibility_range_end_margin = 3.0
+	root.add_child(plate)
 	return root
 
 func spawn_npcs() -> void:
@@ -228,6 +253,8 @@ func spawn_npcs() -> void:
 	var msd = npc("msd","MSD · Conductor","character-male-e",Vector3(3.2,0.1,19.5))
 	village.cylinder(msd,Vector3(0,1.93,0),0.4,0.15,Color("314e66"))
 	npc("regina","Regina · Shopkeeper","character-female-a",Vector3(-18,0.12,2))
+	var john = npc("john","John · Grammar guide","character-male-d",Vector3(7.5,0.12,2.5))
+	village.box(john,Vector3(0,0.85,0.34),Vector3(0.46,0.56,0.05),Color("5a7291"))
 	cat = Node3D.new()
 	add_child(cat)
 	cat.position = Vector3(3,0.12,4)
@@ -290,7 +317,7 @@ func text(parent: Control, value: String, rect: Rect2, font_size: int = 18, colo
 	l.text = value
 	l.position = rect.position
 	l.size = Vector2(rect.size.x,maxf(rect.size.y,font_size*1.6))
-	l.add_theme_font_size_override("font_size",font_size)
+	l.add_theme_font_size_override("font_size",roundi(font_size*float(state.data.get("text_scale",1.0))))
 	l.add_theme_color_override("font_color",color)
 	l.set_deferred("size",Vector2(rect.size.x,maxf(rect.size.y,font_size*1.6)))
 	l.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -302,7 +329,7 @@ func button(parent: Control, value: String, rect: Rect2, callback: Callable) -> 
 	b.text = value
 	b.position = rect.position
 	b.size = rect.size
-	b.add_theme_font_size_override("font_size",17)
+	b.add_theme_font_size_override("font_size",roundi(17*float(state.data.get("text_scale",1.0))))
 	b.pressed.connect(callback)
 	return b
 
@@ -330,7 +357,7 @@ func main_menu() -> void:
 	var continue_button = button(menu,"Continue your journey",Rect2(30,344,350,48),func(): session_kind="continue"; mood_screen())
 	continue_button.disabled = not FileAccess.file_exists(State.SAVE_PATH)
 	button(menu,"Learning modes",Rect2(30,402,350,44),func(): session_kind="learn"; mood_screen())
-	button(menu,"Wortopedia",Rect2(30,455,168,42),wortopedia)
+	button(menu,"Wortopedia",Rect2(30,455,168,42),func(): open_learning("grammar"))
 	button(menu,"Settings",Rect2(208,455,172,42),settings)
 	button(menu,"Credits",Rect2(30,507,350,40),credits)
 	text(menu,"A1–A2  •  No account needed\nv"+VERSION,Rect2(30,561,350,48),13)
@@ -376,7 +403,16 @@ func choose_mode(mode: String) -> void:
 				restore_position()
 			resume_game()
 	else:
-		activity(mode)
+		open_learning(mode)
+
+func open_learning(initial_mode: String = "", initial_topic: String = "") -> void:
+	clear_overlay()
+	screen = "learning"
+	hud.hide()
+	var learning = LearningScreen.new()
+	ui.add_child(learning)
+	modal = learning
+	learning.setup(self,curriculum,initial_mode,initial_topic)
 
 func build_hud() -> void:
 	hud = Control.new()
@@ -401,8 +437,13 @@ func build_hud() -> void:
 	navigation = text(objective,"",Rect2(18,109,335,23),14)
 	var controls = panel(hud,Rect2(900,592,356,101),Color(0.96,0.94,0.86,0.95))
 	text(controls,"WASD / arrows · move   Shift · run\nRight mouse · camera   Wheel · zoom\nE · interact   Tab · bag   J · journal   M · map",Rect2(15,13,330,75),14)
-	prompt = text(hud,"",Rect2(420,608,455,66),23,Color("fff7e2"))
+	prompt_panel = panel(hud,Rect2(426,594,448,82),Color(0.035,0.12,0.10,0.94))
+	var key_panel = panel(prompt_panel,Rect2(14,14,54,54),Color("f4d786"))
+	var key_label = text(key_panel,"E",Rect2(0,5,54,42),24,Color("183d33")); key_label.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER
+	prompt = text(prompt_panel,"",Rect2(82,14,350,54),21,Color("fff7e2"))
+	prompt.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	prompt.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	prompt_panel.hide()
 	toast_label = text(hud,"",Rect2(340,120,600,50),21,Color("fff5d8"))
 	toast_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 
@@ -517,7 +558,8 @@ func _process(delta: float) -> void:
 		if d<distance:
 			distance = d
 			nearest = target
-	prompt.text = "[E]  "+nearest.title if not nearest.is_empty() else ""
+	prompt.text = nearest.title if not nearest.is_empty() else ""
+	prompt_panel.visible = not nearest.is_empty()
 	update_hud()
 	autosave_time += delta
 	if autosave_time>10:
@@ -567,7 +609,7 @@ func interact(id: String) -> void:
 					state.data.items.append("Key: Apartment keys")
 					state.learn("der Schlüssel · the key")
 				checkpoint()
-				resume_game()]])
+				resume_game()], ["Practice personal info",func(): open_learning("writing","personal")]])
 		"apartment":
 			if int(state.data.stage)<1:
 				toast("The door is locked. Monica has your keys by the fountain.")
@@ -592,15 +634,17 @@ func interact(id: String) -> void:
 				state.advance(3)
 				checkpoint()
 				react("angel","emote-yes")
-				resume_game()]])
+				resume_game()], ["Practise greetings",func(): open_learning("vocabulary","greetings")]])
 		"joseph": bakery_lesson()
-		"msd": dialogue(id,"Guten Tag! Der Bahnhof ist hier. Eins, zwei, drei ... Gleis drei!","Hello! The station is here. One, two, three ... platform three! Don't worry, even the pigeons miss their train.",[["Danke!",resume_game]])
-		"regina": dialogue(id,"Ein Apfel, eine Banane, ein Brot. Der, die, das — alles frisch!","An apple, a banana, a loaf of bread. Everything fresh! Visit Wortopedia to discover German articles.",[["Bis später!",resume_game]])
+		"msd": dialogue(id,"Guten Tag! Der Bahnhof ist hier. Eins, zwei, drei ... Gleis drei!","Hello! The station is here. One, two, three ... platform three! Don't worry, even the pigeons miss their train.",[["Danke!",resume_game],["Train listening",func(): open_learning("listening","travel")]])
+		"regina": dialogue(id,"Ein Apfel, eine Banane, ein Brot. Der, die, das — alles frisch!","An apple, a banana, a loaf of bread. Everything fresh! Visit Wortopedia to discover German articles.",[["Bis später!",resume_game],["Shopping practice",func(): open_learning("mini_game","shopping")]])
+		"john": dialogue(id,"Hallo, ich bin John. Grammatik ist kein Monster. Höchstens ein sehr kleines Monster mit Tabellen.","Hello, I am John. Grammar is not a monster. At most, it is a very small monster with tables.",[["Open grammar library",func(): open_learning("grammar")],["Not now",resume_game]])
 		"tiger":
 			toast("Tiger has stolen an imaginary Brötchen. Your actual inventory is safe.")
 			var tween = create_tween()
 			tween.tween_property(cat,"position",Vector3(6,0.12,6),0.7)
 			tween.tween_property(cat,"position",Vector3(3,0.12,4),2)
+			get_tree().create_timer(2.1).timeout.connect(func(): open_learning("mini_game","home"))
 
 func portrait(parent: Control, id: String) -> void:
 	var container = SubViewportContainer.new()
@@ -620,6 +664,8 @@ func portrait(parent: Control, id: String) -> void:
 	character.position = Vector3.ZERO
 	for label in character.find_children("*","Label3D",true,false):
 		label.queue_free()
+	for nameplate in character.find_children("Nameplate","MeshInstance3D",true,false):
+		nameplate.queue_free()
 	var animator = find_animator(character)
 	if animator: animator.play("idle")
 	var camera = Camera3D.new()
@@ -775,7 +821,7 @@ func wortopedia() -> void:
 	notes.add_theme_font_size_override("normal_font_size",20)
 	notes.selection_enabled = true
 	notes.scroll_active = true
-	notes.text = "DER · masculine        DIE · feminine        DAS · neuter\nder Tisch · table       die Tür · door           das Bett · bed\nder Schlüssel · key                             das Brot · bread\n\nHallo! · Hello!     Guten Tag! · Good day!\nIch heiße Leo. · My name is Leo.\nEin Brötchen, bitte. · One bread roll, please.\nEins, zwei, drei · one, two, three\n\nCollected words: %d    Activities: %d / 3\nMistake notebook: %s" % [state.data.vocabulary.size(),state.data.activities.size(),"; ".join(state.data.mistakes)]
+	notes.text = "DER · masculine        DIE · feminine        DAS · neuter\nder Tisch · table       die Tür · door           das Bett · bed\nder Schlüssel · key                             das Brot · bread\n\nHallo! · Hello!     Guten Tag! · Good day!\nIch heiße Leo. · My name is Leo.\nEin Brötchen, bitte. · One bread roll, please.\nEins, zwei, drei · one, two, three\n\nCollected story words: %d    Learning records: %d\nMistakes saved: %d" % [state.data.vocabulary.size(),state.data.learning.size(),state.data.mistakes.size()]
 	if screen == "overlay" and not hud.visible:
 		button(p,"Main menu",Rect2(500,496,190,48),main_menu)
 
@@ -812,11 +858,19 @@ func settings() -> void:
 	shadows.text = "Detailed sun shadows (custom override)"
 	shadows.button_pressed = sun_light.shadow_enabled
 	shadows.toggled.connect(func(value): sun_light.shadow_enabled=value; state.data.sun_shadows=value; state.save())
+	text(p,"Learning text size",Rect2(30,420,220,34),20)
+	var text_size = HSlider.new()
+	p.add_child(text_size)
+	text_size.position = Vector2(260,417)
+	text_size.size = Vector2(420,38)
+	text_size.min_value = 0.85; text_size.max_value = 1.35; text_size.step = 0.05
+	text_size.value = state.data.text_scale
+	text_size.value_changed.connect(func(value): state.data.text_scale=value; state.save())
 	button(p,"Main menu",Rect2(500,496,190,48),main_menu)
 
 func credits() -> void:
 	var p = overlay("A town made to be shared","Wortopia · German A1–A2 adventure  /  v"+VERSION)
-	text(p,"3D assets: Kenney · Fantasy Town Kit 2.0\nCharacters: Kenney · Mini Characters 2.0\nBoth packs are CC0. Source and licence files are included.\n\nEngine: Godot 4.7.2 · MIT licence\n\nSpeaking, Ask John AI tutor, adaptive revision and the full\n20-chapter A1/A2 curriculum remain future features.\nNo AI service or personal-data backend is connected.",Rect2(30,160,680,300),21)
+	text(p,"3D assets: Kenney · Fantasy Town Kit 2.0\nCharacters: Kenney · Mini Characters 2.0\nBoth packs are CC0. Source and licence files are included.\n\nEngine: Godot 4.7.2 · MIT licence\nGerman audio: original Wortopia scripts rendered as reusable TTS assets.\n\nJohn presents a static reviewed grammar library, not an AI chatbot.\nSpeaking, Ask John AI tutoring and the remaining story chapters are future features.",Rect2(30,160,680,320),19)
 	button(p,"Main menu",Rect2(500,496,190,48),main_menu)
 
 func pause_menu() -> void:
@@ -825,7 +879,7 @@ func pause_menu() -> void:
 	button(p,"Save checkpoint",Rect2(30,170,320,50),func(): checkpoint(); toast("Checkpoint saved."))
 	button(p,"Load checkpoint",Rect2(380,170,320,50),func(): if state.load_save(): restore_position(); resume_game())
 	button(p,"Learning modes",Rect2(30,240,320,50),func(): session_kind="switch"; mood_screen())
-	button(p,"Wortopedia",Rect2(380,240,320,50),wortopedia)
+	button(p,"Wortopedia",Rect2(380,240,320,50),func(): open_learning("grammar"))
 	button(p,"Settings",Rect2(30,310,320,50),settings)
 	button(p,"Main menu",Rect2(380,310,320,50),main_menu)
 
@@ -836,6 +890,26 @@ func qa_capture(name: String) -> void:
 	var path = ProjectSettings.globalize_path("res://../evidence/after-"+name+".png")
 	get_viewport().get_texture().get_image().save_png(path)
 	print("SCREENSHOT "+path)
+
+func qa_learning_suite() -> void:
+	await get_tree().create_timer(3).timeout
+	open_learning()
+	await qa_capture("academy-home")
+	var learning = modal
+	learning.start_session("listening","food",5)
+	await qa_capture("academy-listening")
+	learning.start_session("grammar","",10)
+	await qa_capture("academy-grammar")
+	learning.show_dashboard()
+	await qa_capture("mein-deutsch")
+	resume_game()
+	player.position = Vector3(-3.8,0.2,4.2)
+	player.yaw = 0
+	player.set_camera_now()
+	await get_tree().create_timer(0.5).timeout
+	await qa_capture("readable-nameplate")
+	print("QA_LEARNING_COMPLETE")
+	get_tree().quit()
 
 func qa_suite() -> void:
 	await get_tree().create_timer(3).timeout

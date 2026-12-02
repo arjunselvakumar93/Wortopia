@@ -1,0 +1,2956 @@
+{
+  "listening": [
+    {
+      "id": "listen-001",
+      "topic": "personal",
+      "script": "Hören Sie gut zu. Das Wort ist: der Name.",
+      "audio": "res://assets/audio/a1/listen-001.mp3",
+      "question": "Which meaning matches the word you heard?",
+      "options": [
+        "name",
+        "father",
+        "you (formal)",
+        "hour"
+      ],
+      "answer": "name",
+      "transcript": "Hören Sie gut zu. Das Wort ist: der Name.",
+      "translation": "Listen carefully. The word is: name.",
+      "kind": "multiple_choice",
+      "validation": "reviewed"
+    },
+    {
+      "id": "listen-002",
+      "topic": "personal",
+      "script": "Hören Sie gut zu. Das Wort ist: die Adresse.",
+      "audio": "res://assets/audio/a1/listen-002.mp3",
+      "question": "Which meaning matches the word you heard?",
+      "options": [
+        "address",
+        "sister",
+        "who",
+        "today"
+      ],
+      "answer": "address",
+      "transcript": "Hören Sie gut zu. Das Wort ist: die Adresse.",
+      "translation": "Listen carefully. The word is: address.",
+      "kind": "multiple_choice",
+      "validation": "reviewed"
+    },
+    {
+      "id": "listen-003",
+      "topic": "personal",
+      "script": "Hören Sie gut zu. Das Wort ist: wohnen.",
+      "audio": "res://assets/audio/a1/listen-003.mp3",
+      "question": "Which meaning matches the word you heard?",
+      "options": [
+        "to live",
+        "brother",
+        "what",
+        "tomorrow"
+      ],
+      "answer": "to live",
+      "transcript": "Hören Sie gut zu. Das Wort ist: wohnen.",
+      "translation": "Listen carefully. The word is: to live.",
+      "kind": "multiple_choice",
+      "validation": "reviewed"
+    },
+    {
+      "id": "listen-004",
+      "topic": "personal",
+      "script": "Hören Sie gut zu. Das Wort ist: heißen.",
+      "audio": "res://assets/audio/a1/listen-004.mp3",
+      "question": "Which meaning matches the word you heard?",
+      "options": [
+        "to be called",
+        "hello",
+        "where",
+        "date"
+      ],
+      "answer": "to be called",
+      "transcript": "Hören Sie gut zu. Das Wort ist: heißen.",
+      "translation": "Listen carefully. The word is: to be called.",
+      "kind": "multiple_choice",
+      "validation": "reviewed"
+    },
+    {
+      "id": "listen-005",
+      "topic": "personal",
+      "script": "Hören Sie gut zu. Das Wort ist: kommen.",
+      "audio": "res://assets/audio/a1/listen-005.mp3",
+      "question": "Which meaning matches the word you heard?",
+      "options": [
+        "to come",
+        "good morning",
+        "when",
+        "Monday"
+      ],
+      "answer": "to come",
+      "transcript": "Hören Sie gut zu. Das Wort ist: kommen.",
+      "translation": "Listen carefully. The word is: to come.",
+      "kind": "multiple_choice",
+      "validation": "reviewed"
+    },
+    {
+      "id": "listen-006",
+      "topic": "family",
+      "script": "Hören Sie gut zu. Das Wort ist: die Familie.",
+      "audio": "res://assets/audio/a1/listen-006.mp3",
+      "question": "Which meaning matches the word you heard?",
+      "options": [
+        "family",
+        "good day",
+        "why",
+        "Friday"
+      ],
+      "answer": "family",
+      "transcript": "Hören Sie gut zu. Das Wort ist: die Familie.",
+      "translation": "Listen carefully. The word is: family.",
+      "kind": "multiple_choice",
+      "validation": "reviewed"
+    },
+    {
+      "id": "listen-007",
+      "topic": "family",
+      "script": "Hören Sie gut zu. Das Wort ist: die Mutter.",
+      "audio": "res://assets/audio/a1/listen-007.mp3",
+      "question": "Which meaning matches the word you heard?",
+      "options": [
+        "mother",
+        "goodbye",
+        "one",
+        "January"
+      ],
+      "answer": "mother",
+      "transcript": "Hören Sie gut zu. Das Wort ist: die Mutter.",
+      "translation": "Listen carefully. The word is: mother.",
+      "kind": "multiple_choice",
+      "validation": "reviewed"
+    },
+    {
+      "id": "listen-008",
+      "topic": "family",
+      "script": "Hören Sie gut zu. Das Wort ist: der Vater.",
+      "audio": "res://assets/audio/a1/listen-008.mp3",
+      "question": "Which meaning matches the word you heard?",
+      "options": [
+        "father",
+        "thank you",
+        "two",
+        "May"
+      ],
+      "answer": "father",
+      "transcript": "Hören Sie gut zu. Das Wort ist: der Vater.",
+      "translation": "Listen carefully. The word is: father.",
+      "kind": "multiple_choice",
+      "validation": "reviewed"
+    },
+    {
+      "id": "listen-009",
+      "topic": "family",
+      "script": "Hören Sie gut zu. Das Wort ist: die Schwester.",
+      "audio": "res://assets/audio/a1/listen-009.mp3",
+      "question": "Which meaning matches the word you heard?",
+      "options": [
+        "sister",
+        "I",
+        "three",
+        "December"
+      ],
+      "answer": "sister",
+      "transcript": "Hören Sie gut zu. Das Wort ist: die Schwester.",
+      "translation": "Listen carefully. The word is: sister.",
+      "kind": "multiple_choice",
+      "validation": "reviewed"
+    },
+    {
+      "id": "listen-010",
+      "topic": "family",
+      "script": "Hören Sie gut zu. Das Wort ist: der Bruder.",
+      "audio": "res://assets/audio/a1/listen-010.mp3",
+      "question": "Which meaning matches the word you heard?",
+      "options": [
+        "brother",
+        "you (informal singular)",
+        "ten",
+        "to be"
+      ],
+      "answer": "brother",
+      "transcript": "Hören Sie gut zu. Das Wort ist: der Bruder.",
+      "translation": "Listen carefully. The word is: brother.",
+      "kind": "multiple_choice",
+      "validation": "reviewed"
+    },
+    {
+      "id": "listen-011",
+      "topic": "greetings",
+      "script": "Hören Sie gut zu. Das Wort ist: Hallo.",
+      "audio": "res://assets/audio/a1/listen-011.mp3",
+      "question": "Which meaning matches the word you heard?",
+      "options": [
+        "hello",
+        "he",
+        "one hundred",
+        "to have"
+      ],
+      "answer": "hello",
+      "transcript": "Hören Sie gut zu. Das Wort ist: Hallo.",
+      "translation": "Listen carefully. The word is: hello.",
+      "kind": "multiple_choice",
+      "validation": "reviewed"
+    },
+    {
+      "id": "listen-012",
+      "topic": "greetings",
+      "script": "Hören Sie gut zu. Das Wort ist: Guten Morgen.",
+      "audio": "res://assets/audio/a1/listen-012.mp3",
+      "question": "Which meaning matches the word you heard?",
+      "options": [
+        "good morning",
+        "she / they",
+        "clock / o'clock",
+        "to go"
+      ],
+      "answer": "good morning",
+      "transcript": "Hören Sie gut zu. Das Wort ist: Guten Morgen.",
+      "translation": "Listen carefully. The word is: good morning.",
+      "kind": "multiple_choice",
+      "validation": "reviewed"
+    },
+    {
+      "id": "listen-013",
+      "topic": "greetings",
+      "script": "Hören Sie gut zu. Das Wort ist: Guten Tag.",
+      "audio": "res://assets/audio/a1/listen-013.mp3",
+      "question": "Which meaning matches the word you heard?",
+      "options": [
+        "good day",
+        "you (formal)",
+        "hour",
+        "to do / make"
+      ],
+      "answer": "good day",
+      "transcript": "Hören Sie gut zu. Das Wort ist: Guten Tag.",
+      "translation": "Listen carefully. The word is: good day.",
+      "kind": "multiple_choice",
+      "validation": "reviewed"
+    },
+    {
+      "id": "listen-014",
+      "topic": "greetings",
+      "script": "Hören Sie gut zu. Das Wort ist: Auf Wiedersehen.",
+      "audio": "res://assets/audio/a1/listen-014.mp3",
+      "question": "Which meaning matches the word you heard?",
+      "options": [
+        "goodbye",
+        "who",
+        "today",
+        "to need"
+      ],
+      "answer": "goodbye",
+      "transcript": "Hören Sie gut zu. Das Wort ist: Auf Wiedersehen.",
+      "translation": "Listen carefully. The word is: goodbye.",
+      "kind": "multiple_choice",
+      "validation": "reviewed"
+    },
+    {
+      "id": "listen-015",
+      "topic": "greetings",
+      "script": "Hören Sie gut zu. Das Wort ist: Danke.",
+      "audio": "res://assets/audio/a1/listen-015.mp3",
+      "question": "Which meaning matches the word you heard?",
+      "options": [
+        "thank you",
+        "what",
+        "tomorrow",
+        "can / to be able to"
+      ],
+      "answer": "thank you",
+      "transcript": "Hören Sie gut zu. Das Wort ist: Danke.",
+      "translation": "Listen carefully. The word is: thank you.",
+      "kind": "multiple_choice",
+      "validation": "reviewed"
+    },
+    {
+      "id": "listen-016",
+      "topic": "pronouns",
+      "script": "Hören Sie gut zu. Das Wort ist: ich.",
+      "audio": "res://assets/audio/a1/listen-016.mp3",
+      "question": "Which meaning matches the word you heard?",
+      "options": [
+        "I",
+        "where",
+        "date",
+        "must / to have to"
+      ],
+      "answer": "I",
+      "transcript": "Hören Sie gut zu. Das Wort ist: ich.",
+      "translation": "Listen carefully. The word is: I.",
+      "kind": "multiple_choice",
+      "validation": "reviewed"
+    },
+    {
+      "id": "listen-017",
+      "topic": "pronouns",
+      "script": "Hören Sie gut zu. Das Wort ist: du.",
+      "audio": "res://assets/audio/a1/listen-017.mp3",
+      "question": "Which meaning matches the word you heard?",
+      "options": [
+        "you (informal singular)",
+        "when",
+        "Monday",
+        "to want"
+      ],
+      "answer": "you (informal singular)",
+      "transcript": "Hören Sie gut zu. Das Wort ist: du.",
+      "translation": "Listen carefully. The word is: you (informal singular).",
+      "kind": "multiple_choice",
+      "validation": "reviewed"
+    },
+    {
+      "id": "listen-018",
+      "topic": "pronouns",
+      "script": "Hören Sie gut zu. Das Wort ist: er.",
+      "audio": "res://assets/audio/a1/listen-018.mp3",
+      "question": "Which meaning matches the word you heard?",
+      "options": [
+        "he",
+        "why",
+        "Friday",
+        "may / to be allowed"
+      ],
+      "answer": "he",
+      "transcript": "Hören Sie gut zu. Das Wort ist: er.",
+      "translation": "Listen carefully. The word is: he.",
+      "kind": "multiple_choice",
+      "validation": "reviewed"
+    },
+    {
+      "id": "listen-019",
+      "topic": "pronouns",
+      "script": "Hören Sie gut zu. Das Wort ist: sie.",
+      "audio": "res://assets/audio/a1/listen-019.mp3",
+      "question": "Which meaning matches the word you heard?",
+      "options": [
+        "she / they",
+        "one",
+        "January",
+        "would like"
+      ],
+      "answer": "she / they",
+      "transcript": "Hören Sie gut zu. Das Wort ist: sie.",
+      "translation": "Listen carefully. The word is: she / they.",
+      "kind": "multiple_choice",
+      "validation": "reviewed"
+    },
+    {
+      "id": "listen-020",
+      "topic": "pronouns",
+      "script": "Hören Sie gut zu. Das Wort ist: Sie.",
+      "audio": "res://assets/audio/a1/listen-020.mp3",
+      "question": "Which meaning matches the word you heard?",
+      "options": [
+        "you (formal)",
+        "two",
+        "May",
+        "bread"
+      ],
+      "answer": "you (formal)",
+      "transcript": "Hören Sie gut zu. Das Wort ist: Sie.",
+      "translation": "Listen carefully. The word is: you (formal).",
+      "kind": "multiple_choice",
+      "validation": "reviewed"
+    },
+    {
+      "id": "listen-021",
+      "topic": "questions",
+      "script": "Hören Sie gut zu. Das Wort ist: wer.",
+      "audio": "res://assets/audio/a1/listen-021.mp3",
+      "question": "Which meaning matches the word you heard?",
+      "options": [
+        "who",
+        "three",
+        "December",
+        "bread roll"
+      ],
+      "answer": "who",
+      "transcript": "Hören Sie gut zu. Das Wort ist: wer.",
+      "translation": "Listen carefully. The word is: who.",
+      "kind": "multiple_choice",
+      "validation": "reviewed"
+    },
+    {
+      "id": "listen-022",
+      "topic": "questions",
+      "script": "Hören Sie gut zu. Das Wort ist: was.",
+      "audio": "res://assets/audio/a1/listen-022.mp3",
+      "question": "Which meaning matches the word you heard?",
+      "options": [
+        "what",
+        "ten",
+        "to be",
+        "apple"
+      ],
+      "answer": "what",
+      "transcript": "Hören Sie gut zu. Das Wort ist: was.",
+      "translation": "Listen carefully. The word is: what.",
+      "kind": "multiple_choice",
+      "validation": "reviewed"
+    },
+    {
+      "id": "listen-023",
+      "topic": "questions",
+      "script": "Hören Sie gut zu. Das Wort ist: wo.",
+      "audio": "res://assets/audio/a1/listen-023.mp3",
+      "question": "Which meaning matches the word you heard?",
+      "options": [
+        "where",
+        "one hundred",
+        "to have",
+        "water"
+      ],
+      "answer": "where",
+      "transcript": "Hören Sie gut zu. Das Wort ist: wo.",
+      "translation": "Listen carefully. The word is: where.",
+      "kind": "multiple_choice",
+      "validation": "reviewed"
+    },
+    {
+      "id": "listen-024",
+      "topic": "questions",
+      "script": "Hören Sie gut zu. Das Wort ist: wann.",
+      "audio": "res://assets/audio/a1/listen-024.mp3",
+      "question": "Which meaning matches the word you heard?",
+      "options": [
+        "when",
+        "clock / o'clock",
+        "to go",
+        "coffee"
+      ],
+      "answer": "when",
+      "transcript": "Hören Sie gut zu. Das Wort ist: wann.",
+      "translation": "Listen carefully. The word is: when.",
+      "kind": "multiple_choice",
+      "validation": "reviewed"
+    },
+    {
+      "id": "listen-025",
+      "topic": "questions",
+      "script": "Hören Sie gut zu. Das Wort ist: warum.",
+      "audio": "res://assets/audio/a1/listen-025.mp3",
+      "question": "Which meaning matches the word you heard?",
+      "options": [
+        "why",
+        "hour",
+        "to do / make",
+        "house"
+      ],
+      "answer": "why",
+      "transcript": "Hören Sie gut zu. Das Wort ist: warum.",
+      "translation": "Listen carefully. The word is: why.",
+      "kind": "multiple_choice",
+      "validation": "reviewed"
+    },
+    {
+      "id": "listen-026",
+      "topic": "numbers",
+      "script": "Hören Sie gut zu. Das Wort ist: eins.",
+      "audio": "res://assets/audio/a1/listen-026.mp3",
+      "question": "Which meaning matches the word you heard?",
+      "options": [
+        "one",
+        "today",
+        "to need",
+        "apartment"
+      ],
+      "answer": "one",
+      "transcript": "Hören Sie gut zu. Das Wort ist: eins.",
+      "translation": "Listen carefully. The word is: one.",
+      "kind": "multiple_choice",
+      "validation": "reviewed"
+    },
+    {
+      "id": "listen-027",
+      "topic": "numbers",
+      "script": "Hören Sie gut zu. Das Wort ist: zwei.",
+      "audio": "res://assets/audio/a1/listen-027.mp3",
+      "question": "Which meaning matches the word you heard?",
+      "options": [
+        "two",
+        "tomorrow",
+        "can / to be able to",
+        "table"
+      ],
+      "answer": "two",
+      "transcript": "Hören Sie gut zu. Das Wort ist: zwei.",
+      "translation": "Listen carefully. The word is: two.",
+      "kind": "multiple_choice",
+      "validation": "reviewed"
+    },
+    {
+      "id": "listen-028",
+      "topic": "numbers",
+      "script": "Hören Sie gut zu. Das Wort ist: drei.",
+      "audio": "res://assets/audio/a1/listen-028.mp3",
+      "question": "Which meaning matches the word you heard?",
+      "options": [
+        "three",
+        "date",
+        "must / to have to",
+        "bed"
+      ],
+      "answer": "three",
+      "transcript": "Hören Sie gut zu. Das Wort ist: drei.",
+      "translation": "Listen carefully. The word is: three.",
+      "kind": "multiple_choice",
+      "validation": "reviewed"
+    },
+    {
+      "id": "listen-029",
+      "topic": "numbers",
+      "script": "Hören Sie gut zu. Das Wort ist: zehn.",
+      "audio": "res://assets/audio/a1/listen-029.mp3",
+      "question": "Which meaning matches the word you heard?",
+      "options": [
+        "ten",
+        "Monday",
+        "to want",
+        "refrigerator"
+      ],
+      "answer": "ten",
+      "transcript": "Hören Sie gut zu. Das Wort ist: zehn.",
+      "translation": "Listen carefully. The word is: ten.",
+      "kind": "multiple_choice",
+      "validation": "reviewed"
+    },
+    {
+      "id": "listen-030",
+      "topic": "numbers",
+      "script": "Hören Sie gut zu. Das Wort ist: hundert.",
+      "audio": "res://assets/audio/a1/listen-030.mp3",
+      "question": "Which meaning matches the word you heard?",
+      "options": [
+        "one hundred",
+        "Friday",
+        "may / to be allowed",
+        "euro"
+      ],
+      "answer": "one hundred",
+      "transcript": "Hören Sie gut zu. Das Wort ist: hundert.",
+      "translation": "Listen carefully. The word is: one hundred.",
+      "kind": "multiple_choice",
+      "validation": "reviewed"
+    },
+    {
+      "id": "listen-031",
+      "topic": "time",
+      "script": "Hören Sie gut zu. Das Wort ist: die Uhr.",
+      "audio": "res://assets/audio/a1/listen-031.mp3",
+      "question": "Which meaning matches the word you heard?",
+      "options": [
+        "clock / o'clock",
+        "January",
+        "would like",
+        "price"
+      ],
+      "answer": "clock / o'clock",
+      "transcript": "Hören Sie gut zu. Das Wort ist: die Uhr.",
+      "translation": "Listen carefully. The word is: clock / o'clock.",
+      "kind": "multiple_choice",
+      "validation": "reviewed"
+    },
+    {
+      "id": "listen-032",
+      "topic": "time",
+      "script": "Hören Sie gut zu. Das Wort ist: die Stunde.",
+      "audio": "res://assets/audio/a1/listen-032.mp3",
+      "question": "Which meaning matches the word you heard?",
+      "options": [
+        "hour",
+        "May",
+        "bread",
+        "to buy"
+      ],
+      "answer": "hour",
+      "transcript": "Hören Sie gut zu. Das Wort ist: die Stunde.",
+      "translation": "Listen carefully. The word is: hour.",
+      "kind": "multiple_choice",
+      "validation": "reviewed"
+    },
+    {
+      "id": "listen-033",
+      "topic": "time",
+      "script": "Hören Sie gut zu. Das Wort ist: heute.",
+      "audio": "res://assets/audio/a1/listen-033.mp3",
+      "question": "Which meaning matches the word you heard?",
+      "options": [
+        "today",
+        "December",
+        "bread roll",
+        "to pay"
+      ],
+      "answer": "today",
+      "transcript": "Hören Sie gut zu. Das Wort ist: heute.",
+      "translation": "Listen carefully. The word is: today.",
+      "kind": "multiple_choice",
+      "validation": "reviewed"
+    },
+    {
+      "id": "listen-034",
+      "topic": "time",
+      "script": "Hören Sie gut zu. Das Wort ist: morgen.",
+      "audio": "res://assets/audio/a1/listen-034.mp3",
+      "question": "Which meaning matches the word you heard?",
+      "options": [
+        "tomorrow",
+        "to be",
+        "apple",
+        "inexpensive"
+      ],
+      "answer": "tomorrow",
+      "transcript": "Hören Sie gut zu. Das Wort ist: morgen.",
+      "translation": "Listen carefully. The word is: tomorrow.",
+      "kind": "multiple_choice",
+      "validation": "reviewed"
+    },
+    {
+      "id": "listen-035",
+      "topic": "time",
+      "script": "Hören Sie gut zu. Das Wort ist: das Datum.",
+      "audio": "res://assets/audio/a1/listen-035.mp3",
+      "question": "Which meaning matches the word you heard?",
+      "options": [
+        "date",
+        "to have",
+        "water",
+        "jacket"
+      ],
+      "answer": "date",
+      "transcript": "Hören Sie gut zu. Das Wort ist: das Datum.",
+      "translation": "Listen carefully. The word is: date.",
+      "kind": "multiple_choice",
+      "validation": "reviewed"
+    },
+    {
+      "id": "listen-036",
+      "topic": "calendar",
+      "script": "Hören Sie gut zu. Das Wort ist: der Montag.",
+      "audio": "res://assets/audio/a1/listen-036.mp3",
+      "question": "Which meaning matches the word you heard?",
+      "options": [
+        "Monday",
+        "to go",
+        "coffee",
+        "trousers"
+      ],
+      "answer": "Monday",
+      "transcript": "Hören Sie gut zu. Das Wort ist: der Montag.",
+      "translation": "Listen carefully. The word is: Monday.",
+      "kind": "multiple_choice",
+      "validation": "reviewed"
+    },
+    {
+      "id": "listen-037",
+      "topic": "calendar",
+      "script": "Hören Sie gut zu. Das Wort ist: der Freitag.",
+      "audio": "res://assets/audio/a1/listen-037.mp3",
+      "question": "Which meaning matches the word you heard?",
+      "options": [
+        "Friday",
+        "to do / make",
+        "house",
+        "shirt"
+      ],
+      "answer": "Friday",
+      "transcript": "Hören Sie gut zu. Das Wort ist: der Freitag.",
+      "translation": "Listen carefully. The word is: Friday.",
+      "kind": "multiple_choice",
+      "validation": "reviewed"
+    },
+    {
+      "id": "listen-038",
+      "topic": "calendar",
+      "script": "Hören Sie gut zu. Das Wort ist: der Januar.",
+      "audio": "res://assets/audio/a1/listen-038.mp3",
+      "question": "Which meaning matches the word you heard?",
+      "options": [
+        "January",
+        "to need",
+        "apartment",
+        "red"
+      ],
+      "answer": "January",
+      "transcript": "Hören Sie gut zu. Das Wort ist: der Januar.",
+      "translation": "Listen carefully. The word is: January.",
+      "kind": "multiple_choice",
+      "validation": "reviewed"
+    },
+    {
+      "id": "listen-039",
+      "topic": "calendar",
+      "script": "Hören Sie gut zu. Das Wort ist: der Mai.",
+      "audio": "res://assets/audio/a1/listen-039.mp3",
+      "question": "Which meaning matches the word you heard?",
+      "options": [
+        "May",
+        "can / to be able to",
+        "table",
+        "blue"
+      ],
+      "answer": "May",
+      "transcript": "Hören Sie gut zu. Das Wort ist: der Mai.",
+      "translation": "Listen carefully. The word is: May.",
+      "kind": "multiple_choice",
+      "validation": "reviewed"
+    },
+    {
+      "id": "listen-040",
+      "topic": "calendar",
+      "script": "Hören Sie gut zu. Das Wort ist: der Dezember.",
+      "audio": "res://assets/audio/a1/listen-040.mp3",
+      "question": "Which meaning matches the word you heard?",
+      "options": [
+        "December",
+        "must / to have to",
+        "bed",
+        "train"
+      ],
+      "answer": "December",
+      "transcript": "Hören Sie gut zu. Das Wort ist: der Dezember.",
+      "translation": "Listen carefully. The word is: December.",
+      "kind": "multiple_choice",
+      "validation": "reviewed"
+    },
+    {
+      "id": "listen-041",
+      "topic": "verbs",
+      "script": "Hören Sie gut zu. Das Wort ist: sein.",
+      "audio": "res://assets/audio/a1/listen-041.mp3",
+      "question": "Which meaning matches the word you heard?",
+      "options": [
+        "to be",
+        "to want",
+        "refrigerator",
+        "railway station"
+      ],
+      "answer": "to be",
+      "transcript": "Hören Sie gut zu. Das Wort ist: sein.",
+      "translation": "Listen carefully. The word is: to be.",
+      "kind": "multiple_choice",
+      "validation": "reviewed"
+    },
+    {
+      "id": "listen-042",
+      "topic": "verbs",
+      "script": "Hören Sie gut zu. Das Wort ist: haben.",
+      "audio": "res://assets/audio/a1/listen-042.mp3",
+      "question": "Which meaning matches the word you heard?",
+      "options": [
+        "to have",
+        "may / to be allowed",
+        "euro",
+        "bus"
+      ],
+      "answer": "to have",
+      "transcript": "Hören Sie gut zu. Das Wort ist: haben.",
+      "translation": "Listen carefully. The word is: to have.",
+      "kind": "multiple_choice",
+      "validation": "reviewed"
+    },
+    {
+      "id": "listen-043",
+      "topic": "verbs",
+      "script": "Hören Sie gut zu. Das Wort ist: gehen.",
+      "audio": "res://assets/audio/a1/listen-043.mp3",
+      "question": "Which meaning matches the word you heard?",
+      "options": [
+        "to go",
+        "would like",
+        "price",
+        "ticket"
+      ],
+      "answer": "to go",
+      "transcript": "Hören Sie gut zu. Das Wort ist: gehen.",
+      "translation": "Listen carefully. The word is: to go.",
+      "kind": "multiple_choice",
+      "validation": "reviewed"
+    },
+    {
+      "id": "listen-044",
+      "topic": "verbs",
+      "script": "Hören Sie gut zu. Das Wort ist: machen.",
+      "audio": "res://assets/audio/a1/listen-044.mp3",
+      "question": "Which meaning matches the word you heard?",
+      "options": [
+        "to do / make",
+        "bread",
+        "to buy",
+        "to travel / drive"
+      ],
+      "answer": "to do / make",
+      "transcript": "Hören Sie gut zu. Das Wort ist: machen.",
+      "translation": "Listen carefully. The word is: to do / make.",
+      "kind": "multiple_choice",
+      "validation": "reviewed"
+    },
+    {
+      "id": "listen-045",
+      "topic": "verbs",
+      "script": "Hören Sie gut zu. Das Wort ist: brauchen.",
+      "audio": "res://assets/audio/a1/listen-045.mp3",
+      "question": "Which meaning matches the word you heard?",
+      "options": [
+        "to need",
+        "bread roll",
+        "to pay",
+        "school"
+      ],
+      "answer": "to need",
+      "transcript": "Hören Sie gut zu. Das Wort ist: brauchen.",
+      "translation": "Listen carefully. The word is: to need.",
+      "kind": "multiple_choice",
+      "validation": "reviewed"
+    },
+    {
+      "id": "listen-046",
+      "topic": "modal",
+      "script": "Hören Sie gut zu. Das Wort ist: können.",
+      "audio": "res://assets/audio/a1/listen-046.mp3",
+      "question": "Which meaning matches the word you heard?",
+      "options": [
+        "can / to be able to",
+        "apple",
+        "inexpensive",
+        "male teacher"
+      ],
+      "answer": "can / to be able to",
+      "transcript": "Hören Sie gut zu. Das Wort ist: können.",
+      "translation": "Listen carefully. The word is: can / to be able to.",
+      "kind": "multiple_choice",
+      "validation": "reviewed"
+    },
+    {
+      "id": "listen-047",
+      "topic": "modal",
+      "script": "Hören Sie gut zu. Das Wort ist: müssen.",
+      "audio": "res://assets/audio/a1/listen-047.mp3",
+      "question": "Which meaning matches the word you heard?",
+      "options": [
+        "must / to have to",
+        "water",
+        "jacket",
+        "female teacher"
+      ],
+      "answer": "must / to have to",
+      "transcript": "Hören Sie gut zu. Das Wort ist: müssen.",
+      "translation": "Listen carefully. The word is: must / to have to.",
+      "kind": "multiple_choice",
+      "validation": "reviewed"
+    },
+    {
+      "id": "listen-048",
+      "topic": "modal",
+      "script": "Hören Sie gut zu. Das Wort ist: wollen.",
+      "audio": "res://assets/audio/a1/listen-048.mp3",
+      "question": "Which meaning matches the word you heard?",
+      "options": [
+        "to want",
+        "coffee",
+        "trousers",
+        "to learn"
+      ],
+      "answer": "to want",
+      "transcript": "Hören Sie gut zu. Das Wort ist: wollen.",
+      "translation": "Listen carefully. The word is: to want.",
+      "kind": "multiple_choice",
+      "validation": "reviewed"
+    },
+    {
+      "id": "listen-049",
+      "topic": "modal",
+      "script": "Hören Sie gut zu. Das Wort ist: dürfen.",
+      "audio": "res://assets/audio/a1/listen-049.mp3",
+      "question": "Which meaning matches the word you heard?",
+      "options": [
+        "may / to be allowed",
+        "house",
+        "shirt",
+        "exercise / task"
+      ],
+      "answer": "may / to be allowed",
+      "transcript": "Hören Sie gut zu. Das Wort ist: dürfen.",
+      "translation": "Listen carefully. The word is: may / to be allowed.",
+      "kind": "multiple_choice",
+      "validation": "reviewed"
+    },
+    {
+      "id": "listen-050",
+      "topic": "modal",
+      "script": "Hören Sie gut zu. Das Wort ist: möchten.",
+      "audio": "res://assets/audio/a1/listen-050.mp3",
+      "question": "Which meaning matches the word you heard?",
+      "options": [
+        "would like",
+        "apartment",
+        "red",
+        "work"
+      ],
+      "answer": "would like",
+      "transcript": "Hören Sie gut zu. Das Wort ist: möchten.",
+      "translation": "Listen carefully. The word is: would like.",
+      "kind": "multiple_choice",
+      "validation": "reviewed"
+    },
+    {
+      "id": "listen-051",
+      "topic": "food",
+      "script": "Hören Sie gut zu. Das Wort ist: das Brot.",
+      "audio": "res://assets/audio/a1/listen-051.mp3",
+      "question": "Which meaning matches the word you heard?",
+      "options": [
+        "bread",
+        "table",
+        "blue",
+        "profession"
+      ],
+      "answer": "bread",
+      "transcript": "Hören Sie gut zu. Das Wort ist: das Brot.",
+      "translation": "Listen carefully. The word is: bread.",
+      "kind": "multiple_choice",
+      "validation": "reviewed"
+    },
+    {
+      "id": "listen-052",
+      "topic": "food",
+      "script": "Hören Sie gut zu. Das Wort ist: das Brötchen.",
+      "audio": "res://assets/audio/a1/listen-052.mp3",
+      "question": "Which meaning matches the word you heard?",
+      "options": [
+        "bread roll",
+        "bed",
+        "train",
+        "male doctor"
+      ],
+      "answer": "bread roll",
+      "transcript": "Hören Sie gut zu. Das Wort ist: das Brötchen.",
+      "translation": "Listen carefully. The word is: bread roll.",
+      "kind": "multiple_choice",
+      "validation": "reviewed"
+    },
+    {
+      "id": "listen-053",
+      "topic": "food",
+      "script": "Hören Sie gut zu. Das Wort ist: der Apfel.",
+      "audio": "res://assets/audio/a1/listen-053.mp3",
+      "question": "Which meaning matches the word you heard?",
+      "options": [
+        "apple",
+        "refrigerator",
+        "railway station",
+        "female salesperson"
+      ],
+      "answer": "apple",
+      "transcript": "Hören Sie gut zu. Das Wort ist: der Apfel.",
+      "translation": "Listen carefully. The word is: apple.",
+      "kind": "multiple_choice",
+      "validation": "reviewed"
+    },
+    {
+      "id": "listen-054",
+      "topic": "food",
+      "script": "Hören Sie gut zu. Das Wort ist: das Wasser.",
+      "audio": "res://assets/audio/a1/listen-054.mp3",
+      "question": "Which meaning matches the word you heard?",
+      "options": [
+        "water",
+        "euro",
+        "bus",
+        "to work"
+      ],
+      "answer": "water",
+      "transcript": "Hören Sie gut zu. Das Wort ist: das Wasser.",
+      "translation": "Listen carefully. The word is: water.",
+      "kind": "multiple_choice",
+      "validation": "reviewed"
+    },
+    {
+      "id": "listen-055",
+      "topic": "food",
+      "script": "Hören Sie gut zu. Das Wort ist: der Kaffee.",
+      "audio": "res://assets/audio/a1/listen-055.mp3",
+      "question": "Which meaning matches the word you heard?",
+      "options": [
+        "coffee",
+        "price",
+        "ticket",
+        "head"
+      ],
+      "answer": "coffee",
+      "transcript": "Hören Sie gut zu. Das Wort ist: der Kaffee.",
+      "translation": "Listen carefully. The word is: coffee.",
+      "kind": "multiple_choice",
+      "validation": "reviewed"
+    },
+    {
+      "id": "listen-056",
+      "topic": "home",
+      "script": "Hören Sie gut zu. Das Wort ist: das Haus.",
+      "audio": "res://assets/audio/a1/listen-056.mp3",
+      "question": "Which meaning matches the word you heard?",
+      "options": [
+        "house",
+        "to buy",
+        "to travel / drive",
+        "hand"
+      ],
+      "answer": "house",
+      "transcript": "Hören Sie gut zu. Das Wort ist: das Haus.",
+      "translation": "Listen carefully. The word is: house.",
+      "kind": "multiple_choice",
+      "validation": "reviewed"
+    },
+    {
+      "id": "listen-057",
+      "topic": "home",
+      "script": "Hören Sie gut zu. Das Wort ist: die Wohnung.",
+      "audio": "res://assets/audio/a1/listen-057.mp3",
+      "question": "Which meaning matches the word you heard?",
+      "options": [
+        "apartment",
+        "to pay",
+        "school",
+        "stomach"
+      ],
+      "answer": "apartment",
+      "transcript": "Hören Sie gut zu. Das Wort ist: die Wohnung.",
+      "translation": "Listen carefully. The word is: apartment.",
+      "kind": "multiple_choice",
+      "validation": "reviewed"
+    },
+    {
+      "id": "listen-058",
+      "topic": "home",
+      "script": "Hören Sie gut zu. Das Wort ist: der Tisch.",
+      "audio": "res://assets/audio/a1/listen-058.mp3",
+      "question": "Which meaning matches the word you heard?",
+      "options": [
+        "table",
+        "inexpensive",
+        "male teacher",
+        "ill"
+      ],
+      "answer": "table",
+      "transcript": "Hören Sie gut zu. Das Wort ist: der Tisch.",
+      "translation": "Listen carefully. The word is: table.",
+      "kind": "multiple_choice",
+      "validation": "reviewed"
+    },
+    {
+      "id": "listen-059",
+      "topic": "home",
+      "script": "Hören Sie gut zu. Das Wort ist: das Bett.",
+      "audio": "res://assets/audio/a1/listen-059.mp3",
+      "question": "Which meaning matches the word you heard?",
+      "options": [
+        "bed",
+        "jacket",
+        "female teacher",
+        "healthy"
+      ],
+      "answer": "bed",
+      "transcript": "Hören Sie gut zu. Das Wort ist: das Bett.",
+      "translation": "Listen carefully. The word is: bed.",
+      "kind": "multiple_choice",
+      "validation": "reviewed"
+    },
+    {
+      "id": "listen-060",
+      "topic": "home",
+      "script": "Hören Sie gut zu. Das Wort ist: der Kühlschrank.",
+      "audio": "res://assets/audio/a1/listen-060.mp3",
+      "question": "Which meaning matches the word you heard?",
+      "options": [
+        "refrigerator",
+        "trousers",
+        "to learn",
+        "weather"
+      ],
+      "answer": "refrigerator",
+      "transcript": "Hören Sie gut zu. Das Wort ist: der Kühlschrank.",
+      "translation": "Listen carefully. The word is: refrigerator.",
+      "kind": "multiple_choice",
+      "validation": "reviewed"
+    }
+  ],
+  "reading": [
+    {
+      "id": "read-001",
+      "topic": "personal",
+      "document_type": "message",
+      "title": "Wortopia Academy · Personal information",
+      "text": "Heute lernen wir „der Name“. Das bedeutet „name“.",
+      "question": "What does “der Name” mean?",
+      "options": [
+        "name",
+        "father",
+        "you (formal)",
+        "hour"
+      ],
+      "answer": "name",
+      "vocabulary_ids": [
+        "a1-01-001"
+      ],
+      "validation": "reviewed"
+    },
+    {
+      "id": "read-002",
+      "topic": "personal",
+      "document_type": "email",
+      "title": "Wortopia Academy · Personal information",
+      "text": "Heute lernen wir „die Adresse“. Das bedeutet „address“.",
+      "question": "What does “die Adresse” mean?",
+      "options": [
+        "address",
+        "sister",
+        "who",
+        "today"
+      ],
+      "answer": "address",
+      "vocabulary_ids": [
+        "a1-01-002"
+      ],
+      "validation": "reviewed"
+    },
+    {
+      "id": "read-003",
+      "topic": "personal",
+      "document_type": "poster",
+      "title": "Wortopia Academy · Personal information",
+      "text": "Heute lernen wir „wohnen“. Das bedeutet „to live“.",
+      "question": "What does “wohnen” mean?",
+      "options": [
+        "to live",
+        "brother",
+        "what",
+        "tomorrow"
+      ],
+      "answer": "to live",
+      "vocabulary_ids": [
+        "a1-01-003"
+      ],
+      "validation": "reviewed"
+    },
+    {
+      "id": "read-004",
+      "topic": "personal",
+      "document_type": "advertisement",
+      "title": "Wortopia Academy · Personal information",
+      "text": "Heute lernen wir „heißen“. Das bedeutet „to be called“.",
+      "question": "What does “heißen” mean?",
+      "options": [
+        "to be called",
+        "hello",
+        "where",
+        "date"
+      ],
+      "answer": "to be called",
+      "vocabulary_ids": [
+        "a1-01-004"
+      ],
+      "validation": "reviewed"
+    },
+    {
+      "id": "read-005",
+      "topic": "personal",
+      "document_type": "timetable",
+      "title": "Wortopia Academy · Personal information",
+      "text": "Heute lernen wir „kommen“. Das bedeutet „to come“.",
+      "question": "What does “kommen” mean?",
+      "options": [
+        "to come",
+        "good morning",
+        "when",
+        "Monday"
+      ],
+      "answer": "to come",
+      "vocabulary_ids": [
+        "a1-01-005"
+      ],
+      "validation": "reviewed"
+    },
+    {
+      "id": "read-006",
+      "topic": "family",
+      "document_type": "noticeboard",
+      "title": "Wortopia Academy · Family and people",
+      "text": "Heute lernen wir „die Familie“. Das bedeutet „family“.",
+      "question": "What does “die Familie” mean?",
+      "options": [
+        "family",
+        "good day",
+        "why",
+        "Friday"
+      ],
+      "answer": "family",
+      "vocabulary_ids": [
+        "a1-02-001"
+      ],
+      "validation": "reviewed"
+    },
+    {
+      "id": "read-007",
+      "topic": "family",
+      "document_type": "message",
+      "title": "Wortopia Academy · Family and people",
+      "text": "Heute lernen wir „die Mutter“. Das bedeutet „mother“.",
+      "question": "What does “die Mutter” mean?",
+      "options": [
+        "mother",
+        "goodbye",
+        "one",
+        "January"
+      ],
+      "answer": "mother",
+      "vocabulary_ids": [
+        "a1-02-002"
+      ],
+      "validation": "reviewed"
+    },
+    {
+      "id": "read-008",
+      "topic": "family",
+      "document_type": "email",
+      "title": "Wortopia Academy · Family and people",
+      "text": "Heute lernen wir „der Vater“. Das bedeutet „father“.",
+      "question": "What does “der Vater” mean?",
+      "options": [
+        "father",
+        "thank you",
+        "two",
+        "May"
+      ],
+      "answer": "father",
+      "vocabulary_ids": [
+        "a1-02-003"
+      ],
+      "validation": "reviewed"
+    },
+    {
+      "id": "read-009",
+      "topic": "family",
+      "document_type": "poster",
+      "title": "Wortopia Academy · Family and people",
+      "text": "Heute lernen wir „die Schwester“. Das bedeutet „sister“.",
+      "question": "What does “die Schwester” mean?",
+      "options": [
+        "sister",
+        "I",
+        "three",
+        "December"
+      ],
+      "answer": "sister",
+      "vocabulary_ids": [
+        "a1-02-004"
+      ],
+      "validation": "reviewed"
+    },
+    {
+      "id": "read-010",
+      "topic": "family",
+      "document_type": "advertisement",
+      "title": "Wortopia Academy · Family and people",
+      "text": "Heute lernen wir „der Bruder“. Das bedeutet „brother“.",
+      "question": "What does “der Bruder” mean?",
+      "options": [
+        "brother",
+        "you (informal singular)",
+        "ten",
+        "to be"
+      ],
+      "answer": "brother",
+      "vocabulary_ids": [
+        "a1-02-005"
+      ],
+      "validation": "reviewed"
+    },
+    {
+      "id": "read-011",
+      "topic": "greetings",
+      "document_type": "timetable",
+      "title": "Wortopia Academy · Greetings and expressions",
+      "text": "Heute lernen wir „Hallo“. Das bedeutet „hello“.",
+      "question": "What does “Hallo” mean?",
+      "options": [
+        "hello",
+        "he",
+        "one hundred",
+        "to have"
+      ],
+      "answer": "hello",
+      "vocabulary_ids": [
+        "a1-03-001"
+      ],
+      "validation": "reviewed"
+    },
+    {
+      "id": "read-012",
+      "topic": "greetings",
+      "document_type": "noticeboard",
+      "title": "Wortopia Academy · Greetings and expressions",
+      "text": "Heute lernen wir „Guten Morgen“. Das bedeutet „good morning“.",
+      "question": "What does “Guten Morgen” mean?",
+      "options": [
+        "good morning",
+        "she / they",
+        "clock / o'clock",
+        "to go"
+      ],
+      "answer": "good morning",
+      "vocabulary_ids": [
+        "a1-03-002"
+      ],
+      "validation": "reviewed"
+    },
+    {
+      "id": "read-013",
+      "topic": "greetings",
+      "document_type": "message",
+      "title": "Wortopia Academy · Greetings and expressions",
+      "text": "Heute lernen wir „Guten Tag“. Das bedeutet „good day“.",
+      "question": "What does “Guten Tag” mean?",
+      "options": [
+        "good day",
+        "you (formal)",
+        "hour",
+        "to do / make"
+      ],
+      "answer": "good day",
+      "vocabulary_ids": [
+        "a1-03-003"
+      ],
+      "validation": "reviewed"
+    },
+    {
+      "id": "read-014",
+      "topic": "greetings",
+      "document_type": "email",
+      "title": "Wortopia Academy · Greetings and expressions",
+      "text": "Heute lernen wir „Auf Wiedersehen“. Das bedeutet „goodbye“.",
+      "question": "What does “Auf Wiedersehen” mean?",
+      "options": [
+        "goodbye",
+        "who",
+        "today",
+        "to need"
+      ],
+      "answer": "goodbye",
+      "vocabulary_ids": [
+        "a1-03-004"
+      ],
+      "validation": "reviewed"
+    },
+    {
+      "id": "read-015",
+      "topic": "greetings",
+      "document_type": "poster",
+      "title": "Wortopia Academy · Greetings and expressions",
+      "text": "Heute lernen wir „Danke“. Das bedeutet „thank you“.",
+      "question": "What does “Danke” mean?",
+      "options": [
+        "thank you",
+        "what",
+        "tomorrow",
+        "can / to be able to"
+      ],
+      "answer": "thank you",
+      "vocabulary_ids": [
+        "a1-03-005"
+      ],
+      "validation": "reviewed"
+    },
+    {
+      "id": "read-016",
+      "topic": "pronouns",
+      "document_type": "advertisement",
+      "title": "Wortopia Academy · Pronouns",
+      "text": "Heute lernen wir „ich“. Das bedeutet „I“.",
+      "question": "What does “ich” mean?",
+      "options": [
+        "I",
+        "where",
+        "date",
+        "must / to have to"
+      ],
+      "answer": "I",
+      "vocabulary_ids": [
+        "a1-04-001"
+      ],
+      "validation": "reviewed"
+    },
+    {
+      "id": "read-017",
+      "topic": "pronouns",
+      "document_type": "timetable",
+      "title": "Wortopia Academy · Pronouns",
+      "text": "Heute lernen wir „du“. Das bedeutet „you (informal singular)“.",
+      "question": "What does “du” mean?",
+      "options": [
+        "you (informal singular)",
+        "when",
+        "Monday",
+        "to want"
+      ],
+      "answer": "you (informal singular)",
+      "vocabulary_ids": [
+        "a1-04-002"
+      ],
+      "validation": "reviewed"
+    },
+    {
+      "id": "read-018",
+      "topic": "pronouns",
+      "document_type": "noticeboard",
+      "title": "Wortopia Academy · Pronouns",
+      "text": "Heute lernen wir „er“. Das bedeutet „he“.",
+      "question": "What does “er” mean?",
+      "options": [
+        "he",
+        "why",
+        "Friday",
+        "may / to be allowed"
+      ],
+      "answer": "he",
+      "vocabulary_ids": [
+        "a1-04-003"
+      ],
+      "validation": "reviewed"
+    },
+    {
+      "id": "read-019",
+      "topic": "pronouns",
+      "document_type": "message",
+      "title": "Wortopia Academy · Pronouns",
+      "text": "Heute lernen wir „sie“. Das bedeutet „she / they“.",
+      "question": "What does “sie” mean?",
+      "options": [
+        "she / they",
+        "one",
+        "January",
+        "would like"
+      ],
+      "answer": "she / they",
+      "vocabulary_ids": [
+        "a1-04-004"
+      ],
+      "validation": "reviewed"
+    },
+    {
+      "id": "read-020",
+      "topic": "pronouns",
+      "document_type": "email",
+      "title": "Wortopia Academy · Pronouns",
+      "text": "Heute lernen wir „Sie“. Das bedeutet „you (formal)“.",
+      "question": "What does “Sie” mean?",
+      "options": [
+        "you (formal)",
+        "two",
+        "May",
+        "bread"
+      ],
+      "answer": "you (formal)",
+      "vocabulary_ids": [
+        "a1-04-005"
+      ],
+      "validation": "reviewed"
+    },
+    {
+      "id": "read-021",
+      "topic": "questions",
+      "document_type": "poster",
+      "title": "Wortopia Academy · Question words",
+      "text": "Heute lernen wir „wer“. Das bedeutet „who“.",
+      "question": "What does “wer” mean?",
+      "options": [
+        "who",
+        "three",
+        "December",
+        "bread roll"
+      ],
+      "answer": "who",
+      "vocabulary_ids": [
+        "a1-05-001"
+      ],
+      "validation": "reviewed"
+    },
+    {
+      "id": "read-022",
+      "topic": "questions",
+      "document_type": "advertisement",
+      "title": "Wortopia Academy · Question words",
+      "text": "Heute lernen wir „was“. Das bedeutet „what“.",
+      "question": "What does “was” mean?",
+      "options": [
+        "what",
+        "ten",
+        "to be",
+        "apple"
+      ],
+      "answer": "what",
+      "vocabulary_ids": [
+        "a1-05-002"
+      ],
+      "validation": "reviewed"
+    },
+    {
+      "id": "read-023",
+      "topic": "questions",
+      "document_type": "timetable",
+      "title": "Wortopia Academy · Question words",
+      "text": "Heute lernen wir „wo“. Das bedeutet „where“.",
+      "question": "What does “wo” mean?",
+      "options": [
+        "where",
+        "one hundred",
+        "to have",
+        "water"
+      ],
+      "answer": "where",
+      "vocabulary_ids": [
+        "a1-05-003"
+      ],
+      "validation": "reviewed"
+    },
+    {
+      "id": "read-024",
+      "topic": "questions",
+      "document_type": "noticeboard",
+      "title": "Wortopia Academy · Question words",
+      "text": "Heute lernen wir „wann“. Das bedeutet „when“.",
+      "question": "What does “wann” mean?",
+      "options": [
+        "when",
+        "clock / o'clock",
+        "to go",
+        "coffee"
+      ],
+      "answer": "when",
+      "vocabulary_ids": [
+        "a1-05-004"
+      ],
+      "validation": "reviewed"
+    },
+    {
+      "id": "read-025",
+      "topic": "questions",
+      "document_type": "message",
+      "title": "Wortopia Academy · Question words",
+      "text": "Heute lernen wir „warum“. Das bedeutet „why“.",
+      "question": "What does “warum” mean?",
+      "options": [
+        "why",
+        "hour",
+        "to do / make",
+        "house"
+      ],
+      "answer": "why",
+      "vocabulary_ids": [
+        "a1-05-005"
+      ],
+      "validation": "reviewed"
+    },
+    {
+      "id": "read-026",
+      "topic": "numbers",
+      "document_type": "email",
+      "title": "Wortopia Academy · Numbers",
+      "text": "Heute lernen wir „eins“. Das bedeutet „one“.",
+      "question": "What does “eins” mean?",
+      "options": [
+        "one",
+        "today",
+        "to need",
+        "apartment"
+      ],
+      "answer": "one",
+      "vocabulary_ids": [
+        "a1-06-001"
+      ],
+      "validation": "reviewed"
+    },
+    {
+      "id": "read-027",
+      "topic": "numbers",
+      "document_type": "poster",
+      "title": "Wortopia Academy · Numbers",
+      "text": "Heute lernen wir „zwei“. Das bedeutet „two“.",
+      "question": "What does “zwei” mean?",
+      "options": [
+        "two",
+        "tomorrow",
+        "can / to be able to",
+        "table"
+      ],
+      "answer": "two",
+      "vocabulary_ids": [
+        "a1-06-002"
+      ],
+      "validation": "reviewed"
+    },
+    {
+      "id": "read-028",
+      "topic": "numbers",
+      "document_type": "advertisement",
+      "title": "Wortopia Academy · Numbers",
+      "text": "Heute lernen wir „drei“. Das bedeutet „three“.",
+      "question": "What does “drei” mean?",
+      "options": [
+        "three",
+        "date",
+        "must / to have to",
+        "bed"
+      ],
+      "answer": "three",
+      "vocabulary_ids": [
+        "a1-06-003"
+      ],
+      "validation": "reviewed"
+    },
+    {
+      "id": "read-029",
+      "topic": "numbers",
+      "document_type": "timetable",
+      "title": "Wortopia Academy · Numbers",
+      "text": "Heute lernen wir „zehn“. Das bedeutet „ten“.",
+      "question": "What does “zehn” mean?",
+      "options": [
+        "ten",
+        "Monday",
+        "to want",
+        "refrigerator"
+      ],
+      "answer": "ten",
+      "vocabulary_ids": [
+        "a1-06-004"
+      ],
+      "validation": "reviewed"
+    },
+    {
+      "id": "read-030",
+      "topic": "numbers",
+      "document_type": "noticeboard",
+      "title": "Wortopia Academy · Numbers",
+      "text": "Heute lernen wir „hundert“. Das bedeutet „one hundred“.",
+      "question": "What does “hundert” mean?",
+      "options": [
+        "one hundred",
+        "Friday",
+        "may / to be allowed",
+        "euro"
+      ],
+      "answer": "one hundred",
+      "vocabulary_ids": [
+        "a1-06-005"
+      ],
+      "validation": "reviewed"
+    },
+    {
+      "id": "read-031",
+      "topic": "time",
+      "document_type": "message",
+      "title": "Wortopia Academy · Time and dates",
+      "text": "Heute lernen wir „die Uhr“. Das bedeutet „clock / o'clock“.",
+      "question": "What does “die Uhr” mean?",
+      "options": [
+        "clock / o'clock",
+        "January",
+        "would like",
+        "price"
+      ],
+      "answer": "clock / o'clock",
+      "vocabulary_ids": [
+        "a1-07-001"
+      ],
+      "validation": "reviewed"
+    },
+    {
+      "id": "read-032",
+      "topic": "time",
+      "document_type": "email",
+      "title": "Wortopia Academy · Time and dates",
+      "text": "Heute lernen wir „die Stunde“. Das bedeutet „hour“.",
+      "question": "What does “die Stunde” mean?",
+      "options": [
+        "hour",
+        "May",
+        "bread",
+        "to buy"
+      ],
+      "answer": "hour",
+      "vocabulary_ids": [
+        "a1-07-002"
+      ],
+      "validation": "reviewed"
+    },
+    {
+      "id": "read-033",
+      "topic": "time",
+      "document_type": "poster",
+      "title": "Wortopia Academy · Time and dates",
+      "text": "Heute lernen wir „heute“. Das bedeutet „today“.",
+      "question": "What does “heute” mean?",
+      "options": [
+        "today",
+        "December",
+        "bread roll",
+        "to pay"
+      ],
+      "answer": "today",
+      "vocabulary_ids": [
+        "a1-07-003"
+      ],
+      "validation": "reviewed"
+    },
+    {
+      "id": "read-034",
+      "topic": "time",
+      "document_type": "advertisement",
+      "title": "Wortopia Academy · Time and dates",
+      "text": "Heute lernen wir „morgen“. Das bedeutet „tomorrow“.",
+      "question": "What does “morgen” mean?",
+      "options": [
+        "tomorrow",
+        "to be",
+        "apple",
+        "inexpensive"
+      ],
+      "answer": "tomorrow",
+      "vocabulary_ids": [
+        "a1-07-004"
+      ],
+      "validation": "reviewed"
+    },
+    {
+      "id": "read-035",
+      "topic": "time",
+      "document_type": "timetable",
+      "title": "Wortopia Academy · Time and dates",
+      "text": "Heute lernen wir „das Datum“. Das bedeutet „date“.",
+      "question": "What does “das Datum” mean?",
+      "options": [
+        "date",
+        "to have",
+        "water",
+        "jacket"
+      ],
+      "answer": "date",
+      "vocabulary_ids": [
+        "a1-07-005"
+      ],
+      "validation": "reviewed"
+    },
+    {
+      "id": "read-036",
+      "topic": "calendar",
+      "document_type": "noticeboard",
+      "title": "Wortopia Academy · Days and months",
+      "text": "Heute lernen wir „der Montag“. Das bedeutet „Monday“.",
+      "question": "What does “der Montag” mean?",
+      "options": [
+        "Monday",
+        "to go",
+        "coffee",
+        "trousers"
+      ],
+      "answer": "Monday",
+      "vocabulary_ids": [
+        "a1-08-001"
+      ],
+      "validation": "reviewed"
+    },
+    {
+      "id": "read-037",
+      "topic": "calendar",
+      "document_type": "message",
+      "title": "Wortopia Academy · Days and months",
+      "text": "Heute lernen wir „der Freitag“. Das bedeutet „Friday“.",
+      "question": "What does “der Freitag” mean?",
+      "options": [
+        "Friday",
+        "to do / make",
+        "house",
+        "shirt"
+      ],
+      "answer": "Friday",
+      "vocabulary_ids": [
+        "a1-08-002"
+      ],
+      "validation": "reviewed"
+    },
+    {
+      "id": "read-038",
+      "topic": "calendar",
+      "document_type": "email",
+      "title": "Wortopia Academy · Days and months",
+      "text": "Heute lernen wir „der Januar“. Das bedeutet „January“.",
+      "question": "What does “der Januar” mean?",
+      "options": [
+        "January",
+        "to need",
+        "apartment",
+        "red"
+      ],
+      "answer": "January",
+      "vocabulary_ids": [
+        "a1-08-003"
+      ],
+      "validation": "reviewed"
+    },
+    {
+      "id": "read-039",
+      "topic": "calendar",
+      "document_type": "poster",
+      "title": "Wortopia Academy · Days and months",
+      "text": "Heute lernen wir „der Mai“. Das bedeutet „May“.",
+      "question": "What does “der Mai” mean?",
+      "options": [
+        "May",
+        "can / to be able to",
+        "table",
+        "blue"
+      ],
+      "answer": "May",
+      "vocabulary_ids": [
+        "a1-08-004"
+      ],
+      "validation": "reviewed"
+    },
+    {
+      "id": "read-040",
+      "topic": "calendar",
+      "document_type": "advertisement",
+      "title": "Wortopia Academy · Days and months",
+      "text": "Heute lernen wir „der Dezember“. Das bedeutet „December“.",
+      "question": "What does “der Dezember” mean?",
+      "options": [
+        "December",
+        "must / to have to",
+        "bed",
+        "train"
+      ],
+      "answer": "December",
+      "vocabulary_ids": [
+        "a1-08-005"
+      ],
+      "validation": "reviewed"
+    },
+    {
+      "id": "read-041",
+      "topic": "verbs",
+      "document_type": "timetable",
+      "title": "Wortopia Academy · Important verbs",
+      "text": "Heute lernen wir „sein“. Das bedeutet „to be“.",
+      "question": "What does “sein” mean?",
+      "options": [
+        "to be",
+        "to want",
+        "refrigerator",
+        "railway station"
+      ],
+      "answer": "to be",
+      "vocabulary_ids": [
+        "a1-09-001"
+      ],
+      "validation": "reviewed"
+    },
+    {
+      "id": "read-042",
+      "topic": "verbs",
+      "document_type": "noticeboard",
+      "title": "Wortopia Academy · Important verbs",
+      "text": "Heute lernen wir „haben“. Das bedeutet „to have“.",
+      "question": "What does “haben” mean?",
+      "options": [
+        "to have",
+        "may / to be allowed",
+        "euro",
+        "bus"
+      ],
+      "answer": "to have",
+      "vocabulary_ids": [
+        "a1-09-002"
+      ],
+      "validation": "reviewed"
+    },
+    {
+      "id": "read-043",
+      "topic": "verbs",
+      "document_type": "message",
+      "title": "Wortopia Academy · Important verbs",
+      "text": "Heute lernen wir „gehen“. Das bedeutet „to go“.",
+      "question": "What does “gehen” mean?",
+      "options": [
+        "to go",
+        "would like",
+        "price",
+        "ticket"
+      ],
+      "answer": "to go",
+      "vocabulary_ids": [
+        "a1-09-003"
+      ],
+      "validation": "reviewed"
+    },
+    {
+      "id": "read-044",
+      "topic": "verbs",
+      "document_type": "email",
+      "title": "Wortopia Academy · Important verbs",
+      "text": "Heute lernen wir „machen“. Das bedeutet „to do / make“.",
+      "question": "What does “machen” mean?",
+      "options": [
+        "to do / make",
+        "bread",
+        "to buy",
+        "to travel / drive"
+      ],
+      "answer": "to do / make",
+      "vocabulary_ids": [
+        "a1-09-004"
+      ],
+      "validation": "reviewed"
+    },
+    {
+      "id": "read-045",
+      "topic": "verbs",
+      "document_type": "poster",
+      "title": "Wortopia Academy · Important verbs",
+      "text": "Heute lernen wir „brauchen“. Das bedeutet „to need“.",
+      "question": "What does “brauchen” mean?",
+      "options": [
+        "to need",
+        "bread roll",
+        "to pay",
+        "school"
+      ],
+      "answer": "to need",
+      "vocabulary_ids": [
+        "a1-09-005"
+      ],
+      "validation": "reviewed"
+    },
+    {
+      "id": "read-046",
+      "topic": "modal",
+      "document_type": "advertisement",
+      "title": "Wortopia Academy · Modal verbs",
+      "text": "Heute lernen wir „können“. Das bedeutet „can / to be able to“.",
+      "question": "What does “können” mean?",
+      "options": [
+        "can / to be able to",
+        "apple",
+        "inexpensive",
+        "male teacher"
+      ],
+      "answer": "can / to be able to",
+      "vocabulary_ids": [
+        "a1-10-001"
+      ],
+      "validation": "reviewed"
+    },
+    {
+      "id": "read-047",
+      "topic": "modal",
+      "document_type": "timetable",
+      "title": "Wortopia Academy · Modal verbs",
+      "text": "Heute lernen wir „müssen“. Das bedeutet „must / to have to“.",
+      "question": "What does “müssen” mean?",
+      "options": [
+        "must / to have to",
+        "water",
+        "jacket",
+        "female teacher"
+      ],
+      "answer": "must / to have to",
+      "vocabulary_ids": [
+        "a1-10-002"
+      ],
+      "validation": "reviewed"
+    },
+    {
+      "id": "read-048",
+      "topic": "modal",
+      "document_type": "noticeboard",
+      "title": "Wortopia Academy · Modal verbs",
+      "text": "Heute lernen wir „wollen“. Das bedeutet „to want“.",
+      "question": "What does “wollen” mean?",
+      "options": [
+        "to want",
+        "coffee",
+        "trousers",
+        "to learn"
+      ],
+      "answer": "to want",
+      "vocabulary_ids": [
+        "a1-10-003"
+      ],
+      "validation": "reviewed"
+    },
+    {
+      "id": "read-049",
+      "topic": "modal",
+      "document_type": "message",
+      "title": "Wortopia Academy · Modal verbs",
+      "text": "Heute lernen wir „dürfen“. Das bedeutet „may / to be allowed“.",
+      "question": "What does “dürfen” mean?",
+      "options": [
+        "may / to be allowed",
+        "house",
+        "shirt",
+        "exercise / task"
+      ],
+      "answer": "may / to be allowed",
+      "vocabulary_ids": [
+        "a1-10-004"
+      ],
+      "validation": "reviewed"
+    },
+    {
+      "id": "read-050",
+      "topic": "modal",
+      "document_type": "email",
+      "title": "Wortopia Academy · Modal verbs",
+      "text": "Heute lernen wir „möchten“. Das bedeutet „would like“.",
+      "question": "What does “möchten” mean?",
+      "options": [
+        "would like",
+        "apartment",
+        "red",
+        "work"
+      ],
+      "answer": "would like",
+      "vocabulary_ids": [
+        "a1-10-005"
+      ],
+      "validation": "reviewed"
+    },
+    {
+      "id": "read-051",
+      "topic": "food",
+      "document_type": "poster",
+      "title": "Wortopia Academy · Food and drinks",
+      "text": "Heute lernen wir „das Brot“. Das bedeutet „bread“.",
+      "question": "What does “das Brot” mean?",
+      "options": [
+        "bread",
+        "table",
+        "blue",
+        "profession"
+      ],
+      "answer": "bread",
+      "vocabulary_ids": [
+        "a1-11-001"
+      ],
+      "validation": "reviewed"
+    },
+    {
+      "id": "read-052",
+      "topic": "food",
+      "document_type": "advertisement",
+      "title": "Wortopia Academy · Food and drinks",
+      "text": "Heute lernen wir „das Brötchen“. Das bedeutet „bread roll“.",
+      "question": "What does “das Brötchen” mean?",
+      "options": [
+        "bread roll",
+        "bed",
+        "train",
+        "male doctor"
+      ],
+      "answer": "bread roll",
+      "vocabulary_ids": [
+        "a1-11-002"
+      ],
+      "validation": "reviewed"
+    },
+    {
+      "id": "read-053",
+      "topic": "food",
+      "document_type": "timetable",
+      "title": "Wortopia Academy · Food and drinks",
+      "text": "Heute lernen wir „der Apfel“. Das bedeutet „apple“.",
+      "question": "What does “der Apfel” mean?",
+      "options": [
+        "apple",
+        "refrigerator",
+        "railway station",
+        "female salesperson"
+      ],
+      "answer": "apple",
+      "vocabulary_ids": [
+        "a1-11-003"
+      ],
+      "validation": "reviewed"
+    },
+    {
+      "id": "read-054",
+      "topic": "food",
+      "document_type": "noticeboard",
+      "title": "Wortopia Academy · Food and drinks",
+      "text": "Heute lernen wir „das Wasser“. Das bedeutet „water“.",
+      "question": "What does “das Wasser” mean?",
+      "options": [
+        "water",
+        "euro",
+        "bus",
+        "to work"
+      ],
+      "answer": "water",
+      "vocabulary_ids": [
+        "a1-11-004"
+      ],
+      "validation": "reviewed"
+    },
+    {
+      "id": "read-055",
+      "topic": "food",
+      "document_type": "message",
+      "title": "Wortopia Academy · Food and drinks",
+      "text": "Heute lernen wir „der Kaffee“. Das bedeutet „coffee“.",
+      "question": "What does “der Kaffee” mean?",
+      "options": [
+        "coffee",
+        "price",
+        "ticket",
+        "head"
+      ],
+      "answer": "coffee",
+      "vocabulary_ids": [
+        "a1-11-005"
+      ],
+      "validation": "reviewed"
+    },
+    {
+      "id": "read-056",
+      "topic": "home",
+      "document_type": "email",
+      "title": "Wortopia Academy · House and furniture",
+      "text": "Heute lernen wir „das Haus“. Das bedeutet „house“.",
+      "question": "What does “das Haus” mean?",
+      "options": [
+        "house",
+        "to buy",
+        "to travel / drive",
+        "hand"
+      ],
+      "answer": "house",
+      "vocabulary_ids": [
+        "a1-12-001"
+      ],
+      "validation": "reviewed"
+    },
+    {
+      "id": "read-057",
+      "topic": "home",
+      "document_type": "poster",
+      "title": "Wortopia Academy · House and furniture",
+      "text": "Heute lernen wir „die Wohnung“. Das bedeutet „apartment“.",
+      "question": "What does “die Wohnung” mean?",
+      "options": [
+        "apartment",
+        "to pay",
+        "school",
+        "stomach"
+      ],
+      "answer": "apartment",
+      "vocabulary_ids": [
+        "a1-12-002"
+      ],
+      "validation": "reviewed"
+    },
+    {
+      "id": "read-058",
+      "topic": "home",
+      "document_type": "advertisement",
+      "title": "Wortopia Academy · House and furniture",
+      "text": "Heute lernen wir „der Tisch“. Das bedeutet „table“.",
+      "question": "What does “der Tisch” mean?",
+      "options": [
+        "table",
+        "inexpensive",
+        "male teacher",
+        "ill"
+      ],
+      "answer": "table",
+      "vocabulary_ids": [
+        "a1-12-003"
+      ],
+      "validation": "reviewed"
+    },
+    {
+      "id": "read-059",
+      "topic": "home",
+      "document_type": "timetable",
+      "title": "Wortopia Academy · House and furniture",
+      "text": "Heute lernen wir „das Bett“. Das bedeutet „bed“.",
+      "question": "What does “das Bett” mean?",
+      "options": [
+        "bed",
+        "jacket",
+        "female teacher",
+        "healthy"
+      ],
+      "answer": "bed",
+      "vocabulary_ids": [
+        "a1-12-004"
+      ],
+      "validation": "reviewed"
+    },
+    {
+      "id": "read-060",
+      "topic": "home",
+      "document_type": "noticeboard",
+      "title": "Wortopia Academy · House and furniture",
+      "text": "Heute lernen wir „der Kühlschrank“. Das bedeutet „refrigerator“.",
+      "question": "What does “der Kühlschrank” mean?",
+      "options": [
+        "refrigerator",
+        "trousers",
+        "to learn",
+        "weather"
+      ],
+      "answer": "refrigerator",
+      "vocabulary_ids": [
+        "a1-12-005"
+      ],
+      "validation": "reviewed"
+    }
+  ],
+  "writing": [
+    {
+      "id": "write-001",
+      "topic": "personal",
+      "kind": "structured",
+      "interface": "sms",
+      "prompt": "Write the German expression for: name",
+      "accepted": [
+        "der Name",
+        "Name"
+      ],
+      "model": "der Name",
+      "validation": "reviewed",
+      "sensitive_data": false
+    },
+    {
+      "id": "write-002",
+      "topic": "personal",
+      "kind": "structured",
+      "interface": "form",
+      "prompt": "Write the German expression for: address",
+      "accepted": [
+        "die Adresse",
+        "Adresse"
+      ],
+      "model": "die Adresse",
+      "validation": "reviewed",
+      "sensitive_data": false
+    },
+    {
+      "id": "write-003",
+      "topic": "personal",
+      "kind": "structured",
+      "interface": "postcard",
+      "prompt": "Write the German expression for: to live",
+      "accepted": [
+        "wohnen"
+      ],
+      "model": "wohnen",
+      "validation": "reviewed",
+      "sensitive_data": false
+    },
+    {
+      "id": "write-004",
+      "topic": "personal",
+      "kind": "structured",
+      "interface": "email",
+      "prompt": "Write the German expression for: to be called",
+      "accepted": [
+        "heißen"
+      ],
+      "model": "heißen",
+      "validation": "reviewed",
+      "sensitive_data": false
+    },
+    {
+      "id": "write-005",
+      "topic": "personal",
+      "kind": "structured",
+      "interface": "list",
+      "prompt": "Write the German expression for: to come",
+      "accepted": [
+        "kommen"
+      ],
+      "model": "kommen",
+      "validation": "reviewed",
+      "sensitive_data": false
+    },
+    {
+      "id": "write-006",
+      "topic": "family",
+      "kind": "structured",
+      "interface": "sms",
+      "prompt": "Write the German expression for: family",
+      "accepted": [
+        "die Familie",
+        "Familie"
+      ],
+      "model": "die Familie",
+      "validation": "reviewed",
+      "sensitive_data": false
+    },
+    {
+      "id": "write-007",
+      "topic": "family",
+      "kind": "structured",
+      "interface": "form",
+      "prompt": "Write the German expression for: mother",
+      "accepted": [
+        "die Mutter",
+        "Mutter"
+      ],
+      "model": "die Mutter",
+      "validation": "reviewed",
+      "sensitive_data": false
+    },
+    {
+      "id": "write-008",
+      "topic": "family",
+      "kind": "structured",
+      "interface": "postcard",
+      "prompt": "Write the German expression for: father",
+      "accepted": [
+        "der Vater",
+        "Vater"
+      ],
+      "model": "der Vater",
+      "validation": "reviewed",
+      "sensitive_data": false
+    },
+    {
+      "id": "write-009",
+      "topic": "family",
+      "kind": "structured",
+      "interface": "email",
+      "prompt": "Write the German expression for: sister",
+      "accepted": [
+        "die Schwester",
+        "Schwester"
+      ],
+      "model": "die Schwester",
+      "validation": "reviewed",
+      "sensitive_data": false
+    },
+    {
+      "id": "write-010",
+      "topic": "family",
+      "kind": "structured",
+      "interface": "list",
+      "prompt": "Write the German expression for: brother",
+      "accepted": [
+        "der Bruder",
+        "Bruder"
+      ],
+      "model": "der Bruder",
+      "validation": "reviewed",
+      "sensitive_data": false
+    },
+    {
+      "id": "write-011",
+      "topic": "greetings",
+      "kind": "structured",
+      "interface": "sms",
+      "prompt": "Write the German expression for: hello",
+      "accepted": [
+        "Hallo"
+      ],
+      "model": "Hallo",
+      "validation": "reviewed",
+      "sensitive_data": false
+    },
+    {
+      "id": "write-012",
+      "topic": "greetings",
+      "kind": "structured",
+      "interface": "form",
+      "prompt": "Write the German expression for: good morning",
+      "accepted": [
+        "Guten Morgen"
+      ],
+      "model": "Guten Morgen",
+      "validation": "reviewed",
+      "sensitive_data": false
+    },
+    {
+      "id": "write-013",
+      "topic": "greetings",
+      "kind": "structured",
+      "interface": "postcard",
+      "prompt": "Write the German expression for: good day",
+      "accepted": [
+        "Guten Tag"
+      ],
+      "model": "Guten Tag",
+      "validation": "reviewed",
+      "sensitive_data": false
+    },
+    {
+      "id": "write-014",
+      "topic": "greetings",
+      "kind": "structured",
+      "interface": "email",
+      "prompt": "Write the German expression for: goodbye",
+      "accepted": [
+        "Auf Wiedersehen"
+      ],
+      "model": "Auf Wiedersehen",
+      "validation": "reviewed",
+      "sensitive_data": false
+    },
+    {
+      "id": "write-015",
+      "topic": "greetings",
+      "kind": "structured",
+      "interface": "list",
+      "prompt": "Write the German expression for: thank you",
+      "accepted": [
+        "Danke"
+      ],
+      "model": "Danke",
+      "validation": "reviewed",
+      "sensitive_data": false
+    },
+    {
+      "id": "write-016",
+      "topic": "pronouns",
+      "kind": "structured",
+      "interface": "sms",
+      "prompt": "Write the German expression for: I",
+      "accepted": [
+        "ich"
+      ],
+      "model": "ich",
+      "validation": "reviewed",
+      "sensitive_data": false
+    },
+    {
+      "id": "write-017",
+      "topic": "pronouns",
+      "kind": "structured",
+      "interface": "form",
+      "prompt": "Write the German expression for: you (informal singular)",
+      "accepted": [
+        "du"
+      ],
+      "model": "du",
+      "validation": "reviewed",
+      "sensitive_data": false
+    },
+    {
+      "id": "write-018",
+      "topic": "pronouns",
+      "kind": "structured",
+      "interface": "postcard",
+      "prompt": "Write the German expression for: he",
+      "accepted": [
+        "er"
+      ],
+      "model": "er",
+      "validation": "reviewed",
+      "sensitive_data": false
+    },
+    {
+      "id": "write-019",
+      "topic": "pronouns",
+      "kind": "structured",
+      "interface": "email",
+      "prompt": "Write the German expression for: she / they",
+      "accepted": [
+        "sie"
+      ],
+      "model": "sie",
+      "validation": "reviewed",
+      "sensitive_data": false
+    },
+    {
+      "id": "write-020",
+      "topic": "pronouns",
+      "kind": "structured",
+      "interface": "list",
+      "prompt": "Write the German expression for: you (formal)",
+      "accepted": [
+        "Sie"
+      ],
+      "model": "Sie",
+      "validation": "reviewed",
+      "sensitive_data": false
+    },
+    {
+      "id": "write-021",
+      "topic": "questions",
+      "kind": "structured",
+      "interface": "sms",
+      "prompt": "Write the German expression for: who",
+      "accepted": [
+        "wer"
+      ],
+      "model": "wer",
+      "validation": "reviewed",
+      "sensitive_data": false
+    },
+    {
+      "id": "write-022",
+      "topic": "questions",
+      "kind": "structured",
+      "interface": "form",
+      "prompt": "Write the German expression for: what",
+      "accepted": [
+        "was"
+      ],
+      "model": "was",
+      "validation": "reviewed",
+      "sensitive_data": false
+    },
+    {
+      "id": "write-023",
+      "topic": "questions",
+      "kind": "structured",
+      "interface": "postcard",
+      "prompt": "Write the German expression for: where",
+      "accepted": [
+        "wo"
+      ],
+      "model": "wo",
+      "validation": "reviewed",
+      "sensitive_data": false
+    },
+    {
+      "id": "write-024",
+      "topic": "questions",
+      "kind": "structured",
+      "interface": "email",
+      "prompt": "Write the German expression for: when",
+      "accepted": [
+        "wann"
+      ],
+      "model": "wann",
+      "validation": "reviewed",
+      "sensitive_data": false
+    },
+    {
+      "id": "write-025",
+      "topic": "questions",
+      "kind": "structured",
+      "interface": "list",
+      "prompt": "Write the German expression for: why",
+      "accepted": [
+        "warum"
+      ],
+      "model": "warum",
+      "validation": "reviewed",
+      "sensitive_data": false
+    },
+    {
+      "id": "write-026",
+      "topic": "numbers",
+      "kind": "structured",
+      "interface": "sms",
+      "prompt": "Write the German expression for: one",
+      "accepted": [
+        "eins"
+      ],
+      "model": "eins",
+      "validation": "reviewed",
+      "sensitive_data": false
+    },
+    {
+      "id": "write-027",
+      "topic": "numbers",
+      "kind": "structured",
+      "interface": "form",
+      "prompt": "Write the German expression for: two",
+      "accepted": [
+        "zwei"
+      ],
+      "model": "zwei",
+      "validation": "reviewed",
+      "sensitive_data": false
+    },
+    {
+      "id": "write-028",
+      "topic": "numbers",
+      "kind": "structured",
+      "interface": "postcard",
+      "prompt": "Write the German expression for: three",
+      "accepted": [
+        "drei"
+      ],
+      "model": "drei",
+      "validation": "reviewed",
+      "sensitive_data": false
+    },
+    {
+      "id": "write-029",
+      "topic": "numbers",
+      "kind": "structured",
+      "interface": "email",
+      "prompt": "Write the German expression for: ten",
+      "accepted": [
+        "zehn"
+      ],
+      "model": "zehn",
+      "validation": "reviewed",
+      "sensitive_data": false
+    },
+    {
+      "id": "write-030",
+      "topic": "numbers",
+      "kind": "structured",
+      "interface": "list",
+      "prompt": "Write the German expression for: one hundred",
+      "accepted": [
+        "hundert"
+      ],
+      "model": "hundert",
+      "validation": "reviewed",
+      "sensitive_data": false
+    },
+    {
+      "id": "write-031",
+      "topic": "time",
+      "kind": "structured",
+      "interface": "sms",
+      "prompt": "Write the German expression for: clock / o'clock",
+      "accepted": [
+        "die Uhr",
+        "Uhr"
+      ],
+      "model": "die Uhr",
+      "validation": "reviewed",
+      "sensitive_data": false
+    },
+    {
+      "id": "write-032",
+      "topic": "time",
+      "kind": "structured",
+      "interface": "form",
+      "prompt": "Write the German expression for: hour",
+      "accepted": [
+        "die Stunde",
+        "Stunde"
+      ],
+      "model": "die Stunde",
+      "validation": "reviewed",
+      "sensitive_data": false
+    },
+    {
+      "id": "write-033",
+      "topic": "time",
+      "kind": "structured",
+      "interface": "postcard",
+      "prompt": "Write the German expression for: today",
+      "accepted": [
+        "heute"
+      ],
+      "model": "heute",
+      "validation": "reviewed",
+      "sensitive_data": false
+    },
+    {
+      "id": "write-034",
+      "topic": "time",
+      "kind": "structured",
+      "interface": "email",
+      "prompt": "Write the German expression for: tomorrow",
+      "accepted": [
+        "morgen"
+      ],
+      "model": "morgen",
+      "validation": "reviewed",
+      "sensitive_data": false
+    },
+    {
+      "id": "write-035",
+      "topic": "time",
+      "kind": "structured",
+      "interface": "list",
+      "prompt": "Write the German expression for: date",
+      "accepted": [
+        "das Datum",
+        "Datum"
+      ],
+      "model": "das Datum",
+      "validation": "reviewed",
+      "sensitive_data": false
+    },
+    {
+      "id": "write-036",
+      "topic": "calendar",
+      "kind": "structured",
+      "interface": "sms",
+      "prompt": "Write the German expression for: Monday",
+      "accepted": [
+        "der Montag",
+        "Montag"
+      ],
+      "model": "der Montag",
+      "validation": "reviewed",
+      "sensitive_data": false
+    },
+    {
+      "id": "write-037",
+      "topic": "calendar",
+      "kind": "structured",
+      "interface": "form",
+      "prompt": "Write the German expression for: Friday",
+      "accepted": [
+        "der Freitag",
+        "Freitag"
+      ],
+      "model": "der Freitag",
+      "validation": "reviewed",
+      "sensitive_data": false
+    },
+    {
+      "id": "write-038",
+      "topic": "calendar",
+      "kind": "structured",
+      "interface": "postcard",
+      "prompt": "Write the German expression for: January",
+      "accepted": [
+        "der Januar",
+        "Januar"
+      ],
+      "model": "der Januar",
+      "validation": "reviewed",
+      "sensitive_data": false
+    },
+    {
+      "id": "write-039",
+      "topic": "calendar",
+      "kind": "structured",
+      "interface": "email",
+      "prompt": "Write the German expression for: May",
+      "accepted": [
+        "der Mai",
+        "Mai"
+      ],
+      "model": "der Mai",
+      "validation": "reviewed",
+      "sensitive_data": false
+    },
+    {
+      "id": "write-040",
+      "topic": "calendar",
+      "kind": "structured",
+      "interface": "list",
+      "prompt": "Write the German expression for: December",
+      "accepted": [
+        "der Dezember",
+        "Dezember"
+      ],
+      "model": "der Dezember",
+      "validation": "reviewed",
+      "sensitive_data": false
+    },
+    {
+      "id": "write-041",
+      "topic": "verbs",
+      "kind": "structured",
+      "interface": "sms",
+      "prompt": "Write the German expression for: to be",
+      "accepted": [
+        "sein"
+      ],
+      "model": "sein",
+      "validation": "reviewed",
+      "sensitive_data": false
+    },
+    {
+      "id": "write-042",
+      "topic": "verbs",
+      "kind": "structured",
+      "interface": "form",
+      "prompt": "Write the German expression for: to have",
+      "accepted": [
+        "haben"
+      ],
+      "model": "haben",
+      "validation": "reviewed",
+      "sensitive_data": false
+    },
+    {
+      "id": "write-043",
+      "topic": "verbs",
+      "kind": "structured",
+      "interface": "postcard",
+      "prompt": "Write the German expression for: to go",
+      "accepted": [
+        "gehen"
+      ],
+      "model": "gehen",
+      "validation": "reviewed",
+      "sensitive_data": false
+    },
+    {
+      "id": "write-044",
+      "topic": "verbs",
+      "kind": "structured",
+      "interface": "email",
+      "prompt": "Write the German expression for: to do / make",
+      "accepted": [
+        "machen"
+      ],
+      "model": "machen",
+      "validation": "reviewed",
+      "sensitive_data": false
+    },
+    {
+      "id": "write-045",
+      "topic": "verbs",
+      "kind": "structured",
+      "interface": "list",
+      "prompt": "Write the German expression for: to need",
+      "accepted": [
+        "brauchen"
+      ],
+      "model": "brauchen",
+      "validation": "reviewed",
+      "sensitive_data": false
+    },
+    {
+      "id": "write-046",
+      "topic": "modal",
+      "kind": "structured",
+      "interface": "sms",
+      "prompt": "Write the German expression for: can / to be able to",
+      "accepted": [
+        "können"
+      ],
+      "model": "können",
+      "validation": "reviewed",
+      "sensitive_data": false
+    },
+    {
+      "id": "write-047",
+      "topic": "modal",
+      "kind": "structured",
+      "interface": "form",
+      "prompt": "Write the German expression for: must / to have to",
+      "accepted": [
+        "müssen"
+      ],
+      "model": "müssen",
+      "validation": "reviewed",
+      "sensitive_data": false
+    },
+    {
+      "id": "write-048",
+      "topic": "modal",
+      "kind": "structured",
+      "interface": "postcard",
+      "prompt": "Write the German expression for: to want",
+      "accepted": [
+        "wollen"
+      ],
+      "model": "wollen",
+      "validation": "reviewed",
+      "sensitive_data": false
+    },
+    {
+      "id": "write-049",
+      "topic": "modal",
+      "kind": "structured",
+      "interface": "email",
+      "prompt": "Write the German expression for: may / to be allowed",
+      "accepted": [
+        "dürfen"
+      ],
+      "model": "dürfen",
+      "validation": "reviewed",
+      "sensitive_data": false
+    },
+    {
+      "id": "write-050",
+      "topic": "modal",
+      "kind": "structured",
+      "interface": "list",
+      "prompt": "Write the German expression for: would like",
+      "accepted": [
+        "möchten"
+      ],
+      "model": "möchten",
+      "validation": "reviewed",
+      "sensitive_data": false
+    }
+  ],
+  "mini_games": [
+    {
+      "id": "bakery-boss",
+      "title": "Bakery Boss",
+      "mode": "meaning",
+      "topics": [
+        "food",
+        "shopping"
+      ]
+    },
+    {
+      "id": "article-challenge",
+      "title": "Article Challenge",
+      "mode": "article",
+      "topics": [
+        "food",
+        "home",
+        "public"
+      ]
+    },
+    {
+      "id": "sentence-express",
+      "title": "Sentence Express",
+      "mode": "word_order",
+      "topics": [
+        "sentences",
+        "verbs"
+      ]
+    },
+    {
+      "id": "vocabulary-hunt",
+      "title": "Vocabulary Hunt",
+      "mode": "meaning",
+      "topics": [
+        "personal",
+        "family",
+        "greetings",
+        "pronouns",
+        "questions",
+        "numbers",
+        "time",
+        "calendar",
+        "verbs",
+        "modal",
+        "food",
+        "home",
+        "shopping",
+        "clothes",
+        "travel",
+        "education",
+        "work",
+        "health",
+        "weather",
+        "hobbies",
+        "technology",
+        "adjectives",
+        "prepositions",
+        "connectors",
+        "public",
+        "sentences"
+      ]
+    }
+  ]
+}

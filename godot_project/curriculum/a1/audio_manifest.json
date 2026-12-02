@@ -1,0 +1,302 @@
+[
+  {
+    "id": "listen-001",
+    "text": "Hören Sie gut zu. Das Wort ist: der Name.",
+    "path": "godot_project/assets/audio/a1/listen-001.mp3"
+  },
+  {
+    "id": "listen-002",
+    "text": "Hören Sie gut zu. Das Wort ist: die Adresse.",
+    "path": "godot_project/assets/audio/a1/listen-002.mp3"
+  },
+  {
+    "id": "listen-003",
+    "text": "Hören Sie gut zu. Das Wort ist: wohnen.",
+    "path": "godot_project/assets/audio/a1/listen-003.mp3"
+  },
+  {
+    "id": "listen-004",
+    "text": "Hören Sie gut zu. Das Wort ist: heißen.",
+    "path": "godot_project/assets/audio/a1/listen-004.mp3"
+  },
+  {
+    "id": "listen-005",
+    "text": "Hören Sie gut zu. Das Wort ist: kommen.",
+    "path": "godot_project/assets/audio/a1/listen-005.mp3"
+  },
+  {
+    "id": "listen-006",
+    "text": "Hören Sie gut zu. Das Wort ist: die Familie.",
+    "path": "godot_project/assets/audio/a1/listen-006.mp3"
+  },
+  {
+    "id": "listen-007",
+    "text": "Hören Sie gut zu. Das Wort ist: die Mutter.",
+    "path": "godot_project/assets/audio/a1/listen-007.mp3"
+  },
+  {
+    "id": "listen-008",
+    "text": "Hören Sie gut zu. Das Wort ist: der Vater.",
+    "path": "godot_project/assets/audio/a1/listen-008.mp3"
+  },
+  {
+    "id": "listen-009",
+    "text": "Hören Sie gut zu. Das Wort ist: die Schwester.",
+    "path": "godot_project/assets/audio/a1/listen-009.mp3"
+  },
+  {
+    "id": "listen-010",
+    "text": "Hören Sie gut zu. Das Wort ist: der Bruder.",
+    "path": "godot_project/assets/audio/a1/listen-010.mp3"
+  },
+  {
+    "id": "listen-011",
+    "text": "Hören Sie gut zu. Das Wort ist: Hallo.",
+    "path": "godot_project/assets/audio/a1/listen-011.mp3"
+  },
+  {
+    "id": "listen-012",
+    "text": "Hören Sie gut zu. Das Wort ist: Guten Morgen.",
+    "path": "godot_project/assets/audio/a1/listen-012.mp3"
+  },
+  {
+    "id": "listen-013",
+    "text": "Hören Sie gut zu. Das Wort ist: Guten Tag.",
+    "path": "godot_project/assets/audio/a1/listen-013.mp3"
+  },
+  {
+    "id": "listen-014",
+    "text": "Hören Sie gut zu. Das Wort ist: Auf Wiedersehen.",
+    "path": "godot_project/assets/audio/a1/listen-014.mp3"
+  },
+  {
+    "id": "listen-015",
+    "text": "Hören Sie gut zu. Das Wort ist: Danke.",
+    "path": "godot_project/assets/audio/a1/listen-015.mp3"
+  },
+  {
+    "id": "listen-016",
+    "text": "Hören Sie gut zu. Das Wort ist: ich.",
+    "path": "godot_project/assets/audio/a1/listen-016.mp3"
+  },
+  {
+    "id": "listen-017",
+    "text": "Hören Sie gut zu. Das Wort ist: du.",
+    "path": "godot_project/assets/audio/a1/listen-017.mp3"
+  },
+  {
+    "id": "listen-018",
+    "text": "Hören Sie gut zu. Das Wort ist: er.",
+    "path": "godot_project/assets/audio/a1/listen-018.mp3"
+  },
+  {
+    "id": "listen-019",
+    "text": "Hören Sie gut zu. Das Wort ist: sie.",
+    "path": "godot_project/assets/audio/a1/listen-019.mp3"
+  },
+  {
+    "id": "listen-020",
+    "text": "Hören Sie gut zu. Das Wort ist: Sie.",
+    "path": "godot_project/assets/audio/a1/listen-020.mp3"
+  },
+  {
+    "id": "listen-021",
+    "text": "Hören Sie gut zu. Das Wort ist: wer.",
+    "path": "godot_project/assets/audio/a1/listen-021.mp3"
+  },
+  {
+    "id": "listen-022",
+    "text": "Hören Sie gut zu. Das Wort ist: was.",
+    "path": "godot_project/assets/audio/a1/listen-022.mp3"
+  },
+  {
+    "id": "listen-023",
+    "text": "Hören Sie gut zu. Das Wort ist: wo.",
+    "path": "godot_project/assets/audio/a1/listen-023.mp3"
+  },
+  {
+    "id": "listen-024",
+    "text": "Hören Sie gut zu. Das Wort ist: wann.",
+    "path": "godot_project/assets/audio/a1/listen-024.mp3"
+  },
+  {
+    "id": "listen-025",
+    "text": "Hören Sie gut zu. Das Wort ist: warum.",
+    "path": "godot_project/assets/audio/a1/listen-025.mp3"
+  },
+  {
+    "id": "listen-026",
+    "text": "Hören Sie gut zu. Das Wort ist: eins.",
+    "path": "godot_project/assets/audio/a1/listen-026.mp3"
+  },
+  {
+    "id": "listen-027",
+    "text": "Hören Sie gut zu. Das Wort ist: zwei.",
+    "path": "godot_project/assets/audio/a1/listen-027.mp3"
+  },
+  {
+    "id": "listen-028",
+    "text": "Hören Sie gut zu. Das Wort ist: drei.",
+    "path": "godot_project/assets/audio/a1/listen-028.mp3"
+  },
+  {
+    "id": "listen-029",
+    "text": "Hören Sie gut zu. Das Wort ist: zehn.",
+    "path": "godot_project/assets/audio/a1/listen-029.mp3"
+  },
+  {
+    "id": "listen-030",
+    "text": "Hören Sie gut zu. Das Wort ist: hundert.",
+    "path": "godot_project/assets/audio/a1/listen-030.mp3"
+  },
+  {
+    "id": "listen-031",
+    "text": "Hören Sie gut zu. Das Wort ist: die Uhr.",
+    "path": "godot_project/assets/audio/a1/listen-031.mp3"
+  },
+  {
+    "id": "listen-032",
+    "text": "Hören Sie gut zu. Das Wort ist: die Stunde.",
+    "path": "godot_project/assets/audio/a1/listen-032.mp3"
+  },
+  {
+    "id": "listen-033",
+    "text": "Hören Sie gut zu. Das Wort ist: heute.",
+    "path": "godot_project/assets/audio/a1/listen-033.mp3"
+  },
+  {
+    "id": "listen-034",
+    "text": "Hören Sie gut zu. Das Wort ist: morgen.",
+    "path": "godot_project/assets/audio/a1/listen-034.mp3"
+  },
+  {
+    "id": "listen-035",
+    "text": "Hören Sie gut zu. Das Wort ist: das Datum.",
+    "path": "godot_project/assets/audio/a1/listen-035.mp3"
+  },
+  {
+    "id": "listen-036",
+    "text": "Hören Sie gut zu. Das Wort ist: der Montag.",
+    "path": "godot_project/assets/audio/a1/listen-036.mp3"
+  },
+  {
+    "id": "listen-037",
+    "text": "Hören Sie gut zu. Das Wort ist: der Freitag.",
+    "path": "godot_project/assets/audio/a1/listen-037.mp3"
+  },
+  {
+    "id": "listen-038",
+    "text": "Hören Sie gut zu. Das Wort ist: der Januar.",
+    "path": "godot_project/assets/audio/a1/listen-038.mp3"
+  },
+  {
+    "id": "listen-039",
+    "text": "Hören Sie gut zu. Das Wort ist: der Mai.",
+    "path": "godot_project/assets/audio/a1/listen-039.mp3"
+  },
+  {
+    "id": "listen-040",
+    "text": "Hören Sie gut zu. Das Wort ist: der Dezember.",
+    "path": "godot_project/assets/audio/a1/listen-040.mp3"
+  },
+  {
+    "id": "listen-041",
+    "text": "Hören Sie gut zu. Das Wort ist: sein.",
+    "path": "godot_project/assets/audio/a1/listen-041.mp3"
+  },
+  {
+    "id": "listen-042",
+    "text": "Hören Sie gut zu. Das Wort ist: haben.",
+    "path": "godot_project/assets/audio/a1/listen-042.mp3"
+  },
+  {
+    "id": "listen-043",
+    "text": "Hören Sie gut zu. Das Wort ist: gehen.",
+    "path": "godot_project/assets/audio/a1/listen-043.mp3"
+  },
+  {
+    "id": "listen-044",
+    "text": "Hören Sie gut zu. Das Wort ist: machen.",
+    "path": "godot_project/assets/audio/a1/listen-044.mp3"
+  },
+  {
+    "id": "listen-045",
+    "text": "Hören Sie gut zu. Das Wort ist: brauchen.",
+    "path": "godot_project/assets/audio/a1/listen-045.mp3"
+  },
+  {
+    "id": "listen-046",
+    "text": "Hören Sie gut zu. Das Wort ist: können.",
+    "path": "godot_project/assets/audio/a1/listen-046.mp3"
+  },
+  {
+    "id": "listen-047",
+    "text": "Hören Sie gut zu. Das Wort ist: müssen.",
+    "path": "godot_project/assets/audio/a1/listen-047.mp3"
+  },
+  {
+    "id": "listen-048",
+    "text": "Hören Sie gut zu. Das Wort ist: wollen.",
+    "path": "godot_project/assets/audio/a1/listen-048.mp3"
+  },
+  {
+    "id": "listen-049",
+    "text": "Hören Sie gut zu. Das Wort ist: dürfen.",
+    "path": "godot_project/assets/audio/a1/listen-049.mp3"
+  },
+  {
+    "id": "listen-050",
+    "text": "Hören Sie gut zu. Das Wort ist: möchten.",
+    "path": "godot_project/assets/audio/a1/listen-050.mp3"
+  },
+  {
+    "id": "listen-051",
+    "text": "Hören Sie gut zu. Das Wort ist: das Brot.",
+    "path": "godot_project/assets/audio/a1/listen-051.mp3"
+  },
+  {
+    "id": "listen-052",
+    "text": "Hören Sie gut zu. Das Wort ist: das Brötchen.",
+    "path": "godot_project/assets/audio/a1/listen-052.mp3"
+  },
+  {
+    "id": "listen-053",
+    "text": "Hören Sie gut zu. Das Wort ist: der Apfel.",
+    "path": "godot_project/assets/audio/a1/listen-053.mp3"
+  },
+  {
+    "id": "listen-054",
+    "text": "Hören Sie gut zu. Das Wort ist: das Wasser.",
+    "path": "godot_project/assets/audio/a1/listen-054.mp3"
+  },
+  {
+    "id": "listen-055",
+    "text": "Hören Sie gut zu. Das Wort ist: der Kaffee.",
+    "path": "godot_project/assets/audio/a1/listen-055.mp3"
+  },
+  {
+    "id": "listen-056",
+    "text": "Hören Sie gut zu. Das Wort ist: das Haus.",
+    "path": "godot_project/assets/audio/a1/listen-056.mp3"
+  },
+  {
+    "id": "listen-057",
+    "text": "Hören Sie gut zu. Das Wort ist: die Wohnung.",
+    "path": "godot_project/assets/audio/a1/listen-057.mp3"
+  },
+  {
+    "id": "listen-058",
+    "text": "Hören Sie gut zu. Das Wort ist: der Tisch.",
+    "path": "godot_project/assets/audio/a1/listen-058.mp3"
+  },
+  {
+    "id": "listen-059",
+    "text": "Hören Sie gut zu. Das Wort ist: das Bett.",
+    "path": "godot_project/assets/audio/a1/listen-059.mp3"
+  },
+  {
+    "id": "listen-060",
+    "text": "Hören Sie gut zu. Das Wort ist: der Kühlschrank.",
+    "path": "godot_project/assets/audio/a1/listen-060.mp3"
+  }
+]
