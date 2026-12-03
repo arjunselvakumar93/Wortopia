@@ -30,7 +30,7 @@ func validate() -> Dictionary:
 			if exercise_ids.has(exercise.get("id","")): errors.append("Duplicate exercise "+str(exercise.get("id","")))
 			exercise_ids[exercise.get("id","")]=true
 			if not topic_ids.has(exercise.get("topic","")): errors.append("Exercise topic missing "+str(exercise.get("id","")))
-			if mode=="listening" and not ResourceLoader.exists(exercise.get("audio","")): errors.append("Missing audio "+str(exercise.get("audio","")))
+			if mode=="listening" and not str(exercise.get("audio","")).begins_with("browser-tts:") and not ResourceLoader.exists(exercise.get("audio","")): errors.append("Missing audio "+str(exercise.get("audio","")))
 			if mode in ["listening","reading"] and (exercise.get("options",[]).size()<2 or exercise.get("answer","") not in exercise.get("options",[])): errors.append("Invalid choices "+str(exercise.get("id","")))
 			if mode=="writing" and exercise.get("accepted",[]).is_empty(): errors.append("No accepted answer "+str(exercise.get("id","")))
 	return {"errors":errors,"topics":topic_ids.size(),"vocabulary":ids.size(),"exercises":exercise_ids.size(),"grammar":catalog.get("grammar",[]).size(),"mini_games":catalog.get("mini_games",[]).size()}
@@ -43,6 +43,13 @@ func exercises(mode: String, topic: String = "") -> Array:
 	return source.filter(func(e): return topic.is_empty() or e.get("topic","")==topic)
 func grammar() -> Array: return catalog.get("grammar",[])
 func mini_games() -> Array: return catalog.get("mini_games",[])
+
+func find_vocabulary(display: String) -> Dictionary:
+	var wanted = normalize(display)
+	for item in catalog.get("vocabulary",[]):
+		if normalize(str(item.get("display_german",""))) == wanted:
+			return item
+	return {}
 
 func make_session(mode: String, topic: String, length: int, state: Dictionary) -> Array:
 	var source: Array

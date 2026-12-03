@@ -123,8 +123,8 @@ func show_home() -> void:
 	buttons.add_child(action("Grammar reference",show_grammar_index,false))
 	buttons.add_child(action("Mein Fehlerbuch",show_mistakes,false))
 	var info = section(Color("eadcc6"))
-	info.add_child(label("130 starter entries · 60 listening · 60 reading · 50 writing · 20 grammar lessons · 4 mini-game types",20))
-	info.add_child(label("All 26 topics are available now. This starter catalog is supplementary Wortopia material; the separately referenced supplied vocabulary document was not present in the session attachments and is not being falsely claimed as imported.",15,Color("665f52")))
+	info.add_child(label("1,017 catalog entries · 960 supplied rows · 150 listening · 150 reading · 100 writing · 20 grammar lessons · 4 mini-game types",20))
+	info.add_child(label("All 26 supplied topic tables are integrated with row-level provenance. 102 existing IDs were preserved; formal Goethe checklist validation remains separate.",15,Color("665f52")))
 
 func start_selected() -> void:
 	mode = MODES[mode_select.selected]
@@ -171,13 +171,16 @@ func render_listening(card: VBoxContainer, item: Dictionary) -> void:
 	card.add_child(label("HÖREN · Listen before reading",13,Color("62746a")))
 	card.add_child(label("Which meaning matches the word you heard?",25))
 	var controls=HBoxContainer.new(); controls.add_theme_constant_override("separation",10); card.add_child(controls)
-	controls.add_child(action("▶ Play audio",func(): play_audio(item.audio,1.0)))
-	controls.add_child(action("½ Slow",func(): play_audio(item.audio,0.72),false))
+	controls.add_child(action("▶ Play audio",func(): play_audio(item,1.0)))
+	controls.add_child(action("½ Slow",func(): play_audio(item,0.72),false))
 	controls.add_child(action("Transcript after answer",func(): if answered: feedback.text=item.transcript,false))
 	choice_grid(card,item)
 
-func play_audio(path: String, speed: float) -> void:
-	if ResourceLoader.exists(path):
+func play_audio(item: Dictionary, speed: float) -> void:
+	var path = str(item.get("audio",""))
+	if path.begins_with("browser-tts:"):
+		game.speak(str(item.get("script",item.get("transcript",""))))
+	elif ResourceLoader.exists(path):
 		audio_player.stream=load(path); audio_player.pitch_scale=speed; audio_player.play()
 	else: game.toast("Audio file is unavailable.")
 

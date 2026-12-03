@@ -1,0 +1,1178 @@
+# **Goethe A1 German Vocabulary – German to English**
+
+The Goethe-Zertifikat A1 (Start Deutsch 1) vocabulary list contains approximately **650 words**. These cover everyday German used in speaking, listening, reading and writing examinations.
+
+You should learn nouns together with their articles:
+
+- **der** – masculine
+- **die** – feminine
+- **das** – neuter
+
+You can also refer to the [official Goethe A1 vocabulary PDF](https://www.goethe.de/pro/relaunch/prf/de/A1_SD1_Wortliste_02.pdf?utm_source=chatgpt.com).
+
+I have organised the vocabulary by topic rather than alphabetically to make learning and revision easier. The following is an A1 study list, not a verified word-for-word transcription of the official PDF.
+
+## **1. Personal information – Persönliche Angaben**
+
+| German             | English            |
+| ------------------ | ------------------ |
+| der Name           | Name               |
+| der Vorname        | First name         |
+| der Familienname   | Family name        |
+| der Nachname       | Surname            |
+| das Alter          | Age                |
+| die Adresse        | Address            |
+| die Straße         | Street             |
+| die Hausnummer     | House number       |
+| die Postleitzahl   | Postal code        |
+| der Wohnort        | Place of residence |
+| das Land           | Country            |
+| die Stadt          | City               |
+| die Heimat         | Homeland           |
+| die Nationalität   | Nationality        |
+| die Sprache        | Language           |
+| die Muttersprache  | Mother tongue      |
+| der Geburtstag     | Birthday           |
+| der Geburtsort     | Place of birth     |
+| das Geburtsdatum   | Date of birth      |
+| die Telefonnummer  | Telephone number   |
+| die E-Mail-Adresse | Email address      |
+| der Beruf          | Profession         |
+| männlich           | Male               |
+| weiblich           | Female             |
+| ledig              | Single             |
+| verheiratet        | Married            |
+| geschieden         | Divorced           |
+| geboren            | Born               |
+| persönlich         | Personal           |
+
+## **2. Family and people – Familie und Personen**
+
+| German          | English             |
+| --------------- | ------------------- |
+| die Familie     | Family              |
+| die Eltern      | Parents             |
+| der Vater       | Father              |
+| die Mutter      | Mother              |
+| der Bruder      | Brother             |
+| die Schwester   | Sister              |
+| die Geschwister | Siblings            |
+| der Sohn        | Son                 |
+| die Tochter     | Daughter            |
+| das Kind        | Child               |
+| die Kinder      | Children            |
+| das Baby        | Baby                |
+| die Großeltern  | Grandparents        |
+| der Großvater   | Grandfather         |
+| die Großmutter  | Grandmother         |
+| der Opa         | Grandpa             |
+| die Oma         | Grandma             |
+| der Onkel       | Uncle               |
+| die Tante       | Aunt                |
+| der Mann        | Man / husband       |
+| die Frau        | Woman / wife        |
+| der Freund      | Friend / boyfriend  |
+| die Freundin    | Friend / girlfriend |
+| der Nachbar     | Male neighbour      |
+| die Nachbarin   | Female neighbour    |
+| der Junge       | Boy                 |
+| das Mädchen     | Girl                |
+| die Leute       | People              |
+| der Mensch      | Human / person      |
+| die Person      | Person              |
+| der Herr        | Gentleman / Mr.     |
+| der Gast        | Guest               |
+| der Kollege     | Male colleague      |
+| die Kollegin    | Female colleague    |
+| der Partner     | Partner             |
+
+## **3. Greetings and expressions – Begrüßungen**
+
+| German                 | English                 |
+| ---------------------- | ----------------------- |
+| Hallo                  | Hello                   |
+| Guten Morgen           | Good morning            |
+| Guten Tag              | Good day                |
+| Guten Abend            | Good evening            |
+| Gute Nacht             | Good night              |
+| Auf Wiedersehen        | Goodbye                 |
+| Auf Wiederhören        | Goodbye on the phone    |
+| Tschüss                | Bye                     |
+| Bis bald               | See you soon            |
+| Bis später             | See you later           |
+| Willkommen             | Welcome                 |
+| Danke                  | Thank you               |
+| Vielen Dank            | Many thanks             |
+| Bitte                  | Please / you're welcome |
+| Entschuldigung         | Excuse me / sorry       |
+| Es tut mir leid        | I am sorry              |
+| Kein Problem           | No problem              |
+| Natürlich              | Of course               |
+| Genau                  | Exactly                 |
+| Gerne                  | Gladly                  |
+| Herzlichen Glückwunsch | Congratulations         |
+| Alles Gute             | All the best            |
+| Viel Glück             | Good luck               |
+| Gute Besserung         | Get well soon           |
+| Prost                  | Cheers                  |
+| Guten Appetit          | Enjoy your meal         |
+| Achtung                | Attention / caution     |
+
+## **4. Pronouns – Pronomen**
+
+| German  | English                 |
+| ------- | ----------------------- |
+| ich     | I                       |
+| du      | You (informal singular) |
+| er      | He                      |
+| sie     | She / they              |
+| es      | It                      |
+| wir     | We                      |
+| ihr     | You (informal plural)   |
+| Sie     | You (formal)            |
+| mich    | Me                      |
+| dich    | You                     |
+| ihn     | Him                     |
+| uns     | Us                      |
+| euch    | You (plural)            |
+| mir     | To me                   |
+| dir     | To you                  |
+| ihm     | To him                  |
+| ihnen   | To them                 |
+| mein    | My                      |
+| dein    | Your                    |
+| sein    | His / its               |
+| ihr     | Her / their             |
+| unser   | Our                     |
+| euer    | Your (plural)           |
+| Ihr     | Your (formal)           |
+| man     | One / people in general |
+| jemand  | Someone                 |
+| niemand | Nobody                  |
+| etwas   | Something               |
+| nichts  | Nothing                 |
+| alles   | Everything              |
+| jeder   | Everyone / each         |
+| dieser  | This                    |
+
+## **5. Question words – Fragewörter**
+
+| German    | English    |
+| --------- | ---------- |
+| wer       | Who        |
+| was       | What       |
+| wo        | Where      |
+| wohin     | Where to   |
+| woher     | Where from |
+| wann      | When       |
+| warum     | Why        |
+| wie       | How        |
+| wie viel  | How much   |
+| wie viele | How many   |
+| wie lange | How long   |
+| wie oft   | How often  |
+| wie spät  | What time  |
+| welcher   | Which      |
+| welche    | Which      |
+| welches   | Which      |
+
+## **6. Numbers – Zahlen**
+
+| German   | Number |
+| -------- | ------ |
+| null     | 0      |
+| eins     | 1      |
+| zwei     | 2      |
+| drei     | 3      |
+| vier     | 4      |
+| fünf     | 5      |
+| sechs    | 6      |
+| sieben   | 7      |
+| acht     | 8      |
+| neun     | 9      |
+| zehn     | 10     |
+| elf      | 11     |
+| zwölf    | 12     |
+| dreizehn | 13     |
+| vierzehn | 14     |
+| fünfzehn | 15     |
+
+| German        | Number    |
+| ------------- | --------- |
+| sechzehn      | 16        |
+| siebzehn      | 17        |
+| achtzehn      | 18        |
+| neunzehn      | 19        |
+| zwanzig       | 20        |
+| einundzwanzig | 21        |
+| dreißig       | 30        |
+| vierzig       | 40        |
+| fünfzig       | 50        |
+| sechzig       | 60        |
+| siebzig       | 70        |
+| achtzig       | 80        |
+| neunzig       | 90        |
+| hundert       | 100       |
+| tausend       | 1,000     |
+| eine Million  | 1,000,000 |
+
+## **7. Time and dates – Zeit und Datum**
+
+| German         | English              |
+| -------------- | -------------------- |
+| die Zeit       | Time                 |
+| die Uhr        | Clock / o'clock      |
+| die Stunde     | Hour                 |
+| die Minute     | Minute               |
+| die Sekunde    | Second               |
+| der Tag        | Day                  |
+| die Woche      | Week                 |
+| der Monat      | Month                |
+| das Jahr       | Year                 |
+| das Datum      | Date                 |
+| der Kalender   | Calendar             |
+| der Morgen     | Morning              |
+| der Vormittag  | Before noon          |
+| der Mittag     | Noon                 |
+| der Nachmittag | Afternoon            |
+| der Abend      | Evening              |
+| die Nacht      | Night                |
+| heute          | Today                |
+| gestern        | Yesterday            |
+| morgen         | Tomorrow             |
+| übermorgen     | Day after tomorrow   |
+| vorgestern     | Day before yesterday |
+| jetzt          | Now                  |
+| sofort         | Immediately          |
+| gleich         | Shortly / right away |
+| später         | Later                |
+| früh           | Early                |
+| spät           | Late                 |
+| bald           | Soon                 |
+| immer          | Always               |
+| oft            | Often                |
+| manchmal       | Sometimes            |
+| selten         | Rarely               |
+| nie            | Never                |
+| täglich        | Daily                |
+| schon          | Already              |
+| noch           | Still / yet          |
+| wieder         | Again                |
+| zuerst         | First                |
+| dann           | Then                 |
+| danach         | After that           |
+| vorher         | Beforehand           |
+| das Wochenende | Weekend              |
+| der Feiertag   | Public holiday       |
+| der Termin     | Appointment          |
+| pünktlich      | On time              |
+| halb           | Half                 |
+| das Viertel    | Quarter              |
+
+## **8. Days and months – Tage und Monate**
+
+**Days of the week**
+
+| German     | English   |
+| ---------- | --------- |
+| Montag     | Monday    |
+| Dienstag   | Tuesday   |
+| Mittwoch   | Wednesday |
+| Donnerstag | Thursday  |
+| Freitag    | Friday    |
+| Samstag    | Saturday  |
+| Sonntag    | Sunday    |
+
+**Seasons**
+
+| German       | English |
+| ------------ | ------- |
+| der Frühling | Spring  |
+| der Sommer   | Summer  |
+| der Herbst   | Autumn  |
+| der Winter   | Winter  |
+
+**Months**
+
+| German    | English   |
+| --------- | --------- |
+| Januar    | January   |
+| Februar   | February  |
+| März      | March     |
+| April     | April     |
+| Mai       | May       |
+| Juni      | June      |
+| Juli      | July      |
+| August    | August    |
+| September | September |
+| Oktober   | October   |
+| November  | November  |
+| Dezember  | December  |
+
+## **9. Important verbs – Wichtige Verben**
+
+These are particularly important because you need them to construct German sentences.
+
+| German         | English                     |
+| -------------- | --------------------------- |
+| sein           | To be                       |
+| haben          | To have                     |
+| werden         | To become                   |
+| machen         | To do / make                |
+| gehen          | To go                       |
+| kommen         | To come                     |
+| wohnen         | To live / reside            |
+| leben          | To live                     |
+| heißen         | To be called                |
+| sprechen       | To speak                    |
+| sagen          | To say                      |
+| fragen         | To ask                      |
+| antworten      | To answer                   |
+| hören          | To hear / listen            |
+| sehen          | To see                      |
+| lesen          | To read                     |
+| schreiben      | To write                    |
+| lernen         | To learn                    |
+| studieren      | To study at university      |
+| arbeiten       | To work                     |
+| verstehen      | To understand               |
+| wissen         | To know a fact              |
+| kennen         | To know / be familiar with  |
+| denken         | To think                    |
+| glauben        | To believe                  |
+| finden         | To find                     |
+| suchen         | To search                   |
+| brauchen       | To need                     |
+| nehmen         | To take                     |
+| geben          | To give                     |
+| bringen        | To bring                    |
+| holen          | To fetch                    |
+| bekommen       | To receive                  |
+| kaufen         | To buy                      |
+| verkaufen      | To sell                     |
+| bezahlen       | To pay                      |
+| kosten         | To cost                     |
+| bestellen      | To order                    |
+| essen          | To eat                      |
+| trinken        | To drink                    |
+| kochen         | To cook                     |
+| backen         | To bake                     |
+| schlafen       | To sleep                    |
+| aufstehen      | To get up                   |
+| aufwachen      | To wake up                  |
+| duschen        | To shower                   |
+| baden          | To bathe                    |
+| waschen        | To wash                     |
+| putzen         | To clean                    |
+| anziehen       | To put on clothes           |
+| tragen         | To wear / carry             |
+| fahren         | To drive / travel           |
+| fliegen        | To fly                      |
+| laufen         | To walk / run               |
+| reisen         | To travel                   |
+| bleiben        | To stay                     |
+| warten         | To wait                     |
+| besuchen       | To visit                    |
+| treffen        | To meet                     |
+| helfen         | To help                     |
+| zeigen         | To show                     |
+| erklären       | To explain                  |
+| erzählen       | To tell                     |
+| spielen        | To play                     |
+| tanzen         | To dance                    |
+| singen         | To sing                     |
+| schwimmen      | To swim                     |
+| feiern         | To celebrate                |
+| lieben         | To love                     |
+| mögen          | To like                     |
+| gefallen       | To be pleasing              |
+| lachen         | To laugh                    |
+| öffnen         | To open                     |
+| schließen      | To close                    |
+| anfangen       | To begin                    |
+| beginnen       | To begin                    |
+| aufhören       | To stop                     |
+| enden          | To end                      |
+| sitzen         | To sit                      |
+| stehen         | To stand                    |
+| liegen         | To lie / be located         |
+| stellen        | To place upright            |
+| legen          | To lay / place horizontally |
+| setzen         | To seat / place             |
+| vergessen      | To forget                   |
+| verlieren      | To lose                     |
+| gewinnen       | To win                      |
+| wechseln       | To change / exchange        |
+| passieren      | To happen                   |
+| fehlen         | To be missing               |
+| dauern         | To last                     |
+| gehören        | To belong                   |
+| passen         | To fit                      |
+| schmecken      | To taste                    |
+| wehtun         | To hurt                     |
+| mieten         | To rent                     |
+| buchen         | To book                     |
+| reservieren    | To reserve                  |
+| schicken       | To send                     |
+| senden         | To send                     |
+| unterschreiben | To sign                     |
+| buchstabieren  | To spell                    |
+| wiederholen    | To repeat                   |
+| üben           | To practise                 |
+| zählen         | To count                    |
+| rauchen        | To smoke                    |
+| regnen         | To rain                     |
+| schneien       | To snow                     |
+| gratulieren    | To congratulate             |
+| wünschen       | To wish                     |
+| hoffen         | To hope                     |
+| anmelden       | To register                 |
+| abholen        | To pick up                  |
+| abfahren       | To depart                   |
+| ankommen       | To arrive                   |
+| einsteigen     | To get in / board           |
+| aussteigen     | To get out                  |
+| umsteigen      | To change trains/buses      |
+| einkaufen      | To shop                     |
+| einladen       | To invite                   |
+| anrufen        | To call                     |
+| fernsehen      | To watch television         |
+| mitkommen      | To come along               |
+| mitbringen     | To bring along              |
+| mitnehmen      | To take along               |
+| aufmachen      | To open                     |
+| zumachen       | To close                    |
+| aufräumen      | To tidy up                  |
+| aussehen       | To look / appear            |
+| zurückkommen   | To come back                |
+| einschlafen    | To fall asleep              |
+| kennenlernen   | To get to know              |
+
+## **10. Modal verbs – Modalverben**
+
+| German  | English                 | Example              |
+| ------- | ----------------------- | -------------------- |
+| können  | Can / be able to        | Ich kann schwimmen.  |
+| müssen  | Must / have to          | Ich muss arbeiten.   |
+| dürfen  | May / be allowed to     | Darf ich kommen?     |
+| sollen  | Should / be supposed to | Was soll ich machen? |
+| wollen  | To want                 | Ich will essen.      |
+| mögen   | To like                 | Ich mag Kaffee.      |
+| möchten | Would like              | Ich möchte Tee.      |
+
+## **11. Food and drinks – Essen und Trinken**
+
+| German          | English             |
+| --------------- | ------------------- |
+| das Essen       | Food                |
+| das Getränk     | Drink               |
+| das Frühstück   | Breakfast           |
+| das Mittagessen | Lunch               |
+| das Abendessen  | Dinner              |
+| das Brot        | Bread               |
+| das Brötchen    | Bread roll          |
+| die Butter      | Butter              |
+| der Käse        | Cheese              |
+| die Milch       | Milk                |
+| das Ei          | Egg                 |
+| der Joghurt     | Yoghurt             |
+| das Fleisch     | Meat                |
+| das Hähnchen    | Chicken             |
+| der Fisch       | Fish                |
+| die Wurst       | Sausage             |
+| der Schinken    | Ham                 |
+| der Reis        | Rice                |
+| die Nudeln      | Pasta               |
+| die Kartoffel   | Potato              |
+| das Gemüse      | Vegetables          |
+| das Obst        | Fruit               |
+| der Apfel       | Apple               |
+| die Banane      | Banana              |
+| die Orange      | Orange              |
+| die Birne       | Pear                |
+| die Tomate      | Tomato              |
+| die Gurke       | Cucumber            |
+| die Zwiebel     | Onion               |
+| der Salat       | Salad               |
+| die Suppe       | Soup                |
+| der Kuchen      | Cake                |
+| die Schokolade  | Chocolate           |
+| das Eis         | Ice cream / ice     |
+| der Zucker      | Sugar               |
+| das Salz        | Salt                |
+| der Pfeffer     | Pepper              |
+| das Öl          | Oil                 |
+| das Wasser      | Water               |
+| der Kaffee      | Coffee              |
+| der Tee         | Tea                 |
+| der Saft        | Juice               |
+| das Bier        | Beer                |
+| der Wein        | Wine                |
+| die Flasche     | Bottle              |
+| das Glas        | Glass               |
+| die Tasse       | Cup                 |
+| der Teller      | Plate               |
+| das Messer      | Knife               |
+| die Gabel       | Fork                |
+| der Löffel      | Spoon               |
+| der Hunger      | Hunger              |
+| der Durst       | Thirst              |
+| die Speisekarte | Menu                |
+| die Rechnung    | Bill / invoice      |
+| das Restaurant  | Restaurant          |
+| das Café        | Café                |
+| die Bäckerei    | Bakery              |
+| lecker          | Delicious           |
+| süß             | Sweet               |
+| sauer           | Sour                |
+| frisch          | Fresh               |
+| satt            | Full (after eating) |
+| hungrig         | Hungry              |
+| durstig         | Thirsty             |
+
+## **12. House and furniture – Wohnung und Möbel**
+
+| German            | English             |
+| ----------------- | ------------------- |
+| das Haus          | House               |
+| die Wohnung       | Apartment           |
+| das Zimmer        | Room                |
+| das Wohnzimmer    | Living room         |
+| das Schlafzimmer  | Bedroom             |
+| das Kinderzimmer  | Children's room     |
+| die Küche         | Kitchen             |
+| das Bad           | Bathroom            |
+| die Toilette      | Toilet              |
+| der Balkon        | Balcony             |
+| der Garten        | Garden              |
+| die Garage        | Garage              |
+| der Keller        | Basement            |
+| der Flur          | Hallway             |
+| die Tür           | Door                |
+| das Fenster       | Window              |
+| die Wand          | Wall                |
+| der Boden         | Floor / ground      |
+| das Dach          | Roof                |
+| die Treppe        | Stairs              |
+| der Aufzug        | Lift                |
+| das Stockwerk     | Floor / storey      |
+| der Tisch         | Table               |
+| der Stuhl         | Chair               |
+| das Bett          | Bed                 |
+| der Schrank       | Cupboard / wardrobe |
+| das Sofa          | Sofa                |
+| die Lampe         | Lamp                |
+| das Licht         | Light               |
+| der Schlüssel     | Key                 |
+| der Kühlschrank   | Refrigerator        |
+| der Herd          | Stove               |
+| die Waschmaschine | Washing machine     |
+| der Fernseher     | Television          |
+| die Dusche        | Shower              |
+| die Heizung       | Heating             |
+| die Möbel         | Furniture           |
+| die Miete         | Rent                |
+| der Vermieter     | Landlord            |
+| der Mieter        | Tenant              |
+| der Eingang       | Entrance            |
+| der Ausgang       | Exit                |
+| zu Hause          | At home             |
+| nach Hause        | Towards home        |
+
+## **13. Shopping and money – Einkaufen und Geld**
+
+| German             | English          |
+| ------------------ | ---------------- |
+| das Geschäft       | Shop / business  |
+| der Laden          | Shop             |
+| der Supermarkt     | Supermarket      |
+| der Markt          | Market           |
+| das Kaufhaus       | Department store |
+| die Kasse          | Checkout         |
+| der Kunde          | Customer         |
+| der Verkäufer      | Salesperson      |
+| das Geld           | Money            |
+| der Euro           | Euro             |
+| der Cent           | Cent             |
+| der Preis          | Price            |
+| das Angebot        | Offer            |
+| die Kreditkarte    | Credit card      |
+| die Bank           | Bank             |
+| das Konto          | Bank account     |
+| der Geldautomat    | ATM              |
+| die Tasche         | Bag              |
+| die Tüte           | Carrier bag      |
+| das Stück          | Piece            |
+| das Kilo           | Kilogram         |
+| das Gramm          | Gram             |
+| der Liter          | Litre            |
+| teuer              | Expensive        |
+| billig             | Cheap            |
+| günstig            | Affordable       |
+| kostenlos          | Free of charge   |
+| offen              | Open             |
+| geschlossen        | Closed           |
+| bar                | In cash          |
+| zusammen           | Together         |
+| getrennt           | Separately       |
+| die Öffnungszeiten | Opening hours    |
+
+## **14. Clothes and colours – Kleidung und Farben**
+
+| German       | English  |
+| ------------ | -------- |
+| die Kleidung | Clothing |
+| die Hose     | Trousers |
+| das Hemd     | Shirt    |
+| das T-Shirt  | T-shirt  |
+| die Jacke    | Jacket   |
+| der Mantel   | Coat     |
+| der Pullover | Sweater  |
+| das Kleid    | Dress    |
+| der Rock     | Skirt    |
+| der Schuh    | Shoe     |
+| die Socke    | Sock     |
+| der Hut      | Hat      |
+| die Mütze    | Cap      |
+| der Schal    | Scarf    |
+| die Brille   | Glasses  |
+| die Größe    | Size     |
+
+| German    | English        |
+| --------- | -------------- |
+| die Farbe | Colour         |
+| rot       | Red            |
+| blau      | Blue           |
+| grün      | Green          |
+| gelb      | Yellow         |
+| schwarz   | Black          |
+| weiß      | White          |
+| grau      | Grey           |
+| braun     | Brown          |
+| orange    | Orange         |
+| rosa      | Pink           |
+| lila      | Purple         |
+| bunt      | Colourful      |
+| hell      | Light / bright |
+| dunkel    | Dark           |
+
+## **15. Travel and transportation – Reisen und Verkehr**
+
+| German           | English                         |
+| ---------------- | ------------------------------- |
+| die Reise        | Journey                         |
+| der Urlaub       | Holiday                         |
+| die Ferien       | Holidays                        |
+| der Bahnhof      | Railway station                 |
+| der Flughafen    | Airport                         |
+| die Haltestelle  | Bus/tram stop                   |
+| der Zug          | Train                           |
+| der Bus          | Bus                             |
+| die Straßenbahn  | Tram                            |
+| die U-Bahn       | Underground train               |
+| die S-Bahn       | Suburban train                  |
+| das Auto         | Car                             |
+| das Taxi         | Taxi                            |
+| das Fahrrad      | Bicycle                         |
+| das Flugzeug     | Aeroplane                       |
+| das Schiff       | Ship                            |
+| das Motorrad     | Motorcycle                      |
+| die Fahrkarte    | Transport ticket                |
+| das Ticket       | Ticket                          |
+| der Fahrplan     | Timetable                       |
+| das Gleis        | Railway track / platform number |
+| die Abfahrt      | Departure                       |
+| die Ankunft      | Arrival                         |
+| die Verspätung   | Delay                           |
+| der Verkehr      | Traffic                         |
+| der Führerschein | Driving licence                 |
+| der Parkplatz    | Parking space                   |
+| die Tankstelle   | Petrol station                  |
+| die Ampel        | Traffic light                   |
+| der Weg          | Way / path                      |
+| die Kreuzung     | Intersection                    |
+| die Ecke         | Corner                          |
+| die Richtung     | Direction                       |
+| der Stadtplan    | City map                        |
+| die Information  | Information                     |
+| das Hotel        | Hotel                           |
+| die Rezeption    | Reception                       |
+| der Pass         | Passport                        |
+| der Ausweis      | ID card                         |
+| der Koffer       | Suitcase                        |
+| das Gepäck       | Luggage                         |
+| der Rucksack     | Backpack                        |
+| links            | Left                            |
+| rechts           | Right                           |
+| geradeaus        | Straight ahead                  |
+| zurück           | Back                            |
+| zu Fuß           | On foot                         |
+| unterwegs        | On the way                      |
+| nah              | Near                            |
+| weit             | Far                             |
+| einfach          | One-way / simple                |
+| hin und zurück   | Round trip                      |
+
+## **16. Education – Schule und Bildung**
+
+| German           | English                      |
+| ---------------- | ---------------------------- |
+| die Schule       | School                       |
+| der Kindergarten | Kindergarten                 |
+| die Universität  | University                   |
+| die Hochschule   | Higher education institution |
+| der Kurs         | Course                       |
+| der Deutschkurs  | German course                |
+| der Unterricht   | Lesson / instruction         |
+| die Klasse       | Class                        |
+| der Lehrer       | Male teacher                 |
+| die Lehrerin     | Female teacher               |
+| der Schüler      | School student               |
+| der Student      | University student           |
+| die Prüfung      | Examination                  |
+| die Aufgabe      | Task                         |
+| die Hausaufgabe  | Homework                     |
+| die Übung        | Exercise                     |
+| die Frage        | Question                     |
+| die Antwort      | Answer                       |
+| das Beispiel     | Example                      |
+| das Buch         | Book                         |
+| das Heft         | Notebook                     |
+| das Papier       | Paper                        |
+| der Stift        | Pen                          |
+| der Bleistift    | Pencil                       |
+| das Wort         | Word                         |
+| der Satz         | Sentence                     |
+| der Text         | Text                         |
+| der Buchstabe    | Letter of the alphabet       |
+| die Nummer       | Number                       |
+| die Seite        | Page                         |
+| die Pause        | Break                        |
+| die Gruppe       | Group                        |
+| der Fehler       | Mistake                      |
+| richtig          | Correct                      |
+| falsch           | Wrong                        |
+
+## **17. Work and professions – Arbeit und Berufe**
+
+| German             | English            |
+| ------------------ | ------------------ |
+| die Arbeit         | Work               |
+| der Arbeitsplatz   | Workplace          |
+| die Firma          | Company            |
+| das Büro           | Office             |
+| der Chef           | Boss               |
+| die Chefin         | Female boss        |
+| der Job            | Job                |
+| der Mitarbeiter    | Employee           |
+| der Arbeiter       | Worker             |
+| der Arzt           | Doctor             |
+| die Ärztin         | Female doctor      |
+| der Ingenieur      | Engineer           |
+| der Fahrer         | Driver             |
+| der Koch           | Cook               |
+| der Bäcker         | Baker              |
+| der Kellner        | Waiter             |
+| der Polizist       | Police officer     |
+| der Mechaniker     | Mechanic           |
+| der Krankenpfleger | Nurse              |
+| der Rentner        | Pensioner          |
+| der Feierabend     | End of working day |
+| arbeitslos         | Unemployed         |
+| berufstätig        | Employed           |
+| frei               | Free / off work    |
+| fertig             | Finished / ready   |
+
+## **18. Body and health – Körper und Gesundheit**
+
+| German          | English               |
+| --------------- | --------------------- |
+| der Körper      | Body                  |
+| der Kopf        | Head                  |
+| das Gesicht     | Face                  |
+| das Haar        | Hair                  |
+| das Auge        | Eye                   |
+| das Ohr         | Ear                   |
+| die Nase        | Nose                  |
+| der Mund        | Mouth                 |
+| der Zahn        | Tooth                 |
+| der Hals        | Neck / throat         |
+| die Schulter    | Shoulder              |
+| der Arm         | Arm                   |
+| die Hand        | Hand                  |
+| der Finger      | Finger                |
+| der Bauch       | Stomach / belly       |
+| der Rücken      | Back                  |
+| das Bein        | Leg                   |
+| das Knie        | Knee                  |
+| der Fuß         | Foot                  |
+| das Herz        | Heart                 |
+| die Gesundheit  | Health                |
+| die Krankheit   | Illness               |
+| das Krankenhaus | Hospital              |
+| die Praxis      | Medical practice      |
+| die Apotheke    | Pharmacy              |
+| das Medikament  | Medicine              |
+| die Tablette    | Tablet                |
+| das Rezept      | Prescription / recipe |
+| das Fieber      | Fever                 |
+| der Husten      | Cough                 |
+| der Schnupfen   | Runny nose            |
+| der Schmerz     | Pain                  |
+| die Hilfe       | Help                  |
+| der Unfall      | Accident              |
+| der Notfall     | Emergency             |
+| gesund          | Healthy               |
+| krank           | Sick                  |
+| müde            | Tired                 |
+| besser          | Better                |
+| schlimm         | Bad / serious         |
+
+## **19. Weather and nature – Wetter und Natur**
+
+| German         | English     |
+| -------------- | ----------- |
+| das Wetter     | Weather     |
+| die Sonne      | Sun         |
+| der Regen      | Rain        |
+| der Schnee     | Snow        |
+| der Wind       | Wind        |
+| die Wolke      | Cloud       |
+| der Himmel     | Sky         |
+| die Luft       | Air         |
+| die Temperatur | Temperature |
+| das Grad       | Degree      |
+| der Baum       | Tree        |
+| die Blume      | Flower      |
+| der Wald       | Forest      |
+| der Berg       | Mountain    |
+| der See        | Lake        |
+| die See        | Sea         |
+| das Meer       | Sea         |
+| der Fluss      | River       |
+| der Strand     | Beach       |
+| das Tier       | Animal      |
+| der Hund       | Dog         |
+| die Katze      | Cat         |
+| der Vogel      | Bird        |
+| warm           | Warm        |
+| kalt           | Cold        |
+| heiß           | Hot         |
+| kühl           | Cool        |
+| sonnig         | Sunny       |
+| windig         | Windy       |
+| nass           | Wet         |
+| trocken        | Dry         |
+
+## **20. Hobbies and free time – Freizeit und Hobbys**
+
+| German          | English                |
+| --------------- | ---------------------- |
+| die Freizeit    | Free time              |
+| das Hobby       | Hobby                  |
+| der Sport       | Sport                  |
+| der Fußball     | Football               |
+| das Tennis      | Tennis                 |
+| das Spiel       | Game                   |
+| die Musik       | Music                  |
+| das Lied        | Song                   |
+| der Film        | Film                   |
+| das Kino        | Cinema                 |
+| das Theater     | Theatre                |
+| das Museum      | Museum                 |
+| das Konzert     | Concert                |
+| das Schwimmbad  | Swimming pool          |
+| der Park        | Park                   |
+| das Foto        | Photo                  |
+| die Kamera      | Camera                 |
+| das Fest        | Festival / celebration |
+| die Party       | Party                  |
+| die Einladung   | Invitation             |
+| das Geschenk    | Gift                   |
+| der Spaß        | Fun                    |
+| der Ausflug     | Excursion              |
+| der Spaziergang | Walk                   |
+| spazieren gehen | To go for a walk       |
+| fotografieren   | To take photographs    |
+| wandern         | To hike                |
+
+## **21. Communication and technology – Kommunikation**
+
+| German           | English            |
+| ---------------- | ------------------ |
+| das Telefon      | Telephone          |
+| das Handy        | Mobile phone       |
+| der Computer     | Computer           |
+| das Internet     | Internet           |
+| die E-Mail       | Email              |
+| die Nachricht    | Message            |
+| der Brief        | Letter             |
+| die Post         | Post office / mail |
+| die Briefmarke   | Postage stamp      |
+| die Postkarte    | Postcard           |
+| das Paket        | Parcel             |
+| das Radio        | Radio              |
+| die Zeitung      | Newspaper          |
+| die Zeitschrift  | Magazine           |
+| das Formular     | Form               |
+| die Anmeldung    | Registration       |
+| die Unterschrift | Signature          |
+| der Anruf        | Phone call         |
+| die Webseite     | Website            |
+
+## **22. Adjectives – Adjektive**
+
+| German        | English              |
+| ------------- | -------------------- |
+| gut           | Good                 |
+| schlecht      | Bad                  |
+| groß          | Big / tall           |
+| klein         | Small                |
+| lang          | Long                 |
+| kurz          | Short                |
+| alt           | Old                  |
+| jung          | Young                |
+| neu           | New                  |
+| schön         | Beautiful            |
+| hässlich      | Ugly                 |
+| schnell       | Fast                 |
+| langsam       | Slow                 |
+| leicht        | Easy / light         |
+| schwer        | Difficult / heavy    |
+| schwierig     | Difficult            |
+| einfach       | Easy / simple        |
+| wichtig       | Important            |
+| interessant   | Interesting          |
+| langweilig    | Boring               |
+| freundlich    | Friendly             |
+| nett          | Nice                 |
+| glücklich     | Happy                |
+| traurig       | Sad                  |
+| zufrieden     | Satisfied            |
+| lustig        | Funny                |
+| ruhig         | Quiet                |
+| laut          | Loud                 |
+| sauber        | Clean                |
+| schmutzig     | Dirty                |
+| voll          | Full                 |
+| leer          | Empty                |
+| stark         | Strong               |
+| schwach       | Weak                 |
+| dick          | Thick / fat          |
+| dünn          | Thin                 |
+| hoch          | High                 |
+| niedrig       | Low                  |
+| breit         | Wide                 |
+| eng           | Narrow / tight       |
+| bequem        | Comfortable          |
+| kaputt        | Broken               |
+| möglich       | Possible             |
+| unmöglich     | Impossible           |
+| richtig       | Correct              |
+| falsch        | Incorrect            |
+| gleich        | Same                 |
+| anders        | Different            |
+| allein        | Alone                |
+| gemeinsam     | Together             |
+| normal        | Normal               |
+| besonders     | Special / especially |
+| international | International        |
+| bekannt       | Known / famous       |
+| fremd         | Foreign / unfamiliar |
+| privat        | Private              |
+| öffentlich    | Public               |
+| verboten      | Forbidden            |
+| erlaubt       | Allowed              |
+| geschlossen   | Closed               |
+| sicher        | Safe / certain       |
+| gefährlich    | Dangerous            |
+
+## **23. Prepositions – Präpositionen**
+
+These are essential for A1 grammar.
+
+| German   | English              |
+| -------- | -------------------- |
+| in       | In / into            |
+| an       | At / on              |
+| auf      | On / onto            |
+| unter    | Under                |
+| über     | Above / over / about |
+| neben    | Next to              |
+| zwischen | Between              |
+| vor      | In front of / before |
+| hinter   | Behind               |
+| mit      | With                 |
+| ohne     | Without              |
+| für      | For                  |
+| gegen    | Against / around     |
+| durch    | Through              |
+| um       | Around / at (time)   |
+| aus      | From / out of        |
+| bei      | At / with            |
+| nach     | After / towards      |
+| von      | From / of            |
+| zu       | To                   |
+| seit     | Since / for          |
+| bis      | Until                |
+| ab       | Starting from        |
+
+### **Prepositions and cases**
+
+Example: Ich fahre **mit dem** Bus. — I travel by bus.
+
+Example: Das Geschenk ist **für dich**. — The gift is for you.
+
+## **24. Conjunctions and adverbs – Konjunktionen und Adverbien**
+
+| German      | English                        |
+| ----------- | ------------------------------ |
+| und         | And                            |
+| oder        | Or                             |
+| aber        | But                            |
+| denn        | Because                        |
+| sondern     | But rather                     |
+| weil        | Because                        |
+| dass        | That                           |
+| wenn        | If / when                      |
+| auch        | Also                           |
+| nur         | Only                           |
+| sehr        | Very                           |
+| so          | So / like this                 |
+| zu          | Too                            |
+| genug       | Enough                         |
+| mehr        | More                           |
+| weniger     | Less                           |
+| viel        | Much / a lot                   |
+| wenig       | Little                         |
+| viele       | Many                           |
+| vielleicht  | Maybe                          |
+| wirklich    | Really                         |
+| leider      | Unfortunately                  |
+| deshalb     | Therefore                      |
+| hier        | Here                           |
+| da          | There                          |
+| dort        | Over there                     |
+| oben        | Above / upstairs               |
+| unten       | Below / downstairs             |
+| draußen     | Outside                        |
+| drinnen     | Inside                         |
+| überall     | Everywhere                     |
+| irgendwo    | Somewhere                      |
+| nicht       | Not                            |
+| kein        | No / not a                     |
+| ja          | Yes                            |
+| nein        | No                             |
+| doch        | Yes (contradicting a negative) |
+| lieber      | Preferably                     |
+| am liebsten | Most preferably                |
+| circa       | Approximately                  |
+| etwa        | About / approximately          |
+
+## **25. Public places and services – Öffentliche Orte**
+
+| German           | English               |
+| ---------------- | --------------------- |
+| die Polizei      | Police                |
+| das Rathaus      | Town hall             |
+| das Amt          | Government office     |
+| die Bibliothek   | Library               |
+| die Kirche       | Church                |
+| die Stadtmitte   | City centre           |
+| das Zentrum      | Centre                |
+| der Platz        | Square / place / seat |
+| das Dorf         | Village               |
+| die Brücke       | Bridge                |
+| die Grenze       | Border                |
+| die Hauptstadt   | Capital city          |
+| die Welt         | World                 |
+| der Automat      | Vending machine       |
+| die Werkstatt    | Workshop              |
+| die Reparatur    | Repair                |
+| der Friseur      | Hairdresser           |
+| die Reiseagentur | Travel agency         |
+| die Auskunft     | Information           |
+| das Schild       | Sign                  |
+| der Verein       | Club / association    |
+
+## **26. Important everyday sentences**
+
+| German                            | English                             |
+| --------------------------------- | ----------------------------------- |
+| Wie heißen Sie?                   | What is your name?                  |
+| Ich heiße …                       | My name is …                        |
+| Woher kommen Sie?                 | Where are you from?                 |
+| Ich komme aus Indien.             | I come from India.                  |
+| Wo wohnen Sie?                    | Where do you live?                  |
+| Ich wohne in Deutschland.         | I live in Germany.                  |
+| Wie geht es Ihnen?                | How are you?                        |
+| Mir geht es gut.                  | I am fine.                          |
+| Was machen Sie beruflich?         | What do you do for work?            |
+| Ich spreche ein bisschen Deutsch. | I speak a little German.            |
+| Ich verstehe das nicht.           | I don't understand that.            |
+| Können Sie das bitte wiederholen? | Can you please repeat that?         |
+| Können Sie langsamer sprechen?    | Can you speak more slowly?          |
+| Was bedeutet das?                 | What does that mean?                |
+| Wie schreibt man das?             | How do you spell that?              |
+| Wie viel kostet das?              | How much does that cost?            |
+| Ich hätte gern einen Kaffee.      | I would like a coffee.              |
+| Ich möchte bezahlen.              | I would like to pay.                |
+| Wo ist der Bahnhof?               | Where is the railway station?       |
+| Wann fährt der Zug?               | When does the train leave?          |
+| Wie spät ist es?                  | What time is it?                    |
+| Können Sie mir helfen?            | Can you help me?                    |
+| Ich brauche Hilfe.                | I need help.                        |
+| Ich habe einen Termin.            | I have an appointment.              |
+| Ich habe keine Zeit.              | I don't have time.                  |
+| Das weiß ich nicht.               | I don't know that.                  |
+| Das macht nichts.                 | That doesn't matter.                |
+| Was machst du heute?              | What are you doing today?           |
+| Hast du morgen Zeit?              | Do you have time tomorrow?          |
+| Ich freue mich.                   | I am happy / looking forward to it. |
+
+## **14-day A1 vocabulary revision tracker**
+
+## **0 / 14 days**
+
+0% completed
+
+**Day 1** — Personal information, family and greetings
+
+**Day 2** — Pronouns and question words
+
+**Day 3** — Numbers, dates and time
+
+**Day 4** — Important verbs – Part 1
+
+**Day 5** — Important verbs – Part 2 and modal verbs
+
+**Day 6** — Food and drinks
+
+**Day 7** — House and furniture
+
+**Day 8** — Shopping, money, clothes and colours
+
+**Day 9** — Travel and transportation
+
+**Day 10** — Education, work and professions
+
+**Day 11** — Body and health
+
+**Day 12** — Weather, hobbies and communication
+
+**Day 13** — Adjectives, prepositions and conjunctions
+
+**Day 14** — Public places, sentences and complete revision
+
+Start A1 vocabulary test
+
+**Recommended learning method:** Learn approximately 50–60 words every day. For nouns, memorise the article, plural and meaning. For verbs, learn the meaning, conjugation and one example sentence.
+
+Useful free learning resources:
+
+- [Goethe A1 official vocabulary list](https://www.goethe.de/pro/relaunch/prf/de/A1_SD1_Wortliste_02.pdf?utm_source=chatgpt.com)
+- [Goethe A1 examination practice](https://www.goethe.de/en/spr/prf/ueb/pa1.html?utm_source=chatgpt.com)
+- [DW Nicos Weg A1 German course](https://learngerman.dw.com/en/nicos-weg/c-36519789?utm_source=chatgpt.com)
+- [Easy German – YouTube](https://www.youtube.com/@EasyGerman?utm_source=chatgpt.com)
+
+This topic-based list also includes some supplementary everyday vocabulary. Use the official Goethe PDF as the final checklist for exact examination vocabulary coverage.

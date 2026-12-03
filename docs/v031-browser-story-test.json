@@ -1,0 +1,135 @@
+{
+  "url": "http://127.0.0.1:8765/",
+  "readyMs": 7209,
+  "loadMs": 50703,
+  "errors": [],
+  "failed": [],
+  "logs": [
+    {
+      "type": "log",
+      "text": "Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org"
+    },
+    {
+      "type": "log",
+      "text": "OpenGL API OpenGL ES 3.0 (WebGL 2.0 (OpenGL ES 3.0 Chromium)) - Compatibility - Using Device: WebKit - WebKit WebGL"
+    },
+    {
+      "type": "log",
+      "text": "Build configuration: Emscripten 4.0.20, single-threaded, no GDExtension support."
+    },
+    {
+      "type": "log",
+      "text": "Wortopia 0.3.1 · Immersive World Learning: loading village"
+    },
+    {
+      "type": "log",
+      "text": "CURRICULUM_READY {\"errors\":[],\"exercises\":400,\"grammar\":20,\"mini_games\":4,\"topics\":26,\"vocabulary\":1017}"
+    },
+    {
+      "type": "log",
+      "text": "Village ready"
+    },
+    {
+      "type": "log",
+      "text": "Characters ready"
+    },
+    {
+      "type": "log",
+      "text": "GRAPHICS_QUALITY Low resolution=(640, 360) shadows=false"
+    },
+    {
+      "type": "log",
+      "text": "WORTOPIA_READY 0.3.1 · Immersive World Learning"
+    },
+    {
+      "type": "log",
+      "text": "RENDER_METRICS {\"draw_calls\":72.0,\"fps\":38.0,\"primitives\":93312.0,\"static_memory_mb\":0.0,\"sun_shadows\":false}"
+    },
+    {
+      "type": "log",
+      "text": "Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org"
+    },
+    {
+      "type": "log",
+      "text": "OpenGL API OpenGL ES 3.0 (WebGL 2.0 (OpenGL ES 3.0 Chromium)) - Compatibility - Using Device: WebKit - WebKit WebGL"
+    },
+    {
+      "type": "log",
+      "text": "Build configuration: Emscripten 4.0.20, single-threaded, no GDExtension support."
+    },
+    {
+      "type": "log",
+      "text": "Wortopia 0.3.1 · Immersive World Learning: loading village"
+    },
+    {
+      "type": "log",
+      "text": "CURRICULUM_READY {\"errors\":[],\"exercises\":400,\"grammar\":20,\"mini_games\":4,\"topics\":26,\"vocabulary\":1017}"
+    },
+    {
+      "type": "log",
+      "text": "Village ready"
+    },
+    {
+      "type": "log",
+      "text": "Characters ready"
+    },
+    {
+      "type": "log",
+      "text": "GRAPHICS_QUALITY Low resolution=(640, 360) shadows=false"
+    },
+    {
+      "type": "log",
+      "text": "WORTOPIA_READY 0.3.1 · Immersive World Learning"
+    }
+  ],
+  "persistedSave": {
+    "database": "/userfs",
+    "key": "/userfs/Wortopia/chapter_one_v2.json",
+    "data": {
+      "activities": [],
+      "bookmarks": [],
+      "coins": 25,
+      "completed_world_missions": [],
+      "current_world_mission": {},
+      "discovered_objects": [],
+      "discovered_vocabulary": [],
+      "graphics_quality": "Low",
+      "items": [
+        "Bag: Suitcase",
+        "Key: Apartment keys"
+      ],
+      "learning": {},
+      "location_discovery": {},
+      "mistakes": [],
+      "objects": [],
+      "position": [
+        -3.35999989509583,
+        -0.0242217760533094,
+        3.7733039855957
+      ],
+      "rewarded_exercises": [],
+      "room": "town",
+      "sensitivity": 0.003,
+      "session_history": [],
+      "source_import_status": "960/960 supplied rows reconciled",
+      "stage": 1,
+      "sun_shadows": false,
+      "text_scale": 1,
+      "translation": true,
+      "version": 4,
+      "vocabulary": [
+        "der Schlüssel · the key"
+      ],
+      "vocabulary_vision": false,
+      "world_labels": true,
+      "xp": 25
+    }
+  },
+  "performance": {
+    "environment": "Chromium new headless, D3D11, Intel Iris Xe, requestAnimationFrame at station after movement",
+    "samples": 194,
+    "medianFrameMs": 33.19999999999709,
+    "p95FrameMs": 33.400000000001455,
+    "meanFrameMs": 25.855154639175264
+  }
+}

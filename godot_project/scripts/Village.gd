@@ -36,6 +36,8 @@ func box(parent: Node3D, at: Vector3, size: Vector3, color: Color, solid: bool =
 
 func collider(parent: Node3D, at: Vector3, size: Vector3) -> void:
 	var body = StaticBody3D.new()
+	if size.y <= 0.8 and size.x >= 10 and size.z >= 10:
+		body.add_to_group("camera_floor")
 	parent.add_child(body)
 	body.position = at
 	var c = CollisionShape3D.new()

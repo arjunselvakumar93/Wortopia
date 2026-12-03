@@ -17,14 +17,17 @@ func run() -> void:
 	var file = FileAccess.open(State.SAVE_PATH,FileAccess.WRITE); file.store_string(JSON.stringify(legacy)); file.close()
 	game = load("res://scenes/adventure.tscn").instantiate(); root.add_child(game)
 	await process_frame; await process_frame
-	check(game.state.data.version==3 and game.state.data.stage==3 and game.state.data.coins==42,"Version 2 save migrates without losing story progress")
+	check(game.state.data.version==4 and game.state.data.stage==3 and game.state.data.coins==42,"Version 2 save migrates to schema 4 without losing story progress")
 	var report: Dictionary = game.curriculum.validate()
 	check(report.errors.is_empty(),"Curriculum validator reports no errors")
 	check(report.topics==26,"All 26 topic categories load")
-	check(report.vocabulary==130,"130 supplementary starter entries load")
-	check(game.curriculum.catalog.listening.size()==60,"60 listening activities load")
-	check(game.curriculum.catalog.reading.size()==60,"60 reading activities load")
-	check(game.curriculum.catalog.writing.size()==50,"50 writing activities load")
+	check(report.vocabulary==1017,"Complete reconciled catalog and world supplements load")
+	check(game.curriculum.catalog.source_reconciliation.source_rows==960 and game.curriculum.catalog.source_reconciliation.accounted_rows==960,"All 960 supplied source rows are accounted for")
+	check(game.curriculum.catalog.source_reconciliation.existing_ids_reused==102,"102 existing stable vocabulary IDs are preserved")
+	check(game.curriculum.catalog.source_reconciliation.unresolved_rows==0,"Vocabulary reconciliation has no unresolved source rows")
+	check(game.curriculum.catalog.listening.size()==150,"150 listening activities load")
+	check(game.curriculum.catalog.reading.size()==150,"150 reading activities load")
+	check(game.curriculum.catalog.writing.size()==100,"100 writing activities load")
 	check(report.grammar==20,"20 grammar lessons load")
 	check(report.mini_games==4,"Four mini-game definitions load")
 	var game_kinds: Dictionary = {}
@@ -32,15 +35,36 @@ func run() -> void:
 	check(["bakery_boss","article","sentence_express","meaning"].all(func(kind): return game_kinds.has(kind)),"All four mini-game mechanics produce dynamic questions")
 	var audio_valid = true
 	for exercise in game.curriculum.catalog.listening:
+		if str(exercise.audio).begins_with("browser-tts:"): continue
 		var stream = load(exercise.audio)
 		if stream==null or stream.get_length()<0.3: audio_valid=false
-	check(audio_valid,"All listening activities reference playable audio")
+	check(audio_valid,"All listening activities reference playable MP3 or German browser speech")
 	var ids: Dictionary = {}
 	for word in game.curriculum.catalog.vocabulary: ids[word.id]=true
 	check(ids.size()==game.curriculum.catalog.vocabulary.size(),"Vocabulary IDs are unique")
+	var source_refs: Dictionary = {}
+	for word in game.curriculum.catalog.vocabulary:
+		for reference in word.get("source_references",[]): source_refs[reference]=true
+	check(source_refs.size()==960,"Every source row has a unique catalog provenance reference")
+	var location_counts: Dictionary = {}
+	for object in game.vocabulary_objects: location_counts[object.location_id]=int(location_counts.get(object.location_id,0))+1
+	check(location_counts.get("apartment_living",0)==20 and location_counts.get("apartment_bedroom",0)==20 and location_counts.get("apartment_kitchen",0)==35 and location_counts.get("apartment_bathroom",0)==20,"Apartment contains 95 interactive objects across four furnished rooms")
+	check(location_counts.get("bakery",0)==30 and location_counts.get("supermarket",0)==60 and location_counts.get("railway_station",0)==30,"Bakery, supermarket and station meet interactive object targets")
+	check(game.vocabulary_objects.all(func(object): return object.visible and not object.entry.is_empty() and not str(object.entry.get("audio","")).is_empty()),"Every physical object is visible and has vocabulary plus pronunciation support")
+	check(game.vocabulary_objects.all(func(object): return object.label != null and not object.label.visible),"Vocabulary labels default to non-overlapping nearest-object mode")
 	var sample = game.curriculum.catalog.vocabulary[0]
 	game.state.introduce(sample.id)
 	check(game.state.data.learning[sample.id].state=="introduced","Vocabulary discovery persists")
+	var world_object = game.vocabulary_objects[0]
+	var discovery_xp = game.state.data.xp
+	check(game.state.discover_object(world_object.object_id,world_object.vocabulary_id,world_object.location_id,3),"Physical object discovery records the vocabulary concept")
+	check(not game.state.discover_object(world_object.object_id,world_object.vocabulary_id,world_object.location_id,3) and game.state.data.xp==discovery_xp+3,"Repeated inspection cannot farm discovery XP")
+	game.state.start_world_mission({"id":"test-mission","target_id":world_object.vocabulary_id,"reward":10})
+	var mission_xp = game.state.data.xp
+	check(game.state.complete_world_mission(world_object.vocabulary_id) and game.state.data.xp==mission_xp+10,"Physical vocabulary mission completes and awards its reward once")
+	check(not game.state.complete_world_mission(world_object.vocabulary_id) and game.state.data.xp==mission_xp+10,"Completed physical mission cannot be farmed")
+	check(game.state.data.location_discovery.has(world_object.location_id),"Location discovery progress persists in schema 4")
+	check(game.player.camera.near<=0.08 and game.player.camera.far>=180.0 and game.get_tree().get_nodes_in_group("camera_floor").size()>=4,"Camera clipping and broad-floor obstruction safeguards are active")
 	game.state.record_learning(sample.id,false,"writing","wrong",sample.display_german)
 	check(game.state.data.learning[sample.id].state=="needs_revision","Incorrect answers schedule revision")
 	check(game.state.data.mistakes[-1] is Dictionary,"Structured mistake enters Mein Fehlerbuch")
@@ -62,6 +86,7 @@ func run() -> void:
 	await process_frame; await process_frame
 	var prompt_style = game.prompt_panel.get_theme_stylebox("panel") as StyleBoxFlat
 	check(game.prompt_panel.visible and prompt_style.bg_color.a>0.8,"Screen-space interaction prompt is visible with opaque contrast")
+	check(game.prompt.get_theme_constant("outline_size")>=6 and game.prompt.position.y>=10 and game.prompt_panel.position.y<620,"Interaction text has outline, safe padding and bottom-edge clearance")
 	check(game.prompt.text.contains("Monica"),"Interaction prompt identifies nearby NPC")
 	game.open_learning("listening","food"); await process_frame
 	var learning = game.modal

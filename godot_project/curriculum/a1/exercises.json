@@ -1079,6 +1079,1626 @@
       "translation": "Listen carefully. The word is: refrigerator.",
       "kind": "multiple_choice",
       "validation": "reviewed"
+    },
+    {
+      "id": "listen-src-001",
+      "topic": "questions",
+      "script": "Hören Sie gut zu. Das Wort ist: wie.",
+      "audio": "browser-tts:de-DE",
+      "question": "Which meaning matches the word you heard?",
+      "options": [
+        "How",
+        "8",
+        "Hour",
+        "First"
+      ],
+      "answer": "How",
+      "transcript": "Hören Sie gut zu. Das Wort ist: wie.",
+      "translation": "Listen carefully. The word is: How.",
+      "kind": "world_listening",
+      "validation": "source-derived"
+    },
+    {
+      "id": "listen-src-002",
+      "topic": "questions",
+      "script": "Hören Sie gut zu. Das Wort ist: wie viel.",
+      "audio": "browser-tts:de-DE",
+      "question": "Which meaning matches the word you heard?",
+      "options": [
+        "How much",
+        "9",
+        "Minute",
+        "Then"
+      ],
+      "answer": "How much",
+      "transcript": "Hören Sie gut zu. Das Wort ist: wie viel.",
+      "translation": "Listen carefully. The word is: How much.",
+      "kind": "world_listening",
+      "validation": "source-derived"
+    },
+    {
+      "id": "listen-src-003",
+      "topic": "questions",
+      "script": "Hören Sie gut zu. Das Wort ist: wie viele.",
+      "audio": "browser-tts:de-DE",
+      "question": "Which meaning matches the word you heard?",
+      "options": [
+        "How many",
+        "10",
+        "Second",
+        "After that"
+      ],
+      "answer": "How many",
+      "transcript": "Hören Sie gut zu. Das Wort ist: wie viele.",
+      "translation": "Listen carefully. The word is: How many.",
+      "kind": "world_listening",
+      "validation": "source-derived"
+    },
+    {
+      "id": "listen-src-004",
+      "topic": "questions",
+      "script": "Hören Sie gut zu. Das Wort ist: wie lange.",
+      "audio": "browser-tts:de-DE",
+      "question": "Which meaning matches the word you heard?",
+      "options": [
+        "How long",
+        "11",
+        "Day",
+        "Beforehand"
+      ],
+      "answer": "How long",
+      "transcript": "Hören Sie gut zu. Das Wort ist: wie lange.",
+      "translation": "Listen carefully. The word is: How long.",
+      "kind": "world_listening",
+      "validation": "source-derived"
+    },
+    {
+      "id": "listen-src-005",
+      "topic": "questions",
+      "script": "Hören Sie gut zu. Das Wort ist: wie oft.",
+      "audio": "browser-tts:de-DE",
+      "question": "Which meaning matches the word you heard?",
+      "options": [
+        "How often",
+        "12",
+        "Week",
+        "Weekend"
+      ],
+      "answer": "How often",
+      "transcript": "Hören Sie gut zu. Das Wort ist: wie oft.",
+      "translation": "Listen carefully. The word is: How often.",
+      "kind": "world_listening",
+      "validation": "source-derived"
+    },
+    {
+      "id": "listen-src-006",
+      "topic": "questions",
+      "script": "Hören Sie gut zu. Das Wort ist: wie spät.",
+      "audio": "browser-tts:de-DE",
+      "question": "Which meaning matches the word you heard?",
+      "options": [
+        "What time",
+        "13",
+        "Month",
+        "Public holiday"
+      ],
+      "answer": "What time",
+      "transcript": "Hören Sie gut zu. Das Wort ist: wie spät.",
+      "translation": "Listen carefully. The word is: What time.",
+      "kind": "world_listening",
+      "validation": "source-derived"
+    },
+    {
+      "id": "listen-src-007",
+      "topic": "questions",
+      "script": "Hören Sie gut zu. Das Wort ist: welcher.",
+      "audio": "browser-tts:de-DE",
+      "question": "Which meaning matches the word you heard?",
+      "options": [
+        "Which",
+        "14",
+        "Year",
+        "Appointment"
+      ],
+      "answer": "Which",
+      "transcript": "Hören Sie gut zu. Das Wort ist: welcher.",
+      "translation": "Listen carefully. The word is: Which.",
+      "kind": "world_listening",
+      "validation": "source-derived"
+    },
+    {
+      "id": "listen-src-008",
+      "topic": "questions",
+      "script": "Hören Sie gut zu. Das Wort ist: welche.",
+      "audio": "browser-tts:de-DE",
+      "question": "Which meaning matches the word you heard?",
+      "options": [
+        "Which",
+        "15",
+        "Date",
+        "On time"
+      ],
+      "answer": "Which",
+      "transcript": "Hören Sie gut zu. Das Wort ist: welche.",
+      "translation": "Listen carefully. The word is: Which.",
+      "kind": "world_listening",
+      "validation": "source-derived"
+    },
+    {
+      "id": "listen-src-009",
+      "topic": "questions",
+      "script": "Hören Sie gut zu. Das Wort ist: welches.",
+      "audio": "browser-tts:de-DE",
+      "question": "Which meaning matches the word you heard?",
+      "options": [
+        "Which",
+        "16",
+        "Calendar",
+        "Half"
+      ],
+      "answer": "Which",
+      "transcript": "Hören Sie gut zu. Das Wort ist: welches.",
+      "translation": "Listen carefully. The word is: Which.",
+      "kind": "world_listening",
+      "validation": "source-derived"
+    },
+    {
+      "id": "listen-src-010",
+      "topic": "numbers",
+      "script": "Hören Sie gut zu. Das Wort ist: null.",
+      "audio": "browser-tts:de-DE",
+      "question": "Which meaning matches the word you heard?",
+      "options": [
+        "0",
+        "17",
+        "Morning",
+        "Quarter"
+      ],
+      "answer": "0",
+      "transcript": "Hören Sie gut zu. Das Wort ist: null.",
+      "translation": "Listen carefully. The word is: 0.",
+      "kind": "world_listening",
+      "validation": "source-derived"
+    },
+    {
+      "id": "listen-src-011",
+      "topic": "numbers",
+      "script": "Hören Sie gut zu. Das Wort ist: eins.",
+      "audio": "browser-tts:de-DE",
+      "question": "Which meaning matches the word you heard?",
+      "options": [
+        "1",
+        "18",
+        "Before noon",
+        "Monday"
+      ],
+      "answer": "1",
+      "transcript": "Hören Sie gut zu. Das Wort ist: eins.",
+      "translation": "Listen carefully. The word is: 1.",
+      "kind": "world_listening",
+      "validation": "source-derived"
+    },
+    {
+      "id": "listen-src-012",
+      "topic": "numbers",
+      "script": "Hören Sie gut zu. Das Wort ist: zwei.",
+      "audio": "browser-tts:de-DE",
+      "question": "Which meaning matches the word you heard?",
+      "options": [
+        "2",
+        "19",
+        "Noon",
+        "Tuesday"
+      ],
+      "answer": "2",
+      "transcript": "Hören Sie gut zu. Das Wort ist: zwei.",
+      "translation": "Listen carefully. The word is: 2.",
+      "kind": "world_listening",
+      "validation": "source-derived"
+    },
+    {
+      "id": "listen-src-013",
+      "topic": "numbers",
+      "script": "Hören Sie gut zu. Das Wort ist: drei.",
+      "audio": "browser-tts:de-DE",
+      "question": "Which meaning matches the word you heard?",
+      "options": [
+        "3",
+        "20",
+        "Afternoon",
+        "Wednesday"
+      ],
+      "answer": "3",
+      "transcript": "Hören Sie gut zu. Das Wort ist: drei.",
+      "translation": "Listen carefully. The word is: 3.",
+      "kind": "world_listening",
+      "validation": "source-derived"
+    },
+    {
+      "id": "listen-src-014",
+      "topic": "numbers",
+      "script": "Hören Sie gut zu. Das Wort ist: vier.",
+      "audio": "browser-tts:de-DE",
+      "question": "Which meaning matches the word you heard?",
+      "options": [
+        "4",
+        "21",
+        "Evening",
+        "Thursday"
+      ],
+      "answer": "4",
+      "transcript": "Hören Sie gut zu. Das Wort ist: vier.",
+      "translation": "Listen carefully. The word is: 4.",
+      "kind": "world_listening",
+      "validation": "source-derived"
+    },
+    {
+      "id": "listen-src-015",
+      "topic": "numbers",
+      "script": "Hören Sie gut zu. Das Wort ist: fünf.",
+      "audio": "browser-tts:de-DE",
+      "question": "Which meaning matches the word you heard?",
+      "options": [
+        "5",
+        "30",
+        "Night",
+        "Friday"
+      ],
+      "answer": "5",
+      "transcript": "Hören Sie gut zu. Das Wort ist: fünf.",
+      "translation": "Listen carefully. The word is: 5.",
+      "kind": "world_listening",
+      "validation": "source-derived"
+    },
+    {
+      "id": "listen-src-016",
+      "topic": "numbers",
+      "script": "Hören Sie gut zu. Das Wort ist: sechs.",
+      "audio": "browser-tts:de-DE",
+      "question": "Which meaning matches the word you heard?",
+      "options": [
+        "6",
+        "40",
+        "Today",
+        "Saturday"
+      ],
+      "answer": "6",
+      "transcript": "Hören Sie gut zu. Das Wort ist: sechs.",
+      "translation": "Listen carefully. The word is: 6.",
+      "kind": "world_listening",
+      "validation": "source-derived"
+    },
+    {
+      "id": "listen-src-017",
+      "topic": "numbers",
+      "script": "Hören Sie gut zu. Das Wort ist: sieben.",
+      "audio": "browser-tts:de-DE",
+      "question": "Which meaning matches the word you heard?",
+      "options": [
+        "7",
+        "50",
+        "Yesterday",
+        "Sunday"
+      ],
+      "answer": "7",
+      "transcript": "Hören Sie gut zu. Das Wort ist: sieben.",
+      "translation": "Listen carefully. The word is: 7.",
+      "kind": "world_listening",
+      "validation": "source-derived"
+    },
+    {
+      "id": "listen-src-018",
+      "topic": "numbers",
+      "script": "Hören Sie gut zu. Das Wort ist: acht.",
+      "audio": "browser-tts:de-DE",
+      "question": "Which meaning matches the word you heard?",
+      "options": [
+        "8",
+        "60",
+        "Tomorrow",
+        "Spring"
+      ],
+      "answer": "8",
+      "transcript": "Hören Sie gut zu. Das Wort ist: acht.",
+      "translation": "Listen carefully. The word is: 8.",
+      "kind": "world_listening",
+      "validation": "source-derived"
+    },
+    {
+      "id": "listen-src-019",
+      "topic": "numbers",
+      "script": "Hören Sie gut zu. Das Wort ist: neun.",
+      "audio": "browser-tts:de-DE",
+      "question": "Which meaning matches the word you heard?",
+      "options": [
+        "9",
+        "70",
+        "Day after tomorrow",
+        "Summer"
+      ],
+      "answer": "9",
+      "transcript": "Hören Sie gut zu. Das Wort ist: neun.",
+      "translation": "Listen carefully. The word is: 9.",
+      "kind": "world_listening",
+      "validation": "source-derived"
+    },
+    {
+      "id": "listen-src-020",
+      "topic": "numbers",
+      "script": "Hören Sie gut zu. Das Wort ist: zehn.",
+      "audio": "browser-tts:de-DE",
+      "question": "Which meaning matches the word you heard?",
+      "options": [
+        "10",
+        "80",
+        "Day before yesterday",
+        "Autumn"
+      ],
+      "answer": "10",
+      "transcript": "Hören Sie gut zu. Das Wort ist: zehn.",
+      "translation": "Listen carefully. The word is: 10.",
+      "kind": "world_listening",
+      "validation": "source-derived"
+    },
+    {
+      "id": "listen-src-021",
+      "topic": "numbers",
+      "script": "Hören Sie gut zu. Das Wort ist: elf.",
+      "audio": "browser-tts:de-DE",
+      "question": "Which meaning matches the word you heard?",
+      "options": [
+        "11",
+        "90",
+        "Now",
+        "Winter"
+      ],
+      "answer": "11",
+      "transcript": "Hören Sie gut zu. Das Wort ist: elf.",
+      "translation": "Listen carefully. The word is: 11.",
+      "kind": "world_listening",
+      "validation": "source-derived"
+    },
+    {
+      "id": "listen-src-022",
+      "topic": "numbers",
+      "script": "Hören Sie gut zu. Das Wort ist: zwölf.",
+      "audio": "browser-tts:de-DE",
+      "question": "Which meaning matches the word you heard?",
+      "options": [
+        "12",
+        "100",
+        "Immediately",
+        "January"
+      ],
+      "answer": "12",
+      "transcript": "Hören Sie gut zu. Das Wort ist: zwölf.",
+      "translation": "Listen carefully. The word is: 12.",
+      "kind": "world_listening",
+      "validation": "source-derived"
+    },
+    {
+      "id": "listen-src-023",
+      "topic": "numbers",
+      "script": "Hören Sie gut zu. Das Wort ist: dreizehn.",
+      "audio": "browser-tts:de-DE",
+      "question": "Which meaning matches the word you heard?",
+      "options": [
+        "13",
+        "1,000",
+        "Shortly / right away",
+        "February"
+      ],
+      "answer": "13",
+      "transcript": "Hören Sie gut zu. Das Wort ist: dreizehn.",
+      "translation": "Listen carefully. The word is: 13.",
+      "kind": "world_listening",
+      "validation": "source-derived"
+    },
+    {
+      "id": "listen-src-024",
+      "topic": "numbers",
+      "script": "Hören Sie gut zu. Das Wort ist: vierzehn.",
+      "audio": "browser-tts:de-DE",
+      "question": "Which meaning matches the word you heard?",
+      "options": [
+        "14",
+        "1,000,000",
+        "Later",
+        "March"
+      ],
+      "answer": "14",
+      "transcript": "Hören Sie gut zu. Das Wort ist: vierzehn.",
+      "translation": "Listen carefully. The word is: 14.",
+      "kind": "world_listening",
+      "validation": "source-derived"
+    },
+    {
+      "id": "listen-src-025",
+      "topic": "numbers",
+      "script": "Hören Sie gut zu. Das Wort ist: fünfzehn.",
+      "audio": "browser-tts:de-DE",
+      "question": "Which meaning matches the word you heard?",
+      "options": [
+        "15",
+        "Time",
+        "Early",
+        "April"
+      ],
+      "answer": "15",
+      "transcript": "Hören Sie gut zu. Das Wort ist: fünfzehn.",
+      "translation": "Listen carefully. The word is: 15.",
+      "kind": "world_listening",
+      "validation": "source-derived"
+    },
+    {
+      "id": "listen-src-026",
+      "topic": "numbers",
+      "script": "Hören Sie gut zu. Das Wort ist: sechzehn.",
+      "audio": "browser-tts:de-DE",
+      "question": "Which meaning matches the word you heard?",
+      "options": [
+        "16",
+        "Clock / o'clock",
+        "Late",
+        "May"
+      ],
+      "answer": "16",
+      "transcript": "Hören Sie gut zu. Das Wort ist: sechzehn.",
+      "translation": "Listen carefully. The word is: 16.",
+      "kind": "world_listening",
+      "validation": "source-derived"
+    },
+    {
+      "id": "listen-src-027",
+      "topic": "numbers",
+      "script": "Hören Sie gut zu. Das Wort ist: siebzehn.",
+      "audio": "browser-tts:de-DE",
+      "question": "Which meaning matches the word you heard?",
+      "options": [
+        "17",
+        "Hour",
+        "Soon",
+        "June"
+      ],
+      "answer": "17",
+      "transcript": "Hören Sie gut zu. Das Wort ist: siebzehn.",
+      "translation": "Listen carefully. The word is: 17.",
+      "kind": "world_listening",
+      "validation": "source-derived"
+    },
+    {
+      "id": "listen-src-028",
+      "topic": "numbers",
+      "script": "Hören Sie gut zu. Das Wort ist: achtzehn.",
+      "audio": "browser-tts:de-DE",
+      "question": "Which meaning matches the word you heard?",
+      "options": [
+        "18",
+        "Minute",
+        "Always",
+        "July"
+      ],
+      "answer": "18",
+      "transcript": "Hören Sie gut zu. Das Wort ist: achtzehn.",
+      "translation": "Listen carefully. The word is: 18.",
+      "kind": "world_listening",
+      "validation": "source-derived"
+    },
+    {
+      "id": "listen-src-029",
+      "topic": "numbers",
+      "script": "Hören Sie gut zu. Das Wort ist: neunzehn.",
+      "audio": "browser-tts:de-DE",
+      "question": "Which meaning matches the word you heard?",
+      "options": [
+        "19",
+        "Second",
+        "Often",
+        "August"
+      ],
+      "answer": "19",
+      "transcript": "Hören Sie gut zu. Das Wort ist: neunzehn.",
+      "translation": "Listen carefully. The word is: 19.",
+      "kind": "world_listening",
+      "validation": "source-derived"
+    },
+    {
+      "id": "listen-src-030",
+      "topic": "numbers",
+      "script": "Hören Sie gut zu. Das Wort ist: zwanzig.",
+      "audio": "browser-tts:de-DE",
+      "question": "Which meaning matches the word you heard?",
+      "options": [
+        "20",
+        "Day",
+        "Sometimes",
+        "September"
+      ],
+      "answer": "20",
+      "transcript": "Hören Sie gut zu. Das Wort ist: zwanzig.",
+      "translation": "Listen carefully. The word is: 20.",
+      "kind": "world_listening",
+      "validation": "source-derived"
+    },
+    {
+      "id": "listen-src-031",
+      "topic": "numbers",
+      "script": "Hören Sie gut zu. Das Wort ist: einundzwanzig.",
+      "audio": "browser-tts:de-DE",
+      "question": "Which meaning matches the word you heard?",
+      "options": [
+        "21",
+        "Week",
+        "Rarely",
+        "October"
+      ],
+      "answer": "21",
+      "transcript": "Hören Sie gut zu. Das Wort ist: einundzwanzig.",
+      "translation": "Listen carefully. The word is: 21.",
+      "kind": "world_listening",
+      "validation": "source-derived"
+    },
+    {
+      "id": "listen-src-032",
+      "topic": "numbers",
+      "script": "Hören Sie gut zu. Das Wort ist: dreißig.",
+      "audio": "browser-tts:de-DE",
+      "question": "Which meaning matches the word you heard?",
+      "options": [
+        "30",
+        "Month",
+        "Never",
+        "November"
+      ],
+      "answer": "30",
+      "transcript": "Hören Sie gut zu. Das Wort ist: dreißig.",
+      "translation": "Listen carefully. The word is: 30.",
+      "kind": "world_listening",
+      "validation": "source-derived"
+    },
+    {
+      "id": "listen-src-033",
+      "topic": "numbers",
+      "script": "Hören Sie gut zu. Das Wort ist: vierzig.",
+      "audio": "browser-tts:de-DE",
+      "question": "Which meaning matches the word you heard?",
+      "options": [
+        "40",
+        "Year",
+        "Daily",
+        "December"
+      ],
+      "answer": "40",
+      "transcript": "Hören Sie gut zu. Das Wort ist: vierzig.",
+      "translation": "Listen carefully. The word is: 40.",
+      "kind": "world_listening",
+      "validation": "source-derived"
+    },
+    {
+      "id": "listen-src-034",
+      "topic": "numbers",
+      "script": "Hören Sie gut zu. Das Wort ist: fünfzig.",
+      "audio": "browser-tts:de-DE",
+      "question": "Which meaning matches the word you heard?",
+      "options": [
+        "50",
+        "Date",
+        "Already",
+        "To be"
+      ],
+      "answer": "50",
+      "transcript": "Hören Sie gut zu. Das Wort ist: fünfzig.",
+      "translation": "Listen carefully. The word is: 50.",
+      "kind": "world_listening",
+      "validation": "source-derived"
+    },
+    {
+      "id": "listen-src-035",
+      "topic": "numbers",
+      "script": "Hören Sie gut zu. Das Wort ist: sechzig.",
+      "audio": "browser-tts:de-DE",
+      "question": "Which meaning matches the word you heard?",
+      "options": [
+        "60",
+        "Calendar",
+        "Still / yet",
+        "To have"
+      ],
+      "answer": "60",
+      "transcript": "Hören Sie gut zu. Das Wort ist: sechzig.",
+      "translation": "Listen carefully. The word is: 60.",
+      "kind": "world_listening",
+      "validation": "source-derived"
+    },
+    {
+      "id": "listen-src-036",
+      "topic": "numbers",
+      "script": "Hören Sie gut zu. Das Wort ist: siebzig.",
+      "audio": "browser-tts:de-DE",
+      "question": "Which meaning matches the word you heard?",
+      "options": [
+        "70",
+        "Morning",
+        "Again",
+        "To become"
+      ],
+      "answer": "70",
+      "transcript": "Hören Sie gut zu. Das Wort ist: siebzig.",
+      "translation": "Listen carefully. The word is: 70.",
+      "kind": "world_listening",
+      "validation": "source-derived"
+    },
+    {
+      "id": "listen-src-037",
+      "topic": "numbers",
+      "script": "Hören Sie gut zu. Das Wort ist: achtzig.",
+      "audio": "browser-tts:de-DE",
+      "question": "Which meaning matches the word you heard?",
+      "options": [
+        "80",
+        "Before noon",
+        "First",
+        "To do / make"
+      ],
+      "answer": "80",
+      "transcript": "Hören Sie gut zu. Das Wort ist: achtzig.",
+      "translation": "Listen carefully. The word is: 80.",
+      "kind": "world_listening",
+      "validation": "source-derived"
+    },
+    {
+      "id": "listen-src-038",
+      "topic": "numbers",
+      "script": "Hören Sie gut zu. Das Wort ist: neunzig.",
+      "audio": "browser-tts:de-DE",
+      "question": "Which meaning matches the word you heard?",
+      "options": [
+        "90",
+        "Noon",
+        "Then",
+        "To go"
+      ],
+      "answer": "90",
+      "transcript": "Hören Sie gut zu. Das Wort ist: neunzig.",
+      "translation": "Listen carefully. The word is: 90.",
+      "kind": "world_listening",
+      "validation": "source-derived"
+    },
+    {
+      "id": "listen-src-039",
+      "topic": "numbers",
+      "script": "Hören Sie gut zu. Das Wort ist: hundert.",
+      "audio": "browser-tts:de-DE",
+      "question": "Which meaning matches the word you heard?",
+      "options": [
+        "100",
+        "Afternoon",
+        "After that",
+        "To come"
+      ],
+      "answer": "100",
+      "transcript": "Hören Sie gut zu. Das Wort ist: hundert.",
+      "translation": "Listen carefully. The word is: 100.",
+      "kind": "world_listening",
+      "validation": "source-derived"
+    },
+    {
+      "id": "listen-src-040",
+      "topic": "numbers",
+      "script": "Hören Sie gut zu. Das Wort ist: tausend.",
+      "audio": "browser-tts:de-DE",
+      "question": "Which meaning matches the word you heard?",
+      "options": [
+        "1,000",
+        "Evening",
+        "Beforehand",
+        "To live / reside"
+      ],
+      "answer": "1,000",
+      "transcript": "Hören Sie gut zu. Das Wort ist: tausend.",
+      "translation": "Listen carefully. The word is: 1,000.",
+      "kind": "world_listening",
+      "validation": "source-derived"
+    },
+    {
+      "id": "listen-src-041",
+      "topic": "numbers",
+      "script": "Hören Sie gut zu. Das Wort ist: eine Million.",
+      "audio": "browser-tts:de-DE",
+      "question": "Which meaning matches the word you heard?",
+      "options": [
+        "1,000,000",
+        "Night",
+        "Weekend",
+        "To live"
+      ],
+      "answer": "1,000,000",
+      "transcript": "Hören Sie gut zu. Das Wort ist: eine Million.",
+      "translation": "Listen carefully. The word is: 1,000,000.",
+      "kind": "world_listening",
+      "validation": "source-derived"
+    },
+    {
+      "id": "listen-src-042",
+      "topic": "time",
+      "script": "Hören Sie gut zu. Das Wort ist: die Zeit.",
+      "audio": "browser-tts:de-DE",
+      "question": "Which meaning matches the word you heard?",
+      "options": [
+        "Time",
+        "Today",
+        "Public holiday",
+        "To be called"
+      ],
+      "answer": "Time",
+      "transcript": "Hören Sie gut zu. Das Wort ist: die Zeit.",
+      "translation": "Listen carefully. The word is: Time.",
+      "kind": "world_listening",
+      "validation": "source-derived"
+    },
+    {
+      "id": "listen-src-043",
+      "topic": "time",
+      "script": "Hören Sie gut zu. Das Wort ist: die Uhr.",
+      "audio": "browser-tts:de-DE",
+      "question": "Which meaning matches the word you heard?",
+      "options": [
+        "Clock / o'clock",
+        "Yesterday",
+        "Appointment",
+        "To speak"
+      ],
+      "answer": "Clock / o'clock",
+      "transcript": "Hören Sie gut zu. Das Wort ist: die Uhr.",
+      "translation": "Listen carefully. The word is: Clock / o'clock.",
+      "kind": "world_listening",
+      "validation": "source-derived"
+    },
+    {
+      "id": "listen-src-044",
+      "topic": "time",
+      "script": "Hören Sie gut zu. Das Wort ist: die Stunde.",
+      "audio": "browser-tts:de-DE",
+      "question": "Which meaning matches the word you heard?",
+      "options": [
+        "Hour",
+        "Tomorrow",
+        "On time",
+        "To say"
+      ],
+      "answer": "Hour",
+      "transcript": "Hören Sie gut zu. Das Wort ist: die Stunde.",
+      "translation": "Listen carefully. The word is: Hour.",
+      "kind": "world_listening",
+      "validation": "source-derived"
+    },
+    {
+      "id": "listen-src-045",
+      "topic": "time",
+      "script": "Hören Sie gut zu. Das Wort ist: die Minute.",
+      "audio": "browser-tts:de-DE",
+      "question": "Which meaning matches the word you heard?",
+      "options": [
+        "Minute",
+        "Day after tomorrow",
+        "Half",
+        "To ask"
+      ],
+      "answer": "Minute",
+      "transcript": "Hören Sie gut zu. Das Wort ist: die Minute.",
+      "translation": "Listen carefully. The word is: Minute.",
+      "kind": "world_listening",
+      "validation": "source-derived"
+    },
+    {
+      "id": "listen-src-046",
+      "topic": "time",
+      "script": "Hören Sie gut zu. Das Wort ist: die Sekunde.",
+      "audio": "browser-tts:de-DE",
+      "question": "Which meaning matches the word you heard?",
+      "options": [
+        "Second",
+        "Day before yesterday",
+        "Quarter",
+        "To answer"
+      ],
+      "answer": "Second",
+      "transcript": "Hören Sie gut zu. Das Wort ist: die Sekunde.",
+      "translation": "Listen carefully. The word is: Second.",
+      "kind": "world_listening",
+      "validation": "source-derived"
+    },
+    {
+      "id": "listen-src-047",
+      "topic": "time",
+      "script": "Hören Sie gut zu. Das Wort ist: der Tag.",
+      "audio": "browser-tts:de-DE",
+      "question": "Which meaning matches the word you heard?",
+      "options": [
+        "Day",
+        "Now",
+        "Monday",
+        "To hear / listen"
+      ],
+      "answer": "Day",
+      "transcript": "Hören Sie gut zu. Das Wort ist: der Tag.",
+      "translation": "Listen carefully. The word is: Day.",
+      "kind": "world_listening",
+      "validation": "source-derived"
+    },
+    {
+      "id": "listen-src-048",
+      "topic": "time",
+      "script": "Hören Sie gut zu. Das Wort ist: die Woche.",
+      "audio": "browser-tts:de-DE",
+      "question": "Which meaning matches the word you heard?",
+      "options": [
+        "Week",
+        "Immediately",
+        "Tuesday",
+        "To see"
+      ],
+      "answer": "Week",
+      "transcript": "Hören Sie gut zu. Das Wort ist: die Woche.",
+      "translation": "Listen carefully. The word is: Week.",
+      "kind": "world_listening",
+      "validation": "source-derived"
+    },
+    {
+      "id": "listen-src-049",
+      "topic": "time",
+      "script": "Hören Sie gut zu. Das Wort ist: der Monat.",
+      "audio": "browser-tts:de-DE",
+      "question": "Which meaning matches the word you heard?",
+      "options": [
+        "Month",
+        "Shortly / right away",
+        "Wednesday",
+        "To read"
+      ],
+      "answer": "Month",
+      "transcript": "Hören Sie gut zu. Das Wort ist: der Monat.",
+      "translation": "Listen carefully. The word is: Month.",
+      "kind": "world_listening",
+      "validation": "source-derived"
+    },
+    {
+      "id": "listen-src-050",
+      "topic": "time",
+      "script": "Hören Sie gut zu. Das Wort ist: das Jahr.",
+      "audio": "browser-tts:de-DE",
+      "question": "Which meaning matches the word you heard?",
+      "options": [
+        "Year",
+        "Later",
+        "Thursday",
+        "To write"
+      ],
+      "answer": "Year",
+      "transcript": "Hören Sie gut zu. Das Wort ist: das Jahr.",
+      "translation": "Listen carefully. The word is: Year.",
+      "kind": "world_listening",
+      "validation": "source-derived"
+    },
+    {
+      "id": "listen-src-051",
+      "topic": "time",
+      "script": "Hören Sie gut zu. Das Wort ist: das Datum.",
+      "audio": "browser-tts:de-DE",
+      "question": "Which meaning matches the word you heard?",
+      "options": [
+        "Date",
+        "Early",
+        "Friday",
+        "To learn"
+      ],
+      "answer": "Date",
+      "transcript": "Hören Sie gut zu. Das Wort ist: das Datum.",
+      "translation": "Listen carefully. The word is: Date.",
+      "kind": "world_listening",
+      "validation": "source-derived"
+    },
+    {
+      "id": "listen-src-052",
+      "topic": "time",
+      "script": "Hören Sie gut zu. Das Wort ist: der Kalender.",
+      "audio": "browser-tts:de-DE",
+      "question": "Which meaning matches the word you heard?",
+      "options": [
+        "Calendar",
+        "Late",
+        "Saturday",
+        "To study at university"
+      ],
+      "answer": "Calendar",
+      "transcript": "Hören Sie gut zu. Das Wort ist: der Kalender.",
+      "translation": "Listen carefully. The word is: Calendar.",
+      "kind": "world_listening",
+      "validation": "source-derived"
+    },
+    {
+      "id": "listen-src-053",
+      "topic": "time",
+      "script": "Hören Sie gut zu. Das Wort ist: der Morgen.",
+      "audio": "browser-tts:de-DE",
+      "question": "Which meaning matches the word you heard?",
+      "options": [
+        "Morning",
+        "Soon",
+        "Sunday",
+        "To work"
+      ],
+      "answer": "Morning",
+      "transcript": "Hören Sie gut zu. Das Wort ist: der Morgen.",
+      "translation": "Listen carefully. The word is: Morning.",
+      "kind": "world_listening",
+      "validation": "source-derived"
+    },
+    {
+      "id": "listen-src-054",
+      "topic": "time",
+      "script": "Hören Sie gut zu. Das Wort ist: der Vormittag.",
+      "audio": "browser-tts:de-DE",
+      "question": "Which meaning matches the word you heard?",
+      "options": [
+        "Before noon",
+        "Always",
+        "Spring",
+        "To understand"
+      ],
+      "answer": "Before noon",
+      "transcript": "Hören Sie gut zu. Das Wort ist: der Vormittag.",
+      "translation": "Listen carefully. The word is: Before noon.",
+      "kind": "world_listening",
+      "validation": "source-derived"
+    },
+    {
+      "id": "listen-src-055",
+      "topic": "time",
+      "script": "Hören Sie gut zu. Das Wort ist: der Mittag.",
+      "audio": "browser-tts:de-DE",
+      "question": "Which meaning matches the word you heard?",
+      "options": [
+        "Noon",
+        "Often",
+        "Summer",
+        "To know a fact"
+      ],
+      "answer": "Noon",
+      "transcript": "Hören Sie gut zu. Das Wort ist: der Mittag.",
+      "translation": "Listen carefully. The word is: Noon.",
+      "kind": "world_listening",
+      "validation": "source-derived"
+    },
+    {
+      "id": "listen-src-056",
+      "topic": "time",
+      "script": "Hören Sie gut zu. Das Wort ist: der Nachmittag.",
+      "audio": "browser-tts:de-DE",
+      "question": "Which meaning matches the word you heard?",
+      "options": [
+        "Afternoon",
+        "Sometimes",
+        "Autumn",
+        "To know / be familiar with"
+      ],
+      "answer": "Afternoon",
+      "transcript": "Hören Sie gut zu. Das Wort ist: der Nachmittag.",
+      "translation": "Listen carefully. The word is: Afternoon.",
+      "kind": "world_listening",
+      "validation": "source-derived"
+    },
+    {
+      "id": "listen-src-057",
+      "topic": "time",
+      "script": "Hören Sie gut zu. Das Wort ist: der Abend.",
+      "audio": "browser-tts:de-DE",
+      "question": "Which meaning matches the word you heard?",
+      "options": [
+        "Evening",
+        "Rarely",
+        "Winter",
+        "To think"
+      ],
+      "answer": "Evening",
+      "transcript": "Hören Sie gut zu. Das Wort ist: der Abend.",
+      "translation": "Listen carefully. The word is: Evening.",
+      "kind": "world_listening",
+      "validation": "source-derived"
+    },
+    {
+      "id": "listen-src-058",
+      "topic": "time",
+      "script": "Hören Sie gut zu. Das Wort ist: die Nacht.",
+      "audio": "browser-tts:de-DE",
+      "question": "Which meaning matches the word you heard?",
+      "options": [
+        "Night",
+        "Never",
+        "January",
+        "To believe"
+      ],
+      "answer": "Night",
+      "transcript": "Hören Sie gut zu. Das Wort ist: die Nacht.",
+      "translation": "Listen carefully. The word is: Night.",
+      "kind": "world_listening",
+      "validation": "source-derived"
+    },
+    {
+      "id": "listen-src-059",
+      "topic": "time",
+      "script": "Hören Sie gut zu. Das Wort ist: heute.",
+      "audio": "browser-tts:de-DE",
+      "question": "Which meaning matches the word you heard?",
+      "options": [
+        "Today",
+        "Daily",
+        "February",
+        "To find"
+      ],
+      "answer": "Today",
+      "transcript": "Hören Sie gut zu. Das Wort ist: heute.",
+      "translation": "Listen carefully. The word is: Today.",
+      "kind": "world_listening",
+      "validation": "source-derived"
+    },
+    {
+      "id": "listen-src-060",
+      "topic": "time",
+      "script": "Hören Sie gut zu. Das Wort ist: gestern.",
+      "audio": "browser-tts:de-DE",
+      "question": "Which meaning matches the word you heard?",
+      "options": [
+        "Yesterday",
+        "Already",
+        "March",
+        "To search"
+      ],
+      "answer": "Yesterday",
+      "transcript": "Hören Sie gut zu. Das Wort ist: gestern.",
+      "translation": "Listen carefully. The word is: Yesterday.",
+      "kind": "world_listening",
+      "validation": "source-derived"
+    },
+    {
+      "id": "listen-src-061",
+      "topic": "time",
+      "script": "Hören Sie gut zu. Das Wort ist: morgen.",
+      "audio": "browser-tts:de-DE",
+      "question": "Which meaning matches the word you heard?",
+      "options": [
+        "Tomorrow",
+        "Still / yet",
+        "April",
+        "To need"
+      ],
+      "answer": "Tomorrow",
+      "transcript": "Hören Sie gut zu. Das Wort ist: morgen.",
+      "translation": "Listen carefully. The word is: Tomorrow.",
+      "kind": "world_listening",
+      "validation": "source-derived"
+    },
+    {
+      "id": "listen-src-062",
+      "topic": "time",
+      "script": "Hören Sie gut zu. Das Wort ist: übermorgen.",
+      "audio": "browser-tts:de-DE",
+      "question": "Which meaning matches the word you heard?",
+      "options": [
+        "Day after tomorrow",
+        "Again",
+        "May",
+        "To take"
+      ],
+      "answer": "Day after tomorrow",
+      "transcript": "Hören Sie gut zu. Das Wort ist: übermorgen.",
+      "translation": "Listen carefully. The word is: Day after tomorrow.",
+      "kind": "world_listening",
+      "validation": "source-derived"
+    },
+    {
+      "id": "listen-src-063",
+      "topic": "time",
+      "script": "Hören Sie gut zu. Das Wort ist: vorgestern.",
+      "audio": "browser-tts:de-DE",
+      "question": "Which meaning matches the word you heard?",
+      "options": [
+        "Day before yesterday",
+        "First",
+        "June",
+        "To give"
+      ],
+      "answer": "Day before yesterday",
+      "transcript": "Hören Sie gut zu. Das Wort ist: vorgestern.",
+      "translation": "Listen carefully. The word is: Day before yesterday.",
+      "kind": "world_listening",
+      "validation": "source-derived"
+    },
+    {
+      "id": "listen-src-064",
+      "topic": "time",
+      "script": "Hören Sie gut zu. Das Wort ist: jetzt.",
+      "audio": "browser-tts:de-DE",
+      "question": "Which meaning matches the word you heard?",
+      "options": [
+        "Now",
+        "Then",
+        "July",
+        "To bring"
+      ],
+      "answer": "Now",
+      "transcript": "Hören Sie gut zu. Das Wort ist: jetzt.",
+      "translation": "Listen carefully. The word is: Now.",
+      "kind": "world_listening",
+      "validation": "source-derived"
+    },
+    {
+      "id": "listen-src-065",
+      "topic": "time",
+      "script": "Hören Sie gut zu. Das Wort ist: sofort.",
+      "audio": "browser-tts:de-DE",
+      "question": "Which meaning matches the word you heard?",
+      "options": [
+        "Immediately",
+        "After that",
+        "August",
+        "To fetch"
+      ],
+      "answer": "Immediately",
+      "transcript": "Hören Sie gut zu. Das Wort ist: sofort.",
+      "translation": "Listen carefully. The word is: Immediately.",
+      "kind": "world_listening",
+      "validation": "source-derived"
+    },
+    {
+      "id": "listen-src-066",
+      "topic": "time",
+      "script": "Hören Sie gut zu. Das Wort ist: gleich.",
+      "audio": "browser-tts:de-DE",
+      "question": "Which meaning matches the word you heard?",
+      "options": [
+        "Shortly / right away",
+        "Beforehand",
+        "September",
+        "To receive"
+      ],
+      "answer": "Shortly / right away",
+      "transcript": "Hören Sie gut zu. Das Wort ist: gleich.",
+      "translation": "Listen carefully. The word is: Shortly / right away.",
+      "kind": "world_listening",
+      "validation": "source-derived"
+    },
+    {
+      "id": "listen-src-067",
+      "topic": "time",
+      "script": "Hören Sie gut zu. Das Wort ist: später.",
+      "audio": "browser-tts:de-DE",
+      "question": "Which meaning matches the word you heard?",
+      "options": [
+        "Later",
+        "Weekend",
+        "October",
+        "To buy"
+      ],
+      "answer": "Later",
+      "transcript": "Hören Sie gut zu. Das Wort ist: später.",
+      "translation": "Listen carefully. The word is: Later.",
+      "kind": "world_listening",
+      "validation": "source-derived"
+    },
+    {
+      "id": "listen-src-068",
+      "topic": "time",
+      "script": "Hören Sie gut zu. Das Wort ist: früh.",
+      "audio": "browser-tts:de-DE",
+      "question": "Which meaning matches the word you heard?",
+      "options": [
+        "Early",
+        "Public holiday",
+        "November",
+        "To sell"
+      ],
+      "answer": "Early",
+      "transcript": "Hören Sie gut zu. Das Wort ist: früh.",
+      "translation": "Listen carefully. The word is: Early.",
+      "kind": "world_listening",
+      "validation": "source-derived"
+    },
+    {
+      "id": "listen-src-069",
+      "topic": "time",
+      "script": "Hören Sie gut zu. Das Wort ist: spät.",
+      "audio": "browser-tts:de-DE",
+      "question": "Which meaning matches the word you heard?",
+      "options": [
+        "Late",
+        "Appointment",
+        "December",
+        "To pay"
+      ],
+      "answer": "Late",
+      "transcript": "Hören Sie gut zu. Das Wort ist: spät.",
+      "translation": "Listen carefully. The word is: Late.",
+      "kind": "world_listening",
+      "validation": "source-derived"
+    },
+    {
+      "id": "listen-src-070",
+      "topic": "time",
+      "script": "Hören Sie gut zu. Das Wort ist: bald.",
+      "audio": "browser-tts:de-DE",
+      "question": "Which meaning matches the word you heard?",
+      "options": [
+        "Soon",
+        "On time",
+        "To be",
+        "To cost"
+      ],
+      "answer": "Soon",
+      "transcript": "Hören Sie gut zu. Das Wort ist: bald.",
+      "translation": "Listen carefully. The word is: Soon.",
+      "kind": "world_listening",
+      "validation": "source-derived"
+    },
+    {
+      "id": "listen-src-071",
+      "topic": "time",
+      "script": "Hören Sie gut zu. Das Wort ist: immer.",
+      "audio": "browser-tts:de-DE",
+      "question": "Which meaning matches the word you heard?",
+      "options": [
+        "Always",
+        "Half",
+        "To have",
+        "To order"
+      ],
+      "answer": "Always",
+      "transcript": "Hören Sie gut zu. Das Wort ist: immer.",
+      "translation": "Listen carefully. The word is: Always.",
+      "kind": "world_listening",
+      "validation": "source-derived"
+    },
+    {
+      "id": "listen-src-072",
+      "topic": "time",
+      "script": "Hören Sie gut zu. Das Wort ist: oft.",
+      "audio": "browser-tts:de-DE",
+      "question": "Which meaning matches the word you heard?",
+      "options": [
+        "Often",
+        "Quarter",
+        "To become",
+        "To eat"
+      ],
+      "answer": "Often",
+      "transcript": "Hören Sie gut zu. Das Wort ist: oft.",
+      "translation": "Listen carefully. The word is: Often.",
+      "kind": "world_listening",
+      "validation": "source-derived"
+    },
+    {
+      "id": "listen-src-073",
+      "topic": "time",
+      "script": "Hören Sie gut zu. Das Wort ist: manchmal.",
+      "audio": "browser-tts:de-DE",
+      "question": "Which meaning matches the word you heard?",
+      "options": [
+        "Sometimes",
+        "Monday",
+        "To do / make",
+        "To drink"
+      ],
+      "answer": "Sometimes",
+      "transcript": "Hören Sie gut zu. Das Wort ist: manchmal.",
+      "translation": "Listen carefully. The word is: Sometimes.",
+      "kind": "world_listening",
+      "validation": "source-derived"
+    },
+    {
+      "id": "listen-src-074",
+      "topic": "time",
+      "script": "Hören Sie gut zu. Das Wort ist: selten.",
+      "audio": "browser-tts:de-DE",
+      "question": "Which meaning matches the word you heard?",
+      "options": [
+        "Rarely",
+        "Tuesday",
+        "To go",
+        "To cook"
+      ],
+      "answer": "Rarely",
+      "transcript": "Hören Sie gut zu. Das Wort ist: selten.",
+      "translation": "Listen carefully. The word is: Rarely.",
+      "kind": "world_listening",
+      "validation": "source-derived"
+    },
+    {
+      "id": "listen-src-075",
+      "topic": "time",
+      "script": "Hören Sie gut zu. Das Wort ist: nie.",
+      "audio": "browser-tts:de-DE",
+      "question": "Which meaning matches the word you heard?",
+      "options": [
+        "Never",
+        "Wednesday",
+        "To come",
+        "To bake"
+      ],
+      "answer": "Never",
+      "transcript": "Hören Sie gut zu. Das Wort ist: nie.",
+      "translation": "Listen carefully. The word is: Never.",
+      "kind": "world_listening",
+      "validation": "source-derived"
+    },
+    {
+      "id": "listen-src-076",
+      "topic": "time",
+      "script": "Hören Sie gut zu. Das Wort ist: täglich.",
+      "audio": "browser-tts:de-DE",
+      "question": "Which meaning matches the word you heard?",
+      "options": [
+        "Daily",
+        "Thursday",
+        "To live / reside",
+        "To sleep"
+      ],
+      "answer": "Daily",
+      "transcript": "Hören Sie gut zu. Das Wort ist: täglich.",
+      "translation": "Listen carefully. The word is: Daily.",
+      "kind": "world_listening",
+      "validation": "source-derived"
+    },
+    {
+      "id": "listen-src-077",
+      "topic": "time",
+      "script": "Hören Sie gut zu. Das Wort ist: schon.",
+      "audio": "browser-tts:de-DE",
+      "question": "Which meaning matches the word you heard?",
+      "options": [
+        "Already",
+        "Friday",
+        "To live",
+        "To get up"
+      ],
+      "answer": "Already",
+      "transcript": "Hören Sie gut zu. Das Wort ist: schon.",
+      "translation": "Listen carefully. The word is: Already.",
+      "kind": "world_listening",
+      "validation": "source-derived"
+    },
+    {
+      "id": "listen-src-078",
+      "topic": "time",
+      "script": "Hören Sie gut zu. Das Wort ist: noch.",
+      "audio": "browser-tts:de-DE",
+      "question": "Which meaning matches the word you heard?",
+      "options": [
+        "Still / yet",
+        "Saturday",
+        "To be called",
+        "To wake up"
+      ],
+      "answer": "Still / yet",
+      "transcript": "Hören Sie gut zu. Das Wort ist: noch.",
+      "translation": "Listen carefully. The word is: Still / yet.",
+      "kind": "world_listening",
+      "validation": "source-derived"
+    },
+    {
+      "id": "listen-src-079",
+      "topic": "time",
+      "script": "Hören Sie gut zu. Das Wort ist: wieder.",
+      "audio": "browser-tts:de-DE",
+      "question": "Which meaning matches the word you heard?",
+      "options": [
+        "Again",
+        "Sunday",
+        "To speak",
+        "To shower"
+      ],
+      "answer": "Again",
+      "transcript": "Hören Sie gut zu. Das Wort ist: wieder.",
+      "translation": "Listen carefully. The word is: Again.",
+      "kind": "world_listening",
+      "validation": "source-derived"
+    },
+    {
+      "id": "listen-src-080",
+      "topic": "time",
+      "script": "Hören Sie gut zu. Das Wort ist: zuerst.",
+      "audio": "browser-tts:de-DE",
+      "question": "Which meaning matches the word you heard?",
+      "options": [
+        "First",
+        "Spring",
+        "To say",
+        "To bathe"
+      ],
+      "answer": "First",
+      "transcript": "Hören Sie gut zu. Das Wort ist: zuerst.",
+      "translation": "Listen carefully. The word is: First.",
+      "kind": "world_listening",
+      "validation": "source-derived"
+    },
+    {
+      "id": "listen-src-081",
+      "topic": "time",
+      "script": "Hören Sie gut zu. Das Wort ist: dann.",
+      "audio": "browser-tts:de-DE",
+      "question": "Which meaning matches the word you heard?",
+      "options": [
+        "Then",
+        "Summer",
+        "To ask",
+        "To wash"
+      ],
+      "answer": "Then",
+      "transcript": "Hören Sie gut zu. Das Wort ist: dann.",
+      "translation": "Listen carefully. The word is: Then.",
+      "kind": "world_listening",
+      "validation": "source-derived"
+    },
+    {
+      "id": "listen-src-082",
+      "topic": "time",
+      "script": "Hören Sie gut zu. Das Wort ist: danach.",
+      "audio": "browser-tts:de-DE",
+      "question": "Which meaning matches the word you heard?",
+      "options": [
+        "After that",
+        "Autumn",
+        "To answer",
+        "To clean"
+      ],
+      "answer": "After that",
+      "transcript": "Hören Sie gut zu. Das Wort ist: danach.",
+      "translation": "Listen carefully. The word is: After that.",
+      "kind": "world_listening",
+      "validation": "source-derived"
+    },
+    {
+      "id": "listen-src-083",
+      "topic": "time",
+      "script": "Hören Sie gut zu. Das Wort ist: vorher.",
+      "audio": "browser-tts:de-DE",
+      "question": "Which meaning matches the word you heard?",
+      "options": [
+        "Beforehand",
+        "Winter",
+        "To hear / listen",
+        "To put on clothes"
+      ],
+      "answer": "Beforehand",
+      "transcript": "Hören Sie gut zu. Das Wort ist: vorher.",
+      "translation": "Listen carefully. The word is: Beforehand.",
+      "kind": "world_listening",
+      "validation": "source-derived"
+    },
+    {
+      "id": "listen-src-084",
+      "topic": "time",
+      "script": "Hören Sie gut zu. Das Wort ist: das Wochenende.",
+      "audio": "browser-tts:de-DE",
+      "question": "Which meaning matches the word you heard?",
+      "options": [
+        "Weekend",
+        "January",
+        "To see",
+        "To wear / carry"
+      ],
+      "answer": "Weekend",
+      "transcript": "Hören Sie gut zu. Das Wort ist: das Wochenende.",
+      "translation": "Listen carefully. The word is: Weekend.",
+      "kind": "world_listening",
+      "validation": "source-derived"
+    },
+    {
+      "id": "listen-src-085",
+      "topic": "time",
+      "script": "Hören Sie gut zu. Das Wort ist: der Feiertag.",
+      "audio": "browser-tts:de-DE",
+      "question": "Which meaning matches the word you heard?",
+      "options": [
+        "Public holiday",
+        "February",
+        "To read",
+        "To drive / travel"
+      ],
+      "answer": "Public holiday",
+      "transcript": "Hören Sie gut zu. Das Wort ist: der Feiertag.",
+      "translation": "Listen carefully. The word is: Public holiday.",
+      "kind": "world_listening",
+      "validation": "source-derived"
+    },
+    {
+      "id": "listen-src-086",
+      "topic": "time",
+      "script": "Hören Sie gut zu. Das Wort ist: der Termin.",
+      "audio": "browser-tts:de-DE",
+      "question": "Which meaning matches the word you heard?",
+      "options": [
+        "Appointment",
+        "March",
+        "To write",
+        "To fly"
+      ],
+      "answer": "Appointment",
+      "transcript": "Hören Sie gut zu. Das Wort ist: der Termin.",
+      "translation": "Listen carefully. The word is: Appointment.",
+      "kind": "world_listening",
+      "validation": "source-derived"
+    },
+    {
+      "id": "listen-src-087",
+      "topic": "time",
+      "script": "Hören Sie gut zu. Das Wort ist: pünktlich.",
+      "audio": "browser-tts:de-DE",
+      "question": "Which meaning matches the word you heard?",
+      "options": [
+        "On time",
+        "April",
+        "To learn",
+        "To walk / run"
+      ],
+      "answer": "On time",
+      "transcript": "Hören Sie gut zu. Das Wort ist: pünktlich.",
+      "translation": "Listen carefully. The word is: On time.",
+      "kind": "world_listening",
+      "validation": "source-derived"
+    },
+    {
+      "id": "listen-src-088",
+      "topic": "time",
+      "script": "Hören Sie gut zu. Das Wort ist: halb.",
+      "audio": "browser-tts:de-DE",
+      "question": "Which meaning matches the word you heard?",
+      "options": [
+        "Half",
+        "May",
+        "To study at university",
+        "To travel"
+      ],
+      "answer": "Half",
+      "transcript": "Hören Sie gut zu. Das Wort ist: halb.",
+      "translation": "Listen carefully. The word is: Half.",
+      "kind": "world_listening",
+      "validation": "source-derived"
+    },
+    {
+      "id": "listen-src-089",
+      "topic": "time",
+      "script": "Hören Sie gut zu. Das Wort ist: das Viertel.",
+      "audio": "browser-tts:de-DE",
+      "question": "Which meaning matches the word you heard?",
+      "options": [
+        "Quarter",
+        "June",
+        "To work",
+        "To stay"
+      ],
+      "answer": "Quarter",
+      "transcript": "Hören Sie gut zu. Das Wort ist: das Viertel.",
+      "translation": "Listen carefully. The word is: Quarter.",
+      "kind": "world_listening",
+      "validation": "source-derived"
+    },
+    {
+      "id": "listen-src-090",
+      "topic": "calendar",
+      "script": "Hören Sie gut zu. Das Wort ist: Montag.",
+      "audio": "browser-tts:de-DE",
+      "question": "Which meaning matches the word you heard?",
+      "options": [
+        "Monday",
+        "July",
+        "To understand",
+        "To wait"
+      ],
+      "answer": "Monday",
+      "transcript": "Hören Sie gut zu. Das Wort ist: Montag.",
+      "translation": "Listen carefully. The word is: Monday.",
+      "kind": "world_listening",
+      "validation": "source-derived"
     }
   ],
   "reading": [
@@ -2221,6 +3841,1716 @@
         "a1-12-005"
       ],
       "validation": "reviewed"
+    },
+    {
+      "id": "read-src-001",
+      "topic": "questions",
+      "document_type": "notice",
+      "title": "Wortopia world document",
+      "text": "In Wortopia lesen wir: wie. Das bedeutet: How.",
+      "question": "What does “wie” mean?",
+      "options": [
+        "How",
+        "8",
+        "Hour",
+        "First"
+      ],
+      "answer": "How",
+      "vocabulary_ids": [
+        "src-05-008"
+      ],
+      "validation": "source-derived"
+    },
+    {
+      "id": "read-src-002",
+      "topic": "questions",
+      "document_type": "message",
+      "title": "Wortopia world document",
+      "text": "In Wortopia lesen wir: wie viel. Das bedeutet: How much.",
+      "question": "What does “wie viel” mean?",
+      "options": [
+        "How much",
+        "9",
+        "Minute",
+        "Then"
+      ],
+      "answer": "How much",
+      "vocabulary_ids": [
+        "src-05-009"
+      ],
+      "validation": "source-derived"
+    },
+    {
+      "id": "read-src-003",
+      "topic": "questions",
+      "document_type": "shopping list",
+      "title": "Wortopia world document",
+      "text": "In Wortopia lesen wir: wie viele. Das bedeutet: How many.",
+      "question": "What does “wie viele” mean?",
+      "options": [
+        "How many",
+        "10",
+        "Second",
+        "After that"
+      ],
+      "answer": "How many",
+      "vocabulary_ids": [
+        "src-05-010"
+      ],
+      "validation": "source-derived"
+    },
+    {
+      "id": "read-src-004",
+      "topic": "questions",
+      "document_type": "timetable",
+      "title": "Wortopia world document",
+      "text": "In Wortopia lesen wir: wie lange. Das bedeutet: How long.",
+      "question": "What does “wie lange” mean?",
+      "options": [
+        "How long",
+        "11",
+        "Day",
+        "Beforehand"
+      ],
+      "answer": "How long",
+      "vocabulary_ids": [
+        "src-05-011"
+      ],
+      "validation": "source-derived"
+    },
+    {
+      "id": "read-src-005",
+      "topic": "questions",
+      "document_type": "label",
+      "title": "Wortopia world document",
+      "text": "In Wortopia lesen wir: wie oft. Das bedeutet: How often.",
+      "question": "What does “wie oft” mean?",
+      "options": [
+        "How often",
+        "12",
+        "Week",
+        "Weekend"
+      ],
+      "answer": "How often",
+      "vocabulary_ids": [
+        "src-05-012"
+      ],
+      "validation": "source-derived"
+    },
+    {
+      "id": "read-src-006",
+      "topic": "questions",
+      "document_type": "notice",
+      "title": "Wortopia world document",
+      "text": "In Wortopia lesen wir: wie spät. Das bedeutet: What time.",
+      "question": "What does “wie spät” mean?",
+      "options": [
+        "What time",
+        "13",
+        "Month",
+        "Public holiday"
+      ],
+      "answer": "What time",
+      "vocabulary_ids": [
+        "src-05-013"
+      ],
+      "validation": "source-derived"
+    },
+    {
+      "id": "read-src-007",
+      "topic": "questions",
+      "document_type": "message",
+      "title": "Wortopia world document",
+      "text": "In Wortopia lesen wir: welcher. Das bedeutet: Which.",
+      "question": "What does “welcher” mean?",
+      "options": [
+        "Which",
+        "14",
+        "Year",
+        "Appointment"
+      ],
+      "answer": "Which",
+      "vocabulary_ids": [
+        "src-05-014"
+      ],
+      "validation": "source-derived"
+    },
+    {
+      "id": "read-src-008",
+      "topic": "questions",
+      "document_type": "shopping list",
+      "title": "Wortopia world document",
+      "text": "In Wortopia lesen wir: welche. Das bedeutet: Which.",
+      "question": "What does “welche” mean?",
+      "options": [
+        "Which",
+        "15",
+        "Date",
+        "On time"
+      ],
+      "answer": "Which",
+      "vocabulary_ids": [
+        "src-05-015"
+      ],
+      "validation": "source-derived"
+    },
+    {
+      "id": "read-src-009",
+      "topic": "questions",
+      "document_type": "timetable",
+      "title": "Wortopia world document",
+      "text": "In Wortopia lesen wir: welches. Das bedeutet: Which.",
+      "question": "What does “welches” mean?",
+      "options": [
+        "Which",
+        "16",
+        "Calendar",
+        "Half"
+      ],
+      "answer": "Which",
+      "vocabulary_ids": [
+        "src-05-016"
+      ],
+      "validation": "source-derived"
+    },
+    {
+      "id": "read-src-010",
+      "topic": "numbers",
+      "document_type": "label",
+      "title": "Wortopia world document",
+      "text": "In Wortopia lesen wir: null. Das bedeutet: 0.",
+      "question": "What does “null” mean?",
+      "options": [
+        "0",
+        "17",
+        "Morning",
+        "Quarter"
+      ],
+      "answer": "0",
+      "vocabulary_ids": [
+        "src-06-001"
+      ],
+      "validation": "source-derived"
+    },
+    {
+      "id": "read-src-011",
+      "topic": "numbers",
+      "document_type": "notice",
+      "title": "Wortopia world document",
+      "text": "In Wortopia lesen wir: eins. Das bedeutet: 1.",
+      "question": "What does “eins” mean?",
+      "options": [
+        "1",
+        "18",
+        "Before noon",
+        "Monday"
+      ],
+      "answer": "1",
+      "vocabulary_ids": [
+        "a1-06-001"
+      ],
+      "validation": "source-derived"
+    },
+    {
+      "id": "read-src-012",
+      "topic": "numbers",
+      "document_type": "message",
+      "title": "Wortopia world document",
+      "text": "In Wortopia lesen wir: zwei. Das bedeutet: 2.",
+      "question": "What does “zwei” mean?",
+      "options": [
+        "2",
+        "19",
+        "Noon",
+        "Tuesday"
+      ],
+      "answer": "2",
+      "vocabulary_ids": [
+        "a1-06-002"
+      ],
+      "validation": "source-derived"
+    },
+    {
+      "id": "read-src-013",
+      "topic": "numbers",
+      "document_type": "shopping list",
+      "title": "Wortopia world document",
+      "text": "In Wortopia lesen wir: drei. Das bedeutet: 3.",
+      "question": "What does “drei” mean?",
+      "options": [
+        "3",
+        "20",
+        "Afternoon",
+        "Wednesday"
+      ],
+      "answer": "3",
+      "vocabulary_ids": [
+        "a1-06-003"
+      ],
+      "validation": "source-derived"
+    },
+    {
+      "id": "read-src-014",
+      "topic": "numbers",
+      "document_type": "timetable",
+      "title": "Wortopia world document",
+      "text": "In Wortopia lesen wir: vier. Das bedeutet: 4.",
+      "question": "What does “vier” mean?",
+      "options": [
+        "4",
+        "21",
+        "Evening",
+        "Thursday"
+      ],
+      "answer": "4",
+      "vocabulary_ids": [
+        "src-06-005"
+      ],
+      "validation": "source-derived"
+    },
+    {
+      "id": "read-src-015",
+      "topic": "numbers",
+      "document_type": "label",
+      "title": "Wortopia world document",
+      "text": "In Wortopia lesen wir: fünf. Das bedeutet: 5.",
+      "question": "What does “fünf” mean?",
+      "options": [
+        "5",
+        "30",
+        "Night",
+        "Friday"
+      ],
+      "answer": "5",
+      "vocabulary_ids": [
+        "src-06-006"
+      ],
+      "validation": "source-derived"
+    },
+    {
+      "id": "read-src-016",
+      "topic": "numbers",
+      "document_type": "notice",
+      "title": "Wortopia world document",
+      "text": "In Wortopia lesen wir: sechs. Das bedeutet: 6.",
+      "question": "What does “sechs” mean?",
+      "options": [
+        "6",
+        "40",
+        "Today",
+        "Saturday"
+      ],
+      "answer": "6",
+      "vocabulary_ids": [
+        "src-06-007"
+      ],
+      "validation": "source-derived"
+    },
+    {
+      "id": "read-src-017",
+      "topic": "numbers",
+      "document_type": "message",
+      "title": "Wortopia world document",
+      "text": "In Wortopia lesen wir: sieben. Das bedeutet: 7.",
+      "question": "What does “sieben” mean?",
+      "options": [
+        "7",
+        "50",
+        "Yesterday",
+        "Sunday"
+      ],
+      "answer": "7",
+      "vocabulary_ids": [
+        "src-06-008"
+      ],
+      "validation": "source-derived"
+    },
+    {
+      "id": "read-src-018",
+      "topic": "numbers",
+      "document_type": "shopping list",
+      "title": "Wortopia world document",
+      "text": "In Wortopia lesen wir: acht. Das bedeutet: 8.",
+      "question": "What does “acht” mean?",
+      "options": [
+        "8",
+        "60",
+        "Tomorrow",
+        "Spring"
+      ],
+      "answer": "8",
+      "vocabulary_ids": [
+        "src-06-009"
+      ],
+      "validation": "source-derived"
+    },
+    {
+      "id": "read-src-019",
+      "topic": "numbers",
+      "document_type": "timetable",
+      "title": "Wortopia world document",
+      "text": "In Wortopia lesen wir: neun. Das bedeutet: 9.",
+      "question": "What does “neun” mean?",
+      "options": [
+        "9",
+        "70",
+        "Day after tomorrow",
+        "Summer"
+      ],
+      "answer": "9",
+      "vocabulary_ids": [
+        "src-06-010"
+      ],
+      "validation": "source-derived"
+    },
+    {
+      "id": "read-src-020",
+      "topic": "numbers",
+      "document_type": "label",
+      "title": "Wortopia world document",
+      "text": "In Wortopia lesen wir: zehn. Das bedeutet: 10.",
+      "question": "What does “zehn” mean?",
+      "options": [
+        "10",
+        "80",
+        "Day before yesterday",
+        "Autumn"
+      ],
+      "answer": "10",
+      "vocabulary_ids": [
+        "a1-06-004"
+      ],
+      "validation": "source-derived"
+    },
+    {
+      "id": "read-src-021",
+      "topic": "numbers",
+      "document_type": "notice",
+      "title": "Wortopia world document",
+      "text": "In Wortopia lesen wir: elf. Das bedeutet: 11.",
+      "question": "What does “elf” mean?",
+      "options": [
+        "11",
+        "90",
+        "Now",
+        "Winter"
+      ],
+      "answer": "11",
+      "vocabulary_ids": [
+        "src-06-012"
+      ],
+      "validation": "source-derived"
+    },
+    {
+      "id": "read-src-022",
+      "topic": "numbers",
+      "document_type": "message",
+      "title": "Wortopia world document",
+      "text": "In Wortopia lesen wir: zwölf. Das bedeutet: 12.",
+      "question": "What does “zwölf” mean?",
+      "options": [
+        "12",
+        "100",
+        "Immediately",
+        "January"
+      ],
+      "answer": "12",
+      "vocabulary_ids": [
+        "src-06-013"
+      ],
+      "validation": "source-derived"
+    },
+    {
+      "id": "read-src-023",
+      "topic": "numbers",
+      "document_type": "shopping list",
+      "title": "Wortopia world document",
+      "text": "In Wortopia lesen wir: dreizehn. Das bedeutet: 13.",
+      "question": "What does “dreizehn” mean?",
+      "options": [
+        "13",
+        "1,000",
+        "Shortly / right away",
+        "February"
+      ],
+      "answer": "13",
+      "vocabulary_ids": [
+        "src-06-014"
+      ],
+      "validation": "source-derived"
+    },
+    {
+      "id": "read-src-024",
+      "topic": "numbers",
+      "document_type": "timetable",
+      "title": "Wortopia world document",
+      "text": "In Wortopia lesen wir: vierzehn. Das bedeutet: 14.",
+      "question": "What does “vierzehn” mean?",
+      "options": [
+        "14",
+        "1,000,000",
+        "Later",
+        "March"
+      ],
+      "answer": "14",
+      "vocabulary_ids": [
+        "src-06-015"
+      ],
+      "validation": "source-derived"
+    },
+    {
+      "id": "read-src-025",
+      "topic": "numbers",
+      "document_type": "label",
+      "title": "Wortopia world document",
+      "text": "In Wortopia lesen wir: fünfzehn. Das bedeutet: 15.",
+      "question": "What does “fünfzehn” mean?",
+      "options": [
+        "15",
+        "Time",
+        "Early",
+        "April"
+      ],
+      "answer": "15",
+      "vocabulary_ids": [
+        "src-06-016"
+      ],
+      "validation": "source-derived"
+    },
+    {
+      "id": "read-src-026",
+      "topic": "numbers",
+      "document_type": "notice",
+      "title": "Wortopia world document",
+      "text": "In Wortopia lesen wir: sechzehn. Das bedeutet: 16.",
+      "question": "What does “sechzehn” mean?",
+      "options": [
+        "16",
+        "Clock / o'clock",
+        "Late",
+        "May"
+      ],
+      "answer": "16",
+      "vocabulary_ids": [
+        "src-06-017"
+      ],
+      "validation": "source-derived"
+    },
+    {
+      "id": "read-src-027",
+      "topic": "numbers",
+      "document_type": "message",
+      "title": "Wortopia world document",
+      "text": "In Wortopia lesen wir: siebzehn. Das bedeutet: 17.",
+      "question": "What does “siebzehn” mean?",
+      "options": [
+        "17",
+        "Hour",
+        "Soon",
+        "June"
+      ],
+      "answer": "17",
+      "vocabulary_ids": [
+        "src-06-018"
+      ],
+      "validation": "source-derived"
+    },
+    {
+      "id": "read-src-028",
+      "topic": "numbers",
+      "document_type": "shopping list",
+      "title": "Wortopia world document",
+      "text": "In Wortopia lesen wir: achtzehn. Das bedeutet: 18.",
+      "question": "What does “achtzehn” mean?",
+      "options": [
+        "18",
+        "Minute",
+        "Always",
+        "July"
+      ],
+      "answer": "18",
+      "vocabulary_ids": [
+        "src-06-019"
+      ],
+      "validation": "source-derived"
+    },
+    {
+      "id": "read-src-029",
+      "topic": "numbers",
+      "document_type": "timetable",
+      "title": "Wortopia world document",
+      "text": "In Wortopia lesen wir: neunzehn. Das bedeutet: 19.",
+      "question": "What does “neunzehn” mean?",
+      "options": [
+        "19",
+        "Second",
+        "Often",
+        "August"
+      ],
+      "answer": "19",
+      "vocabulary_ids": [
+        "src-06-020"
+      ],
+      "validation": "source-derived"
+    },
+    {
+      "id": "read-src-030",
+      "topic": "numbers",
+      "document_type": "label",
+      "title": "Wortopia world document",
+      "text": "In Wortopia lesen wir: zwanzig. Das bedeutet: 20.",
+      "question": "What does “zwanzig” mean?",
+      "options": [
+        "20",
+        "Day",
+        "Sometimes",
+        "September"
+      ],
+      "answer": "20",
+      "vocabulary_ids": [
+        "src-06-021"
+      ],
+      "validation": "source-derived"
+    },
+    {
+      "id": "read-src-031",
+      "topic": "numbers",
+      "document_type": "notice",
+      "title": "Wortopia world document",
+      "text": "In Wortopia lesen wir: einundzwanzig. Das bedeutet: 21.",
+      "question": "What does “einundzwanzig” mean?",
+      "options": [
+        "21",
+        "Week",
+        "Rarely",
+        "October"
+      ],
+      "answer": "21",
+      "vocabulary_ids": [
+        "src-06-022"
+      ],
+      "validation": "source-derived"
+    },
+    {
+      "id": "read-src-032",
+      "topic": "numbers",
+      "document_type": "message",
+      "title": "Wortopia world document",
+      "text": "In Wortopia lesen wir: dreißig. Das bedeutet: 30.",
+      "question": "What does “dreißig” mean?",
+      "options": [
+        "30",
+        "Month",
+        "Never",
+        "November"
+      ],
+      "answer": "30",
+      "vocabulary_ids": [
+        "src-06-023"
+      ],
+      "validation": "source-derived"
+    },
+    {
+      "id": "read-src-033",
+      "topic": "numbers",
+      "document_type": "shopping list",
+      "title": "Wortopia world document",
+      "text": "In Wortopia lesen wir: vierzig. Das bedeutet: 40.",
+      "question": "What does “vierzig” mean?",
+      "options": [
+        "40",
+        "Year",
+        "Daily",
+        "December"
+      ],
+      "answer": "40",
+      "vocabulary_ids": [
+        "src-06-024"
+      ],
+      "validation": "source-derived"
+    },
+    {
+      "id": "read-src-034",
+      "topic": "numbers",
+      "document_type": "timetable",
+      "title": "Wortopia world document",
+      "text": "In Wortopia lesen wir: fünfzig. Das bedeutet: 50.",
+      "question": "What does “fünfzig” mean?",
+      "options": [
+        "50",
+        "Date",
+        "Already",
+        "To be"
+      ],
+      "answer": "50",
+      "vocabulary_ids": [
+        "src-06-025"
+      ],
+      "validation": "source-derived"
+    },
+    {
+      "id": "read-src-035",
+      "topic": "numbers",
+      "document_type": "label",
+      "title": "Wortopia world document",
+      "text": "In Wortopia lesen wir: sechzig. Das bedeutet: 60.",
+      "question": "What does “sechzig” mean?",
+      "options": [
+        "60",
+        "Calendar",
+        "Still / yet",
+        "To have"
+      ],
+      "answer": "60",
+      "vocabulary_ids": [
+        "src-06-026"
+      ],
+      "validation": "source-derived"
+    },
+    {
+      "id": "read-src-036",
+      "topic": "numbers",
+      "document_type": "notice",
+      "title": "Wortopia world document",
+      "text": "In Wortopia lesen wir: siebzig. Das bedeutet: 70.",
+      "question": "What does “siebzig” mean?",
+      "options": [
+        "70",
+        "Morning",
+        "Again",
+        "To become"
+      ],
+      "answer": "70",
+      "vocabulary_ids": [
+        "src-06-027"
+      ],
+      "validation": "source-derived"
+    },
+    {
+      "id": "read-src-037",
+      "topic": "numbers",
+      "document_type": "message",
+      "title": "Wortopia world document",
+      "text": "In Wortopia lesen wir: achtzig. Das bedeutet: 80.",
+      "question": "What does “achtzig” mean?",
+      "options": [
+        "80",
+        "Before noon",
+        "First",
+        "To do / make"
+      ],
+      "answer": "80",
+      "vocabulary_ids": [
+        "src-06-028"
+      ],
+      "validation": "source-derived"
+    },
+    {
+      "id": "read-src-038",
+      "topic": "numbers",
+      "document_type": "shopping list",
+      "title": "Wortopia world document",
+      "text": "In Wortopia lesen wir: neunzig. Das bedeutet: 90.",
+      "question": "What does “neunzig” mean?",
+      "options": [
+        "90",
+        "Noon",
+        "Then",
+        "To go"
+      ],
+      "answer": "90",
+      "vocabulary_ids": [
+        "src-06-029"
+      ],
+      "validation": "source-derived"
+    },
+    {
+      "id": "read-src-039",
+      "topic": "numbers",
+      "document_type": "timetable",
+      "title": "Wortopia world document",
+      "text": "In Wortopia lesen wir: hundert. Das bedeutet: 100.",
+      "question": "What does “hundert” mean?",
+      "options": [
+        "100",
+        "Afternoon",
+        "After that",
+        "To come"
+      ],
+      "answer": "100",
+      "vocabulary_ids": [
+        "a1-06-005"
+      ],
+      "validation": "source-derived"
+    },
+    {
+      "id": "read-src-040",
+      "topic": "numbers",
+      "document_type": "label",
+      "title": "Wortopia world document",
+      "text": "In Wortopia lesen wir: tausend. Das bedeutet: 1,000.",
+      "question": "What does “tausend” mean?",
+      "options": [
+        "1,000",
+        "Evening",
+        "Beforehand",
+        "To live / reside"
+      ],
+      "answer": "1,000",
+      "vocabulary_ids": [
+        "src-06-031"
+      ],
+      "validation": "source-derived"
+    },
+    {
+      "id": "read-src-041",
+      "topic": "numbers",
+      "document_type": "notice",
+      "title": "Wortopia world document",
+      "text": "In Wortopia lesen wir: eine Million. Das bedeutet: 1,000,000.",
+      "question": "What does “eine Million” mean?",
+      "options": [
+        "1,000,000",
+        "Night",
+        "Weekend",
+        "To live"
+      ],
+      "answer": "1,000,000",
+      "vocabulary_ids": [
+        "src-06-032"
+      ],
+      "validation": "source-derived"
+    },
+    {
+      "id": "read-src-042",
+      "topic": "time",
+      "document_type": "message",
+      "title": "Wortopia world document",
+      "text": "In Wortopia lesen wir: die Zeit. Das bedeutet: Time.",
+      "question": "What does “die Zeit” mean?",
+      "options": [
+        "Time",
+        "Today",
+        "Public holiday",
+        "To be called"
+      ],
+      "answer": "Time",
+      "vocabulary_ids": [
+        "src-07-001"
+      ],
+      "validation": "source-derived"
+    },
+    {
+      "id": "read-src-043",
+      "topic": "time",
+      "document_type": "shopping list",
+      "title": "Wortopia world document",
+      "text": "In Wortopia lesen wir: die Uhr. Das bedeutet: Clock / o'clock.",
+      "question": "What does “die Uhr” mean?",
+      "options": [
+        "Clock / o'clock",
+        "Yesterday",
+        "Appointment",
+        "To speak"
+      ],
+      "answer": "Clock / o'clock",
+      "vocabulary_ids": [
+        "a1-07-001"
+      ],
+      "validation": "source-derived"
+    },
+    {
+      "id": "read-src-044",
+      "topic": "time",
+      "document_type": "timetable",
+      "title": "Wortopia world document",
+      "text": "In Wortopia lesen wir: die Stunde. Das bedeutet: Hour.",
+      "question": "What does “die Stunde” mean?",
+      "options": [
+        "Hour",
+        "Tomorrow",
+        "On time",
+        "To say"
+      ],
+      "answer": "Hour",
+      "vocabulary_ids": [
+        "a1-07-002"
+      ],
+      "validation": "source-derived"
+    },
+    {
+      "id": "read-src-045",
+      "topic": "time",
+      "document_type": "label",
+      "title": "Wortopia world document",
+      "text": "In Wortopia lesen wir: die Minute. Das bedeutet: Minute.",
+      "question": "What does “die Minute” mean?",
+      "options": [
+        "Minute",
+        "Day after tomorrow",
+        "Half",
+        "To ask"
+      ],
+      "answer": "Minute",
+      "vocabulary_ids": [
+        "src-07-004"
+      ],
+      "validation": "source-derived"
+    },
+    {
+      "id": "read-src-046",
+      "topic": "time",
+      "document_type": "notice",
+      "title": "Wortopia world document",
+      "text": "In Wortopia lesen wir: die Sekunde. Das bedeutet: Second.",
+      "question": "What does “die Sekunde” mean?",
+      "options": [
+        "Second",
+        "Day before yesterday",
+        "Quarter",
+        "To answer"
+      ],
+      "answer": "Second",
+      "vocabulary_ids": [
+        "src-07-005"
+      ],
+      "validation": "source-derived"
+    },
+    {
+      "id": "read-src-047",
+      "topic": "time",
+      "document_type": "message",
+      "title": "Wortopia world document",
+      "text": "In Wortopia lesen wir: der Tag. Das bedeutet: Day.",
+      "question": "What does “der Tag” mean?",
+      "options": [
+        "Day",
+        "Now",
+        "Monday",
+        "To hear / listen"
+      ],
+      "answer": "Day",
+      "vocabulary_ids": [
+        "src-07-006"
+      ],
+      "validation": "source-derived"
+    },
+    {
+      "id": "read-src-048",
+      "topic": "time",
+      "document_type": "shopping list",
+      "title": "Wortopia world document",
+      "text": "In Wortopia lesen wir: die Woche. Das bedeutet: Week.",
+      "question": "What does “die Woche” mean?",
+      "options": [
+        "Week",
+        "Immediately",
+        "Tuesday",
+        "To see"
+      ],
+      "answer": "Week",
+      "vocabulary_ids": [
+        "src-07-007"
+      ],
+      "validation": "source-derived"
+    },
+    {
+      "id": "read-src-049",
+      "topic": "time",
+      "document_type": "timetable",
+      "title": "Wortopia world document",
+      "text": "In Wortopia lesen wir: der Monat. Das bedeutet: Month.",
+      "question": "What does “der Monat” mean?",
+      "options": [
+        "Month",
+        "Shortly / right away",
+        "Wednesday",
+        "To read"
+      ],
+      "answer": "Month",
+      "vocabulary_ids": [
+        "src-07-008"
+      ],
+      "validation": "source-derived"
+    },
+    {
+      "id": "read-src-050",
+      "topic": "time",
+      "document_type": "label",
+      "title": "Wortopia world document",
+      "text": "In Wortopia lesen wir: das Jahr. Das bedeutet: Year.",
+      "question": "What does “das Jahr” mean?",
+      "options": [
+        "Year",
+        "Later",
+        "Thursday",
+        "To write"
+      ],
+      "answer": "Year",
+      "vocabulary_ids": [
+        "src-07-009"
+      ],
+      "validation": "source-derived"
+    },
+    {
+      "id": "read-src-051",
+      "topic": "time",
+      "document_type": "notice",
+      "title": "Wortopia world document",
+      "text": "In Wortopia lesen wir: das Datum. Das bedeutet: Date.",
+      "question": "What does “das Datum” mean?",
+      "options": [
+        "Date",
+        "Early",
+        "Friday",
+        "To learn"
+      ],
+      "answer": "Date",
+      "vocabulary_ids": [
+        "a1-07-005"
+      ],
+      "validation": "source-derived"
+    },
+    {
+      "id": "read-src-052",
+      "topic": "time",
+      "document_type": "message",
+      "title": "Wortopia world document",
+      "text": "In Wortopia lesen wir: der Kalender. Das bedeutet: Calendar.",
+      "question": "What does “der Kalender” mean?",
+      "options": [
+        "Calendar",
+        "Late",
+        "Saturday",
+        "To study at university"
+      ],
+      "answer": "Calendar",
+      "vocabulary_ids": [
+        "src-07-011"
+      ],
+      "validation": "source-derived"
+    },
+    {
+      "id": "read-src-053",
+      "topic": "time",
+      "document_type": "shopping list",
+      "title": "Wortopia world document",
+      "text": "In Wortopia lesen wir: der Morgen. Das bedeutet: Morning.",
+      "question": "What does “der Morgen” mean?",
+      "options": [
+        "Morning",
+        "Soon",
+        "Sunday",
+        "To work"
+      ],
+      "answer": "Morning",
+      "vocabulary_ids": [
+        "src-07-012"
+      ],
+      "validation": "source-derived"
+    },
+    {
+      "id": "read-src-054",
+      "topic": "time",
+      "document_type": "timetable",
+      "title": "Wortopia world document",
+      "text": "In Wortopia lesen wir: der Vormittag. Das bedeutet: Before noon.",
+      "question": "What does “der Vormittag” mean?",
+      "options": [
+        "Before noon",
+        "Always",
+        "Spring",
+        "To understand"
+      ],
+      "answer": "Before noon",
+      "vocabulary_ids": [
+        "src-07-013"
+      ],
+      "validation": "source-derived"
+    },
+    {
+      "id": "read-src-055",
+      "topic": "time",
+      "document_type": "label",
+      "title": "Wortopia world document",
+      "text": "In Wortopia lesen wir: der Mittag. Das bedeutet: Noon.",
+      "question": "What does “der Mittag” mean?",
+      "options": [
+        "Noon",
+        "Often",
+        "Summer",
+        "To know a fact"
+      ],
+      "answer": "Noon",
+      "vocabulary_ids": [
+        "src-07-014"
+      ],
+      "validation": "source-derived"
+    },
+    {
+      "id": "read-src-056",
+      "topic": "time",
+      "document_type": "notice",
+      "title": "Wortopia world document",
+      "text": "In Wortopia lesen wir: der Nachmittag. Das bedeutet: Afternoon.",
+      "question": "What does “der Nachmittag” mean?",
+      "options": [
+        "Afternoon",
+        "Sometimes",
+        "Autumn",
+        "To know / be familiar with"
+      ],
+      "answer": "Afternoon",
+      "vocabulary_ids": [
+        "src-07-015"
+      ],
+      "validation": "source-derived"
+    },
+    {
+      "id": "read-src-057",
+      "topic": "time",
+      "document_type": "message",
+      "title": "Wortopia world document",
+      "text": "In Wortopia lesen wir: der Abend. Das bedeutet: Evening.",
+      "question": "What does “der Abend” mean?",
+      "options": [
+        "Evening",
+        "Rarely",
+        "Winter",
+        "To think"
+      ],
+      "answer": "Evening",
+      "vocabulary_ids": [
+        "src-07-016"
+      ],
+      "validation": "source-derived"
+    },
+    {
+      "id": "read-src-058",
+      "topic": "time",
+      "document_type": "shopping list",
+      "title": "Wortopia world document",
+      "text": "In Wortopia lesen wir: die Nacht. Das bedeutet: Night.",
+      "question": "What does “die Nacht” mean?",
+      "options": [
+        "Night",
+        "Never",
+        "January",
+        "To believe"
+      ],
+      "answer": "Night",
+      "vocabulary_ids": [
+        "src-07-017"
+      ],
+      "validation": "source-derived"
+    },
+    {
+      "id": "read-src-059",
+      "topic": "time",
+      "document_type": "timetable",
+      "title": "Wortopia world document",
+      "text": "In Wortopia lesen wir: heute. Das bedeutet: Today.",
+      "question": "What does “heute” mean?",
+      "options": [
+        "Today",
+        "Daily",
+        "February",
+        "To find"
+      ],
+      "answer": "Today",
+      "vocabulary_ids": [
+        "a1-07-003"
+      ],
+      "validation": "source-derived"
+    },
+    {
+      "id": "read-src-060",
+      "topic": "time",
+      "document_type": "label",
+      "title": "Wortopia world document",
+      "text": "In Wortopia lesen wir: gestern. Das bedeutet: Yesterday.",
+      "question": "What does “gestern” mean?",
+      "options": [
+        "Yesterday",
+        "Already",
+        "March",
+        "To search"
+      ],
+      "answer": "Yesterday",
+      "vocabulary_ids": [
+        "src-07-019"
+      ],
+      "validation": "source-derived"
+    },
+    {
+      "id": "read-src-061",
+      "topic": "time",
+      "document_type": "notice",
+      "title": "Wortopia world document",
+      "text": "In Wortopia lesen wir: morgen. Das bedeutet: Tomorrow.",
+      "question": "What does “morgen” mean?",
+      "options": [
+        "Tomorrow",
+        "Still / yet",
+        "April",
+        "To need"
+      ],
+      "answer": "Tomorrow",
+      "vocabulary_ids": [
+        "a1-07-004"
+      ],
+      "validation": "source-derived"
+    },
+    {
+      "id": "read-src-062",
+      "topic": "time",
+      "document_type": "message",
+      "title": "Wortopia world document",
+      "text": "In Wortopia lesen wir: übermorgen. Das bedeutet: Day after tomorrow.",
+      "question": "What does “übermorgen” mean?",
+      "options": [
+        "Day after tomorrow",
+        "Again",
+        "May",
+        "To take"
+      ],
+      "answer": "Day after tomorrow",
+      "vocabulary_ids": [
+        "src-07-021"
+      ],
+      "validation": "source-derived"
+    },
+    {
+      "id": "read-src-063",
+      "topic": "time",
+      "document_type": "shopping list",
+      "title": "Wortopia world document",
+      "text": "In Wortopia lesen wir: vorgestern. Das bedeutet: Day before yesterday.",
+      "question": "What does “vorgestern” mean?",
+      "options": [
+        "Day before yesterday",
+        "First",
+        "June",
+        "To give"
+      ],
+      "answer": "Day before yesterday",
+      "vocabulary_ids": [
+        "src-07-022"
+      ],
+      "validation": "source-derived"
+    },
+    {
+      "id": "read-src-064",
+      "topic": "time",
+      "document_type": "timetable",
+      "title": "Wortopia world document",
+      "text": "In Wortopia lesen wir: jetzt. Das bedeutet: Now.",
+      "question": "What does “jetzt” mean?",
+      "options": [
+        "Now",
+        "Then",
+        "July",
+        "To bring"
+      ],
+      "answer": "Now",
+      "vocabulary_ids": [
+        "src-07-023"
+      ],
+      "validation": "source-derived"
+    },
+    {
+      "id": "read-src-065",
+      "topic": "time",
+      "document_type": "label",
+      "title": "Wortopia world document",
+      "text": "In Wortopia lesen wir: sofort. Das bedeutet: Immediately.",
+      "question": "What does “sofort” mean?",
+      "options": [
+        "Immediately",
+        "After that",
+        "August",
+        "To fetch"
+      ],
+      "answer": "Immediately",
+      "vocabulary_ids": [
+        "src-07-024"
+      ],
+      "validation": "source-derived"
+    },
+    {
+      "id": "read-src-066",
+      "topic": "time",
+      "document_type": "notice",
+      "title": "Wortopia world document",
+      "text": "In Wortopia lesen wir: gleich. Das bedeutet: Shortly / right away.",
+      "question": "What does “gleich” mean?",
+      "options": [
+        "Shortly / right away",
+        "Beforehand",
+        "September",
+        "To receive"
+      ],
+      "answer": "Shortly / right away",
+      "vocabulary_ids": [
+        "src-07-025"
+      ],
+      "validation": "source-derived"
+    },
+    {
+      "id": "read-src-067",
+      "topic": "time",
+      "document_type": "message",
+      "title": "Wortopia world document",
+      "text": "In Wortopia lesen wir: später. Das bedeutet: Later.",
+      "question": "What does “später” mean?",
+      "options": [
+        "Later",
+        "Weekend",
+        "October",
+        "To buy"
+      ],
+      "answer": "Later",
+      "vocabulary_ids": [
+        "src-07-026"
+      ],
+      "validation": "source-derived"
+    },
+    {
+      "id": "read-src-068",
+      "topic": "time",
+      "document_type": "shopping list",
+      "title": "Wortopia world document",
+      "text": "In Wortopia lesen wir: früh. Das bedeutet: Early.",
+      "question": "What does “früh” mean?",
+      "options": [
+        "Early",
+        "Public holiday",
+        "November",
+        "To sell"
+      ],
+      "answer": "Early",
+      "vocabulary_ids": [
+        "src-07-027"
+      ],
+      "validation": "source-derived"
+    },
+    {
+      "id": "read-src-069",
+      "topic": "time",
+      "document_type": "timetable",
+      "title": "Wortopia world document",
+      "text": "In Wortopia lesen wir: spät. Das bedeutet: Late.",
+      "question": "What does “spät” mean?",
+      "options": [
+        "Late",
+        "Appointment",
+        "December",
+        "To pay"
+      ],
+      "answer": "Late",
+      "vocabulary_ids": [
+        "src-07-028"
+      ],
+      "validation": "source-derived"
+    },
+    {
+      "id": "read-src-070",
+      "topic": "time",
+      "document_type": "label",
+      "title": "Wortopia world document",
+      "text": "In Wortopia lesen wir: bald. Das bedeutet: Soon.",
+      "question": "What does “bald” mean?",
+      "options": [
+        "Soon",
+        "On time",
+        "To be",
+        "To cost"
+      ],
+      "answer": "Soon",
+      "vocabulary_ids": [
+        "src-07-029"
+      ],
+      "validation": "source-derived"
+    },
+    {
+      "id": "read-src-071",
+      "topic": "time",
+      "document_type": "notice",
+      "title": "Wortopia world document",
+      "text": "In Wortopia lesen wir: immer. Das bedeutet: Always.",
+      "question": "What does “immer” mean?",
+      "options": [
+        "Always",
+        "Half",
+        "To have",
+        "To order"
+      ],
+      "answer": "Always",
+      "vocabulary_ids": [
+        "src-07-030"
+      ],
+      "validation": "source-derived"
+    },
+    {
+      "id": "read-src-072",
+      "topic": "time",
+      "document_type": "message",
+      "title": "Wortopia world document",
+      "text": "In Wortopia lesen wir: oft. Das bedeutet: Often.",
+      "question": "What does “oft” mean?",
+      "options": [
+        "Often",
+        "Quarter",
+        "To become",
+        "To eat"
+      ],
+      "answer": "Often",
+      "vocabulary_ids": [
+        "src-07-031"
+      ],
+      "validation": "source-derived"
+    },
+    {
+      "id": "read-src-073",
+      "topic": "time",
+      "document_type": "shopping list",
+      "title": "Wortopia world document",
+      "text": "In Wortopia lesen wir: manchmal. Das bedeutet: Sometimes.",
+      "question": "What does “manchmal” mean?",
+      "options": [
+        "Sometimes",
+        "Monday",
+        "To do / make",
+        "To drink"
+      ],
+      "answer": "Sometimes",
+      "vocabulary_ids": [
+        "src-07-032"
+      ],
+      "validation": "source-derived"
+    },
+    {
+      "id": "read-src-074",
+      "topic": "time",
+      "document_type": "timetable",
+      "title": "Wortopia world document",
+      "text": "In Wortopia lesen wir: selten. Das bedeutet: Rarely.",
+      "question": "What does “selten” mean?",
+      "options": [
+        "Rarely",
+        "Tuesday",
+        "To go",
+        "To cook"
+      ],
+      "answer": "Rarely",
+      "vocabulary_ids": [
+        "src-07-033"
+      ],
+      "validation": "source-derived"
+    },
+    {
+      "id": "read-src-075",
+      "topic": "time",
+      "document_type": "label",
+      "title": "Wortopia world document",
+      "text": "In Wortopia lesen wir: nie. Das bedeutet: Never.",
+      "question": "What does “nie” mean?",
+      "options": [
+        "Never",
+        "Wednesday",
+        "To come",
+        "To bake"
+      ],
+      "answer": "Never",
+      "vocabulary_ids": [
+        "src-07-034"
+      ],
+      "validation": "source-derived"
+    },
+    {
+      "id": "read-src-076",
+      "topic": "time",
+      "document_type": "notice",
+      "title": "Wortopia world document",
+      "text": "In Wortopia lesen wir: täglich. Das bedeutet: Daily.",
+      "question": "What does “täglich” mean?",
+      "options": [
+        "Daily",
+        "Thursday",
+        "To live / reside",
+        "To sleep"
+      ],
+      "answer": "Daily",
+      "vocabulary_ids": [
+        "src-07-035"
+      ],
+      "validation": "source-derived"
+    },
+    {
+      "id": "read-src-077",
+      "topic": "time",
+      "document_type": "message",
+      "title": "Wortopia world document",
+      "text": "In Wortopia lesen wir: schon. Das bedeutet: Already.",
+      "question": "What does “schon” mean?",
+      "options": [
+        "Already",
+        "Friday",
+        "To live",
+        "To get up"
+      ],
+      "answer": "Already",
+      "vocabulary_ids": [
+        "src-07-036"
+      ],
+      "validation": "source-derived"
+    },
+    {
+      "id": "read-src-078",
+      "topic": "time",
+      "document_type": "shopping list",
+      "title": "Wortopia world document",
+      "text": "In Wortopia lesen wir: noch. Das bedeutet: Still / yet.",
+      "question": "What does “noch” mean?",
+      "options": [
+        "Still / yet",
+        "Saturday",
+        "To be called",
+        "To wake up"
+      ],
+      "answer": "Still / yet",
+      "vocabulary_ids": [
+        "src-07-037"
+      ],
+      "validation": "source-derived"
+    },
+    {
+      "id": "read-src-079",
+      "topic": "time",
+      "document_type": "timetable",
+      "title": "Wortopia world document",
+      "text": "In Wortopia lesen wir: wieder. Das bedeutet: Again.",
+      "question": "What does “wieder” mean?",
+      "options": [
+        "Again",
+        "Sunday",
+        "To speak",
+        "To shower"
+      ],
+      "answer": "Again",
+      "vocabulary_ids": [
+        "src-07-038"
+      ],
+      "validation": "source-derived"
+    },
+    {
+      "id": "read-src-080",
+      "topic": "time",
+      "document_type": "label",
+      "title": "Wortopia world document",
+      "text": "In Wortopia lesen wir: zuerst. Das bedeutet: First.",
+      "question": "What does “zuerst” mean?",
+      "options": [
+        "First",
+        "Spring",
+        "To say",
+        "To bathe"
+      ],
+      "answer": "First",
+      "vocabulary_ids": [
+        "src-07-039"
+      ],
+      "validation": "source-derived"
+    },
+    {
+      "id": "read-src-081",
+      "topic": "time",
+      "document_type": "notice",
+      "title": "Wortopia world document",
+      "text": "In Wortopia lesen wir: dann. Das bedeutet: Then.",
+      "question": "What does “dann” mean?",
+      "options": [
+        "Then",
+        "Summer",
+        "To ask",
+        "To wash"
+      ],
+      "answer": "Then",
+      "vocabulary_ids": [
+        "src-07-040"
+      ],
+      "validation": "source-derived"
+    },
+    {
+      "id": "read-src-082",
+      "topic": "time",
+      "document_type": "message",
+      "title": "Wortopia world document",
+      "text": "In Wortopia lesen wir: danach. Das bedeutet: After that.",
+      "question": "What does “danach” mean?",
+      "options": [
+        "After that",
+        "Autumn",
+        "To answer",
+        "To clean"
+      ],
+      "answer": "After that",
+      "vocabulary_ids": [
+        "src-07-041"
+      ],
+      "validation": "source-derived"
+    },
+    {
+      "id": "read-src-083",
+      "topic": "time",
+      "document_type": "shopping list",
+      "title": "Wortopia world document",
+      "text": "In Wortopia lesen wir: vorher. Das bedeutet: Beforehand.",
+      "question": "What does “vorher” mean?",
+      "options": [
+        "Beforehand",
+        "Winter",
+        "To hear / listen",
+        "To put on clothes"
+      ],
+      "answer": "Beforehand",
+      "vocabulary_ids": [
+        "src-07-042"
+      ],
+      "validation": "source-derived"
+    },
+    {
+      "id": "read-src-084",
+      "topic": "time",
+      "document_type": "timetable",
+      "title": "Wortopia world document",
+      "text": "In Wortopia lesen wir: das Wochenende. Das bedeutet: Weekend.",
+      "question": "What does “das Wochenende” mean?",
+      "options": [
+        "Weekend",
+        "January",
+        "To see",
+        "To wear / carry"
+      ],
+      "answer": "Weekend",
+      "vocabulary_ids": [
+        "src-07-043"
+      ],
+      "validation": "source-derived"
+    },
+    {
+      "id": "read-src-085",
+      "topic": "time",
+      "document_type": "label",
+      "title": "Wortopia world document",
+      "text": "In Wortopia lesen wir: der Feiertag. Das bedeutet: Public holiday.",
+      "question": "What does “der Feiertag” mean?",
+      "options": [
+        "Public holiday",
+        "February",
+        "To read",
+        "To drive / travel"
+      ],
+      "answer": "Public holiday",
+      "vocabulary_ids": [
+        "src-07-044"
+      ],
+      "validation": "source-derived"
+    },
+    {
+      "id": "read-src-086",
+      "topic": "time",
+      "document_type": "notice",
+      "title": "Wortopia world document",
+      "text": "In Wortopia lesen wir: der Termin. Das bedeutet: Appointment.",
+      "question": "What does “der Termin” mean?",
+      "options": [
+        "Appointment",
+        "March",
+        "To write",
+        "To fly"
+      ],
+      "answer": "Appointment",
+      "vocabulary_ids": [
+        "src-07-045"
+      ],
+      "validation": "source-derived"
+    },
+    {
+      "id": "read-src-087",
+      "topic": "time",
+      "document_type": "message",
+      "title": "Wortopia world document",
+      "text": "In Wortopia lesen wir: pünktlich. Das bedeutet: On time.",
+      "question": "What does “pünktlich” mean?",
+      "options": [
+        "On time",
+        "April",
+        "To learn",
+        "To walk / run"
+      ],
+      "answer": "On time",
+      "vocabulary_ids": [
+        "src-07-046"
+      ],
+      "validation": "source-derived"
+    },
+    {
+      "id": "read-src-088",
+      "topic": "time",
+      "document_type": "shopping list",
+      "title": "Wortopia world document",
+      "text": "In Wortopia lesen wir: halb. Das bedeutet: Half.",
+      "question": "What does “halb” mean?",
+      "options": [
+        "Half",
+        "May",
+        "To study at university",
+        "To travel"
+      ],
+      "answer": "Half",
+      "vocabulary_ids": [
+        "src-07-047"
+      ],
+      "validation": "source-derived"
+    },
+    {
+      "id": "read-src-089",
+      "topic": "time",
+      "document_type": "timetable",
+      "title": "Wortopia world document",
+      "text": "In Wortopia lesen wir: das Viertel. Das bedeutet: Quarter.",
+      "question": "What does “das Viertel” mean?",
+      "options": [
+        "Quarter",
+        "June",
+        "To work",
+        "To stay"
+      ],
+      "answer": "Quarter",
+      "vocabulary_ids": [
+        "src-07-048"
+      ],
+      "validation": "source-derived"
+    },
+    {
+      "id": "read-src-090",
+      "topic": "calendar",
+      "document_type": "label",
+      "title": "Wortopia world document",
+      "text": "In Wortopia lesen wir: Montag. Das bedeutet: Monday.",
+      "question": "What does “Montag” mean?",
+      "options": [
+        "Monday",
+        "July",
+        "To understand",
+        "To wait"
+      ],
+      "answer": "Monday",
+      "vocabulary_ids": [
+        "src-08-001"
+      ],
+      "validation": "source-derived"
     }
   ],
   "writing": [
@@ -2887,6 +6217,664 @@
       ],
       "model": "möchten",
       "validation": "reviewed",
+      "sensitive_data": false
+    },
+    {
+      "id": "write-src-001",
+      "topic": "time",
+      "kind": "structured",
+      "interface": "message",
+      "prompt": "Write the German word or expression for: Tomorrow",
+      "accepted": [
+        "morgen"
+      ],
+      "model": "morgen",
+      "validation": "source-derived",
+      "sensitive_data": false
+    },
+    {
+      "id": "write-src-002",
+      "topic": "time",
+      "kind": "structured",
+      "interface": "list",
+      "prompt": "Write the German word or expression for: Day after tomorrow",
+      "accepted": [
+        "übermorgen"
+      ],
+      "model": "übermorgen",
+      "validation": "source-derived",
+      "sensitive_data": false
+    },
+    {
+      "id": "write-src-003",
+      "topic": "time",
+      "kind": "structured",
+      "interface": "ticket",
+      "prompt": "Write the German word or expression for: Day before yesterday",
+      "accepted": [
+        "vorgestern"
+      ],
+      "model": "vorgestern",
+      "validation": "source-derived",
+      "sensitive_data": false
+    },
+    {
+      "id": "write-src-004",
+      "topic": "time",
+      "kind": "structured",
+      "interface": "postcard",
+      "prompt": "Write the German word or expression for: Now",
+      "accepted": [
+        "jetzt"
+      ],
+      "model": "jetzt",
+      "validation": "source-derived",
+      "sensitive_data": false
+    },
+    {
+      "id": "write-src-005",
+      "topic": "time",
+      "kind": "structured",
+      "interface": "form",
+      "prompt": "Write the German word or expression for: Immediately",
+      "accepted": [
+        "sofort"
+      ],
+      "model": "sofort",
+      "validation": "source-derived",
+      "sensitive_data": false
+    },
+    {
+      "id": "write-src-006",
+      "topic": "time",
+      "kind": "structured",
+      "interface": "message",
+      "prompt": "Write the German word or expression for: Shortly / right away",
+      "accepted": [
+        "gleich"
+      ],
+      "model": "gleich",
+      "validation": "source-derived",
+      "sensitive_data": false
+    },
+    {
+      "id": "write-src-007",
+      "topic": "time",
+      "kind": "structured",
+      "interface": "list",
+      "prompt": "Write the German word or expression for: Later",
+      "accepted": [
+        "später"
+      ],
+      "model": "später",
+      "validation": "source-derived",
+      "sensitive_data": false
+    },
+    {
+      "id": "write-src-008",
+      "topic": "time",
+      "kind": "structured",
+      "interface": "ticket",
+      "prompt": "Write the German word or expression for: Early",
+      "accepted": [
+        "früh"
+      ],
+      "model": "früh",
+      "validation": "source-derived",
+      "sensitive_data": false
+    },
+    {
+      "id": "write-src-009",
+      "topic": "time",
+      "kind": "structured",
+      "interface": "postcard",
+      "prompt": "Write the German word or expression for: Late",
+      "accepted": [
+        "spät"
+      ],
+      "model": "spät",
+      "validation": "source-derived",
+      "sensitive_data": false
+    },
+    {
+      "id": "write-src-010",
+      "topic": "time",
+      "kind": "structured",
+      "interface": "form",
+      "prompt": "Write the German word or expression for: Soon",
+      "accepted": [
+        "bald"
+      ],
+      "model": "bald",
+      "validation": "source-derived",
+      "sensitive_data": false
+    },
+    {
+      "id": "write-src-011",
+      "topic": "time",
+      "kind": "structured",
+      "interface": "message",
+      "prompt": "Write the German word or expression for: Always",
+      "accepted": [
+        "immer"
+      ],
+      "model": "immer",
+      "validation": "source-derived",
+      "sensitive_data": false
+    },
+    {
+      "id": "write-src-012",
+      "topic": "time",
+      "kind": "structured",
+      "interface": "list",
+      "prompt": "Write the German word or expression for: Often",
+      "accepted": [
+        "oft"
+      ],
+      "model": "oft",
+      "validation": "source-derived",
+      "sensitive_data": false
+    },
+    {
+      "id": "write-src-013",
+      "topic": "time",
+      "kind": "structured",
+      "interface": "ticket",
+      "prompt": "Write the German word or expression for: Sometimes",
+      "accepted": [
+        "manchmal"
+      ],
+      "model": "manchmal",
+      "validation": "source-derived",
+      "sensitive_data": false
+    },
+    {
+      "id": "write-src-014",
+      "topic": "time",
+      "kind": "structured",
+      "interface": "postcard",
+      "prompt": "Write the German word or expression for: Rarely",
+      "accepted": [
+        "selten"
+      ],
+      "model": "selten",
+      "validation": "source-derived",
+      "sensitive_data": false
+    },
+    {
+      "id": "write-src-015",
+      "topic": "time",
+      "kind": "structured",
+      "interface": "form",
+      "prompt": "Write the German word or expression for: Never",
+      "accepted": [
+        "nie"
+      ],
+      "model": "nie",
+      "validation": "source-derived",
+      "sensitive_data": false
+    },
+    {
+      "id": "write-src-016",
+      "topic": "time",
+      "kind": "structured",
+      "interface": "message",
+      "prompt": "Write the German word or expression for: Daily",
+      "accepted": [
+        "täglich"
+      ],
+      "model": "täglich",
+      "validation": "source-derived",
+      "sensitive_data": false
+    },
+    {
+      "id": "write-src-017",
+      "topic": "time",
+      "kind": "structured",
+      "interface": "list",
+      "prompt": "Write the German word or expression for: Already",
+      "accepted": [
+        "schon"
+      ],
+      "model": "schon",
+      "validation": "source-derived",
+      "sensitive_data": false
+    },
+    {
+      "id": "write-src-018",
+      "topic": "time",
+      "kind": "structured",
+      "interface": "ticket",
+      "prompt": "Write the German word or expression for: Still / yet",
+      "accepted": [
+        "noch"
+      ],
+      "model": "noch",
+      "validation": "source-derived",
+      "sensitive_data": false
+    },
+    {
+      "id": "write-src-019",
+      "topic": "time",
+      "kind": "structured",
+      "interface": "postcard",
+      "prompt": "Write the German word or expression for: Again",
+      "accepted": [
+        "wieder"
+      ],
+      "model": "wieder",
+      "validation": "source-derived",
+      "sensitive_data": false
+    },
+    {
+      "id": "write-src-020",
+      "topic": "time",
+      "kind": "structured",
+      "interface": "form",
+      "prompt": "Write the German word or expression for: First",
+      "accepted": [
+        "zuerst"
+      ],
+      "model": "zuerst",
+      "validation": "source-derived",
+      "sensitive_data": false
+    },
+    {
+      "id": "write-src-021",
+      "topic": "time",
+      "kind": "structured",
+      "interface": "message",
+      "prompt": "Write the German word or expression for: Then",
+      "accepted": [
+        "dann"
+      ],
+      "model": "dann",
+      "validation": "source-derived",
+      "sensitive_data": false
+    },
+    {
+      "id": "write-src-022",
+      "topic": "time",
+      "kind": "structured",
+      "interface": "list",
+      "prompt": "Write the German word or expression for: After that",
+      "accepted": [
+        "danach"
+      ],
+      "model": "danach",
+      "validation": "source-derived",
+      "sensitive_data": false
+    },
+    {
+      "id": "write-src-023",
+      "topic": "time",
+      "kind": "structured",
+      "interface": "ticket",
+      "prompt": "Write the German word or expression for: Beforehand",
+      "accepted": [
+        "vorher"
+      ],
+      "model": "vorher",
+      "validation": "source-derived",
+      "sensitive_data": false
+    },
+    {
+      "id": "write-src-024",
+      "topic": "time",
+      "kind": "structured",
+      "interface": "postcard",
+      "prompt": "Write the German word or expression for: Weekend",
+      "accepted": [
+        "das Wochenende",
+        "Wochenende"
+      ],
+      "model": "das Wochenende",
+      "validation": "source-derived",
+      "sensitive_data": false
+    },
+    {
+      "id": "write-src-025",
+      "topic": "time",
+      "kind": "structured",
+      "interface": "form",
+      "prompt": "Write the German word or expression for: Public holiday",
+      "accepted": [
+        "der Feiertag",
+        "Feiertag"
+      ],
+      "model": "der Feiertag",
+      "validation": "source-derived",
+      "sensitive_data": false
+    },
+    {
+      "id": "write-src-026",
+      "topic": "time",
+      "kind": "structured",
+      "interface": "message",
+      "prompt": "Write the German word or expression for: Appointment",
+      "accepted": [
+        "der Termin",
+        "Termin"
+      ],
+      "model": "der Termin",
+      "validation": "source-derived",
+      "sensitive_data": false
+    },
+    {
+      "id": "write-src-027",
+      "topic": "time",
+      "kind": "structured",
+      "interface": "list",
+      "prompt": "Write the German word or expression for: On time",
+      "accepted": [
+        "pünktlich"
+      ],
+      "model": "pünktlich",
+      "validation": "source-derived",
+      "sensitive_data": false
+    },
+    {
+      "id": "write-src-028",
+      "topic": "time",
+      "kind": "structured",
+      "interface": "ticket",
+      "prompt": "Write the German word or expression for: Half",
+      "accepted": [
+        "halb"
+      ],
+      "model": "halb",
+      "validation": "source-derived",
+      "sensitive_data": false
+    },
+    {
+      "id": "write-src-029",
+      "topic": "time",
+      "kind": "structured",
+      "interface": "postcard",
+      "prompt": "Write the German word or expression for: Quarter",
+      "accepted": [
+        "das Viertel",
+        "Viertel"
+      ],
+      "model": "das Viertel",
+      "validation": "source-derived",
+      "sensitive_data": false
+    },
+    {
+      "id": "write-src-030",
+      "topic": "calendar",
+      "kind": "structured",
+      "interface": "form",
+      "prompt": "Write the German word or expression for: Monday",
+      "accepted": [
+        "Montag"
+      ],
+      "model": "Montag",
+      "validation": "source-derived",
+      "sensitive_data": false
+    },
+    {
+      "id": "write-src-031",
+      "topic": "calendar",
+      "kind": "structured",
+      "interface": "message",
+      "prompt": "Write the German word or expression for: Tuesday",
+      "accepted": [
+        "Dienstag"
+      ],
+      "model": "Dienstag",
+      "validation": "source-derived",
+      "sensitive_data": false
+    },
+    {
+      "id": "write-src-032",
+      "topic": "calendar",
+      "kind": "structured",
+      "interface": "list",
+      "prompt": "Write the German word or expression for: Wednesday",
+      "accepted": [
+        "Mittwoch"
+      ],
+      "model": "Mittwoch",
+      "validation": "source-derived",
+      "sensitive_data": false
+    },
+    {
+      "id": "write-src-033",
+      "topic": "calendar",
+      "kind": "structured",
+      "interface": "ticket",
+      "prompt": "Write the German word or expression for: Thursday",
+      "accepted": [
+        "Donnerstag"
+      ],
+      "model": "Donnerstag",
+      "validation": "source-derived",
+      "sensitive_data": false
+    },
+    {
+      "id": "write-src-034",
+      "topic": "calendar",
+      "kind": "structured",
+      "interface": "postcard",
+      "prompt": "Write the German word or expression for: Friday",
+      "accepted": [
+        "Freitag"
+      ],
+      "model": "Freitag",
+      "validation": "source-derived",
+      "sensitive_data": false
+    },
+    {
+      "id": "write-src-035",
+      "topic": "calendar",
+      "kind": "structured",
+      "interface": "form",
+      "prompt": "Write the German word or expression for: Saturday",
+      "accepted": [
+        "Samstag"
+      ],
+      "model": "Samstag",
+      "validation": "source-derived",
+      "sensitive_data": false
+    },
+    {
+      "id": "write-src-036",
+      "topic": "calendar",
+      "kind": "structured",
+      "interface": "message",
+      "prompt": "Write the German word or expression for: Sunday",
+      "accepted": [
+        "Sonntag"
+      ],
+      "model": "Sonntag",
+      "validation": "source-derived",
+      "sensitive_data": false
+    },
+    {
+      "id": "write-src-037",
+      "topic": "calendar",
+      "kind": "structured",
+      "interface": "list",
+      "prompt": "Write the German word or expression for: Spring",
+      "accepted": [
+        "der Frühling",
+        "Frühling"
+      ],
+      "model": "der Frühling",
+      "validation": "source-derived",
+      "sensitive_data": false
+    },
+    {
+      "id": "write-src-038",
+      "topic": "calendar",
+      "kind": "structured",
+      "interface": "ticket",
+      "prompt": "Write the German word or expression for: Summer",
+      "accepted": [
+        "der Sommer",
+        "Sommer"
+      ],
+      "model": "der Sommer",
+      "validation": "source-derived",
+      "sensitive_data": false
+    },
+    {
+      "id": "write-src-039",
+      "topic": "calendar",
+      "kind": "structured",
+      "interface": "postcard",
+      "prompt": "Write the German word or expression for: Autumn",
+      "accepted": [
+        "der Herbst",
+        "Herbst"
+      ],
+      "model": "der Herbst",
+      "validation": "source-derived",
+      "sensitive_data": false
+    },
+    {
+      "id": "write-src-040",
+      "topic": "calendar",
+      "kind": "structured",
+      "interface": "form",
+      "prompt": "Write the German word or expression for: Winter",
+      "accepted": [
+        "der Winter",
+        "Winter"
+      ],
+      "model": "der Winter",
+      "validation": "source-derived",
+      "sensitive_data": false
+    },
+    {
+      "id": "write-src-041",
+      "topic": "calendar",
+      "kind": "structured",
+      "interface": "message",
+      "prompt": "Write the German word or expression for: January",
+      "accepted": [
+        "Januar"
+      ],
+      "model": "Januar",
+      "validation": "source-derived",
+      "sensitive_data": false
+    },
+    {
+      "id": "write-src-042",
+      "topic": "calendar",
+      "kind": "structured",
+      "interface": "list",
+      "prompt": "Write the German word or expression for: February",
+      "accepted": [
+        "Februar"
+      ],
+      "model": "Februar",
+      "validation": "source-derived",
+      "sensitive_data": false
+    },
+    {
+      "id": "write-src-043",
+      "topic": "calendar",
+      "kind": "structured",
+      "interface": "ticket",
+      "prompt": "Write the German word or expression for: March",
+      "accepted": [
+        "März"
+      ],
+      "model": "März",
+      "validation": "source-derived",
+      "sensitive_data": false
+    },
+    {
+      "id": "write-src-044",
+      "topic": "calendar",
+      "kind": "structured",
+      "interface": "postcard",
+      "prompt": "Write the German word or expression for: April",
+      "accepted": [
+        "April"
+      ],
+      "model": "April",
+      "validation": "source-derived",
+      "sensitive_data": false
+    },
+    {
+      "id": "write-src-045",
+      "topic": "calendar",
+      "kind": "structured",
+      "interface": "form",
+      "prompt": "Write the German word or expression for: May",
+      "accepted": [
+        "Mai"
+      ],
+      "model": "Mai",
+      "validation": "source-derived",
+      "sensitive_data": false
+    },
+    {
+      "id": "write-src-046",
+      "topic": "calendar",
+      "kind": "structured",
+      "interface": "message",
+      "prompt": "Write the German word or expression for: June",
+      "accepted": [
+        "Juni"
+      ],
+      "model": "Juni",
+      "validation": "source-derived",
+      "sensitive_data": false
+    },
+    {
+      "id": "write-src-047",
+      "topic": "calendar",
+      "kind": "structured",
+      "interface": "list",
+      "prompt": "Write the German word or expression for: July",
+      "accepted": [
+        "Juli"
+      ],
+      "model": "Juli",
+      "validation": "source-derived",
+      "sensitive_data": false
+    },
+    {
+      "id": "write-src-048",
+      "topic": "calendar",
+      "kind": "structured",
+      "interface": "ticket",
+      "prompt": "Write the German word or expression for: August",
+      "accepted": [
+        "August"
+      ],
+      "model": "August",
+      "validation": "source-derived",
+      "sensitive_data": false
+    },
+    {
+      "id": "write-src-049",
+      "topic": "calendar",
+      "kind": "structured",
+      "interface": "postcard",
+      "prompt": "Write the German word or expression for: September",
+      "accepted": [
+        "September"
+      ],
+      "model": "September",
+      "validation": "source-derived",
+      "sensitive_data": false
+    },
+    {
+      "id": "write-src-050",
+      "topic": "calendar",
+      "kind": "structured",
+      "interface": "form",
+      "prompt": "Write the German word or expression for: October",
+      "accepted": [
+        "Oktober"
+      ],
+      "model": "Oktober",
+      "validation": "source-derived",
       "sensitive_data": false
     }
   ],

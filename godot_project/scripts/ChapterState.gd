@@ -12,7 +12,7 @@ const OBJECTIVES = [
 var data: Dictionary = fresh()
 
 static func fresh() -> Dictionary:
-	return {"version":3,"stage":0,"coins":20,"xp":0,"items":["Bag: Suitcase"],"vocabulary":[],"objects":[],"activities":[],"mistakes":[],"position":[0,0,17],"room":"town","sensitivity":0.003,"translation":true,"sun_shadows":false,"graphics_quality":"Low" if OS.has_feature("web") else "High","text_scale":1.0,"learning":{},"bookmarks":[],"session_history":[],"rewarded_exercises":[],"source_import_status":"supplied document pending"}
+	return {"version":4,"stage":0,"coins":20,"xp":0,"items":["Bag: Suitcase"],"vocabulary":[],"objects":[],"activities":[],"mistakes":[],"position":[0,0,17],"room":"town","sensitivity":0.003,"translation":true,"sun_shadows":false,"graphics_quality":"Low" if OS.has_feature("web") else "High","text_scale":1.0,"learning":{},"bookmarks":[],"session_history":[],"rewarded_exercises":[],"source_import_status":"960/960 supplied rows reconciled","discovered_vocabulary":[],"discovered_objects":[],"location_discovery":{},"completed_world_missions":[],"current_world_mission":{},"vocabulary_vision":false,"world_labels":true}
 
 func reset() -> void:
 	data = fresh()
@@ -30,7 +30,7 @@ func load_save() -> bool:
 	if not FileAccess.file_exists(SAVE_PATH):
 		return false
 	var parsed = JSON.parse_string(FileAccess.get_file_as_string(SAVE_PATH))
-	if not parsed is Dictionary or int(parsed.get("version",0)) not in [2,3]:
+	if not parsed is Dictionary or int(parsed.get("version",0)) not in [2,3,4]:
 		return false
 	if not parsed.get("stage") is float and not parsed.get("stage") is int:
 		return false
@@ -43,11 +43,38 @@ func load_save() -> bool:
 		return false
 	data = fresh()
 	data.merge(parsed,true)
-	data.version = 3
+	data.version = 4
 	for key in ["learning","bookmarks","session_history","rewarded_exercises"]:
 		if not data.has(key) or (key=="learning" and not data[key] is Dictionary) or (key!="learning" and not data[key] is Array):
 			data[key] = {} if key=="learning" else []
 	data.text_scale = clampf(float(data.get("text_scale",1.0)),0.85,1.35)
+	save()
+	return true
+
+func discover_object(object_id: String, vocabulary_id: String, location_id: String, reward: int = 3) -> bool:
+	var first_word = vocabulary_id not in data.discovered_vocabulary
+	if object_id not in data.discovered_objects: data.discovered_objects.append(object_id)
+	if first_word:
+		data.discovered_vocabulary.append(vocabulary_id)
+		introduce(vocabulary_id)
+		data.xp += reward
+	if not data.location_discovery.has(location_id): data.location_discovery[location_id] = []
+	if vocabulary_id not in data.location_discovery[location_id]: data.location_discovery[location_id].append(vocabulary_id)
+	save()
+	return first_word
+
+func start_world_mission(mission: Dictionary) -> void:
+	data.current_world_mission = mission
+	save()
+
+func complete_world_mission(vocabulary_id: String) -> bool:
+	var mission: Dictionary = data.get("current_world_mission",{})
+	if mission.is_empty() or mission.get("target_id","") != vocabulary_id: return false
+	var completion_id = str(mission.get("id",""))
+	if completion_id not in data.completed_world_missions:
+		data.completed_world_missions.append(completion_id)
+		data.xp += int(mission.get("reward",10))
+	data.current_world_mission = {}
 	save()
 	return true
 

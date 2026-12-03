@@ -52,7 +52,23 @@ func _ready() -> void:
 	pivot.add_child(arm)
 	camera = Camera3D.new()
 	camera.fov = 58
+	camera.near = 0.08
+	camera.far = 180.0
 	arm.add_child(camera)
+	# Large floor bodies can collapse a downward-facing SpringArm and place the
+	# camera inside the terrain. Walls remain collision obstacles; floors are
+	# explicitly excluded by Village to prevent the green-viewport obstruction.
+	for body in game.get_tree().get_nodes_in_group("camera_floor"):
+		if body is CollisionObject3D: arm.add_excluded_object(body.get_rid())
+	# Baked scenes predate the group metadata. Detect only broad, thin floor
+	# shapes; ordinary walls and furniture remain valid camera obstacles.
+	for body in game.find_children("*","StaticBody3D",true,false):
+		for collision in body.find_children("*","CollisionShape3D",true,false):
+			if collision.shape is BoxShape3D:
+				var size: Vector3 = collision.shape.size
+				if size.y <= 0.8 and size.x >= 10.0 and size.z >= 10.0:
+					arm.add_excluded_object(body.get_rid())
+					break
 	set_camera_now()
 
 func set_camera_now() -> void:
@@ -100,5 +116,8 @@ func _physics_process(delta: float) -> void:
 			animate("idle")
 	pivot.global_position = pivot.global_position.lerp(global_position+Vector3(0,2.1,0),1-exp(-9*delta))
 	pivot.rotation = Vector3(pitch,yaw,0)
+	# Last-resort recovery for corrupted/saved views that place the camera
+	# beneath the walkable surface. The next frame restores normal collision.
+	arm.collision_mask = 0 if camera.global_position.y < 0.12 else 1
 	if global_position.y < -10:
 		game.teleport(Vector3(0,1,15),"town")

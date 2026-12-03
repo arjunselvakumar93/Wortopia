@@ -1,35 +1,38 @@
 # A1 curriculum source reconciliation
 
-## Supplied-document status
+## Supplied source
 
-The v0.3.0 request references a comprehensive 26-category vocabulary document. The available session attachment inventory contains only the milestone brief; it contains no vocabulary tables, DOCX, PDF, spreadsheet, or separate source text. Consequently, the supplied document cannot yet be parsed or reconciled without fabricating source data.
+`A1_VOCABULARY_SOURCE.txt` is the authoritative source supplied for v0.3.1. The deterministic importer reads it as UTF-8, requires numbered categories 1–26, parses every Markdown table row, and fails if the source-row count is not exactly 960. The row-level ledger is stored in `godot_project/curriculum/a1/source_row_audit.json`.
 
-| Reconciliation measure | Current result |
+| Reconciliation measure | Result |
 |---|---:|
-| Source rows available | 0 |
-| Source rows imported | 0 |
-| Source unique entries | Not measurable |
-| Source duplicates merged | Not measurable |
-| Source multiple-meaning entries retained | Not measurable |
-| Source invalid/unresolved rows | Not measurable |
-| Source categories reconciled | 0 / 26 |
+| Categories | 26 / 26 |
+| Markdown tables | 30 |
+| Source rows | 960 |
+| Imported/accounted rows | 960 / 960 |
+| Unique source entries | 960 |
+| Existing stable IDs reused | 102 |
+| New source entries | 858 |
+| Exact duplicate source rows merged | 0 |
+| Rows retaining slash-separated meanings | 87 |
+| Unresolved source rows | 0 |
+| Earlier non-equivalent starter entries retained | 27 |
+| Separately provenanced world-brief supplements | 30 |
+| Total accessible catalog entries | 1,017 |
 
-This is an explicit external-data gap, not a claim that the source contains zero vocabulary. When the document is attached, every row must be imported into the existing stable-ID schema and this table regenerated.
+Each source row maps to one `source-row-NNNN` reference. Umlauts, `ß`, capitalization, articles, multiple meanings, pronouns, expressions and complete sentences are preserved. No supplied row was silently discarded. No unverified plural or conjugation was invented: absent linguistic details remain empty or explicitly pending.
 
-## Separate Wortopia starter catalog
+The 30 extra physical-world concepts requested by the v0.3.1 brief but absent from the source—such as bathroom fixtures—are marked `Wortopia v0.3.1 master prompt`; they are not counted as supplied-source imports. No linguistic correction was applied during this import because none was independently verified. Formal Goethe word-list validation remains pending and separate from this topic-based study source.
 
-To make the learning engine usable without misrepresenting the missing source, v0.3.0 contains a separate supplementary starter catalog:
+## Learning coverage
 
 | Dataset | Accessible records |
 |---|---:|
-| Topic categories | 26 |
-| Supplementary vocabulary entries | 130 |
-| Listening activities with MP3 audio | 60 |
-| Reading activities | 60 |
-| Structured writing activities | 50 |
-| Reviewed grammar lessons | 20 |
+| Vocabulary and expressions | 1,017 |
+| Listening activities | 150 |
+| Reading activities | 150 |
+| Structured writing activities | 100 |
+| Grammar lessons | 20 |
 | Mini-game definitions | 4 |
 
-These records are identified as `A1 supplementary` and sourced as `Wortopia curated starter`. They are not described as an exact official Goethe transcription or as a replacement for the missing supplied document. Empty plural fields are intentional: plural forms have not been invented where they were not separately validated.
-
-Automated validation checks stable IDs, required German and English fields, topic references, articles, audio resources, answer options, accepted writing answers, duplicate exercises, and activity reachability.
+The original 60 MP3 listening activities remain available. Ninety additional source-derived listening prompts use the device/browser German speech engine and are identified accordingly. Every catalog entry is available to Academy sessions even if its physical town location is not yet built.

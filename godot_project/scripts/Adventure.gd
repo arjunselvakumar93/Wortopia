@@ -1,11 +1,13 @@
 extends Node3D
 
-const VERSION = "0.3.0 · A1 Learning Expansion"
+const VERSION = "0.3.1 · Immersive World Learning"
 const State = preload("res://scripts/ChapterState.gd")
 const Player = preload("res://scripts/AdventurePlayer.gd")
 const Village = preload("res://scripts/Village.gd")
 const LearningEngine = preload("res://scripts/LearningEngine.gd")
 const LearningScreen = preload("res://scripts/LearningScreen.gd")
+const VocabularyObject = preload("res://scripts/VocabularyObject.gd")
+const WorldLearning = preload("res://scripts/WorldLearning.gd")
 var state = State.new()
 var curriculum = LearningEngine.new()
 var village: Node3D
@@ -44,6 +46,10 @@ var sun_light: DirectionalLight3D
 var performance_reported = false
 var cinema_spoken = false
 var browser_view: SubViewport
+var vocabulary_objects: Array[Node3D] = []
+var focused_vocabulary: Node3D
+var vocabulary_vision := false
+var world_learning = WorldLearning.new()
 
 func _ready() -> void:
 	Engine.max_fps = 0 if OS.has_feature("web") else 60
@@ -51,6 +57,7 @@ func _ready() -> void:
 		get_viewport().msaa_3d = Viewport.MSAA_DISABLED
 	print("Wortopia "+VERSION+": loading village")
 	state.load_save()
+	vocabulary_vision = bool(state.data.get("vocabulary_vision",false))
 	if not curriculum.load_catalog():
 		push_error("A1 curriculum failed validation: "+str(curriculum.validate().errors))
 	else:
@@ -67,6 +74,7 @@ func _ready() -> void:
 		village.game = self
 		add_child(village)
 		village.build()
+	world_learning.build(self,village)
 	print("Village ready")
 	spawn_npcs()
 	print("Characters ready")
@@ -96,6 +104,8 @@ func _ready() -> void:
 		qa_suite.call_deferred()
 	if "--qa-learning" in OS.get_cmdline_user_args():
 		qa_learning_suite.call_deferred()
+	if "--qa-v031" in OS.get_cmdline_user_args():
+		qa_v031_suite.call_deferred()
 
 func setup_browser_viewport() -> void:
 	# Compatibility does not support scaling_3d_scale. Render the shared
@@ -436,11 +446,16 @@ func build_hud() -> void:
 	mission = text(objective,"",Rect2(18,40,334,62),19)
 	navigation = text(objective,"",Rect2(18,109,335,23),14)
 	var controls = panel(hud,Rect2(900,592,356,101),Color(0.96,0.94,0.86,0.95))
-	text(controls,"WASD / arrows · move   Shift · run\nRight mouse · camera   Wheel · zoom\nE · interact   Tab · bag   J · journal   M · map",Rect2(15,13,330,75),14)
+	text(controls,"WASD / arrows · move   Shift · run\nRight mouse · camera   Wheel · zoom\nE · inspect   V · vocab vision   J · journal",Rect2(15,13,330,75),14)
 	prompt_panel = panel(hud,Rect2(426,594,448,82),Color(0.035,0.12,0.10,0.94))
 	var key_panel = panel(prompt_panel,Rect2(14,14,54,54),Color("f4d786"))
 	var key_label = text(key_panel,"E",Rect2(0,5,54,42),24,Color("183d33")); key_label.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER
 	prompt = text(prompt_panel,"",Rect2(82,14,350,54),21,Color("fff7e2"))
+	prompt.add_theme_constant_override("outline_size",6)
+	prompt.add_theme_color_override("font_outline_color",Color(0.01,0.04,0.03,0.95))
+	prompt.add_theme_constant_override("shadow_offset_x",2)
+	prompt.add_theme_constant_override("shadow_offset_y",2)
+	prompt.add_theme_color_override("font_shadow_color",Color(0,0,0,0.72))
 	prompt.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	prompt.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	prompt_panel.hide()
@@ -451,7 +466,7 @@ func update_hud() -> void:
 	money.text = "  %d coins     +  %d XP" % [state.data.coins,state.data.xp]
 	xp_bar.value = state.data.xp
 	mission.text = State.OBJECTIVES[int(state.data.stage)]
-	location_label.text = {"town":"Wortopia · Marktplatz","home":"Lindenhof · Leo's apartment","bakery":"Joseph's bakery"}[room]
+	location_label.text = {"town":"Wortopia · Marktplatz","home":"Lindenhof · Leo's apartment","bakery":"Joseph's bakery","apartment_learning":"Leo's apartment · four rooms","bakery_learning":"Joseph's bakery · Backstube","supermarket":"Regina's supermarket","railway_learning":"Wortopia railway station"}.get(room,"Wortopia")
 	if room == "town" and player.position.z>14:
 		location_label.text = "Wortopia · Bahnhof"
 	var goal = objective_position()
@@ -485,7 +500,7 @@ func checkpoint() -> void:
 
 func restore_position() -> void:
 	var p = state.data.position
-	room = state.data.room if state.data.room in ["town","home","bakery"] else "town"
+	room = state.data.room if state.data.room in ["town","home","bakery","apartment_learning","bakery_learning","supermarket","railway_learning"] else "town"
 	player.position = Vector3(float(p[0]),maxf(0.2,float(p[1])),float(p[2]))
 	player.set_camera_now()
 
@@ -553,11 +568,21 @@ func _process(delta: float) -> void:
 	if metrics.size()>1800: metrics.pop_front()
 	nearest = {}
 	var distance = 2.65
+	if is_instance_valid(focused_vocabulary): focused_vocabulary.set_focused(false,vocabulary_vision)
+	focused_vocabulary = null
 	for target in targets:
 		var d = player.position.distance_to(target.at)
 		if d<distance:
 			distance = d
 			nearest = target
+	for object in vocabulary_objects:
+		var d = player.position.distance_to(object.global_position)
+		object.set_focused(false,vocabulary_vision and d<12.0)
+		if d < minf(distance,object.interaction_distance):
+			distance = d
+			focused_vocabulary = object
+			nearest = {"id":"vocab:"+object.object_id,"title":object.prompt_title(object.vocabulary_id in state.data.discovered_vocabulary),"at":object.global_position}
+	if is_instance_valid(focused_vocabulary): focused_vocabulary.set_focused(true,vocabulary_vision)
 	prompt.text = nearest.title if not nearest.is_empty() else ""
 	prompt_panel.visible = not nearest.is_empty()
 	update_hud()
@@ -576,6 +601,11 @@ func _unhandled_key_input(event: InputEvent) -> void:
 	elif screen == "play":
 		match event.keycode:
 			KEY_E: if not nearest.is_empty(): interact(nearest.id)
+			KEY_V:
+				vocabulary_vision = not vocabulary_vision
+				state.data.vocabulary_vision = vocabulary_vision
+				state.save()
+				toast("Vocabulary Vision: "+("on" if vocabulary_vision else "off"))
 			KEY_TAB: inventory()
 			KEY_J: journal()
 			KEY_M: town_map()
@@ -601,6 +631,11 @@ func react(id: String, animation: String) -> void:
 		get_tree().create_timer(2).timeout.connect(func(): if is_instance_valid(anim): anim.play("idle",0.2))
 
 func interact(id: String) -> void:
+	if id.begins_with("vocab:"):
+		for object in vocabulary_objects:
+			if object.object_id == id.trim_prefix("vocab:"):
+				inspect_vocabulary_object(object)
+				return
 	match id:
 		"monica":
 			react(id,"interact-right")
@@ -619,6 +654,18 @@ func interact(id: String) -> void:
 		"exit_home": teleport(Vector3(-13,0,-2.5),"town")
 		"bakery": teleport(village.bakery_spawn,"bakery")
 		"exit_bakery": teleport(Vector3(13,0,-2.5),"town")
+		"apartment_learning": teleport(WorldLearning.APARTMENT+Vector3(0,0,9),"apartment_learning")
+		"exit_apartment_learning": teleport(Vector3(66,0,-1),"home")
+		"bakery_learning": teleport(WorldLearning.BAKERY+Vector3(0,0,7),"bakery_learning")
+		"exit_bakery_learning": teleport(Vector3(13,0,-2.5),"town")
+		"supermarket_learning": teleport(WorldLearning.SUPERMARKET+Vector3(0,0,9),"supermarket")
+		"exit_supermarket": teleport(Vector3(-23,0,1),"town")
+		"station_learning": teleport(WorldLearning.STATION+Vector3(0,0,7),"railway_learning")
+		"exit_station_learning": teleport(Vector3(0,0,20),"town")
+		"mission_apartment": start_world_mission("apartment_lamp","John asks: Wo ist die Lampe?","die Lampe","Find and inspect the lamp in one of Leo's rooms.",10)
+		"mission_bakery": start_world_mission("bakery_roll","Joseph's order","das Brötchen","Ich möchte ein Brötchen. Find and inspect the bread roll.",10)
+		"mission_supermarket": start_world_mission("market_apples","Regina's shopping list","der Apfel","Drei Äpfel: locate the apples and inspect the product.",10)
+		"mission_station": start_world_mission("station_ticket","Platform challenge","die Fahrkarte","Find the ticket before the train departs.",10)
 		"bed","table","fridge":
 			var words = {"bed":"das Bett · the bed","table":"der Tisch · the table","fridge":"der Kühlschrank · the refrigerator"}
 			state.learn(words[id])
@@ -645,6 +692,47 @@ func interact(id: String) -> void:
 			tween.tween_property(cat,"position",Vector3(6,0.12,6),0.7)
 			tween.tween_property(cat,"position",Vector3(3,0.12,4),2)
 			get_tree().create_timer(2.1).timeout.connect(func(): open_learning("mini_game","home"))
+
+func add_vocab_object(object_id: String, entry: Dictionary, location_id: String, root: Node3D, visual: Node3D) -> void:
+	var component = VocabularyObject.new()
+	root.add_child(component)
+	component.setup(object_id,entry,location_id,visual)
+	vocabulary_objects.append(component)
+
+func inspect_vocabulary_object(object: Node3D) -> void:
+	var first = state.discover_object(object.object_id,object.vocabulary_id,object.location_id,object.discovery_reward)
+	var mission_complete = state.complete_world_mission(object.vocabulary_id)
+	clear_overlay(); screen="vocabulary_card"; player.enabled=false; hud.hide()
+	var p = panel(ui,Rect2(250,105,780,510),Color(0.97,0.94,0.85,0.98))
+	var entry: Dictionary = object.entry
+	text(p,"DISCOVERED IN "+object.location_id.replace("_"," ").to_upper(),Rect2(36,28,700,25),13,Color("607068"))
+	text(p,str(entry.get("display_german","")),Rect2(36,66,700,58),38)
+	text(p,str(entry.get("english","")),Rect2(36,128,700,42),24,Color("8a5a35"))
+	var article = str(entry.get("article",""))
+	var plural = str(entry.get("plural",""))
+	var details = "Article: %s    Plural: %s    Part of speech: %s" % [article if not article.is_empty() else "—",plural if not plural.is_empty() else "not supplied",str(entry.get("part_of_speech","pending"))]
+	text(p,details,Rect2(36,184,700,34),16)
+	text(p,str(entry.get("example_de",""))+"\n"+str(entry.get("example_en","")),Rect2(36,230,700,100),20)
+	var found = state.data.location_discovery.get(object.location_id,[]).size()
+	var unique: Array = []
+	for candidate in vocabulary_objects:
+		if candidate.location_id==object.location_id and candidate.vocabulary_id not in unique: unique.append(candidate.vocabulary_id)
+	var reward_text = "Mission complete · +10 XP" if mission_complete else (("New discovery · +%d XP"%object.discovery_reward) if first else "Already discovered · practice without extra XP")
+	text(p,reward_text,Rect2(36,342,700,28),17,Color("23704b") if first or mission_complete else Color("607068"))
+	text(p,"Location progress: %d / %d vocabulary concepts"%[found,unique.size()],Rect2(36,378,700,28),17)
+	button(p,"▶ Pronunciation",Rect2(36,425,210,48),func(): speak(str(entry.get("display_german",""))))
+	button(p,"★ Bookmark",Rect2(264,425,190,48),func(): state.toggle_bookmark(object.vocabulary_id); toast("Bookmark updated"))
+	button(p,"Continue exploring",Rect2(472,425,270,48),resume_game)
+
+func start_world_mission(id: String, title: String, target_display: String, instruction: String, reward: int) -> void:
+	var entry = curriculum.find_vocabulary(target_display)
+	if entry.is_empty(): toast("Mission vocabulary is unavailable."); return
+	state.start_world_mission({"id":id,"title":title,"target_id":entry.id,"target_display":entry.display_german,"instruction":instruction,"reward":reward,"location":room})
+	var p = overlay(title,"Physical vocabulary mission · progress is saved")
+	text(p,instruction,Rect2(30,170,680,90),25)
+	text(p,"Target: "+entry.display_german+" · "+entry.english,Rect2(30,280,680,45),21,Color("8a5a35"))
+	button(p,"▶ Hear the clue",Rect2(30,350,230,48),func(): speak(instruction))
+	button(p,"Start exploring",Rect2(430,350,260,48),resume_game)
 
 func portrait(parent: Control, id: String) -> void:
 	var container = SubViewportContainer.new()
@@ -800,11 +888,20 @@ func inventory() -> void:
 		text(card,state.data.items[i].get_slice(":",1).strip_edges(),Rect2(100,20,550,48),25)
 
 func journal() -> void:
-	var p = overlay("Quest journal","Chapter 01 · A new beginning  /  Learn greetings, introductions and food.")
+	var p = overlay("Quest and discovery journal","Chapter 01 plus immersive location vocabulary.")
 	var result = ""
 	for i in range(5):
-		result += ("OK  " if i<int(state.data.stage) else "o  ")+State.OBJECTIVES[i]+"\n\n"
-	text(p,result,Rect2(30,150,680,340),19)
+		result += ("OK  " if i<int(state.data.stage) else "o  ")+State.OBJECTIVES[i]+"\n"
+	result += "\nLOCATION DISCOVERY\n"
+	for location in ["apartment_living","apartment_bedroom","apartment_kitchen","apartment_bathroom","bakery","supermarket","railway_station"]:
+		var found = state.data.location_discovery.get(location,[]).size()
+		var ids: Array = []
+		for object in vocabulary_objects:
+			if object.location_id==location and object.vocabulary_id not in ids: ids.append(object.vocabulary_id)
+		result += "%s  %d / %d\n" % [location.replace("_"," ").capitalize(),found,ids.size()]
+	var active: Dictionary = state.data.get("current_world_mission",{})
+	if not active.is_empty(): result += "\nACTIVE: "+str(active.get("instruction",""))
+	text(p,result,Rect2(30,145,680,345),16)
 
 func town_map() -> void:
 	var p = overlay("Around the neighbourhood","North is up · the station is south · follow the objective distance on your HUD.")
@@ -941,4 +1038,24 @@ func qa_suite() -> void:
 	wortopedia()
 	await qa_capture("wortopedia")
 	print("QA_SCREENSHOTS_COMPLETE")
+	get_tree().quit()
+
+func qa_v031_suite() -> void:
+	await get_tree().create_timer(3).timeout
+	resume_game()
+	for shot in [["v031-apartment",WorldLearning.APARTMENT+Vector3(0,0,9),"apartment_learning"],["v031-bakery",WorldLearning.BAKERY+Vector3(0,0,7),"bakery_learning"],["v031-supermarket",WorldLearning.SUPERMARKET+Vector3(0,0,9),"supermarket"],["v031-station",WorldLearning.STATION+Vector3(0,0,7),"railway_learning"]]:
+		teleport(shot[1],shot[2])
+		player.yaw=0; player.pitch=-0.42; player.set_camera_now()
+		await get_tree().create_timer(0.7).timeout
+		await qa_capture(shot[0])
+	teleport(WorldLearning.APARTMENT+Vector3(-10,0,-6),"apartment_learning")
+	await get_tree().create_timer(0.5).timeout
+	if vocabulary_objects.size()>0:
+		player.position=vocabulary_objects[0].global_position+Vector3(0,0,2)
+		player.set_camera_now()
+		await get_tree().create_timer(0.5).timeout
+		await qa_capture("v031-object-prompt")
+	if vocabulary_objects.size()>0: inspect_vocabulary_object(vocabulary_objects[0])
+	await qa_capture("v031-discovery-card")
+	print("QA_V031_COMPLETE objects=",vocabulary_objects.size())
 	get_tree().quit()

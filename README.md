@@ -1,8 +1,8 @@
 # Wortopia
 
-A German A1–A2 learning adventure built with Godot 4.7.2. Version 0.3.0 combines the existing 3D opening chapter with a persistent, data-driven A1 learning expansion developed on `feature/a1-learning-expansion`.
+A German A1–A2 learning adventure built with Godot 4.7.2. Version 0.3.1 combines the existing 3D opening chapter and Academy with a reusable physical vocabulary-discovery system and the complete supplied 960-row study source.
 
-[Public game](https://arjunselvakumar93.github.io/Wortopia/) · [v0.3 release report and screenshots](docs/RELEASE_0_3.md) · [Curriculum reconciliation](docs/CURRICULUM_RECONCILIATION.md) · [Asset licenses](docs/ASSET_LICENSES.md) · [Architecture and roadmap](docs/OVERHAUL_ROADMAP.md)
+[Public game](https://arjunselvakumar93.github.io/Wortopia/) · [v0.3.1 release report and screenshots](docs/RELEASE_0_3_1.md) · [Curriculum reconciliation](docs/CURRICULUM_RECONCILIATION.md) · [Asset licenses](docs/ASSET_LICENSES.md) · [Architecture and roadmap](docs/OVERHAUL_ROADMAP.md)
 
 ## The opening chapter
 
@@ -19,6 +19,7 @@ Story checkpoints, inventory, vocabulary, activities, mistakes, coins and XP sav
 | Hold right mouse and move | Rotate camera |
 | Mouse wheel | Zoom |
 | E | Interact with nearby character, door or vocabulary object |
+| V | Toggle nearby German Vocabulary Vision labels |
 | Tab | Inventory |
 | M | Town guide |
 | J | Quest journal |

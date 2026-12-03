@@ -2,183 +2,183 @@
   {
     "id": "personal",
     "number": 1,
-    "title": "Personal information",
-    "cefr": "A1 supplementary",
-    "source": "Wortopia curated starter; supplied source document pending"
+    "title": "Personal information – Persönliche Angaben",
+    "cefr": "A1 pending formal verification",
+    "source": "A1_VOCABULARY_SOURCE.txt"
   },
   {
     "id": "family",
     "number": 2,
-    "title": "Family and people",
-    "cefr": "A1 supplementary",
-    "source": "Wortopia curated starter; supplied source document pending"
+    "title": "Family and people – Familie und Personen",
+    "cefr": "A1 pending formal verification",
+    "source": "A1_VOCABULARY_SOURCE.txt"
   },
   {
     "id": "greetings",
     "number": 3,
-    "title": "Greetings and expressions",
-    "cefr": "A1 supplementary",
-    "source": "Wortopia curated starter; supplied source document pending"
+    "title": "Greetings and expressions – Begrüßungen",
+    "cefr": "A1 pending formal verification",
+    "source": "A1_VOCABULARY_SOURCE.txt"
   },
   {
     "id": "pronouns",
     "number": 4,
-    "title": "Pronouns",
-    "cefr": "A1 supplementary",
-    "source": "Wortopia curated starter; supplied source document pending"
+    "title": "Pronouns – Pronomen",
+    "cefr": "A1 pending formal verification",
+    "source": "A1_VOCABULARY_SOURCE.txt"
   },
   {
     "id": "questions",
     "number": 5,
-    "title": "Question words",
-    "cefr": "A1 supplementary",
-    "source": "Wortopia curated starter; supplied source document pending"
+    "title": "Question words – Fragewörter",
+    "cefr": "A1 pending formal verification",
+    "source": "A1_VOCABULARY_SOURCE.txt"
   },
   {
     "id": "numbers",
     "number": 6,
-    "title": "Numbers",
-    "cefr": "A1 supplementary",
-    "source": "Wortopia curated starter; supplied source document pending"
+    "title": "Numbers – Zahlen",
+    "cefr": "A1 pending formal verification",
+    "source": "A1_VOCABULARY_SOURCE.txt"
   },
   {
     "id": "time",
     "number": 7,
-    "title": "Time and dates",
-    "cefr": "A1 supplementary",
-    "source": "Wortopia curated starter; supplied source document pending"
+    "title": "Time and dates – Zeit und Datum",
+    "cefr": "A1 pending formal verification",
+    "source": "A1_VOCABULARY_SOURCE.txt"
   },
   {
     "id": "calendar",
     "number": 8,
-    "title": "Days and months",
-    "cefr": "A1 supplementary",
-    "source": "Wortopia curated starter; supplied source document pending"
+    "title": "Days and months – Tage und Monate",
+    "cefr": "A1 pending formal verification",
+    "source": "A1_VOCABULARY_SOURCE.txt"
   },
   {
     "id": "verbs",
     "number": 9,
-    "title": "Important verbs",
-    "cefr": "A1 supplementary",
-    "source": "Wortopia curated starter; supplied source document pending"
+    "title": "Important verbs – Wichtige Verben",
+    "cefr": "A1 pending formal verification",
+    "source": "A1_VOCABULARY_SOURCE.txt"
   },
   {
     "id": "modal",
     "number": 10,
-    "title": "Modal verbs",
-    "cefr": "A1 supplementary",
-    "source": "Wortopia curated starter; supplied source document pending"
+    "title": "Modal verbs – Modalverben",
+    "cefr": "A1 pending formal verification",
+    "source": "A1_VOCABULARY_SOURCE.txt"
   },
   {
     "id": "food",
     "number": 11,
-    "title": "Food and drinks",
-    "cefr": "A1 supplementary",
-    "source": "Wortopia curated starter; supplied source document pending"
+    "title": "Food and drinks – Essen und Trinken",
+    "cefr": "A1 pending formal verification",
+    "source": "A1_VOCABULARY_SOURCE.txt"
   },
   {
     "id": "home",
     "number": 12,
-    "title": "House and furniture",
-    "cefr": "A1 supplementary",
-    "source": "Wortopia curated starter; supplied source document pending"
+    "title": "House and furniture – Wohnung und Möbel",
+    "cefr": "A1 pending formal verification",
+    "source": "A1_VOCABULARY_SOURCE.txt"
   },
   {
     "id": "shopping",
     "number": 13,
-    "title": "Shopping and money",
-    "cefr": "A1 supplementary",
-    "source": "Wortopia curated starter; supplied source document pending"
+    "title": "Shopping and money – Einkaufen und Geld",
+    "cefr": "A1 pending formal verification",
+    "source": "A1_VOCABULARY_SOURCE.txt"
   },
   {
     "id": "clothes",
     "number": 14,
-    "title": "Clothes and colours",
-    "cefr": "A1 supplementary",
-    "source": "Wortopia curated starter; supplied source document pending"
+    "title": "Clothes and colours – Kleidung und Farben",
+    "cefr": "A1 pending formal verification",
+    "source": "A1_VOCABULARY_SOURCE.txt"
   },
   {
     "id": "travel",
     "number": 15,
-    "title": "Travel and transportation",
-    "cefr": "A1 supplementary",
-    "source": "Wortopia curated starter; supplied source document pending"
+    "title": "Travel and transportation – Reisen und Verkehr",
+    "cefr": "A1 pending formal verification",
+    "source": "A1_VOCABULARY_SOURCE.txt"
   },
   {
     "id": "education",
     "number": 16,
-    "title": "Education",
-    "cefr": "A1 supplementary",
-    "source": "Wortopia curated starter; supplied source document pending"
+    "title": "Education – Schule und Bildung",
+    "cefr": "A1 pending formal verification",
+    "source": "A1_VOCABULARY_SOURCE.txt"
   },
   {
     "id": "work",
     "number": 17,
-    "title": "Work and professions",
-    "cefr": "A1 supplementary",
-    "source": "Wortopia curated starter; supplied source document pending"
+    "title": "Work and professions – Arbeit und Berufe",
+    "cefr": "A1 pending formal verification",
+    "source": "A1_VOCABULARY_SOURCE.txt"
   },
   {
     "id": "health",
     "number": 18,
-    "title": "Body and health",
-    "cefr": "A1 supplementary",
-    "source": "Wortopia curated starter; supplied source document pending"
+    "title": "Body and health – Körper und Gesundheit",
+    "cefr": "A1 pending formal verification",
+    "source": "A1_VOCABULARY_SOURCE.txt"
   },
   {
     "id": "weather",
     "number": 19,
-    "title": "Weather and nature",
-    "cefr": "A1 supplementary",
-    "source": "Wortopia curated starter; supplied source document pending"
+    "title": "Weather and nature – Wetter und Natur",
+    "cefr": "A1 pending formal verification",
+    "source": "A1_VOCABULARY_SOURCE.txt"
   },
   {
     "id": "hobbies",
     "number": 20,
-    "title": "Hobbies and free time",
-    "cefr": "A1 supplementary",
-    "source": "Wortopia curated starter; supplied source document pending"
+    "title": "Hobbies and free time – Freizeit und Hobbys",
+    "cefr": "A1 pending formal verification",
+    "source": "A1_VOCABULARY_SOURCE.txt"
   },
   {
     "id": "technology",
     "number": 21,
-    "title": "Communication and technology",
-    "cefr": "A1 supplementary",
-    "source": "Wortopia curated starter; supplied source document pending"
+    "title": "Communication and technology – Kommunikation",
+    "cefr": "A1 pending formal verification",
+    "source": "A1_VOCABULARY_SOURCE.txt"
   },
   {
     "id": "adjectives",
     "number": 22,
-    "title": "Adjectives",
-    "cefr": "A1 supplementary",
-    "source": "Wortopia curated starter; supplied source document pending"
+    "title": "Adjectives – Adjektive",
+    "cefr": "A1 pending formal verification",
+    "source": "A1_VOCABULARY_SOURCE.txt"
   },
   {
     "id": "prepositions",
     "number": 23,
-    "title": "Prepositions",
-    "cefr": "A1 supplementary",
-    "source": "Wortopia curated starter; supplied source document pending"
+    "title": "Prepositions – Präpositionen",
+    "cefr": "A1 pending formal verification",
+    "source": "A1_VOCABULARY_SOURCE.txt"
   },
   {
     "id": "connectors",
     "number": 24,
-    "title": "Conjunctions and adverbs",
-    "cefr": "A1 supplementary",
-    "source": "Wortopia curated starter; supplied source document pending"
+    "title": "Conjunctions and adverbs – Konjunktionen und Adverbien",
+    "cefr": "A1 pending formal verification",
+    "source": "A1_VOCABULARY_SOURCE.txt"
   },
   {
     "id": "public",
     "number": 25,
-    "title": "Public places and services",
-    "cefr": "A1 supplementary",
-    "source": "Wortopia curated starter; supplied source document pending"
+    "title": "Public places and services – Öffentliche Orte",
+    "cefr": "A1 pending formal verification",
+    "source": "A1_VOCABULARY_SOURCE.txt"
   },
   {
     "id": "sentences",
     "number": 26,
     "title": "Important everyday sentences",
-    "cefr": "A1 supplementary",
-    "source": "Wortopia curated starter; supplied source document pending"
+    "cefr": "A1 pending formal verification",
+    "source": "A1_VOCABULARY_SOURCE.txt"
   }
 ]
