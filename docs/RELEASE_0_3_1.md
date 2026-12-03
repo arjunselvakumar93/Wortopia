@@ -54,3 +54,15 @@ See [CURRICULUM_RECONCILIATION.md](CURRICULUM_RECONCILIATION.md). All 960 suppli
 Machine-readable evidence: [learning flow](v031-browser-learning-test.json) and [story/performance flow](v031-browser-story-test.json).
 
 The original dark-green obstruction could not be reproduced in the native or exported-browser regression paths. The identified floor/SpringArm failure mode is guarded, but this release does not claim conclusive reproduction of the original report.
+
+## Published release
+
+- Live game: https://arjunselvakumar93.github.io/Wortopia/
+- Source commit: `08ff692588b27e0ac1924c98adbceba4e71691d0`
+- Packaged main commit: `5a101799f48ce50f173006abfed357fa308a7895`
+- Feature validation: https://github.com/arjunselvakumar93/Wortopia/actions/runs/47193479860
+- Main validation: https://github.com/arjunselvakumar93/Wortopia/actions/runs/47193638866
+- Pages deployment: https://github.com/arjunselvakumar93/Wortopia/actions/runs/47193635922
+- Export PCK SHA-256: `02A3B78A41B3C6E23C5E361D3754DE3942DE2526881C5FFEB867A203412D1407`
+
+The deployed public build visibly reports v0.3.1, loaded the 1,017-entry catalog, completed a source-derived listening exercise, persisted schema-4 progress across reload, and produced no page errors or failed resource requests. Public startup reached `WORTOPIA_READY` in 9.847 seconds on the headless verification host. Evidence: [deployed learning test](v031-deployed-learning-test.json).

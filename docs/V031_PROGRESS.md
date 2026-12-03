@@ -22,9 +22,11 @@ Branch: `feature/v0.3.1-immersive-world`
 - [x] Add physical missions, location discovery and vocabulary vision.
 - [x] Extend Academy search/revision coverage to the complete catalog.
 - [x] Run native, curriculum, migration and browser regression suites.
-- [ ] Export, publish and verify v0.3.1.
+- [x] Export, publish and verify v0.3.1.
 
 Validated counts: 1,017 catalog entries; 150 listening, 150 reading and 100 writing activities; 215 physical objects. Native chapter suite passes 37 checks; curriculum/world suite passes 44 checks. Local Chromium story and learning persistence flows pass without console or resource failures.
+
+Published from main commit `5a101799f48ce50f173006abfed357fa308a7895`. Main validation and Pages deployment succeeded. The public v0.3.1 learning flow passed with schema-4 persistence and no browser or resource failures.
 
 ## Evidence log
 
