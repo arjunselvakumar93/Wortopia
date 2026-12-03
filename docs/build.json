@@ -1,6 +1,6 @@
 {
-    "commit":  "e76d756065281d8a6fe2955513be591863504d73",
-    "validation":  "37 chapter checks and 29 curriculum checks passed before export",
-    "version":  "0.3.0-a1-learning",
+    "commit":  "08ff692588b27e0ac1924c98adbceba4e71691d0",
+    "validation":  "37 chapter checks and 44 curriculum/world checks passed before export; Chromium story and learning persistence passed",
+    "version":  "0.3.1-immersive-world",
     "publishing":  "existing Pages Actions pipeline"
 }
