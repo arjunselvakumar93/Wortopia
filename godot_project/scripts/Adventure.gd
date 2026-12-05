@@ -586,7 +586,10 @@ func _process(delta: float) -> void:
 	metrics.append(delta*1000)
 	if metrics.size()>1800: metrics.pop_front()
 	nearest = {}
-	var distance = 2.65
+	# NPCs and doors should remain comfortably reachable when lower browser
+	# frame rates stop the player a little short. Vocabulary objects retain
+	# their own tighter interaction_distance below.
+	var distance = 3.2
 	if is_instance_valid(focused_vocabulary): focused_vocabulary.set_focused(false,vocabulary_vision)
 	focused_vocabulary = null
 	for target in targets:
