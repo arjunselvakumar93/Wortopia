@@ -40,9 +40,12 @@ const fs = require('fs');
     rendered: consoleMessages.some(message => message.text.includes('RENDER_METRICS')),
     consoleMessages,
   };
+	const runtimeErrors = consoleMessages.filter(message =>
+		message.type === 'error' || message.text.includes('SCRIPT ERROR') || message.text.startsWith('ERROR:'));
+	report.runtimeErrors = runtimeErrors;
   fs.writeFileSync('test-results/smoke.json', JSON.stringify(report, null, 2));
   await browser.close();
-  if (!report.ready || errors.length || failedRequests.length) process.exitCode = 1;
+  if (!report.ready || errors.length || failedRequests.length || runtimeErrors.length) process.exitCode = 1;
 })().catch(error => {
   fs.mkdirSync('test-results', { recursive: true });
   fs.writeFileSync('test-results/fatal.txt', String(error && error.stack || error));
