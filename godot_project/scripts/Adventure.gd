@@ -107,6 +107,8 @@ func _ready() -> void:
 		qa_learning_suite.call_deferred()
 	if "--qa-v031" in OS.get_cmdline_user_args():
 		qa_v031_suite.call_deferred()
+	if "--qa-v040" in OS.get_cmdline_user_args():
+		qa_v040_suite.call_deferred()
 
 func setup_browser_viewport() -> void:
 	# Compatibility does not support scaling_3d_scale. Render the shared
@@ -270,7 +272,12 @@ func spawn_npcs() -> void:
 	var msd = npc("msd","MSD · Conductor","character-male-e",Vector3(3.2,0.1,19.5))
 	village.cylinder(msd,Vector3(0,1.93,0),0.4,0.15,Color("314e66"))
 	npc("regina","Regina · Shopkeeper","character-female-a",Vector3(-18,0.12,2))
-	var john = npc("john","John · Grammar guide","character-male-d",Vector3(7.5,0.12,2.5))
+	var john = npc("john","John Durairaj · Teacher","character-male-d",Vector3(7.5,0.12,2.5))
+	npc("doctor_angel","Doctor Angel · Ärztin","character-female-a",world_learning.interior_center("hospital")+Vector3(-6,0.12,5))
+	npc("raayan","Raayan · Koch","character-male-g",world_learning.interior_center("restaurant")+Vector3(-6,0.12,5))
+	npc("david","David · Postbote","character-male-e",world_learning.interior_center("post_office")+Vector3(-6,0.12,5))
+	npc("micheal","Micheal · Rathaus","character-male-a",world_learning.interior_center("town_hall")+Vector3(-6,0.12,5))
+	npc("alex","Alex · Polizei","character-female-f",world_learning.interior_center("police_station")+Vector3(-6,0.12,5))
 	village.box(john,Vector3(0,0.85,0.34),Vector3(0.46,0.56,0.05),Color("5a7291"))
 	cat = Node3D.new()
 	add_child(cat)
@@ -475,7 +482,8 @@ func update_hud() -> void:
 	money.text = "  %d coins     +  %d XP" % [state.data.coins,state.data.xp]
 	xp_bar.value = state.data.xp
 	mission.text = State.OBJECTIVES[int(state.data.stage)]
-	location_label.text = {"town":"Wortopia · Marktplatz","home":"Lindenhof · Leo's apartment","bakery":"Joseph's bakery","apartment_learning":"Leo's apartment · four rooms","bakery_learning":"Joseph's bakery · Backstube","supermarket":"Regina's supermarket","railway_learning":"Wortopia railway station"}.get(room,"Wortopia")
+	var location_names = {"town":"Wortopia · Marktplatz","home":"Lindenhof · Leo's apartment","bakery":"Joseph's bakery","apartment_learning":"Leo's apartment · four rooms","bakery_learning":"Joseph's bakery · Backstube","supermarket":"Regina's supermarket","railway_learning":"Wortopia railway station","school":"German school · John Durairaj","hospital":"Hospital · Doctor Angel","restaurant":"Raayan's restaurant","library":"Wortopia library","post_office":"Post office · David","town_hall":"Town hall · Micheal","clothing_shop":"Clothing shop","workplace":"Workplace · Office","police_station":"Police station · Alex","park":"Town park and streets"}
+	location_label.text = location_names.get(room,"Wortopia · "+room.replace("_"," ").capitalize())
 	if room == "town" and player.position.z>14:
 		location_label.text = "Wortopia · Bahnhof"
 	var goal = objective_position()
@@ -509,7 +517,9 @@ func checkpoint() -> void:
 
 func restore_position() -> void:
 	var p = state.data.position
-	room = state.data.room if state.data.room in ["town","home","bakery","apartment_learning","bakery_learning","supermarket","railway_learning"] else "town"
+	var valid_rooms = ["town","home","bakery","apartment_learning","bakery_learning","supermarket","railway_learning"]
+	valid_rooms.append_array(WorldLearning.TOWN_INTERIORS.keys())
+	room = state.data.room if state.data.room in valid_rooms else "town"
 	player.position = Vector3(float(p[0]),maxf(0.2,float(p[1])),float(p[2]))
 	player.set_camera_now()
 
@@ -649,6 +659,19 @@ func interact(id: String) -> void:
 			if object.object_id == id.trim_prefix("vocab:"):
 				inspect_vocabulary_object(object)
 				return
+	if id.begins_with("enter_location:"):
+		var location_id = id.trim_prefix("enter_location:")
+		teleport(world_learning.interior_center(location_id)+Vector3(0,0,7),location_id)
+		return
+	if id.begins_with("exit_location:"):
+		var location_id = id.trim_prefix("exit_location:")
+		teleport(world_learning.interior_entry(location_id)+Vector3(0,0,2),"town")
+		return
+	if id.begins_with("mission_location:"):
+		var location_id = id.trim_prefix("mission_location:")
+		var target = world_learning.mission_word(location_id)
+		start_world_mission("location-"+location_id,location_id.replace("_"," ").capitalize()+" discovery",target,"Find and inspect "+target+" in this location.",10)
+		return
 	match id:
 		"monica":
 			react(id,"interact-right")
@@ -699,6 +722,11 @@ func interact(id: String) -> void:
 		"msd": dialogue(id,"Guten Tag! Der Bahnhof ist hier. Eins, zwei, drei ... Gleis drei!","Hello! The station is here. One, two, three ... platform three! Don't worry, even the pigeons miss their train.",[["Danke!",resume_game],["Train listening",func(): open_learning("listening","travel")]])
 		"regina": dialogue(id,"Ein Apfel, eine Banane, ein Brot. Der, die, das — alles frisch!","An apple, a banana, a loaf of bread. Everything fresh! Visit Wortopedia to discover German articles.",[["Bis später!",resume_game],["Shopping practice",func(): open_learning("mini_game","shopping")]])
 		"john": dialogue(id,"Hallo, ich bin John. Grammatik ist kein Monster. Höchstens ein sehr kleines Monster mit Tabellen.","Hello, I am John. Grammar is not a monster. At most, it is a very small monster with tables.",[["Open grammar library",func(): open_learning("grammar")],["Not now",resume_game]])
+		"doctor_angel": dialogue(id,"Guten Tag. Wo tut es weh? Wir üben Körper, Termine und Gesundheit.","Hello. Where does it hurt? Practise body words, appointments, and health with Doctor Angel.",[["Health practice",func(): open_learning("vocabulary","health")],["Danke",resume_game]])
+		"raayan": dialogue(id,"Willkommen! Heute kochen wir mit Gemüse. Schneiden, mischen, probieren!","Welcome! Today we cook with vegetables: cut, mix, and taste.",[["Food practice",func(): open_learning("mini_game","food")],["Später",resume_game]])
+		"david": dialogue(id,"Ein Brief, eine Postkarte oder ein Paket? Die Marke nicht vergessen!","A letter, postcard, or parcel? Do not forget the stamp.",[["Public vocabulary",func(): open_learning("vocabulary","public")],["Danke",resume_game]])
+		"micheal": dialogue(id,"Willkommen im Rathaus. Bitte Name, Adresse und Formular.","Welcome to the town hall. Please provide your name, address, and form.",[["Writing practice",func(): open_learning("writing","personal")],["Danke",resume_game]])
+		"alex": dialogue(id,"Was ist passiert? Beschreibe die Person und zeige den Weg auf der Karte.","What happened? Describe the person and show the route on the map.",[["Directions practice",func(): open_learning("reading","travel")],["Danke",resume_game]])
 		"tiger":
 			toast("Tiger has stolen an imaginary Brötchen. Your actual inventory is safe.")
 			var tween = create_tween()
@@ -906,7 +934,9 @@ func journal() -> void:
 	for i in range(5):
 		result += ("OK  " if i<int(state.data.stage) else "o  ")+State.OBJECTIVES[i]+"\n"
 	result += "\nLOCATION DISCOVERY\n"
-	for location in ["apartment_living","apartment_bedroom","apartment_kitchen","apartment_bathroom","bakery","supermarket","railway_station"]:
+	var journal_locations = ["apartment_living","apartment_bedroom","apartment_kitchen","apartment_bathroom","bakery","supermarket","railway_station"]
+	journal_locations.append_array(WorldLearning.TOWN_INTERIORS.keys())
+	for location in journal_locations:
 		var found = state.data.location_discovery.get(location,[]).size()
 		var ids: Array = []
 		for object in vocabulary_objects:
@@ -1076,4 +1106,15 @@ func qa_v031_suite() -> void:
 	if vocabulary_objects.size()>0: inspect_vocabulary_object(vocabulary_objects[0])
 	await qa_capture("v031-discovery-card")
 	print("QA_V031_COMPLETE objects=",vocabulary_objects.size())
+	get_tree().quit()
+
+func qa_v040_suite() -> void:
+	await get_tree().create_timer(3).timeout
+	resume_game()
+	for location_id in WorldLearning.TOWN_INTERIORS:
+		teleport(world_learning.interior_center(location_id)+Vector3(0,0,7),location_id)
+		player.yaw=0; player.pitch=-0.42; player.set_camera_now()
+		await get_tree().create_timer(0.55).timeout
+		await qa_capture("v040-"+location_id)
+	print("QA_V040_COMPLETE objects=",vocabulary_objects.size()," locations=",WorldLearning.TOWN_INTERIORS.size())
 	get_tree().quit()

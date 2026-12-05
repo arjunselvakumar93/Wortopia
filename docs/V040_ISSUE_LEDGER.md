@@ -19,9 +19,9 @@ This ledger records independently reproduced behavior. A passing export or unit-
 - Public main menu, mood choice, arrival, movement, Monica interaction, save reload, Academy entry, and WebGL initialization.
 - 1,017 catalog entries; all 960 supplied source rows accounted for across 26 categories.
 - 150 listening, 150 reading, 100 writing, 20 grammar, and four mini-game definitions.
-- 215 registered vocabulary objects across the apartment, bakery, supermarket, and station.
+- 535 registered and reachable vocabulary objects: 215 across the apartment, bakery, supermarket, and station plus 320 across ten new town learning locations.
 - Schema-4 saves and migration coverage from schema 2.
 
 ## Honest release boundary
 
-The ten additional town interiors and Chapters 2–10 are not complete at this checkpoint. They must not be reported as playable until they have physical entrances, inspectable objects, location-specific missions, save integration, and browser journey evidence.
+The ten additional town interiors now have physical entrances, inspectable catalog-backed objects, location-specific missions, return routes, finalized named characters where specified, save integration, and rendered inspection evidence. Their furnishings use the current licensed CC0 library; some abstract concepts still use consistent teaching markers rather than bespoke literal meshes. Chapters 2–10 do not yet have complete physical mission chains and must not be reported as complete.

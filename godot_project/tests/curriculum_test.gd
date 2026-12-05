@@ -18,6 +18,15 @@ func run() -> void:
 	game = load("res://scenes/adventure.tscn").instantiate(); root.add_child(game)
 	await process_frame; await process_frame
 	check(game.state.data.version==4 and game.state.data.stage==3 and game.state.data.coins==42,"Version 2 save migrates to schema 4 without losing story progress")
+	var migrated_snapshot: Dictionary = game.state.data.duplicate(true)
+	for prior_version in [3,4]:
+		var prior = State.fresh(); prior.version=prior_version; prior.stage=2; prior.coins=37; prior.items.append("Test: Preserved")
+		file=FileAccess.open(State.SAVE_PATH,FileAccess.WRITE); file.store_string(JSON.stringify(prior)); file.close()
+		check(game.state.load_save() and game.state.data.version==4 and game.state.data.stage==2 and game.state.data.coins==37 and "Test: Preserved" in game.state.data.items,"Version %d save loads without losing progress"%prior_version)
+	var valid_before_corruption: Dictionary = game.state.data.duplicate(true)
+	file=FileAccess.open(State.SAVE_PATH,FileAccess.WRITE); file.store_string('{"version":4,"stage":2}'); file.close()
+	check(not game.state.load_save() and game.state.data==valid_before_corruption,"Incomplete save is rejected without erasing in-memory progress")
+	game.state.data=migrated_snapshot; game.state.save()
 	var report: Dictionary = game.curriculum.validate()
 	check(report.errors.is_empty(),"Curriculum validator reports no errors")
 	check(report.topics==26,"All 26 topic categories load")
@@ -50,6 +59,16 @@ func run() -> void:
 	for object in game.vocabulary_objects: location_counts[object.location_id]=int(location_counts.get(object.location_id,0))+1
 	check(location_counts.get("apartment_living",0)==20 and location_counts.get("apartment_bedroom",0)==20 and location_counts.get("apartment_kitchen",0)==35 and location_counts.get("apartment_bathroom",0)==20,"Apartment contains 95 interactive objects across four furnished rooms")
 	check(location_counts.get("bakery",0)==30 and location_counts.get("supermarket",0)==60 and location_counts.get("railway_station",0)==30,"Bakery, supermarket and station meet interactive object targets")
+	var expanded_targets = {"school":35,"hospital":35,"restaurant":40,"library":25,"post_office":25,"town_hall":25,"clothing_shop":40,"workplace":35,"police_station":20,"park":40}
+	check(expanded_targets.keys().all(func(location): return location_counts.get(location,0)==expanded_targets[location]),"Ten expanded town locations meet their physical vocabulary targets")
+	check(game.vocabulary_objects.size()==535,"All 535 physical vocabulary objects are registered")
+	check(expanded_targets.keys().all(func(location): return game.targets.any(func(target): return target.id=="enter_location:"+location) and game.targets.any(func(target): return target.id=="exit_location:"+location) and game.targets.any(func(target): return target.id=="mission_location:"+location)),"Every expanded location has a town entrance, return route and physical mission")
+	game.interact("enter_location:school")
+	check(game.room=="school" and game.player.position.distance_to(game.world_learning.interior_center("school"))<10.0,"School entrance physically moves the player into its interior")
+	game.interact("mission_location:school")
+	check(not game.state.data.current_world_mission.is_empty() and game.state.data.current_world_mission.location=="school","Expanded location mission persists its physical target")
+	game.interact("exit_location:school")
+	check(game.room=="town" and game.player.position.distance_to(game.world_learning.interior_entry("school"))<4.0,"Expanded location return route restores the town")
 	check(game.vocabulary_objects.all(func(object): return object.visible and not object.entry.is_empty() and not str(object.entry.get("audio","")).is_empty()),"Every physical object is visible and has vocabulary plus pronunciation support")
 	check(game.vocabulary_objects.all(func(object): return object.label != null and not object.label.visible),"Vocabulary labels default to non-overlapping nearest-object mode")
 	var sample = game.curriculum.catalog.vocabulary[0]
@@ -81,7 +100,9 @@ func run() -> void:
 	game.state.finish_session("listening","food",4,5)
 	check(game.state.data.session_history[-1].correct==4,"Session history persists actual score")
 	var nameplates = game.find_children("Nameplate","MeshInstance3D",true,false)
-	check(nameplates.size()>=6,"Every named humanoid NPC has a dark billboard nameplate")
+	check(nameplates.size()>=11,"Every named humanoid NPC has a dark billboard nameplate")
+	check(["doctor_angel","raayan","david","micheal","alex"].all(func(id): return game.actors.has(id)),"Expanded locations include their finalized named characters")
+	check(nameplates.all(func(plate): return plate.visibility_range_begin>=5.0),"NPC nameplates disappear before intersecting the camera near plane")
 	game.resume_game(); game.player.position=Vector3(-3.8,0.2,3.8)
 	await process_frame; await process_frame
 	var prompt_style = game.prompt_panel.get_theme_stylebox("panel") as StyleBoxFlat

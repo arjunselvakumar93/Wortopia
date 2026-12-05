@@ -9,6 +9,21 @@ const BAKERY := Vector3(188,0,0)
 const SUPERMARKET := Vector3(232,0,0)
 const STATION := Vector3(276,0,0)
 
+const TOWN_INTERIORS = {
+	"school":{"title":"DEUTSCHSCHULE · JOHN DURAIRAJ","center":Vector3(324,0,0),"entry":Vector3(20,0,-10),"count":35,"topics":["education"]},
+	"hospital":{"title":"KRANKENHAUS · DOKTOR ANGEL","center":Vector3(370,0,0),"entry":Vector3(-20,0,-10),"count":35,"topics":["health"]},
+	"restaurant":{"title":"RAAYANS RESTAURANT","center":Vector3(416,0,0),"entry":Vector3(25,0,8),"count":40,"topics":["food"]},
+	"library":{"title":"BIBLIOTHEK · LESEN UND LEIHEN","center":Vector3(462,0,0),"entry":Vector3(-25,0,8),"count":25,"topics":["education","technology"]},
+	"post_office":{"title":"POST · DAVID","center":Vector3(508,0,0),"entry":Vector3(28,0,-2),"count":25,"topics":["public","connectors"]},
+	"town_hall":{"title":"RATHAUS · MICHEAL","center":Vector3(554,0,0),"entry":Vector3(-28,0,-2),"count":25,"topics":["public","personal"]},
+	"clothing_shop":{"title":"KLEIDUNG · GRÖSSEN UND FARBEN","center":Vector3(600,0,0),"entry":Vector3(22,0,14),"count":40,"topics":["clothes","adjectives"]},
+	"workplace":{"title":"ARBEITSPLATZ · BÜRO","center":Vector3(646,0,0),"entry":Vector3(-22,0,14),"count":35,"topics":["work","technology"]},
+	"police_station":{"title":"POLIZEI · ALEX","center":Vector3(692,0,0),"entry":Vector3(12,0,-14),"count":20,"topics":["public","travel"]},
+	"park":{"title":"STADTPARK · STRASSEN UND NATUR","center":Vector3(738,0,0),"entry":Vector3(-12,0,-14),"count":40,"topics":["hobbies","weather","travel"]},
+}
+
+var town_words: Dictionary = {}
+
 const APARTMENT_GROUPS = {
 	"apartment_living": ["das Sofa","der Tisch","der Stuhl","der Fernseher","der Teppich","die Lampe","das Fenster","die Tür","der Vorhang","das Regal","das Bücherregal","das Buch","die Uhr","das Bild","die Pflanze","das Telefon","die Wand","der Boden","das Radio","die Zeitung"],
 	"apartment_bedroom": ["das Bett","das Kissen","die Decke","die Matratze","der Schrank","der Spiegel","der Wecker","die Lampe","der Nachttisch","die Kleidung","die Hose","das Hemd","die Jacke","der Pullover","die Schuhe","der Koffer","der Rucksack","das Buch","das Handy","die Tür"],
@@ -51,6 +66,94 @@ func build(owner: Node3D, world: Node3D) -> void:
 	game.add_target("bakery_learning","Enter the expanded bakery",Vector3(96,0,-4.0))
 	game.add_target("supermarket_learning","Enter Regina's supermarket",Vector3(-23,0,3.0))
 	game.add_target("station_learning","Explore the railway station",Vector3(0,0,23.0))
+	build_town_interiors()
+
+func build_town_interiors() -> void:
+	for location_id in TOWN_INTERIORS:
+		var config: Dictionary = TOWN_INTERIORS[location_id]
+		var words = topic_words(config.topics,int(config.count))
+		town_words[location_id] = words
+		var center: Vector3 = config.center
+		var columns = 5 if int(config.count)<=25 else 7
+		var rows = ceili(float(words.size())/columns)
+		var width = maxf(24.0,columns*3.1+4.0)
+		var depth = maxf(18.0,rows*3.1+5.0)
+		build_room_shell(center,Vector3(width,0.3,depth),config.title+" · %d ENTDECKUNGEN"%words.size())
+		furnish_location(location_id,center,width,depth)
+		place_grid(words,center,location_id,columns,3.1)
+		game.add_target("exit_location:"+location_id,"Return to the town",center+Vector3(0,0,depth/2.0-2.0))
+		game.add_target("mission_location:"+location_id,"Start a physical "+location_id.replace("_"," ")+" mission",center+Vector3(0,0,depth/2.0-5.0))
+		var entry: Vector3 = config.entry
+		village.sign_text(str(config.title).get_slice(" · ",0),entry+Vector3(0,3.2,0),8.0)
+		village.box(village,entry+Vector3(0,0.08,0),Vector3(4.5,0.16,3.0),Color("d8c29d"))
+		game.add_target("enter_location:"+location_id,"Enter "+location_id.replace("_"," ").capitalize(),entry)
+
+func topic_words(topics: Array, count: int) -> Array:
+	var result: Array = []
+	for topic in topics:
+		for entry in game.curriculum.vocabulary(str(topic)):
+			var display = str(entry.get("display_german",entry.get("german","")))
+			if not display.is_empty() and display not in result: result.append(display)
+			if result.size()>=count: return result
+	# A location target is mandatory; fill any short topic from the reconciled
+	# catalog while retaining stable IDs and row provenance.
+	for entry in game.curriculum.vocabulary():
+		var display = str(entry.get("display_german",entry.get("german","")))
+		if not display.is_empty() and display not in result: result.append(display)
+		if result.size()>=count: break
+	return result
+
+func interior_center(location_id: String) -> Vector3:
+	return TOWN_INTERIORS.get(location_id,{}).get("center",Vector3.ZERO)
+
+func interior_entry(location_id: String) -> Vector3:
+	return TOWN_INTERIORS.get(location_id,{}).get("entry",Vector3.ZERO)
+
+func mission_word(location_id: String) -> String:
+	var words: Array = town_words.get(location_id,[])
+	return str(words[0]) if not words.is_empty() else ""
+
+func prop(file: String, at: Vector3, size: Vector3 = Vector3.ONE, angle: float = 0.0) -> void:
+	village.asset("furniture/"+file,at,size,village,angle)
+
+func furnish_location(location_id: String, center: Vector3, width: float, depth: float) -> void:
+	var back = -depth/2.0+1.4
+	match location_id:
+		"school":
+			for x in [-8.0,0.0,8.0]:
+				for z in [-4.5,2.0]:
+					prop("table",center+Vector3(x,0,z),Vector3(2.4,1.0,1.2))
+					prop("chair",center+Vector3(x,0,z+1.5),Vector3(0.9,1.1,0.9),PI)
+			for x in [-8.0,8.0]: prop("bookcaseOpen",center+Vector3(x,0,back),Vector3(1.7,2.5,0.8))
+		"hospital":
+			for x in [-8.0,0.0,8.0]: prop("bedDouble",center+Vector3(x,0,back+2),Vector3(2.5,1.0,2.4))
+			for x in [-7.0,-3.5,3.5,7.0]: prop("chairCushion",center+Vector3(x,0,3.5),Vector3(0.9,1.1,0.9),PI)
+			prop("bathroomSink",center+Vector3(width/2.0-2,0,back),Vector3(1.2,1.6,0.9))
+		"restaurant":
+			for x in [-8.0,0.0,8.0]:
+				prop("tableRound",center+Vector3(x,0,2.5),Vector3(1.8,1.0,1.8))
+				prop("chairCushion",center+Vector3(x-1.6,0,2.5),Vector3(0.8,1.0,0.8),-PI/2)
+				prop("chairCushion",center+Vector3(x+1.6,0,2.5),Vector3(0.8,1.0,0.8),PI/2)
+			prop("kitchenStove",center+Vector3(-5,0,back),Vector3(1.6,1.8,1.0))
+			prop("kitchenSink",center+Vector3(0,0,back),Vector3(1.8,1.6,1.0))
+			prop("kitchenFridge",center+Vector3(5,0,back),Vector3(1.5,2.3,1.2))
+		"library":
+			for x in [-8.0,-4.0,4.0,8.0]: prop("bookcaseOpen",center+Vector3(x,0,back),Vector3(1.7,2.6,0.8))
+			for x in [-5.0,5.0]: prop("table",center+Vector3(x,0,2),Vector3(3.0,1.0,1.3))
+		"clothing_shop":
+			for x in [-9.0,-4.5,0.0,4.5,9.0]: prop("coatRackStanding",center+Vector3(x,0,back+1),Vector3(1.1,2.0,1.1))
+			prop("bathroomMirror",center+Vector3(width/2.0-1.0,1.2,0),Vector3(1.4,2.0,0.5),-PI/2)
+		"park":
+			for x in [-10.0,-5.0,5.0,10.0]: village.asset("town/tree",center+Vector3(x,0,back+1),Vector3(2.2,4.5,2.2))
+			village.bench(center+Vector3(-6,0.5,3)); village.bench(center+Vector3(6,0.5,3))
+		_:
+			# Post office, town hall, workplace and police station share a
+			# recognizable public-service counter and waiting layout.
+			for x in [-7.0,0.0,7.0]:
+				prop("table",center+Vector3(x,0,back+2),Vector3(2.6,1.0,1.2))
+				prop("chair",center+Vector3(x,0,back+3.4),Vector3(0.9,1.1,0.9),PI)
+			for x in [-6.0,-2.0,2.0,6.0]: prop("chairCushion",center+Vector3(x,0,3.5),Vector3(0.85,1.0,0.85),PI)
+			prop("bookcaseClosed",center+Vector3(width/2.0-1.5,0,back),Vector3(1.6,2.5,0.8))
 
 func build_room_shell(center: Vector3, size: Vector3, title: String) -> void:
 	village.box(village,center+Vector3(0,-0.15,0),size,Color("ba9470"),true)
@@ -70,6 +173,8 @@ func place_object(display: String, at: Vector3, location: String, variant: int) 
 	if entry.is_empty():
 		push_warning("World vocabulary missing: "+display)
 		return
+	entry = entry.duplicate(true)
+	if str(entry.get("audio","")).is_empty(): entry.audio = "browser-tts:"+str(entry.get("display_german",display))
 	serial += 1
 	var root = Node3D.new(); village.add_child(root); root.position = at
 	var visual: Node3D
@@ -83,6 +188,10 @@ func place_object(display: String, at: Vector3, location: String, variant: int) 
 	elif "stuhl" in key: visual=village.asset("furniture/chairCushion",Vector3.ZERO,Vector3(0.8,1.2,0.8),root)
 	elif "tisch" in key: visual=village.asset("furniture/tableRound",Vector3.ZERO,Vector3(1.7,1.0,1.4),root)
 	elif "kühlschrank" in key: visual=village.asset("furniture/kitchenFridge",Vector3.ZERO,Vector3(1.2,2.1,1.0),root)
+	elif "buch" in key or "zeitung" in key or "magazin" in key or "heft" in key: visual=village.asset("furniture/books",Vector3(0,0.25,0),Vector3(0.9,0.7,0.9),root)
+	elif "computer" in key or "internet" in key or "telefon" in key or "handy" in key: visual=village.asset("furniture/televisionModern",Vector3(0,0.35,0),Vector3(0.9,0.8,0.5),root)
+	elif "kleid" in key or "hemd" in key or "hose" in key or "jacke" in key or "schuh" in key or "hut" in key: visual=village.asset("furniture/coatRackStanding",Vector3.ZERO,Vector3(0.7,1.4,0.7),root)
+	elif "baum" in key or "blume" in key or "park" in key: visual=village.asset("town/tree",Vector3.ZERO,Vector3(1.3,2.3,1.3),root)
 	elif "brot" in key or "brötchen" in key: visual=village.asset("food/bread",Vector3(0,0.35,0),Vector3(0.8,0.4,0.55),root)
 	elif "croissant" in key or "brezel" in key: visual=village.asset("food/croissant",Vector3(0,0.35,0),Vector3(0.7,0.35,0.5),root)
 	elif "apfel" in key: visual=village.asset("food/apple",Vector3(0,0.35,0),Vector3(0.55,0.55,0.55),root)
