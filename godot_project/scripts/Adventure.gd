@@ -1,6 +1,6 @@
 extends Node3D
 
-const VERSION = "0.4.0 · Stable World Preview"
+const VERSION = "0.4.0 · Stable World Expansion"
 const State = preload("res://scripts/ChapterState.gd")
 const Player = preload("res://scripts/AdventurePlayer.gd")
 const Village = preload("res://scripts/Village.gd")

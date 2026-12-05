@@ -3,7 +3,7 @@
 > **Don't just learn German. Live it.**
 
 [![Play Wortopia](https://img.shields.io/badge/PLAY-WORTOPIA-2e6254?style=for-the-badge)](https://arjunselvakumar93.github.io/Wortopia/)
-[![Version](https://img.shields.io/badge/version-0.4.0_preview-d8ab56)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-0.4.0-d8ab56)](CHANGELOG.md)
 [![Validate and export Wortopia](https://github.com/arjunselvakumar93/Wortopia/actions/workflows/build-and-deploy.yml/badge.svg)](https://github.com/arjunselvakumar93/Wortopia/actions/workflows/build-and-deploy.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-2e6254.svg)](LICENSE)
 
