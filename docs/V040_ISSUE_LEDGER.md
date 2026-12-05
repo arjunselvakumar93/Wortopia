@@ -1,0 +1,27 @@
+# Wortopia v0.4.0 issue ledger
+
+Last updated: 2026-12-05
+
+This ledger records independently reproduced behavior. A passing export or unit-style callback is not treated as proof of a working player journey.
+
+| ID | Reproduction and observation | Root cause | Repair / status | Verification |
+|---|---|---|---|---|
+| V040-000 | Start a new game, skip the arrival, and walk forward from the station. A large dark-green rectangle enters the lower-right viewport. | MSD's translucent 3D nameplate billboard was close enough to the camera to expand across the near plane; static sign boards were also allowed to intersect camera paths. | Added near-camera visibility ranges to both nameplate layers and camera collision to overhead sign boards, then regenerated the baked village. | Reproduced before repair in the packaged v0.4.0 build; repeated the same Chromium keyboard journey after repair and visually confirmed an unobstructed viewport. |
+| V040-001 | Open the public game at 960×600, start a story, press `J`. Location rows draw through the Return button and HUD panels remain visually busy behind the modal. | The journal used one fixed-height `Label` for content taller than its panel. | Replaced the body with a bounded `ScrollContainer`; HUD layering remains under review for smaller aspect ratios. | Godot chapter suite passes; packaged browser screenshot gate added. |
+| V040-002 | Start a new game and skip the arrival. Monica's notification is white text directly over a bright town background. | Toast text had outline only and no backing surface. | Added an opaque, high-contrast toast panel with guarded timeout behavior. | Packaged Chromium journey passes with no page/runtime errors. |
+| V040-003 | In gameplay, inspect the upper-right HUD below Menu. The small build label overlaps nearby content and is difficult to read. | Version text occupied a narrow fixed rectangle beneath the menu. | Removed redundant in-game version text; the version remains prominent on the main menu and runtime log. | Screenshot inspection at 1280×720. |
+| V040-004 | Run the headless suites where `user://` is not writable. Tests abort after null `FileAccess` calls even though Godot can return a nominal process status. | Test setup assumed the OS profile directory was writable. CI also matched exact count strings instead of relying on suite exit status plus a generic zero-failure result. | Test execution now uses explicit writable profiles locally; CI accepts expanding check totals and still requires zero failures. Additional defensive file handling is pending. | 37 chapter and 44 curriculum checks pass with an isolated writable profile. |
+| V040-005 | Review the deployment workflow. It exports WebAssembly but never drives the exported package. | Browser journeys existed only as ignored local tooling. | Added a tracked Playwright smoke gate that opens the package over HTTP, waits for the v0.4.0 runtime signal, uses mouse/keyboard input, and uploads screenshots/logs. | Local packaged run: 12.6 s startup, 0 page errors, 0 failed requests. |
+| V040-006 | Load the current public v0.3.1 build and complete the existing scripted journey. | No deployment failure reproduced; package is valid but first-load time and frame pacing are weaker than the release report conveyed. | Performance and loading UX remain active v0.4.0 work. | Public Chromium run: ready signal 13.05 s; journey completion 69.94 s; median frame 33.2 ms (~30 FPS); 0 failed requests. |
+
+## Confirmed preserved systems
+
+- Public main menu, mood choice, arrival, movement, Monica interaction, save reload, Academy entry, and WebGL initialization.
+- 1,017 catalog entries; all 960 supplied source rows accounted for across 26 categories.
+- 150 listening, 150 reading, 100 writing, 20 grammar, and four mini-game definitions.
+- 215 registered vocabulary objects across the apartment, bakery, supermarket, and station.
+- Schema-4 saves and migration coverage from schema 2.
+
+## Honest release boundary
+
+The ten additional town interiors and Chapters 2–10 are not complete at this checkpoint. They must not be reported as playable until they have physical entrances, inspectable objects, location-specific missions, save integration, and browser journey evidence.

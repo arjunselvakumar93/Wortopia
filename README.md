@@ -1,14 +1,49 @@
 # Wortopia
 
-A German A1–A2 learning adventure built with Godot 4.7.2. Version 0.3.1 combines the existing 3D opening chapter and Academy with a reusable physical vocabulary-discovery system and the complete supplied 960-row study source.
+> **Don't just learn German. Live it.**
 
-[Public game](https://arjunselvakumar93.github.io/Wortopia/) · [v0.3.1 release report and screenshots](docs/RELEASE_0_3_1.md) · [Curriculum reconciliation](docs/CURRICULUM_RECONCILIATION.md) · [Asset licenses](docs/ASSET_LICENSES.md) · [Architecture and roadmap](docs/OVERHAUL_ROADMAP.md)
+[![Play Wortopia](https://img.shields.io/badge/PLAY-WORTOPIA-2e6254?style=for-the-badge)](https://arjunselvakumar93.github.io/Wortopia/)
+[![Version](https://img.shields.io/badge/version-0.4.0_preview-d8ab56)](CHANGELOG.md)
+[![Validate and export Wortopia](https://github.com/arjunselvakumar93/Wortopia/actions/workflows/build-and-deploy.yml/badge.svg)](https://github.com/arjunselvakumar93/Wortopia/actions/workflows/build-and-deploy.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-2e6254.svg)](LICENSE)
 
-## The opening chapter
+Wortopia is a cozy, browser-playable 3D German-learning adventure built with Godot. Walk through Lindenhof, meet its residents, inspect objects in context, and turn vocabulary practice into physical missions. No account or learning backend is required; progress stays on the player's device.
 
-Arrive at the station, find Monica's keys, explore Leo's apartment, introduce yourself to Angel and order a bread roll from Joseph. The new scene uses licensed animated characters, modular timber buildings, a planted square, a passenger train, furnished interiors and a redesigned interface. Listening, reading and writing each have a small taught activity. Speaking is a future feature.
+**[Play in your browser](https://arjunselvakumar93.github.io/Wortopia/)** · [Release evidence](docs/RELEASE_0_3_1.md) · [Curriculum reconciliation](docs/CURRICULUM_RECONCILIATION.md) · [Asset licenses](docs/ASSET_LICENSES.md)
 
-Story checkpoints, inventory, vocabulary, activities, mistakes, coins and XP save locally on the device. The Academy provides 26 topic categories, multi-question sessions, vocabulary discovery, listening, reading, structured writing, grammar and four mini-game mechanics. Repeating an interaction does not duplicate its reward. No remote account or learning backend is connected.
+![Wortopia town square with Leo, Monica, Angel, Joseph and Tiger](docs/screenshots/v031-web-gameplay.png)
+
+## What is playable
+
+- An opening story chapter: arrive by train, meet Monica, explore Leo's home, introduce yourself to Angel, and order from Joseph.
+- Physical vocabulary discovery across a four-room apartment, bakery, supermarket, and railway station.
+- 1,017 catalog entries, including every row in the supplied 960-row, 26-topic source document.
+- 150 listening, 150 reading, 100 structured writing, and 20 grammar activities.
+- Multi-question Academy sessions, bookmarks, a mistake notebook, revision state, location journals, and four reusable mini-game mechanics.
+- German pronunciation through 60 prerecorded clips plus browser/device speech when available.
+- Schema-4 local saves for story state, inventory, rewards, learning history, graphics preferences, and discoveries.
+
+The current release is an A1 foundation and one complete opening chapter—not full A1/A2 coverage. Speaking assessment, AI tutoring, cloud accounts, and advanced analytics remain roadmap work.
+
+## See the world
+
+| Physical discovery | Learning Academy |
+|---|---|
+| ![Discovering a vocabulary object in Leo's apartment](docs/screenshots/v031-discovery-card.png) | ![Academy learning interface](docs/screenshots/v031-web-academy.png) |
+| ![Exploring Regina's supermarket](docs/screenshots/v031-supermarket.png) | ![Answer feedback in a learning session](docs/screenshots/v031-web-feedback.png) |
+
+These are screenshots from the running Godot web export. Additional viewport and location evidence is kept in [`docs/screenshots/`](docs/screenshots/).
+
+## Learning design
+
+Wortopia connects four layers instead of presenting an isolated quiz bank:
+
+1. **Encounter** — see a German word on an object, sign, document, or in dialogue.
+2. **Interact** — physically approach it and inspect its article, meaning, pronunciation, and example.
+3. **Practice** — answer varied listening, reading, writing, vocabulary, grammar, or mini-game questions.
+4. **Revise** — mistakes and learning state persist for later sessions without allowing repeat-reward farming.
+
+The curriculum uses original exercises. Goethe-Institut A1 materials inform coverage review, but Wortopia is not endorsed by Goethe-Institut and does not guarantee examination success. See [curriculum provenance and reconciliation](docs/CURRICULUM_RECONCILIATION.md).
 
 ## Controls
 
@@ -16,40 +51,100 @@ Story checkpoints, inventory, vocabulary, activities, mistakes, coins and XP sav
 |---|---|
 | WASD / arrow keys | Walk |
 | Shift | Run |
-| Hold right mouse and move | Rotate camera |
+| Hold right mouse | Rotate the camera |
 | Mouse wheel | Zoom |
-| E | Interact with nearby character, door or vocabulary object |
-| V | Toggle nearby German Vocabulary Vision labels |
+| E | Interact / inspect |
+| V | Toggle Vocabulary Vision |
 | Tab | Inventory |
+| J | Quest and discovery journal |
 | M | Town guide |
-| J | Quest journal |
-| Esc | Pause / close panel / skip arrival |
+| Esc | Pause, close a panel, or skip the arrival |
 
-Autosaves run at story checkpoints and every ten seconds during play. Pause includes save and load controls. `S` only moves backward.
+## Architecture
 
-## Run and validate
+```mermaid
+flowchart LR
+    Browser[Browser · WebGL 2] --> Export[Godot 4 web export]
+    Export --> World[3D world + story]
+    Export --> Academy[Learning Academy]
+    World --> Catalog[Validated A1 catalog]
+    Academy --> Catalog
+    World --> Save[Schema-4 local save]
+    Academy --> Save
+    Source[960-row source] --> Reconcile[Import + reconciliation]
+    Reconcile --> Catalog
+    Actions[GitHub Actions] --> Tests[Godot + browser gates]
+    Tests --> Pages[GitHub Pages]
+```
 
-Open `godot_project/project.godot` with standard Godot 4.7.2 (GDScript, Compatibility renderer). Install the matching web export templates for browser builds.
+The shipped game is deliberately client-only. Core play never depends on a paid API, remote database, authentication service, or unreleased AI system.
+
+### Repository map
+
+```text
+godot_project/
+  assets/          licensed models, fonts, and German audio
+  curriculum/a1/   reconciled vocabulary and original exercises
+  scenes/          game and optimized village scenes
+  scripts/         world, player, state, curriculum, and UI systems
+  tests/           headless chapter and curriculum integration checks
+docs/              GitHub Pages export, reports, licenses, screenshots
+tools/browser/     packaged-build Chromium smoke test
+A1_VOCABULARY_SOURCE.txt
+```
+
+## Local development
+
+Use Godot **4.7.2** with matching web export templates. The project uses GDScript and the Compatibility renderer.
 
 ```sh
 godot --headless --path godot_project --editor --import --quit
 godot --headless --path godot_project --script tests/chapter_test.gd
+godot --headless --path godot_project --script tests/curriculum_test.gd
 godot --path godot_project
+```
+
+Build and serve the browser edition:
+
+```sh
 mkdir -p build/web
 godot --headless --path godot_project --export-release Web ../build/web/index.html
 python -m http.server 8765 --directory build/web
 ```
 
-After changing village composition, regenerate the optimized scene before testing/exporting:
+Then open `http://127.0.0.1:8765/`. Do not open the generated HTML directly from disk; WebAssembly resources require HTTP.
+
+### Browser smoke test
 
 ```sh
-godot --headless --path godot_project --script tests/bake_village.gd -- --bake-village
+cd tools/browser && npm ci && npx playwright install chromium && cd ../..
+GAME_URL=http://127.0.0.1:8765/ node tools/browser/smoke.cjs
 ```
 
-The chapter test exercises the actual scene and UI callbacks, rewards, activities, save/load, movement and floor collision. Browser exports are single-threaded WebGL 2 and do not require cross-origin isolation headers. Settings provides Low, Medium and High graphics profiles; Low is the web default, while High enables the sharpest 3D viewport and detailed sun shadows.
+The validation workflow imports and compiles the project, runs both Godot suites, creates the release export, drives the packaged game with Chromium, captures diagnostics, and compares the validated package with the checked-in Pages build. Exact test totals are not hardcoded, so adding a legitimate check does not break CI.
 
-The validation workflow imports, tests and exports feature branches. The repository retains its existing branch-based GitHub Pages publishing source: validated web export files live in `docs/`, and GitHub's Pages Actions pipeline builds and deploys them after main is updated. Browser performance and visual acceptance are separate gates; a successful export alone does not establish release quality.
+## Deployment
 
-## Scope
+```text
+feature branch → Godot tests → web export → browser smoke test
+               → reviewed docs/ package → main → GitHub Pages
+```
 
-The long-term plan remains twenty A1/A2 chapters, Goethe-oriented skills, Wortopedia, Ask John tutoring, adaptive revision, examinations and analytics. Those systems are documented roadmap items. This release work implements one small opening adventure, rather than the whole curriculum. It does not claim visual parity with large commercial games.
+The live site publishes the validated static Godot files in `docs/`. A green export job alone is not considered gameplay verification; release acceptance also uses keyboard/mouse journeys, screenshots, runtime logs, resource checks, and save migration tests.
+
+## Current limitations and roadmap
+
+- The remaining school, hospital, restaurant, library, post office, town hall, clothing shop, workplace, police station, and park interiors are being built incrementally.
+- Only Chapter 1 currently has a complete playable mission chain; Chapters 2–10 are planned story expansions.
+- Browser speech availability varies by operating system and installed voices; prerecorded audio covers 60 listening prompts.
+- Writing evaluation is deterministic and structured. It is not comprehensive free-form or AI assessment.
+- Speaking practice and assessment are not implemented.
+- The first load includes the Godot WebAssembly runtime and game package; later visits normally benefit from browser caching.
+
+See the [development roadmap](docs/DEVELOPMENT_ROADMAP.md) and [game design](docs/GAME_DESIGN.md) for the longer-term direction.
+
+## Assets, license, and contributions
+
+Wortopia is available under the [MIT License](LICENSE). Shipped models are selected from CC0 Kenney packs; Noto fonts retain their SIL Open Font License notices; Godot's MIT and third-party notices are included. The complete register is in [docs/ASSET_LICENSES.md](docs/ASSET_LICENSES.md).
+
+Contributions are welcome when they preserve save compatibility, curriculum provenance, licenses, and the no-fabricated-claims standard. Read [CONTRIBUTING.md](CONTRIBUTING.md) before opening a change.

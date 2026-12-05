@@ -1,5 +1,10 @@
 # Godot
-tools/
+tools/*
+!tools/browser/
+tools/browser/*
+!tools/browser/package.json
+!tools/browser/package-lock.json
+!tools/browser/smoke.cjs
 evidence/
 *.import
 *.pdb
@@ -40,6 +45,8 @@ pip-delete-this-directory.txt
 CLAUDE.md
 
 # Testing
+.test-profile/
+test-results/
 .pytest_cache/
 htmlcov/
 .coverage

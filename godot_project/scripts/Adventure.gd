@@ -1,6 +1,6 @@
 extends Node3D
 
-const VERSION = "0.3.1 · Immersive World Learning"
+const VERSION = "0.4.0 · Stable World Preview"
 const State = preload("res://scripts/ChapterState.gd")
 const Player = preload("res://scripts/AdventurePlayer.gd")
 const Village = preload("res://scripts/Village.gd")
@@ -38,6 +38,7 @@ var activity_mode = ""
 var input_answer: LineEdit
 var activity_feedback: Label
 var toast_label: Label
+var toast_panel: Panel
 var cat: Node3D
 var photographed = false
 var metrics: Array[float] = []
@@ -231,6 +232,10 @@ func npc(id: String, title: String, file: String, at: Vector3) -> Node3D:
 	label.outline_size = 14
 	label.visibility_range_end = 18.0
 	label.visibility_range_end_margin = 3.0
+	# A billboard intersecting the camera becomes a solid dark-green viewport
+	# obstruction. Fade the complete nameplate before it reaches the near plane.
+	label.visibility_range_begin = 5.0
+	label.visibility_range_begin_margin = 1.5
 	root.add_child(label)
 	var plate = MeshInstance3D.new()
 	plate.name = "Nameplate"
@@ -244,6 +249,8 @@ func npc(id: String, title: String, file: String, at: Vector3) -> Node3D:
 	plate.position = Vector3(0,2.52,0)
 	plate.visibility_range_end = 18.0
 	plate.visibility_range_end_margin = 3.0
+	plate.visibility_range_begin = 5.0
+	plate.visibility_range_begin_margin = 1.5
 	root.add_child(plate)
 	return root
 
@@ -440,7 +447,6 @@ func build_hud() -> void:
 	location_label = text(hud,"",Rect2(450,28,400,40),22,Color("fff6df"))
 	location_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	button(hud,"  Menu",Rect2(1110,24,146,46),pause_menu)
-	text(hud,"v"+VERSION,Rect2(1098,77,172,26),11)
 	var objective = panel(hud,Rect2(24,548,370,145))
 	text(objective,"CHAPTER 01  /  A NEW BEGINNING",Rect2(18,13,340,20),12)
 	mission = text(objective,"",Rect2(18,40,334,62),19)
@@ -459,8 +465,11 @@ func build_hud() -> void:
 	prompt.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	prompt.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	prompt_panel.hide()
-	toast_label = text(hud,"",Rect2(340,120,600,50),21,Color("fff5d8"))
+	toast_panel = panel(hud,Rect2(340,112,600,64),Color(0.035,0.12,0.10,0.94))
+	toast_label = text(toast_panel,"",Rect2(20,8,560,48),19,Color("fff5d8"))
 	toast_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	toast_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	toast_panel.hide()
 
 func update_hud() -> void:
 	money.text = "  %d coins     +  %d XP" % [state.data.coins,state.data.xp]
@@ -612,8 +621,12 @@ func _unhandled_key_input(event: InputEvent) -> void:
 
 func toast(message: String) -> void:
 	toast_label.text = message
+	toast_panel.show()
 	var timer = get_tree().create_timer(5)
-	timer.timeout.connect(func(): if is_instance_valid(toast_label): toast_label.text="")
+	timer.timeout.connect(func():
+		if is_instance_valid(toast_label) and toast_label.text == message:
+			toast_label.text=""
+			toast_panel.hide())
 
 func teleport(at: Vector3, next_room: String) -> void:
 	player.position = at+Vector3(0,0.2,0)
@@ -901,7 +914,12 @@ func journal() -> void:
 		result += "%s  %d / %d\n" % [location.replace("_"," ").capitalize(),found,ids.size()]
 	var active: Dictionary = state.data.get("current_world_mission",{})
 	if not active.is_empty(): result += "\nACTIVE: "+str(active.get("instruction",""))
-	text(p,result,Rect2(30,145,680,345),16)
+	var scroll = ScrollContainer.new()
+	p.add_child(scroll)
+	scroll.position = Vector2(30,145)
+	scroll.size = Vector2(680,330)
+	var journal_text = text(scroll,result,Rect2(0,0,650,510),16)
+	journal_text.custom_minimum_size = Vector2(650,510)
 
 func town_map() -> void:
 	var p = overlay("Around the neighbourhood","North is up · the station is south · follow the objective distance on your HUD.")

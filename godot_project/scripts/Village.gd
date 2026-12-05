@@ -97,7 +97,10 @@ func asset(file: String, at: Vector3, size: Vector3, parent: Node3D = self, angl
 	return holder
 
 func sign_text(text: String, at: Vector3, width: float = 4, parent: Node3D = self, color: Color = Color("fff3d4")) -> void:
-	box(parent,at,Vector3(width,0.65,0.18),Color("24483d"))
+	# Signs sit near several camera paths. A thin collision plane lets the
+	# SpringArm shorten before the camera enters the opaque green sign mesh.
+	# The signs are mounted above the player's capsule, so walking remains free.
+	box(parent,at,Vector3(width,0.65,0.18),Color("24483d"),true)
 	var label = Label3D.new()
 	label.text = text
 	label.font_size = 60

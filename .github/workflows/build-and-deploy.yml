@@ -55,13 +55,13 @@ jobs:
         run: |
           set -euo pipefail
           godot --headless --path godot_project --script tests/chapter_test.gd 2>&1 | tee /tmp/tests.log
-          grep '37 checks; 0 failures' /tmp/tests.log
+          grep -E 'RESULT: [0-9]+ checks; 0 failures' /tmp/tests.log
       - name: Validate curriculum and learning sessions
         shell: bash
         run: |
           set -euo pipefail
           godot --headless --path godot_project --script tests/curriculum_test.gd 2>&1 | tee /tmp/curriculum-tests.log
-          grep '44 curriculum checks; 0 failures' /tmp/curriculum-tests.log
+          grep -E 'RESULT: [0-9]+ curriculum checks; 0 failures' /tmp/curriculum-tests.log
       - name: Export single-threaded WebGL game
         shell: bash
         run: |
@@ -71,8 +71,27 @@ jobs:
           test -s build/web/index.html
           test -s build/web/index.wasm
           test -s build/web/index.pck
-          printf '{"version":"0.3.1-immersive-world","commit":"%s","run":"%s"}\n' "$GITHUB_SHA" "$GITHUB_RUN_ID" > build/web/build.json
+          printf '{"version":"0.4.0-stable-world","commit":"%s","run":"%s"}\n' "$GITHUB_SHA" "$GITHUB_RUN_ID" > build/web/build.json
           touch build/web/.nojekyll
+      - name: Browser smoke test the packaged game
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd tools/browser
+          npm ci
+          npx playwright install --with-deps chromium
+          cd ../..
+          python3 -m http.server 8765 --directory build/web >/tmp/wortopia-http.log 2>&1 &
+          server_pid=$!
+          trap 'kill "$server_pid"' EXIT
+          GAME_URL=http://127.0.0.1:8765/ node tools/browser/smoke.cjs
+      - name: Preserve browser diagnostics
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: wortopia-browser-smoke
+          path: test-results
+          if-no-files-found: ignore
       - name: Preserve validated web build
         uses: actions/upload-artifact@v4
         with:
@@ -80,14 +99,15 @@ jobs:
           path: build/web
           include-hidden-files: true
       - name: Verify the published static export
+        if: github.ref == 'refs/heads/main'
         shell: bash
         run: |
           set -euo pipefail
           test -s docs/index.html
           test -s docs/index.pck
           test -s docs/index.wasm
-          grep -q '0.3.1-immersive-world' docs/index.html
-          jq -e '.version == "0.3.1-immersive-world"' docs/build.json > /dev/null
+          grep -q '0.4.0-stable-world' docs/index.html
+          jq -e '.version == "0.4.0-stable-world"' docs/build.json > /dev/null
           cmp docs/index.wasm build/web/index.wasm
           source_commit=$(jq -r '.commit' docs/build.json)
           git diff --exit-code "$source_commit" HEAD -- godot_project
