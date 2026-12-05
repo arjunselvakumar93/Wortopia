@@ -55,6 +55,7 @@ The detailed reproduction ledger is in [V040_ISSUE_LEDGER.md](V040_ISSUE_LEDGER.
 - Curriculum/world/save suite: **55 checks, 0 failures**.
 - Packaged Chromium smoke: **0 page errors, 0 failed requests, 0 Godot runtime errors**.
 - Local expanded package Chromium: **3.100 seconds to the Godot ready signal** and **12.561 seconds for the complete mouse/keyboard smoke journey**.
+- Final packaged story/save/reload journey: **11.749 seconds to ready**, **70.405 seconds end-to-end**, schema-4 save restored at story stage 1, 0 page errors, and 0 failed requests.
 - Frame sampling: **200 samples**, median **33.3 ms**, p95 **33.4 ms**, mean **30.16 ms** (about 30–33 FPS in Chromium headless on Intel Iris Xe).
 - Ten native-rendered location screenshots were captured and visually inspected after furnishing.
 - README local links: **24 checked, 0 missing** before final packaging.

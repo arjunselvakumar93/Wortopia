@@ -1,6 +1,6 @@
 {
-    "commit":  "08ff692588b27e0ac1924c98adbceba4e71691d0",
-    "validation":  "37 chapter checks and 44 curriculum/world checks passed before export; Chromium story and learning persistence passed",
-    "version":  "0.3.1-immersive-world",
-    "publishing":  "existing Pages Actions pipeline"
+  "version": "0.4.0-stable-world",
+  "commit": "c3f53171c790bbbeed3b5f9e0b5941d6c8d2963a",
+  "validation": "37 chapter checks and 55 curriculum/world/save checks passed; Chromium and Firefox packaged journeys completed without page, request, or Godot runtime errors",
+  "publishing": "existing GitHub Pages Actions pipeline"
 }
