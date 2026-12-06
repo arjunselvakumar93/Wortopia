@@ -12,7 +12,7 @@ const OBJECTIVES = [
 var data: Dictionary = fresh()
 
 static func fresh() -> Dictionary:
-	return {"version":4,"stage":0,"coins":20,"xp":0,"items":["Bag: Suitcase"],"vocabulary":[],"objects":[],"activities":[],"mistakes":[],"position":[0,0,17],"room":"town","sensitivity":0.003,"translation":true,"sun_shadows":false,"graphics_quality":"Low" if OS.has_feature("web") else "High","text_scale":1.0,"learning":{},"bookmarks":[],"session_history":[],"rewarded_exercises":[],"source_import_status":"960/960 supplied rows reconciled","discovered_vocabulary":[],"discovered_objects":[],"location_discovery":{},"completed_world_missions":[],"current_world_mission":{},"vocabulary_vision":false,"world_labels":true}
+	return {"version":4,"stage":0,"coins":20,"xp":0,"items":["Bag: Suitcase"],"vocabulary":[],"objects":[],"activities":[],"mistakes":[],"position":[0,0,17],"room":"town","sensitivity":0.003,"translation":true,"sun_shadows":false,"graphics_quality":"Medium" if OS.has_feature("web") else "High","text_scale":1.0,"learning":{},"bookmarks":[],"session_history":[],"rewarded_exercises":[],"source_import_status":"960/960 supplied rows reconciled","discovered_vocabulary":[],"discovered_objects":[],"location_discovery":{},"completed_world_missions":[],"current_world_mission":{},"vocabulary_vision":false,"world_labels":true}
 
 func reset() -> void:
 	data = fresh()

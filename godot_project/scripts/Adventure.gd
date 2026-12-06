@@ -1,6 +1,6 @@
 extends Node3D
 
-const VERSION = "0.4.0 · Stable World Expansion"
+const VERSION = "0.4.2 · Sharpness Update"
 const State = preload("res://scripts/ChapterState.gd")
 const Player = preload("res://scripts/AdventurePlayer.gd")
 const Village = preload("res://scripts/Village.gd")
@@ -129,15 +129,41 @@ func setup_browser_viewport() -> void:
 	background.texture = view.get_texture()
 	background.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	background.stretch_mode = TextureRect.STRETCH_SCALE
+	background.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
 	background.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	background.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	apply_graphics_quality(str(state.data.get("graphics_quality","Low")),false)
+	get_viewport().size_changed.connect(_refresh_browser_quality)
+	apply_graphics_quality(str(state.data.get("graphics_quality","Medium")),false)
+
+func browser_render_size(quality: String) -> Vector2i:
+	var window_size = Vector2(DisplayServer.window_get_size())
+	if window_size.x < 1 or window_size.y < 1:
+		window_size = Vector2(1280,720)
+	# canvas_items preserves the 16:9 design viewport and letterboxes other
+	# browser shapes. Size the 3D buffer from that content rectangle, not the
+	# outer window, so 4:3 windows never stretch the world horizontally.
+	var design_aspect = 1280.0/720.0
+	var content_size = window_size
+	if window_size.x/window_size.y > design_aspect:
+		content_size.x = window_size.y*design_aspect
+	else:
+		content_size.y = window_size.x/design_aspect
+	var scale = {"Low":0.625,"Medium":0.75,"High":0.875}[quality]
+	var cap = {"Low":Vector2(960,540),"Medium":Vector2(1280,720),"High":Vector2(1600,900)}[quality]
+	var target = content_size*scale
+	var cap_scale = minf(1.0,minf(cap.x/target.x,cap.y/target.y))
+	target *= cap_scale
+	return Vector2i(maxi(2,roundi(target.x/2.0)*2),maxi(2,roundi(target.y/2.0)*2))
+
+func _refresh_browser_quality() -> void:
+	if OS.has_feature("web") and is_instance_valid(browser_view):
+		apply_graphics_quality(str(state.data.get("graphics_quality","Medium")),false)
 
 func apply_graphics_quality(value: String, persist: bool = true) -> void:
-	var quality = value if value in ["Low","Medium","High"] else ("Low" if OS.has_feature("web") else "High")
+	var quality = value if value in ["Low","Medium","High"] else ("Medium" if OS.has_feature("web") else "High")
 	if OS.has_feature("web") and is_instance_valid(browser_view):
-		browser_view.size = {"Low":Vector2i(640,360),"Medium":Vector2i(800,450),"High":Vector2i(960,540)}[quality]
-		browser_view.msaa_3d = Viewport.MSAA_DISABLED
+		browser_view.size = browser_render_size(quality)
+		browser_view.msaa_3d = {"Low":Viewport.MSAA_DISABLED,"Medium":Viewport.MSAA_DISABLED,"High":Viewport.MSAA_2X}[quality]
 	else:
 		get_viewport().msaa_3d = {"Low":Viewport.MSAA_DISABLED,"Medium":Viewport.MSAA_2X,"High":Viewport.MSAA_4X}[quality]
 	sun_light.shadow_enabled = quality == "High"
@@ -145,7 +171,8 @@ func apply_graphics_quality(value: String, persist: bool = true) -> void:
 	state.data.sun_shadows = sun_light.shadow_enabled
 	if persist:
 		state.save()
-	print("GRAPHICS_QUALITY %s resolution=%s shadows=%s" % [quality,str(browser_view.size) if is_instance_valid(browser_view) else "window",sun_light.shadow_enabled])
+	var aa = {"Low":"off","Medium":"off","High":"MSAA 2x"}[quality] if OS.has_feature("web") else {"Low":"off","Medium":"MSAA 2x","High":"MSAA 4x"}[quality]
+	print("GRAPHICS_QUALITY %s resolution=%s shadows=%s aa=%s post_processing=off" % [quality,str(browser_view.size) if is_instance_valid(browser_view) else "window",sun_light.shadow_enabled,aa])
 
 func lighting() -> void:
 	var environment = WorldEnvironment.new()
@@ -980,14 +1007,15 @@ func settings() -> void:
 	p.add_child(quality)
 	quality.position = Vector2(300,145)
 	quality.size = Vector2(380,46)
-	for value in ["Low Â· faster web play","Medium Â· balanced","High Â· shadows and detail"]:
+	for value in ["Low · 62.5% · AA off","Medium · 75% · AA off","High · 87.5% · 2× MSAA + shadows"]:
 		quality.add_item(value)
-	quality.select(["Low","Medium","High"].find(str(state.data.get("graphics_quality","Low"))))
+	quality.select(["Low","Medium","High"].find(str(state.data.get("graphics_quality","Medium"))))
 	quality.item_selected.connect(func(index): apply_graphics_quality(["Low","Medium","High"][index]))
-	text(p,"Mouse sensitivity",Rect2(30,210,660,36),22)
+	text(p,"Web caps: 960×540 / 1280×720 / 1600×900. UI stays full resolution; TAA, FSR, motion blur and depth of field are off.",Rect2(30,194,660,44),14)
+	text(p,"Mouse sensitivity",Rect2(30,238,660,36),22)
 	var slider = HSlider.new()
 	p.add_child(slider)
-	slider.position = Vector2(30,250)
+	slider.position = Vector2(30,276)
 	slider.size = Vector2(650,40)
 	slider.min_value = 0.001
 	slider.max_value = 0.008
@@ -996,20 +1024,20 @@ func settings() -> void:
 	slider.value_changed.connect(func(value): state.data.sensitivity=value; state.save())
 	var toggle = CheckButton.new()
 	p.add_child(toggle)
-	toggle.position = Vector2(30,315)
+	toggle.position = Vector2(30,332)
 	toggle.text = "Show English dialogue translations"
 	toggle.button_pressed = state.data.translation
 	toggle.toggled.connect(func(value): state.data.translation=value; state.save())
 	var shadows = CheckButton.new()
 	p.add_child(shadows)
-	shadows.position = Vector2(30,375)
+	shadows.position = Vector2(30,382)
 	shadows.text = "Detailed sun shadows (custom override)"
 	shadows.button_pressed = sun_light.shadow_enabled
 	shadows.toggled.connect(func(value): sun_light.shadow_enabled=value; state.data.sun_shadows=value; state.save())
-	text(p,"Learning text size",Rect2(30,420,220,34),20)
+	text(p,"Learning text size",Rect2(30,427,220,34),20)
 	var text_size = HSlider.new()
 	p.add_child(text_size)
-	text_size.position = Vector2(260,417)
+	text_size.position = Vector2(260,424)
 	text_size.size = Vector2(420,38)
 	text_size.min_value = 0.85; text_size.max_value = 1.35; text_size.step = 0.05
 	text_size.value = state.data.text_scale

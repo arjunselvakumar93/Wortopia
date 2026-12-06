@@ -5,6 +5,10 @@ tools/browser/*
 !tools/browser/package.json
 !tools/browser/package-lock.json
 !tools/browser/smoke.cjs
+!tools/browser/sharpness-test.cjs
+!tools/browser/static-server.cjs
+!tools/browser/quality-presets-test.cjs
+.tools/
 evidence/
 *.import
 *.pdb

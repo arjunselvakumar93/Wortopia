@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="Wortopia 3D"
-config/version="0.4.0"
+config/version="0.4.2"
 run/main_scene="res://scenes/adventure.tscn"
 config/use_custom_user_dir=true
 config/custom_user_dir_name="Wortopia"

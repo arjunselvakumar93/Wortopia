@@ -71,7 +71,7 @@ jobs:
           test -s build/web/index.html
           test -s build/web/index.wasm
           test -s build/web/index.pck
-          printf '{"version":"0.4.0-stable-world","commit":"%s","run":"%s"}\n' "$GITHUB_SHA" "$GITHUB_RUN_ID" > build/web/build.json
+          printf '{"version":"0.4.2-sharpness","commit":"%s","run":"%s"}\n' "$GITHUB_SHA" "$GITHUB_RUN_ID" > build/web/build.json
           touch build/web/.nojekyll
       - name: Browser smoke test the packaged game
         shell: bash
@@ -106,8 +106,8 @@ jobs:
           test -s docs/index.html
           test -s docs/index.pck
           test -s docs/index.wasm
-          grep -q '0.4.0-stable-world' docs/index.html
-          jq -e '.version == "0.4.0-stable-world"' docs/build.json > /dev/null
+          grep -q '0.4.2-sharpness' docs/index.html
+          jq -e '.version == "0.4.2-sharpness"' docs/build.json > /dev/null
           cmp docs/index.wasm build/web/index.wasm
           source_commit=$(jq -r '.commit' docs/build.json)
           git diff --exit-code "$source_commit" HEAD -- godot_project

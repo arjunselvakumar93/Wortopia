@@ -2,6 +2,25 @@
 
 Notable Wortopia changes follow [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and [Semantic Versioning](https://semver.org/).
 
+## [0.4.2] — 2026-12-06
+
+### Changed
+
+- Replaced the fixed low-resolution web world buffer with aspect-correct adaptive Low, Medium, and High presets.
+- Raised the new-player web default from 640×360 Low to a balanced Medium preset that renders at 960×540 on a 1280×720 canvas.
+- Kept interface text at full canvas resolution and documented render scale, caps, anti-aliasing, shadows, and disabled post-processing in Settings.
+- Added resize-aware quality updates and a multi-resolution, multi-browser visual regression runner.
+
+### Fixed
+
+- Soft 3D edges and unreadable distant signs caused by stretching a 640×360 world buffer over desktop browser canvases.
+- Preset behavior that did not respond to the real browser window size.
+
+### Preserved
+
+- Schema-4 saves and existing Low/Medium/High choices remain compatible.
+- Startup, story, Academy, vocabulary, missions, camera controls, and the 535-object world are unchanged.
+
 ## [0.4.0] — 2026-12-05
 
 ### Added

@@ -3,13 +3,13 @@
 > **Don't just learn German. Live it.**
 
 [![Play Wortopia](https://img.shields.io/badge/PLAY-WORTOPIA-2e6254?style=for-the-badge)](https://arjunselvakumar93.github.io/Wortopia/)
-[![Version](https://img.shields.io/badge/version-0.4.0-d8ab56)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-0.4.2-d8ab56)](CHANGELOG.md)
 [![Validate and export Wortopia](https://github.com/arjunselvakumar93/Wortopia/actions/workflows/build-and-deploy.yml/badge.svg)](https://github.com/arjunselvakumar93/Wortopia/actions/workflows/build-and-deploy.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-2e6254.svg)](LICENSE)
 
 Wortopia is a cozy, browser-playable 3D German-learning adventure built with Godot. Walk through Lindenhof, meet its residents, inspect objects in context, and turn vocabulary practice into physical missions. No account or learning backend is required; progress stays on the player's device.
 
-**[Play in your browser](https://arjunselvakumar93.github.io/Wortopia/)** · [Release evidence](docs/RELEASE_0_3_1.md) · [Curriculum reconciliation](docs/CURRICULUM_RECONCILIATION.md) · [Asset licenses](docs/ASSET_LICENSES.md)
+**[Play in your browser](https://arjunselvakumar93.github.io/Wortopia/)** · [Release evidence](docs/RELEASE_0_4_2.md) · [Curriculum reconciliation](docs/CURRICULUM_RECONCILIATION.md) · [Asset licenses](docs/ASSET_LICENSES.md)
 
 ![Wortopia town square with Leo, Monica, Angel, Joseph and Tiger](docs/screenshots/v031-web-gameplay.png)
 
@@ -122,6 +122,8 @@ cd tools/browser && npm ci && npx playwright install chromium && cd ../..
 GAME_URL=http://127.0.0.1:8765/ node tools/browser/smoke.cjs
 ```
 
+For visual-quality regression evidence at the supported viewport sizes, run `tools/browser/sharpness-test.cjs`. The v0.4.2 web presets are Low (62.5%, capped at 960×540), Medium (75%, capped at 1280×720), and High (87.5%, capped at 1600×900, 2× MSAA and detailed shadows). Interface text always renders at the full browser canvas resolution.
+
 The validation workflow imports and compiles the project, runs both Godot suites, creates the release export, drives the packaged game with Chromium, captures diagnostics, and compares the validated package with the checked-in Pages build. Exact test totals are not hardcoded, so adding a legitimate check does not break CI.
 
 ## Deployment
@@ -135,7 +137,7 @@ The live site publishes the validated static Godot files in `docs/`. A green exp
 
 ## Current limitations and roadmap
 
-- The v0.4.0 town interiors are functional learning spaces built from the current CC0 asset library; bespoke medical, postal, civic, and clothing models remain a visual-art refinement opportunity.
+- The v0.4.x town interiors are functional learning spaces built from the current CC0 asset library; bespoke medical, postal, civic, and clothing models remain a visual-art refinement opportunity.
 - Only Chapter 1 currently has a complete playable mission chain; Chapters 2–10 are planned story expansions.
 - Browser speech availability varies by operating system and installed voices; prerecorded audio covers 60 listening prompts.
 - Writing evaluation is deterministic and structured. It is not comprehensive free-form or AI assessment.
