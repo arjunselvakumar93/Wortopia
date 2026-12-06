@@ -5,6 +5,7 @@ on:
     branches: [main, 'feature/**']
     paths:
       - 'godot_project/**'
+      - 'tools/browser/**'
       - '.github/workflows/**'
       - 'docs/index.*'
       - 'docs/build.json'
