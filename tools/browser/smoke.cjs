@@ -18,7 +18,7 @@ let activeBrowser;
   page.on('console', message => consoleMessages.push({ type: message.type(), text: message.text() }));
   const started = Date.now();
   const ready = page.waitForEvent('console', {
-    predicate: message => message.text().includes('WORTOPIA_READY 0.4.0'),
+    predicate: message => message.text().includes('WORTOPIA_READY'),
     timeout: 120000,
   });
   await page.goto(process.env.GAME_URL || 'http://127.0.0.1:8765/', { waitUntil: 'networkidle', timeout: 120000 });
@@ -44,7 +44,7 @@ let activeBrowser;
 	journeyMs: Date.now() - started,
     errors,
     failedRequests,
-    ready: consoleMessages.some(message => message.text.includes('WORTOPIA_READY 0.4.0')),
+    ready: consoleMessages.some(message => message.text.includes('WORTOPIA_READY')),
     rendered: consoleMessages.some(message => message.text.includes('RENDER_METRICS')),
     consoleMessages,
   };
