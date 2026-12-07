@@ -33,4 +33,11 @@ GitHub Pages is static and cannot run FastAPI. The deployed preview therefore de
 |---|---|
 | ![Ask John interface](screenshots/v050-ask-john.png) | ![Ask John cited offline article explanation](screenshots/v050-ask-john-offline-answer.png) |
 
-The public deployment status and final main commit are recorded after the checked-in Pages package passes its main-branch gate.
+## Deployment
+
+- Validated source commit: `2fd0b9b25569d2fd57e351e6a3eb6c3c28b73a52`.
+- Checked-in package commit: `2f0198404b3793866effb5142d6b11c9ee421443`.
+- Main validation: [GitHub Actions 47775877950](https://github.com/arjunselvakumar93/Wortopia/actions/runs/47775877950), all gates passed including exact static-export verification.
+- Pages deployment: [GitHub Actions 47775877221](https://github.com/arjunselvakumar93/Wortopia/actions/runs/47775877221), passed.
+- Public browser journey: Academy opened, Ask John opened, Articles prompt submitted through real mouse input, reviewed offline answer rendered, zero page errors, zero failed requests, and zero runtime errors.
+- Playable URL: <https://arjunselvakumar93.github.io/Wortopia/>
