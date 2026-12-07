@@ -8,6 +8,7 @@ tools/browser/*
 !tools/browser/sharpness-test.cjs
 !tools/browser/static-server.cjs
 !tools/browser/quality-presets-test.cjs
+!tools/browser/ask-john-test.cjs
 .tools/
 evidence/
 *.import

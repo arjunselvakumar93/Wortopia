@@ -92,9 +92,24 @@ class KnowledgeBase:
         return cls(docs, embeddings, collection, {d.metadata["id"]: d for d in docs})
 
     def search(self, query: str, limit: int = 6, kind: str | None = None) -> list[Document]:
-        options = {"query_embeddings": [self.embeddings.embed_query(query)], "n_results": limit}
+        candidate_count = min(40, len([d for d in self.documents if not kind or d.metadata["kind"] == kind]))
+        options = {"query_embeddings": [self.embeddings.embed_query(query)], "n_results": candidate_count}
         if kind:
             options["where"] = {"kind": kind}
         results = self.collection.query(**options)
-        return [self.by_id[record_id] for record_id in results["ids"][0]]
+        query_folded = query.casefold()
+        query_tokens = set(TOKEN_RE.findall(query_folded))
+        candidates = [self.by_id[record_id] for record_id in results["ids"][0]]
+        vector_ranks = {document.metadata["id"]: candidate_count - index for index, document in enumerate(candidates)}
+
+        def relevance(document: Document) -> tuple[float, float]:
+            record = document.metadata["record"]
+            terms = [str(record.get(key, "")).casefold() for key in ("german", "display_german", "english", "title")]
+            exact = max((len(term) for term in terms if len(term) > 2 and term in query_folded), default=0)
+            overlap = len(query_tokens.intersection(TOKEN_RE.findall(document.page_content.casefold())))
+            vector_rank = vector_ranks[document.metadata["id"]]
+            return (exact * 100 + overlap * 5 + vector_rank / candidate_count, exact)
+
+        candidates.sort(key=relevance, reverse=True)
+        return candidates[:limit]
 

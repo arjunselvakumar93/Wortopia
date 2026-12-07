@@ -16,6 +16,8 @@ def test_article_answer_is_grounded_and_cited(client):
     assert body["citations"]
     assert all(c["kind"] in {"grammar", "vocabulary"} for c in body["citations"])
     assert body["provider"] == "grounded-local"
+    assert body["short_answer"].startswith("die Wohnung means")
+    assert body["related_vocabulary_ids"][0] == "a1-12-002"
 
 
 def test_sentence_correction(client):
