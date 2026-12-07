@@ -2,6 +2,26 @@
 
 Notable Wortopia changes follow [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and [Semantic Versioning](https://semver.org/).
 
+## [0.5.0] — Preview
+
+### Added
+
+- Ask John tutor panel available from John at the German school and from the Academy.
+- FastAPI gateway with strict request/response schemas, bounded progress context, CORS controls, rate limiting, privacy checks, and an operational kill switch.
+- LangGraph intent/retrieval/response flow over all 1,017 vocabulary records and 20 reviewed grammar lessons.
+- Deterministic private semantic embeddings with an in-process Chroma vector index, cited answers, supported sentence corrections, and contextual exercise recommendations.
+- Optional server-only LangChain OpenAI adapter; the default provider is zero-cost and makes no external model call.
+- Automated API, security, linguistic-regression, retrieval-evaluation, and Godot offline-fallback tests.
+
+### Preserved
+
+- Schema-4 saves, story progress, all 535 physical objects, graphics presets, and existing Academy features.
+- Offline gameplay and Wortopedia remain available when the gateway is absent, slow, or unavailable.
+
+### Not yet complete
+
+- A hosted public AI gateway, provider selection, operational monitoring, and human linguistic sign-off remain release decisions. The GitHub Pages build uses the reviewed offline fallback.
+
 ## [0.4.2] — 2026-12-06
 
 ### Changed

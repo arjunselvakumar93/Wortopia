@@ -3,11 +3,11 @@
 > **Don't just learn German. Live it.**
 
 [![Play Wortopia](https://img.shields.io/badge/PLAY-WORTOPIA-2e6254?style=for-the-badge)](https://arjunselvakumar93.github.io/Wortopia/)
-[![Version](https://img.shields.io/badge/version-0.4.2-d8ab56)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-0.5.0--preview-d8ab56)](CHANGELOG.md)
 [![Validate and export Wortopia](https://github.com/arjunselvakumar93/Wortopia/actions/workflows/build-and-deploy.yml/badge.svg)](https://github.com/arjunselvakumar93/Wortopia/actions/workflows/build-and-deploy.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-2e6254.svg)](LICENSE)
 
-Wortopia is a cozy, browser-playable 3D German-learning adventure built with Godot. Walk through Lindenhof, meet its residents, inspect objects in context, and turn vocabulary practice into physical missions. No account or learning backend is required; progress stays on the player's device.
+Wortopia is a cozy, browser-playable 3D German-learning adventure built with Godot. Walk through Lindenhof, meet its residents, inspect objects in context, and turn vocabulary practice into physical missions. Core play needs no account or backend; progress stays on the player's device. The v0.5.0 preview adds an optional, privacy-minimizing Ask John tutor gateway while retaining a reviewed offline reference.
 
 **[Play in your browser](https://arjunselvakumar93.github.io/Wortopia/)** · [Release evidence](docs/RELEASE_0_4_2.md) · [Curriculum reconciliation](docs/CURRICULUM_RECONCILIATION.md) · [Asset licenses](docs/ASSET_LICENSES.md)
 
@@ -23,8 +23,9 @@ Wortopia is a cozy, browser-playable 3D German-learning adventure built with God
 - Multi-question Academy sessions, bookmarks, a mistake notebook, revision state, location journals, and four reusable mini-game mechanics.
 - German pronunciation through 60 prerecorded clips plus browser/device speech when available.
 - Schema-4 local saves for story state, inventory, rewards, learning history, graphics preferences, and discoveries.
+- An Ask John preview at the German school and Academy: cited vocabulary/grammar help, supported sentence corrections, contextual exercise suggestions, and an offline Wortopedia fallback.
 
-The current release is an A1 foundation and one complete opening chapter—not full A1/A2 coverage. Speaking assessment, AI tutoring, cloud accounts, and advanced analytics remain roadmap work.
+The current release is an A1 foundation and one complete opening chapter—not full A1/A2 coverage. Ask John is a first constrained vertical slice, not a general chatbot or comprehensive writing assessor. Speaking assessment, cloud accounts, human linguistic sign-off for generated answers, and advanced analytics remain roadmap work.
 
 ## See the world
 
@@ -70,6 +71,9 @@ flowchart LR
     Export --> Academy[Learning Academy]
     World --> Catalog[Validated A1 catalog]
     Academy --> Catalog
+    Academy -->|minimal context| Tutor[Optional FastAPI Ask John]
+    Tutor --> RAG[LangGraph + Chroma retrieval]
+    RAG --> Catalog
     World --> Save[Schema-4 local save]
     Academy --> Save
     Source[960-row source] --> Reconcile[Import + reconciliation]
@@ -78,7 +82,7 @@ flowchart LR
     Tests --> Pages[GitHub Pages]
 ```
 
-The shipped game is deliberately client-only. Core play never depends on a paid API, remote database, authentication service, or unreleased AI system.
+The shipped core remains client-only. Ask John uses a separate FastAPI gateway so credentials never enter the browser. Its default grounded provider runs locally, makes no paid calls, and retrieves from the reviewed catalog with deterministic semantic embeddings and Chroma. An opt-in LangChain model adapter is available only on the backend; the public static build falls back to local Wortopedia when no gateway is configured.
 
 ### Repository map
 
@@ -89,6 +93,7 @@ godot_project/
   scenes/          game and optimized village scenes
   scripts/         world, player, state, curriculum, and UI systems
   tests/           headless chapter and curriculum integration checks
+backend/ask_john/  FastAPI, LangGraph RAG, Chroma index, schemas and evaluations
 docs/              GitHub Pages export, reports, licenses, screenshots
 tools/browser/     packaged-build Chromium smoke test
 A1_VOCABULARY_SOURCE.txt
@@ -114,6 +119,18 @@ python -m http.server 8765 --directory build/web
 ```
 
 Then open `http://127.0.0.1:8765/`. Do not open the generated HTML directly from disk; WebAssembly resources require HTTP.
+
+Run the optional Ask John gateway without model charges:
+
+```sh
+cd backend/ask_john
+uv sync --extra test
+uv run pytest
+uv run python evaluate.py
+uv run uvicorn app.main:app --host 127.0.0.1 --port 8000
+```
+
+For a local game build, set `ask_john/backend_url` to `http://127.0.0.1:8000` or launch with `--ask-john-url=http://127.0.0.1:8000`. Only the question, optional short sentence, room/stage, and a bounded list of learning IDs are sent. The complete save, name, and conversation history are not uploaded. The optional OpenAI adapter requires the `provider-openai` extra, `ASK_JOHN_PROVIDER=openai`, and a server-side credential; it is never enabled by CI or the public web package.
 
 ### Browser smoke test
 
@@ -142,6 +159,8 @@ The live site publishes the validated static Godot files in `docs/`. A green exp
 - Browser speech availability varies by operating system and installed voices; prerecorded audio covers 60 listening prompts.
 - Writing evaluation is deterministic and structured. It is not comprehensive free-form or AI assessment.
 - Speaking practice and assessment are not implemented.
+- Ask John’s public Pages build currently operates in reviewed offline-reference mode because GitHub Pages cannot host the FastAPI gateway. Hosting region, quotas, retention policy, model choice, and human linguistic acceptance remain explicit release decisions.
+- The zero-cost grounded provider supports a conservative correction set; broad free-form correction requires the optional backend model and formal linguistic evaluation.
 - The first load includes the Godot WebAssembly runtime and game package; later visits normally benefit from browser caching.
 
 See the [development roadmap](docs/DEVELOPMENT_ROADMAP.md) and [game design](docs/GAME_DESIGN.md) for the longer-term direction.

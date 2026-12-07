@@ -1,6 +1,6 @@
 extends Node3D
 
-const VERSION = "0.4.2 · Sharpness Update"
+const VERSION = "0.5.0 · Ask John Preview"
 const State = preload("res://scripts/ChapterState.gd")
 const Player = preload("res://scripts/AdventurePlayer.gd")
 const Village = preload("res://scripts/Village.gd")
@@ -8,6 +8,7 @@ const LearningEngine = preload("res://scripts/LearningEngine.gd")
 const LearningScreen = preload("res://scripts/LearningScreen.gd")
 const VocabularyObject = preload("res://scripts/VocabularyObject.gd")
 const WorldLearning = preload("res://scripts/WorldLearning.gd")
+const AskJohn = preload("res://scripts/AskJohn.gd")
 var state = State.new()
 var curriculum = LearningEngine.new()
 var village: Node3D
@@ -465,6 +466,16 @@ func open_learning(initial_mode: String = "", initial_topic: String = "") -> voi
 	modal = learning
 	learning.setup(self,curriculum,initial_mode,initial_topic)
 
+func open_ask_john() -> void:
+	clear_overlay()
+	screen = "ask_john"
+	player.enabled = false
+	hud.hide()
+	var tutor = AskJohn.new()
+	ui.add_child(tutor)
+	modal = tutor
+	tutor.setup(self,curriculum)
+
 func build_hud() -> void:
 	hud = Control.new()
 	hud.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -751,7 +762,7 @@ func interact(id: String) -> void:
 		"joseph": bakery_lesson()
 		"msd": dialogue(id,"Guten Tag! Der Bahnhof ist hier. Eins, zwei, drei ... Gleis drei!","Hello! The station is here. One, two, three ... platform three! Don't worry, even the pigeons miss their train.",[["Danke!",resume_game],["Train listening",func(): open_learning("listening","travel")]])
 		"regina": dialogue(id,"Ein Apfel, eine Banane, ein Brot. Der, die, das — alles frisch!","An apple, a banana, a loaf of bread. Everything fresh! Visit Wortopedia to discover German articles.",[["Bis später!",resume_game],["Shopping practice",func(): open_learning("mini_game","shopping")]])
-		"john": dialogue(id,"Hallo, ich bin John. Grammatik ist kein Monster. Höchstens ein sehr kleines Monster mit Tabellen.","Hello, I am John. Grammar is not a monster. At most, it is a very small monster with tables.",[["Open grammar library",func(): open_learning("grammar")],["Not now",resume_game]])
+		"john": dialogue(id,"Hallo, ich bin John. Grammatik ist kein Monster. Höchstens ein sehr kleines Monster mit Tabellen.","Hello, I am John. Ask me about A1 German, or use the reviewed Wortopedia library when offline.",[["Ask John",open_ask_john],["Open grammar library",func(): open_learning("grammar")],["Not now",resume_game]])
 		"doctor_angel": dialogue(id,"Guten Tag. Wo tut es weh? Wir üben Körper, Termine und Gesundheit.","Hello. Where does it hurt? Practise body words, appointments, and health with Doctor Angel.",[["Health practice",func(): open_learning("vocabulary","health")],["Danke",resume_game]])
 		"raayan": dialogue(id,"Willkommen! Heute kochen wir mit Gemüse. Schneiden, mischen, probieren!","Welcome! Today we cook with vegetables: cut, mix, and taste.",[["Food practice",func(): open_learning("mini_game","food")],["Später",resume_game]])
 		"david": dialogue(id,"Ein Brief, eine Postkarte oder ein Paket? Die Marke nicht vergessen!","A letter, postcard, or parcel? Do not forget the stamp.",[["Public vocabulary",func(): open_learning("vocabulary","public")],["Danke",resume_game]])

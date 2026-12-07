@@ -120,6 +120,7 @@ func show_home() -> void:
 	for amount in ["5 questions","10 questions","20 questions"]: length_select.add_item(amount)
 	var buttons = HBoxContainer.new(); buttons.add_theme_constant_override("separation",12); choices.add_child(buttons)
 	buttons.add_child(action("Start learning  ›",start_selected))
+	buttons.add_child(action("Ask John",game.open_ask_john,false))
 	buttons.add_child(action("Grammar reference",show_grammar_index,false))
 	buttons.add_child(action("Mein Fehlerbuch",show_mistakes,false))
 	var info = section(Color("eadcc6"))

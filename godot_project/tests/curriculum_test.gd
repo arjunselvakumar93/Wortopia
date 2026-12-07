@@ -121,6 +121,13 @@ func run() -> void:
 	learning.answer(true,first.id,first.answer,first.answer)
 	learning.finish_or_next()
 	check(learning.index==1,"Correct answer advances to the next question")
+	var save_before_tutor: Dictionary = game.state.data.duplicate(true)
+	game.open_ask_john(); await process_frame
+	var tutor = game.modal
+	check(tutor.question != null and tutor.answer != null and tutor.ask_button != null,"Ask John opens from the Academy as a keyboard-accessible tutor panel")
+	tutor.preset("What does Wohnung mean?"); tutor.submit(); await process_frame
+	check(tutor.answer.text.contains("Wohnung") and tutor.answer.text.contains("Offline Wortopedia"),"Ask John provides a cited offline vocabulary fallback when no gateway is configured")
+	check(game.state.data==save_before_tutor,"Ask John transmits no save and does not alter player progress")
 	game.queue_free(); await process_frame; await process_frame
 	print("RESULT: %d curriculum checks; %d failures" % [checks,failures.size()])
 	quit(0 if failures.is_empty() else 1)

@@ -70,3 +70,9 @@ logs/
 # OS
 Thumbs.db
 .DS_Store
+# Ask John Python environment and local indexes
+backend/ask_john/.venv/
+backend/ask_john/.pytest_cache/
+backend/ask_john/.coverage
+backend/ask_john/**/__pycache__/
+backend/ask_john/.chroma/

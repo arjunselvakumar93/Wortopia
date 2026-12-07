@@ -5,6 +5,7 @@ on:
     branches: [main, 'feature/**']
     paths:
       - 'godot_project/**'
+      - 'backend/ask_john/**'
       - 'tools/browser/**'
       - '.github/workflows/**'
       - 'docs/index.*'
@@ -51,6 +52,13 @@ jobs:
           set -euo pipefail
           godot --headless --path godot_project --editor --import --quit 2>&1 | tee /tmp/import.log
           if grep -E 'SCRIPT ERROR|Parse Error|ERROR:' /tmp/import.log; then exit 1; fi
+      - name: Test Ask John gateway and grounded evaluation
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -m pip install -e './backend/ask_john[test]'
+          python3 -m pytest backend/ask_john/tests
+          (cd backend/ask_john && python3 evaluate.py)
       - name: Play chapter and test checkpoint persistence
         shell: bash
         run: |
@@ -72,7 +80,7 @@ jobs:
           test -s build/web/index.html
           test -s build/web/index.wasm
           test -s build/web/index.pck
-          printf '{"version":"0.4.2-sharpness","commit":"%s","run":"%s"}\n' "$GITHUB_SHA" "$GITHUB_RUN_ID" > build/web/build.json
+          printf '{"version":"0.5.0-ask-john-preview","commit":"%s","run":"%s"}\n' "$GITHUB_SHA" "$GITHUB_RUN_ID" > build/web/build.json
           touch build/web/.nojekyll
       - name: Browser smoke test the packaged game
         shell: bash
@@ -107,8 +115,8 @@ jobs:
           test -s docs/index.html
           test -s docs/index.pck
           test -s docs/index.wasm
-          grep -q '0.4.2-sharpness' docs/index.html
-          jq -e '.version == "0.4.2-sharpness"' docs/build.json > /dev/null
+          grep -q '0.5.0-ask-john-preview' docs/index.html
+          jq -e '.version == "0.5.0-ask-john-preview"' docs/build.json > /dev/null
           cmp docs/index.wasm build/web/index.wasm
           source_commit=$(jq -r '.commit' docs/build.json)
           git diff --exit-code "$source_commit" HEAD -- godot_project
