@@ -23,4 +23,14 @@ GitHub Pages is static and cannot run FastAPI. The deployed preview therefore de
 - Grounded evaluation fixture: 5/5 cases required.
 - Godot chapter suite: 37 checks passing.
 - Godot curriculum/client integration: 58 checks passing, including Ask John access, offline citation, and save immutability.
-- Browser export and public deployment evidence will be appended from the exact release commit.
+- Packaged Chromium journey: Academy opened, Ask John opened, offline Articles prompt submitted, zero page errors, zero failed requests, and zero runtime errors.
+- Feature validation run: [GitHub Actions 47774477721](https://github.com/arjunselvakumar93/Wortopia/actions/runs/47774477721), green in 1m26s for source commit `3ab98010c7d737cc2901844ddce77194bb84d5d9`.
+- Packaged `index.pck` SHA-256: `DE4AC564486D34F0B42E881A4D36B2548B41E258AD0BB0B139CE995E58C4A8BF`.
+
+## Browser evidence
+
+| Tutor entry state | Reviewed offline response |
+|---|---|
+| ![Ask John interface](screenshots/v050-ask-john.png) | ![Ask John cited offline article explanation](screenshots/v050-ask-john-offline-answer.png) |
+
+The public deployment status and final main commit are recorded after the checked-in Pages package passes its main-branch gate.
