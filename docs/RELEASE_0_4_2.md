@@ -58,3 +58,19 @@ Measurements are from headless browser automation on this Windows/Intel Iris Xe 
 - Godot reports resource-leak diagnostics when the screenshot QA route force-quits immediately after capture; the process exits successfully and this behavior predates the sharpness change.
 
 The next-milestone design is in [V050_ASK_JOHN_PLAN.md](V050_ASK_JOHN_PLAN.md).
+
+## Public deployment verification
+
+Verified on 2026-12-07 at <https://arjunselvakumar93.github.io/Wortopia/?release=218efda>:
+
+- Main release commit: `218efda805c5016e80c386d424341ffaa1c56543`.
+- Validated Godot source commit recorded by the live manifest: `6c33de97ef0e362d9c2d42460d2f37cf4a0b7ec8`.
+- Live/local PCK SHA-256: `E58BA925DFC8511A4214A2F2DF02A6E6DE98EAF74163016D5767CAB799D18385` (exact match).
+- [Main validation workflow](https://github.com/arjunselvakumar93/Wortopia/actions/runs/47681743235): passed native suites, export, packaged-browser smoke, artifact preservation, and static-export comparison.
+- [Pages deployment](https://github.com/arjunselvakumar93/Wortopia/actions/runs/47681742548): passed.
+- Public keyboard/mouse story journey: ready signal in 12.804 seconds; movement, camera path, story interaction, inventory, journal, responsive resize, checkpoint, reload, and Continue passed.
+- Restored checkpoint: schema 4, story stage 1, room `town`.
+- Public Academy route: listening/audio interaction completed, one learning record persisted, and Academy restored after reload.
+- Public graphics selector: Low 800×450/off/off, Medium 960×540/off/off, and High 1120×630/2× MSAA/shadows at a 1280×720 browser window.
+- Public page errors: 0. Failed resource requests: 0.
+- Public story frame sample on this host: median 33.3 ms; p95 133.3 ms. This includes automation and public-network stalls and is recorded as observed rather than generalized.
