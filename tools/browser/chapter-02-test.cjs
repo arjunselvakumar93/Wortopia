@@ -386,7 +386,7 @@ async function run(chapter = 2) {
         if(screenshot) await snapshot(screenshot);
         await click(850,554);
       }
-      await interact(-23,4.2,/supermarket_learning/);
+      await interact(-23,1.5,/supermarket_learning/);
       await regina();
       await snapshot('regina');
       await click(480,633);

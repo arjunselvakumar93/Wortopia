@@ -232,7 +232,8 @@ func inspect_product(word: String, location: String) -> void:
 func shopping_chapter() -> void:
 	var fresh_state = game.State.new()
 	check(not fresh_state.activate_chapter("chapter-03"),"Chapter 3 rejects early activation")
-	game.teleport(Vector3(-23,0,4.2),"town")
+	# Save on the street side of the rotated market wall.
+	game.teleport(Vector3(-23,0,1.5),"town")
 	if "--browser-fixture" in OS.get_cmdline_user_args():
 		var fixture = FileAccess.open("user://completed_chapter_02_fixture.json",FileAccess.WRITE)
 		fixture.store_string(JSON.stringify(game.state.data))
