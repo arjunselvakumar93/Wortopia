@@ -94,8 +94,11 @@ async function run(chapter = 2) {
       assert.fail('Could not reach '+x+','+z);
     }
     async function interact(x,z,expected) {
-      await walk(x,z);
-      const at = await page.evaluate(() => window.wortopiaObservation);
+      let at = await page.evaluate(() => window.wortopiaObservation);
+      if(!expected.test(at.nearest+' '+at.title)) {
+        await walk(x,z);
+        at = await page.evaluate(() => window.wortopiaObservation);
+      }
       assert.match(at.nearest+' '+at.title,expected);
       await page.keyboard.press('e');
       await page.waitForTimeout(550);
