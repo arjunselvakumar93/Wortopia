@@ -94,8 +94,8 @@ jobs:
           server_pid=$!
           trap 'kill "$server_pid"' EXIT
           GAME_URL=http://127.0.0.1:8765/ node tools/browser/smoke.cjs
-      - name: Play Chapter 2 and Chapter 3 in Chromium
-        if: github.ref == 'refs/heads/feature/v061-chapter-03' || github.head_ref == 'feature/v061-chapter-03'
+      - name: Play story chapters in Chromium
+        if: startsWith(github.ref, 'refs/heads/feature/v061-chapter-0') || startsWith(github.head_ref, 'feature/v061-chapter-0')
         timeout-minutes: 30
         shell: bash
         run: |
@@ -108,6 +108,7 @@ jobs:
           export GAME_URL=http://127.0.0.1:8766/
           WORTOPIA_CHAPTER_FIXTURE="$XDG_DATA_HOME/Wortopia/completed_chapter_01_fixture.json" node tools/browser/chapter-02-test.cjs
           WORTOPIA_CHAPTER_FIXTURE="$XDG_DATA_HOME/Wortopia/completed_chapter_02_fixture.json" node tools/browser/chapter-03-test.cjs
+          WORTOPIA_CHAPTER_FIXTURE="$XDG_DATA_HOME/Wortopia/completed_chapter_03_fixture.json" node tools/browser/chapter-04-test.cjs
       - name: Preserve browser diagnostics
         if: always()
         uses: actions/upload-artifact@v4

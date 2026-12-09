@@ -130,6 +130,11 @@ async function run(chapter = 2) {
     await click(815, 594);
     await snapshot('start');
     await click(383, 594);
+    if(chapter===4) {
+      await masterJourney();
+      assert.deepEqual(errors, []);
+      return;
+    }
     if(chapter===3) {
       await shoppingJourney();
       assert.deepEqual(errors, []);
@@ -193,6 +198,89 @@ async function run(chapter = 2) {
     await page.screenshot({path:'test-results/v061-chapter-02-reloaded.png'});
     assert.deepEqual(errors, []);
     console.log(JSON.stringify({chapter:saved.story.chapter_id, completed:saved.story.completed_objectives, room:saved.room, errors}));
+
+    async function masterJourney() {
+      const option = index => click(395+225*index,411);
+      const tile = index => click(375+165*index,400);
+      const check = () => click(855,475);
+      const john = async () => {
+        await walk(318,8.5);
+        await interact(318,8.5,/john_academy/);
+      };
+      const school = () => interact(20,-9,/enter_location:school/);
+      await school();
+      await john();
+      await snapshot('john');
+      await click(480,633);
+      await john();
+      await snapshot('pronouns');
+      await option(0);
+      await option(1);
+      await snapshot('verbs');
+      await option(0);
+      await snapshot('verb-feedback');
+      await option(1);
+      await option(2);
+      await option(0);
+      for (const index of [2,3,1,0]) await tile(index);
+      await check();
+      await snapshot('sentence-feedback');
+      await click(500,477);
+      await tile(3);
+      await tile(1);
+      const middle = await persisted(s=>s.grammar_quest?.tiles.join(',')==='3,1' && s.mistakes.some(m=>m.id==='master-order-v2'));
+      await snapshot('sentence');
+      await load(true);
+      await continueGame();
+      await john();
+      await tile(2);
+      await tile(0);
+      await check();
+      for(const index of [2,1,0]) await tile(index);
+      await check();
+      await click(480,633);
+      await walk(318,8);
+      await interact(324,8.2,/exit_location:school/);
+      await walk(20,-3);
+      await walk(10,-3);
+      await walk(0,-3);
+      await walk(-9,-3);
+      await interact(-9,-1.7,/\bangel\b/i);
+      await snapshot('angel');
+      await click(480,633);
+      await click(480,633);
+      await walk(-9,-3);
+      await walk(0,-3);
+      await walk(10,-3);
+      await walk(20,-3);
+      await walk(20,-8);
+      await school();
+      await john();
+      await snapshot('final');
+      await option(1);
+      await option(2);
+      for(const index of [2,1,0]) await tile(index);
+      await check();
+      await snapshot('completed');
+      await click(480,633);
+      const saved = await persisted(s=>s.completed_chapters?.includes('chapter-04'));
+      assert.equal(saved.coins,middle.coins+20);
+      assert.equal(saved.xp,middle.xp+55);
+      assert.equal(saved.claimed_story_rewards.length,22);
+      assert.ok(saved.unlocked_story_chapters.includes('chapter-05'));
+      await load(true);
+      await continueGame();
+      await john();
+      await click(480,633);
+      const restored = await checkpoint(page);
+      assert.deepEqual(restored.completed_chapters,['chapter-01','chapter-02','chapter-03','chapter-04']);
+      assert.equal(restored.coins,saved.coins);
+      assert.equal(restored.xp,saved.xp);
+      await page.keyboard.press('j');
+      await page.waitForTimeout(700);
+      await snapshot('reloaded');
+      console.log(JSON.stringify({chapter:restored.story.chapter_id,completed:restored.completed_chapters,coins:restored.coins,xp:restored.xp,errors}));
+    }
 
     async function shoppingJourney() {
       const products = {
