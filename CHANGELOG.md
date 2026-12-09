@@ -4,6 +4,9 @@ Notable Wortopia changes follow [Keep a Changelog](https://keepachangelog.com/en
 
 ## [0.6.1] — Story feature branch
 
+- Added The Master, with John’s Academy lessons, sentence tiles, a town grammar task and a final A1 challenge.
+- Added saved lesson and tile progress, Wortopedia reference links and optional contextual Ask John prompts.
+
 - Added Shopping Disaster with physical grocery collection, an integer-cent checkout and a retryable A1 challenge.
 - Added explicit Chapter 3 activation with saved basket contents, checkout progress, chapter history and one-time rewards.
 - Extended Chromium gameplay validation for the bakery and supermarket chapters.
