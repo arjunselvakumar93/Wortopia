@@ -202,7 +202,14 @@ async function run(chapter = 2) {
         milk:[236.65,-1.55,/die Milch/],
         tomato:[218.05,-1.55,/die Tomate/],
       };
-      const regina = () => interact(227,9,/regina_checkout/);
+      async function regina() {
+        const at = await page.evaluate(() => window.wortopiaObservation);
+        if(at.x<226) {
+          await walk(at.x,7.1);
+          await walk(227,7.1);
+        }
+        await interact(227,9,/regina_checkout/);
+      }
       async function grab(name, adds=0, removes=0, screenshot='') {
         await interact(...products[name]);
         for(let i=0;i<adds;i++) await click(872,595);

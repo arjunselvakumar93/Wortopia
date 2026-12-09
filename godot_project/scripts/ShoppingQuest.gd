@@ -110,7 +110,7 @@ func checkout(game, npc: String) -> void:
 	game.dialogue(npc,"Was kostet das? Drei mal 50 Cent, zwei mal 40 Cent, 1,50 € und 2 €.","Add the four subtotals. This practice checkout uses euros and leaves your game coins alone.",[
 		[euros(cents),func():
 			advance(game,"pay-at-checkout")
-			game.dialogue(npc,"Das kostet fünf Euro achtzig. Wie möchtest du bezahlen?","It costs five euros eighty. Say «Ich möchte bezahlen». Use «Mit Karte, bitte» or ask «Kann ich bar bezahlen?»",[
+			game.dialogue(npc,"Das kostet fünf Euro achtzig. Wie möchtest du bezahlen?","Five euros eighty. «Ich möchte bezahlen» means I'd like to pay. «Die Rechnung, bitte» means the bill, please. Choose card or cash.",[
 				["Mit Karte, bitte.",func(): challenge(game,npc)],
 				["Kann ich bar bezahlen?",func(): challenge(game,npc)]])],
 		[euros(cents-50),func():

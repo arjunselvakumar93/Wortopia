@@ -1031,8 +1031,9 @@ func journal() -> void:
 		else:
 			result += "\nReach Joseph through the expanded bakery entrance.\n"
 	if state.data.story.chapter_id == "chapter-03":
-		button(p,"Shopping practice",Rect2(232,496,220,48),func(): open_learning("mini_game","shopping"))
-		button(p,"Food listening",Rect2(465,496,235,48),func(): open_learning("listening","food"))
+		button(p,"Shopping practice",Rect2(220,496,170,48),func(): open_learning("mini_game","shopping"))
+		button(p,"Food listening",Rect2(400,496,148,48),func(): open_learning("listening","food"))
+		button(p,"Numbers",Rect2(558,496,142,48),func(): open_learning("vocabulary","numbers"))
 		if shopping_quest.step(self) >= 3:
 			result += "\nEinkaufsliste\n" + shopping_quest.LIST + "\n" + shopping_quest.summary(state.data.shopping_quest.basket) + "\n"
 			button(p,"Listen to list",Rect2(490,90,210,39),func(): speak(shopping_quest.LIST))
