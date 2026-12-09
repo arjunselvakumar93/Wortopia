@@ -53,6 +53,9 @@ func build(owner: Node3D, world: Node3D) -> void:
 	game.add_target("mission_bakery","Bakery Boss · collect Joseph's order",BAKERY+Vector3(0,0,5))
 
 	build_room_shell(SUPERMARKET,Vector3(39,0.3,25),"REGINAS MARKT · 60 ENTDECKUNGEN")
+	village.box(village,SUPERMARKET+Vector3(-7.3,0.55,9),Vector3(2.4,1.1,1.15),Color("8b6044"),true)
+	village.box(village,SUPERMARKET+Vector3(-7.3,1.14,9),Vector3(2.55,0.14,1.25),Color("f4e3ba"))
+	village.sign_text("KASSE · CHECKOUT",SUPERMARKET+Vector3(-7.3,1.9,9.7),2.6,village)
 	place_grid(SUPERMARKET_WORDS,SUPERMARKET,"supermarket",10,3.1)
 	game.add_target("exit_supermarket","Return to the square",SUPERMARKET+Vector3(0,0,11))
 	game.add_target("mission_supermarket","Regina's shopping list",SUPERMARKET+Vector3(0,0,7))

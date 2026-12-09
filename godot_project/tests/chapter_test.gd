@@ -146,6 +146,7 @@ func run() -> void:
 		fixture.close()
 		game.state.data=saved
 	await bakery_chapter()
+	await shopping_chapter()
 	print("RESULT: %d checks; %d failures" % [checks,failures.size()])
 	game.queue_free()
 	await process_frame
@@ -214,11 +215,82 @@ func bakery_chapter() -> void:
 	choose("Ein Brot")
 	check(game.state.load_save() and game.state.data.completed_chapters==["chapter-01","chapter-02"],"Chapter completion survives reload alongside Chapter 1")
 	check(game.state.data.claimed_story_rewards.size()==10 and not game.state.complete_objective("finish-bakery-order"),"Completed reward cannot be replayed")
-	check("chapter-03" in game.state.data.unlocked_story_chapters and not game.state.activate_chapter("chapter-03"),"Chapter 3 stays unavailable")
+	check("chapter-03" in game.state.data.unlocked_story_chapters and game.state.data.story.chapter_id=="chapter-02","Chapter 3 unlocks with explicit activation")
 
 func inspect_bakery(word: String) -> void:
+	inspect_product(word,"bakery")
+
+func inspect_product(word: String, location: String) -> void:
 	for object in game.vocabulary_objects:
-		if object.location_id=="bakery" and object.entry.display_german==word:
+		if object.location_id==location and object.entry.display_german==word:
 			game.interact("vocab:"+object.object_id)
 			return
-	check(false,"Bakery product exists: "+word)
+	check(false,"Physical product exists: "+word)
+
+func shopping_chapter() -> void:
+	var fresh_state = game.State.new()
+	check(not fresh_state.activate_chapter("chapter-03"),"Chapter 3 rejects early activation")
+	game.teleport(Vector3(-23,0,4.2),"town")
+	if "--browser-fixture" in OS.get_cmdline_user_args():
+		var fixture = FileAccess.open("user://completed_chapter_02_fixture.json",FileAccess.WRITE)
+		fixture.store_string(JSON.stringify(game.state.data))
+		fixture.close()
+	var coins: int = game.state.data.coins
+	game.journal()
+	choose("Start Chapter 3")
+	check(game.state.data.story.chapter_id=="chapter-03" and game.state.data.stage==5 and game.state.data.completed_chapters==["chapter-01","chapter-02"],"Chapter 3 activation preserves prior history and stage")
+	check(game.state.data.claimed_story_rewards.size()==10 and game.state.data.coins==coins,"Activation preserves claims and coins")
+	check(game.state.data.shopping_quest.basket.is_empty(),"New shopping basket starts empty")
+	game.interact("supermarket_learning")
+	game.interact("regina_checkout")
+	choose("Ja, gern!")
+	for word in game.shopping_quest.ORDER:
+		inspect_product(word,"supermarket")
+		choose("Continue exploring")
+	check(game.shopping_quest.step(game)==2,"Four stable grocery records teach before assessment")
+	game.interact("regina_checkout")
+	choose("Liste merken")
+	inspect_product("die Tomate","supermarket")
+	choose("+1")
+	choose("Continue exploring")
+	game.interact("regina_checkout")
+	choose("Korb prüfen")
+	check(game.shopping_quest.step(game)==3,"An incorrect product keeps shopping open")
+	choose("Weiter einkaufen")
+	for word in game.shopping_quest.ORDER:
+		inspect_product(word,"supermarket")
+		for i in int(game.shopping_quest.ORDER[word]):
+			choose("+1")
+		choose("Continue exploring")
+	check(game.state.load_save() and game.state.data.shopping_quest.basket.size()==5 and game.state.data.room=="supermarket","Basket quantities and room survive mid-shopping reload")
+	inspect_product("die Tomate","supermarket")
+	choose("−1")
+	choose("Continue exploring")
+	inspect_product("der Apfel","supermarket")
+	choose("−1")
+	choose("Continue exploring")
+	game.interact("regina_checkout")
+	choose("Korb prüfen")
+	check(game.shopping_quest.step(game)==3,"An incorrect quantity is rejected")
+	choose("Weiter einkaufen")
+	inspect_product("der Apfel","supermarket")
+	choose("+1")
+	choose("Continue exploring")
+	check(game.shopping_quest.Basket.total_cents(game.state.data.shopping_quest.basket,game.shopping_quest.PRICES)==580,"The complete list totals exactly 580 integer cents")
+	game.interact("regina_checkout")
+	choose("Korb prüfen")
+	choose("5,30 €")
+	check(game.shopping_quest.step(game)==4 and game.state.data.mistakes[-1].answer=="5,30 €","Incorrect checkout answer records revision and can be retried")
+	check(game.state.load_save() and game.shopping_quest.step(game)==4,"Checkout survives reload")
+	game.interact("regina_checkout")
+	choose("5,80 €")
+	check(game.state.data.coins==coins,"Practice checkout does not debit coins")
+	choose("Mit Karte, bitte.")
+	choose("Drei Äpfel")
+	check(game.state.load_save() and game.state.data.shopping_quest.quiz_index==1,"Final challenge progress survives reload")
+	game.interact("regina_checkout")
+	choose("einen roten Apfel")
+	choose("Mit Karte, bitte.")
+	check(game.state.load_save() and game.state.data.completed_chapters==["chapter-01","chapter-02","chapter-03"],"All completed chapters survive reload")
+	check(game.state.data.claimed_story_rewards.size()==16 and game.state.data.coins==coins+15 and not game.state.complete_objective("pass-shopping-challenge"),"Shopping rewards pay once")
+	check("chapter-04" in game.state.data.unlocked_story_chapters and not game.state.activate_chapter("chapter-04"),"The Master remains a future chapter")

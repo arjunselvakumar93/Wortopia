@@ -59,6 +59,7 @@ func load_save() -> bool:
 	rebuild_story_history()
 	var basket = data.get("bakery_quest",{})
 	data.bakery_quest = BakeryQuest.restore(basket) if progress.chapter_id == "chapter-02" else {}
+	data.shopping_quest = ShoppingQuest.restore(data.get("shopping_quest",{})) if progress.chapter_id == "chapter-03" else {}
 	for key in ["learning","bookmarks","session_history","rewarded_exercises"]:
 		if not data.has(key) or (key=="learning" and not data[key] is Dictionary) or (key!="learning" and not data[key] is Array):
 			data[key] = {} if key=="learning" else []
@@ -157,16 +158,20 @@ func complete_objective(objective_id: String) -> bool:
 	return true
 
 const BakeryQuest = preload("res://scripts/BakeryQuest.gd")
+const ShoppingQuest = preload("res://scripts/ShoppingQuest.gd")
 
 func rebuild_story_history() -> void:
 	var completed_chapters: Array = []
 	var claimed: Array = []
 	var unlocked := [Story.FIRST]
-	if data.story.chapter_id == "chapter-02":
-		completed_chapters.append(Story.FIRST)
-		unlocked.append("chapter-02")
-		for objective in story.chapters[Story.FIRST].objectives:
-			claimed.append(Story.FIRST + "/" + objective.id)
+	var previous: String = Story.FIRST
+	while previous != data.story.chapter_id and story.chapters.has(previous) and previous not in completed_chapters:
+		completed_chapters.append(previous)
+		for objective in story.chapters[previous].objectives:
+			claimed.append(previous + "/" + objective.id)
+		previous = story.chapters[previous].get("unlocks","")
+		if not previous.is_empty() and previous not in unlocked:
+			unlocked.append(previous)
 	for id in data.story.completed_objectives:
 		claimed.append(data.story.chapter_id + "/" + id)
 	if data.story.completed_objectives.size() == story.chapters[data.story.chapter_id].objectives.size():
@@ -179,10 +184,13 @@ func rebuild_story_history() -> void:
 	data.unlocked_story_chapters = unlocked
 
 func activate_chapter(chapter_id: String) -> bool:
-	if chapter_id != "chapter-02" or data.story.chapter_id != Story.FIRST or chapter_id not in data.story.unlocked_chapters:
+	if chapter_id == data.story.chapter_id or not story.chapters.has(chapter_id) or chapter_id not in data.story.unlocked_chapters:
 		return false
 	data.story = story.progress_from_count(chapter_id,0)
-	data.bakery_quest = BakeryQuest.restore({})
+	if chapter_id == "chapter-02":
+		data.bakery_quest = BakeryQuest.restore({})
+	elif chapter_id == "chapter-03":
+		data.shopping_quest = ShoppingQuest.restore({})
 	rebuild_story_history()
 	save()
 	return true

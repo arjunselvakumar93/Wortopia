@@ -16,7 +16,7 @@
     {
       "id": "chapter-02",
       "title": "The Angry Baker",
-      "completion": "Order delivered! Chapter 3 is a future update.",
+      "completion": "Order delivered! Start Chapter 3 from the journal when ready.",
       "unlocks": "chapter-03",
       "objectives": [
         {"id":"meet-joseph","text":"Meet Joseph in the expanded bakery","xp":10,"coins":0},
@@ -25,7 +25,21 @@
         {"id":"fill-basket","text":"Fill the basket and return to Joseph","xp":10,"coins":0},
         {"id":"finish-bakery-order","text":"Help Joseph with the final article question","xp":20,"coins":15}
       ]
+    },
+    {
+      "id": "chapter-03",
+      "title": "Shopping Disaster",
+      "completion": "Shopping sorted! Chapter 4 · The Master is a future update.",
+      "unlocks": "chapter-04",
+      "objectives": [
+        {"id":"meet-regina","text":"Meet Regina at the supermarket checkout","xp":10,"coins":0},
+        {"id":"learn-groceries","text":"Inspect apples, bananas, milk and bread","xp":10,"coins":0},
+        {"id":"read-shopping-list","text":"Review the shopping list with Regina","xp":10,"coins":0},
+        {"id":"collect-groceries","text":"Fill your basket and return to Regina","xp":10,"coins":0},
+        {"id":"pay-at-checkout","text":"Check the total and pay at the checkout","xp":15,"coins":0},
+        {"id":"pass-shopping-challenge","text":"Finish Regina’s checkout practice","xp":20,"coins":15}
+      ]
     }
   ],
-  "planned_chapters": ["chapter-03"]
+  "planned_chapters": ["chapter-04"]
 }
