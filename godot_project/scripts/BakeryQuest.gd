@@ -1,4 +1,5 @@
 extends RefCounted
+const Basket = preload("res://scripts/QuantityBasket.gd")
 
 const ORDER := {"das Brötchen":2,"die Brezel":1}
 const LESSON := {"das Brötchen":"die Brötchen","die Brezel":"die Brezeln","das Brot":"die Brote"}
@@ -12,24 +13,14 @@ static func restore(saved: Variant) -> Dictionary:
 	for word in LESSON:
 		if saved.get("seen") is Array and word in saved.seen:
 			result.seen.append(word)
-	if saved.get("basket") is Dictionary:
-		for word in PRODUCTS:
-			var amount = saved.basket.get(word,0)
-			if (amount is int or amount is float) and amount == floor(amount) and amount > 0 and amount <= 9:
-				result.basket[word] = int(amount)
+	result.basket = Basket.restore(saved.get("basket"),PRODUCTS)
 	return result
 
 static func adjust(basket: Dictionary, word: String, delta: int) -> void:
-	if word not in PRODUCTS:
-		return
-	var count := clampi(int(basket.get(word,0))+delta,0,9)
-	if count == 0:
-		basket.erase(word)
-	else:
-		basket[word] = count
+	Basket.adjust(basket,word,delta,PRODUCTS)
 
 static func matches(basket: Dictionary) -> bool:
-	return basket.size() == ORDER.size() and int(basket.get("das Brötchen",0)) == 2 and int(basket.get("die Brezel",0)) == 1
+	return Basket.matches(basket,ORDER)
 
 static func summary(basket: Dictionary) -> String:
 	var lines := PackedStringArray()
