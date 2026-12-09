@@ -16,9 +16,14 @@ const NODES := {
 	"declined":{"de":"Kein Problem! Sonntag geht auch.","en":"No problem! Sunday also works.","choices":[{"text":"Weiter","next":"invite-done"}]}
 }
 const ENDPOINTS := ["elisa-done","reading","music","accept","decline","invite-done"]
+const RECAP := [
+	{"id":"friend-recap-intro","de":"Wo wohnst du?","en":"Elisa asks where you live. Reply with your town.","right":"Ich wohne in Lindenhof.","wrong":"Mir geht es gut.","hint":"Wo asks for a place. Ich wohne in … means I live in …"},
+	{"id":"friend-recap-hobby","de":"Was machst du gern?","en":"Victor asks what you like doing. Choose a hobby reply.","right":"Ich gehe gern spazieren.","wrong":"Am Samstag.","hint":"Gern describes an activity you enjoy. Am Samstag gives a day."},
+	{"id":"friend-recap-invite","de":"Wollen wir morgen wieder ins Café gehen?","en":"Elisa invites you back tomorrow. Choose the reply that accepts.","right":"Ja, gerne!","wrong":"Leider habe ich keine Zeit.","hint":"Both replies are polite. Ja, gerne accepts the invitation."}
+]
 
 static func restore(saved: Variant) -> Dictionary:
-	var result := {"hobby":"","seen":[],"branch":"","meeting":{},"planning":0,"met_victor":false,"final_tiles":[]}
+	var result := {"hobby":"","seen":[],"branch":"","meeting":{},"planning":0,"met_victor":false,"final_tiles":[],"recap":0}
 	if not saved is Dictionary: return result
 	if saved.get("hobby") in HOBBIES: result.hobby = saved.hobby
 	if saved.get("branch") in ["accept","decline"]: result.branch = saved.branch
@@ -29,6 +34,9 @@ static func restore(saved: Variant) -> Dictionary:
 		result.meeting = slot(result.branch)
 	result.met_victor = saved.get("met_victor",false)==true and not result.meeting.is_empty()
 	result.final_tiles = Builder.restore(saved.get("final_tiles"),4)
+	var recap = saved.get("recap",0)
+	if (recap is int or recap is float) and recap == floor(recap) and recap>=0 and recap<=RECAP.size():
+		result.recap=int(recap)
 	return result
 
 static func slot(branch: String) -> Dictionary:
@@ -124,8 +132,14 @@ func mistake(game, npc: String, id: String, answer: String, hint: String) -> voi
 	game.dialogue(npc,"Fast! Versuch es noch einmal.","Try again. "+hint,[["Noch einmal",func(): talk(game,npc)]])
 
 func finale(game) -> void:
-	var panel: Control = game.overlay("At the café","Put the closing plan into a sentence.")
 	var progress: Dictionary = game.state.data.friendship_quest
+	if progress.recap < RECAP.size():
+		var question: Dictionary = RECAP[progress.recap]
+		game.dialogue("elisa",question.de,question.en,[
+			[question.right,func(): progress.recap+=1; game.checkpoint(); finale(game)],
+			[question.wrong,func(): mistake(game,"elisa",question.id,question.wrong,question.hint)]])
+		return
+	var panel: Control = game.overlay("At the café","Put the closing plan into a sentence.")
 	var words: Array = ["im Café","treffen","wir","uns"]
 	var chosen: Array = progress.final_tiles
 	var line: Label = game.text(panel,Builder.answer(words,chosen),Rect2(30,257,675,70),24)
