@@ -22,3 +22,15 @@ The order calls for three apples at 50 cents each, two bananas at 40 cents each,
 | Grounded evaluation | 5/5 | 5/5 |
 
 Chapter 2 browser evidence is recorded separately in [the bakery playthrough report](V061_CHAPTER_02_BROWSER.md).
+
+## Completed browser validation
+
+The local 960×540 Chromium run used the Godot 4.7.2 single-threaded export. It activated Chapter 3 from the journal, entered the supermarket, inspected the required groceries, reviewed the list, submitted an incorrect basket, and recovered the saved quantities after reloading. The test removed the extra tomato, rejected the €5.30 checkout answer, selected €5.80, and completed the final challenge. The native suite separately checked rejection of incorrect required quantities and verified the coin balance immediately after checkout.
+
+The browser save restored all three completed chapters, 16 story reward claims, 281 XP, and 85 coins. The final reward added 15 coins to the 70-coin shopping checkpoint. Chapter 4 remained a future chapter. Continuing after completion and speaking to Regina again left the balances unchanged. The run reported zero page, request, or Godot runtime errors.
+
+[GitHub Actions](https://github.com/arjunselvakumar93/Wortopia/actions/runs/48379013469) passed the native and backend suites, Godot export, Chromium startup smoke test, and both complete chapter journeys for gameplay commit `e5a72d999d8f2e4331dc7aa2829dc672cb2e5e9e`.
+
+- [Activation](screenshots/v061-chapter-03-start.png) and [Regina in the supermarket](screenshots/v061-chapter-03-regina.png)
+- [Shopping list](screenshots/v061-chapter-03-list.png), [incorrect basket feedback](screenshots/v061-chapter-03-retry.png), and [physical product card with quantities](screenshots/v061-chapter-03-basket.png)
+- [Checkout](screenshots/v061-chapter-03-checkout.png), [chapter completion](screenshots/v061-chapter-03-completed.png), and [restored journal](screenshots/v061-chapter-03-reloaded.png)
