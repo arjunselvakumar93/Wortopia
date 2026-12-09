@@ -1,6 +1,6 @@
 extends Node3D
 
-const VERSION = "0.6.1 · Shopping Disaster"
+const VERSION = "0.6.1 · The Master"
 const State = preload("res://scripts/ChapterState.gd")
 const Player = preload("res://scripts/AdventurePlayer.gd")
 const Village = preload("res://scripts/Village.gd")
@@ -55,6 +55,7 @@ var vocabulary_vision := false
 var world_learning = WorldLearning.new()
 var bakery_quest = preload("res://scripts/BakeryQuest.gd").new()
 var shopping_quest = preload("res://scripts/ShoppingQuest.gd").new()
+var grammar_quest = preload("res://scripts/GrammarQuest.gd").new()
 var browser_test_observation := false
 
 func _ready() -> void:
@@ -308,6 +309,8 @@ func spawn_npcs() -> void:
 	npc("regina","Regina · Shopkeeper","character-female-a",Vector3(-18,0.12,2))
 	npc("regina_checkout","Regina · Shopkeeper","character-female-a",WorldLearning.SUPERMARKET+Vector3(-5,0,9))
 	var john = npc("john","John Durairaj · Teacher","character-male-d",Vector3(7.5,0.12,2.5))
+	var academy_john = npc("john_academy","John Durairaj · Teacher","character-male-d",WorldLearning.TOWN_INTERIORS.school.center+Vector3(-6,0.12,8.5))
+	village.box(academy_john,Vector3(0,0.85,0.34),Vector3(0.46,0.56,0.05),Color("5a7291"))
 	npc("doctor_angel","Doctor Angel · Ärztin","character-female-a",world_learning.interior_center("hospital")+Vector3(-6,0.12,5))
 	npc("raayan","Raayan · Koch","character-male-f",world_learning.interior_center("restaurant")+Vector3(-6,0.12,5))
 	npc("david","David · Postbote","character-male-e",world_learning.interior_center("post_office")+Vector3(-6,0.12,5))
@@ -530,6 +533,8 @@ func update_hud() -> void:
 	chapter_heading.text = "CHAPTER 02  /  THE ANGRY BAKER" if state.data.story.chapter_id == "chapter-02" else "CHAPTER 01  /  A NEW BEGINNING"
 	if state.data.story.chapter_id == "chapter-03":
 		chapter_heading.text = "CHAPTER 03  /  SHOPPING DISASTER"
+	if state.data.story.chapter_id == "chapter-04":
+		chapter_heading.text = "CHAPTER 04  /  THE MASTER"
 	var location_names = {"town":"Wortopia · Marktplatz","home":"Lindenhof · Leo's apartment","bakery":"Joseph's bakery","apartment_learning":"Leo's apartment · four rooms","bakery_learning":"Joseph's bakery · Backstube","supermarket":"Regina's supermarket","railway_learning":"Wortopia railway station","school":"German school · John Durairaj","hospital":"Hospital · Doctor Angel","restaurant":"Raayan's restaurant","library":"Wortopia library","post_office":"Post office · David","town_hall":"Town hall · Micheal","clothing_shop":"Clothing shop","workplace":"Workplace · Office","police_station":"Police station · Alex","park":"Town park and streets"}
 	location_label.text = location_names.get(room,"Wortopia · "+room.replace("_"," ").capitalize())
 	if room == "town" and player.position.z>14:
@@ -543,6 +548,11 @@ func update_hud() -> void:
 		navigation.text = "Shopping list and basket · J"
 
 func objective_position() -> Vector3:
+	if grammar_quest.active(self):
+		var school: Dictionary = WorldLearning.TOWN_INTERIORS.school
+		if grammar_quest.step(self)==4 and not state.data.grammar_quest.field_complete:
+			return school.center+Vector3(0,0,8) if room=="school" else Vector3(-9,0,-1)
+		return school.center+Vector3(-6,0,8.5) if room=="school" else school.entry
 	if shopping_quest.active(self):
 		return WorldLearning.SUPERMARKET+Vector3(-5,0,9) if room=="supermarket" else Vector3(-23,0,3)
 	if bakery_quest.active(self):
@@ -775,6 +785,9 @@ func interact(id: String) -> void:
 			checkpoint()
 			toast(words[id]+"  —  added to your vocabulary")
 		"angel":
+			if grammar_quest.active(self) and grammar_quest.step(self)==4:
+				grammar_quest.field(self)
+				return
 			react(id,"interact-left")
 			dialogue(id,"Hallo! Ich heiße Angel. Wie heißt du?","Hello! My name is Angel. What's your name? Say: Ich heiße Leo. I have already told the entire street you're here. Twice.",[["Ich heiße Leo. Freut mich!",func():
 				state.learn("Hallo · hello")
@@ -797,6 +810,11 @@ func interact(id: String) -> void:
 		"msd": dialogue(id,"Guten Tag! Der Bahnhof ist hier. Eins, zwei, drei ... Gleis drei!","Hello! The station is here. One, two, three ... platform three! Don't worry, even the pigeons miss their train.",[["Danke!",resume_game],["Train listening",func(): open_learning("listening","travel")]])
 		"regina": dialogue(id,"Ein Apfel, eine Banane, ein Brot. Der, die, das — alles frisch!","An apple, a banana, a loaf of bread. Everything fresh! Visit Wortopedia to discover German articles.",[["Bis später!",resume_game],["Shopping practice",func(): open_learning("mini_game","shopping")]])
 		"john": dialogue(id,"Hallo, ich bin John. Grammatik ist kein Monster. Höchstens ein sehr kleines Monster mit Tabellen.","Hello, I am John. Ask me about A1 German, or use the reviewed Wortopedia library when offline.",[["Ask John",open_ask_john],["Open grammar library",func(): open_learning("grammar")],["Not now",resume_game]])
+		"john_academy":
+			if state.data.story.chapter_id=="chapter-04":
+				grammar_quest.talk(self)
+			else:
+				dialogue(id,"Willkommen in der Deutschschule!","Welcome to the Academy.",[["Wortopedia",func(): open_learning("grammar")],["Ask John",open_ask_john]])
 		"doctor_angel": dialogue(id,"Guten Tag. Wo tut es weh? Wir üben Körper, Termine und Gesundheit.","Hello. Where does it hurt? Practise body words, appointments, and health with Doctor Angel.",[["Health practice",func(): open_learning("vocabulary","health")],["Danke",resume_game]])
 		"raayan": dialogue(id,"Willkommen! Heute kochen wir mit Gemüse. Schneiden, mischen, probieren!","Welcome! Today we cook with vegetables: cut, mix, and taste.",[["Food practice",func(): open_learning("mini_game","food")],["Später",resume_game]])
 		"david": dialogue(id,"Ein Brief, eine Postkarte oder ein Paket? Die Marke nicht vergessen!","A letter, postcard, or parcel? Do not forget the stamp.",[["Public vocabulary",func(): open_learning("vocabulary","public")],["Danke",resume_game]])
@@ -1032,13 +1050,21 @@ func journal() -> void:
 			result += "\nReach Joseph through the expanded bakery entrance.\n"
 	if state.data.story.chapter_id == "chapter-03":
 		button(p,"Shopping practice",Rect2(220,496,170,48),func(): open_learning("mini_game","shopping"))
-		button(p,"Food listening",Rect2(400,496,148,48),func(): open_learning("listening","food"))
-		button(p,"Numbers",Rect2(558,496,142,48),func(): open_learning("vocabulary","numbers"))
+		if not can_start_next:
+			button(p,"Food listening",Rect2(400,496,148,48),func(): open_learning("listening","food"))
+			button(p,"Numbers",Rect2(558,496,142,48),func(): open_learning("vocabulary","numbers"))
 		if shopping_quest.step(self) >= 3:
 			result += "\nEinkaufsliste\n" + shopping_quest.LIST + "\n" + shopping_quest.summary(state.data.shopping_quest.basket) + "\n"
 			button(p,"Listen to list",Rect2(490,90,210,39),func(): speak(shopping_quest.LIST))
 		if "chapter-03" in state.data.completed_chapters:
-			result += "\nChapter 4 · The Master is a future update.\n"
+			result += "\nChapter 4 unlocked · The Master.\n"
+	if state.data.story.chapter_id=="chapter-04":
+		button(p,"Wortopedia",Rect2(235,496,210,48),func(): open_learning("grammar"))
+		button(p,"Ask John",Rect2(490,496,210,48),open_ask_john)
+		if "chapter-04" in state.data.completed_chapters:
+			result += "\nChapter 5 · The New Friends is a future update.\n"
+		elif grammar_quest.step(self)==4 and state.data.grammar_quest.field_complete:
+			result += "\nAngel answered. Return to John.\n"
 	result += "\nLOCATION DISCOVERY\n"
 	var journal_locations = ["apartment_living","apartment_bedroom","apartment_kitchen","apartment_bathroom","bakery","supermarket","railway_station"]
 	journal_locations.append_array(WorldLearning.TOWN_INTERIORS.keys())

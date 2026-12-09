@@ -29,7 +29,7 @@
     {
       "id": "chapter-03",
       "title": "Shopping Disaster",
-      "completion": "Shopping sorted! Chapter 4 · The Master is a future update.",
+      "completion": "Shopping sorted! Start The Master from the journal when ready.",
       "unlocks": "chapter-04",
       "objectives": [
         {"id":"meet-regina","text":"Meet Regina at the supermarket checkout","xp":10,"coins":0},
@@ -39,7 +39,21 @@
         {"id":"pay-at-checkout","text":"Check the total and pay at the checkout","xp":15,"coins":0},
         {"id":"pass-shopping-challenge","text":"Finish Regina’s checkout practice","xp":20,"coins":15}
       ]
+    },
+    {
+      "id": "chapter-04",
+      "title": "The Master",
+      "completion": "Academy complete! Chapter 5 · The New Friends is a future update.",
+      "unlocks": "chapter-05",
+      "objectives": [
+        {"id":"meet-master","text":"Meet John Durairaj at the Academy","xp":10,"coins":0},
+        {"id":"pronoun-challenge","text":"Complete John’s pronoun challenge","xp":10,"coins":0},
+        {"id":"verb-workshop","text":"Practise verbs with John","xp":10,"coins":0},
+        {"id":"sentence-machine","text":"Build sentences in the Academy","xp":15,"coins":0},
+        {"id":"grammar-in-town","text":"Ask Angel where she lives, then return to John","xp":15,"coins":0},
+        {"id":"masters-challenge","text":"Finish the Master’s final challenge","xp":25,"coins":20}
+      ]
     }
   ],
-  "planned_chapters": ["chapter-04"]
+  "planned_chapters": ["chapter-05"]
 }
