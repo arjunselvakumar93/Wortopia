@@ -21,4 +21,10 @@ Chapter 1 still finishes with 125 XP and 55 coins in the chapter test. Academy a
 | Ask John backend | 16/16 | 16/16 |
 | Grounded evaluation | 5/5 | 5/5 |
 
+The local Godot 4.7.2 web export loaded in Chromium. Keyboard movement and interaction reached Monica, and the dialogue click advanced the HUD to the apartment objective. The IndexedDB save contained schema 5, stage 1, `meet-monica`, 25 XP and 25 coins. Reload and Continue restored the objective and player position. Right-button camera drag, wheel zoom and viewport resizing left the scene and objective text visible. The final run logged zero page errors, failed requests or Godot script errors. The full five-objective route and Chapter 2 unlock passed in the native suite. Browser gameplay coverage reached the first objective.
+
+- [Journal after Monica](screenshots/v061-story-journal.png)
+- [Camera and objective HUD](screenshots/v061-story-camera.png)
+- [Continued browser save](screenshots/v061-story-reloaded.png)
+
 The next chapter will need objective triggers, world and dialogue content, an explicit chapter activation transition, and coverage for retaining completed chapter history during that transition.
