@@ -60,8 +60,10 @@ func load_save() -> bool:
 	var basket = data.get("bakery_quest",{})
 	data.bakery_quest = BakeryQuest.restore(basket) if progress.chapter_id == "chapter-02" or data.has("bakery_quest") else {}
 	data.shopping_quest = ShoppingQuest.restore(data.get("shopping_quest",{})) if progress.chapter_id == "chapter-03" or data.has("shopping_quest") else {}
-	if progress.chapter_id == "chapter-04":
-		data.grammar_quest = GrammarQuest.restore(data.get("grammar_quest"),progress.completed_objectives.size())
+	if progress.chapter_id == "chapter-04" or data.has("grammar_quest"):
+		data.grammar_quest = GrammarQuest.restore(data.get("grammar_quest"),progress.completed_objectives.size() if progress.chapter_id=="chapter-04" else 6)
+	if progress.chapter_id == "chapter-05":
+		data.friendship_quest = FriendshipQuest.restore(data.get("friendship_quest"))
 	for key in ["learning","bookmarks","session_history","rewarded_exercises"]:
 		if not data.has(key) or (key=="learning" and not data[key] is Dictionary) or (key!="learning" and not data[key] is Array):
 			data[key] = {} if key=="learning" else []
@@ -162,6 +164,7 @@ func complete_objective(objective_id: String) -> bool:
 const BakeryQuest = preload("res://scripts/BakeryQuest.gd")
 const ShoppingQuest = preload("res://scripts/ShoppingQuest.gd")
 const GrammarQuest = preload("res://scripts/GrammarQuest.gd")
+const FriendshipQuest = preload("res://scripts/FriendshipQuest.gd")
 
 func rebuild_story_history() -> void:
 	var completed_chapters: Array = []
@@ -196,6 +199,8 @@ func activate_chapter(chapter_id: String) -> bool:
 		data.shopping_quest = ShoppingQuest.restore({})
 	elif chapter_id == "chapter-04":
 		data.grammar_quest = GrammarQuest.restore({},0)
+	elif chapter_id == "chapter-05":
+		data.friendship_quest = FriendshipQuest.restore({})
 	rebuild_story_history()
 	save()
 	return true

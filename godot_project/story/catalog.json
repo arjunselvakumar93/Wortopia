@@ -43,7 +43,7 @@
     {
       "id": "chapter-04",
       "title": "The Master",
-      "completion": "Academy complete! Chapter 5 · The New Friends is a future update.",
+      "completion": "Academy complete! Start The New Friends from the journal.",
       "unlocks": "chapter-05",
       "objectives": [
         {"id":"meet-master","text":"Meet John Durairaj at the Academy","xp":10,"coins":0},
@@ -53,7 +53,22 @@
         {"id":"grammar-in-town","text":"Ask Angel where she lives, then return to John","xp":15,"coins":0},
         {"id":"masters-challenge","text":"Finish the Master’s final challenge","xp":25,"coins":20}
       ]
+    },
+    {
+      "id": "chapter-05",
+      "title": "The New Friends",
+      "completion": "Friends reunited! Chapter 6 · The Lost Postman is a future update.",
+      "unlocks": "chapter-06",
+      "objectives": [
+        {"id":"meet-elisa","text":"Meet Elisa by the town square","xp":10,"coins":0},
+        {"id":"meet-victor","text":"Discuss hobbies with Victor","xp":10,"coins":0},
+        {"id":"discover-leisure","text":"Find the book and cup near the square","xp":10,"coins":0},
+        {"id":"respond-invitation","text":"Reply to Elisa’s invitation","xp":10,"coins":0},
+        {"id":"arrange-meeting","text":"Agree on the day, time and meeting place","xp":15,"coins":0},
+        {"id":"resolve-misunderstanding","text":"Find Victor by the park lawn and return to Elisa","xp":15,"coins":0},
+        {"id":"friendship-finale","text":"Confirm the café plan with Elisa","xp":20,"coins":20}
+      ]
     }
   ],
-  "planned_chapters": ["chapter-05"]
+  "planned_chapters": ["chapter-06"]
 }

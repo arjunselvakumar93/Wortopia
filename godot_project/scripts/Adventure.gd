@@ -1,6 +1,6 @@
 extends Node3D
 
-const VERSION = "0.6.1 · The Master"
+const VERSION = "0.6.1 · The New Friends"
 const State = preload("res://scripts/ChapterState.gd")
 const Player = preload("res://scripts/AdventurePlayer.gd")
 const Village = preload("res://scripts/Village.gd")
@@ -56,6 +56,7 @@ var world_learning = WorldLearning.new()
 var bakery_quest = preload("res://scripts/BakeryQuest.gd").new()
 var shopping_quest = preload("res://scripts/ShoppingQuest.gd").new()
 var grammar_quest = preload("res://scripts/GrammarQuest.gd").new()
+var friendship_quest = preload("res://scripts/FriendshipQuest.gd").new()
 var browser_test_observation := false
 
 func _ready() -> void:
@@ -85,6 +86,13 @@ func _ready() -> void:
 	world_learning.build(self,village)
 	print("Village ready")
 	spawn_npcs()
+	npc("elisa","Elisa","character-female-d",friendship_quest.ELISA).hide()
+	npc("victor","Victor","character-male-e",friendship_quest.VICTOR).hide()
+	npc("victor_park","Victor","character-male-e",friendship_quest.PARK).hide()
+	village.asset("furniture/books",Vector3(-2,0.2,12),Vector3(0.7,0.4,0.6))
+	village.asset("food/cup",Vector3(2,0.2,12),Vector3(0.5,0.55,0.5))
+	add_target("friend_book","das Buch · reading",Vector3(-2,0,12))
+	add_target("friend_cup","die Tasse · café",Vector3(2,0,12))
 	print("Characters ready")
 	player = Player.new()
 	player.game = self
@@ -527,6 +535,9 @@ func build_hud() -> void:
 	toast_panel.hide()
 
 func update_hud() -> void:
+	var friends_active: bool = state.data.story.chapter_id=="chapter-05"
+	for friend in ["elisa","victor","victor_park"]:
+		actors[friend].root.visible = friend_target_available(friend)
 	money.text = "  %d coins     +  %d XP" % [state.data.coins,state.data.xp]
 	xp_bar.value = state.data.xp
 	mission.text = State.story.current_text(state.data.story)
@@ -535,6 +546,8 @@ func update_hud() -> void:
 		chapter_heading.text = "CHAPTER 03  /  SHOPPING DISASTER"
 	if state.data.story.chapter_id == "chapter-04":
 		chapter_heading.text = "CHAPTER 04  /  THE MASTER"
+	elif friends_active:
+		chapter_heading.text = "CHAPTER 05  /  THE NEW FRIENDS"
 	var location_names = {"town":"Wortopia · Marktplatz","home":"Lindenhof · Leo's apartment","bakery":"Joseph's bakery","apartment_learning":"Leo's apartment · four rooms","bakery_learning":"Joseph's bakery · Backstube","supermarket":"Regina's supermarket","railway_learning":"Wortopia railway station","school":"German school · John Durairaj","hospital":"Hospital · Doctor Angel","restaurant":"Raayan's restaurant","library":"Wortopia library","post_office":"Post office · David","town_hall":"Town hall · Micheal","clothing_shop":"Clothing shop","workplace":"Workplace · Office","police_station":"Police station · Alex","park":"Town park and streets"}
 	location_label.text = location_names.get(room,"Wortopia · "+room.replace("_"," ").capitalize())
 	if room == "town" and player.position.z>14:
@@ -547,7 +560,21 @@ func update_hud() -> void:
 	if shopping_quest.active(self) and shopping_quest.step(self) == 3:
 		navigation.text = "Shopping list and basket · J"
 
+func friend_target_available(id: String) -> bool:
+	if id not in ["elisa","victor","victor_park"] and not friendship_quest.LEISURE.has(id):
+		return true
+	if state.data.story.chapter_id!="chapter-05":
+		return false
+	var at_park: bool = friendship_quest.step(self)==5 and not state.data.friendship_quest.met_victor
+	return (id!="victor_park" or at_park) and (id!="victor" or not at_park)
+
 func objective_position() -> Vector3:
+	if state.data.story.chapter_id=="chapter-05":
+		match friendship_quest.step(self):
+			1: return friendship_quest.VICTOR
+			2: return Vector3(-2 if "friend_book" not in state.data.friendship_quest.seen else 2,0,12)
+			5: return friendship_quest.ELISA if state.data.friendship_quest.met_victor else friendship_quest.PARK
+			_: return friendship_quest.ELISA
 	if grammar_quest.active(self):
 		var school: Dictionary = WorldLearning.TOWN_INTERIORS.school
 		if grammar_quest.step(self)==4 and not state.data.grammar_quest.field_complete:
@@ -666,6 +693,8 @@ func _process(delta: float) -> void:
 	if is_instance_valid(focused_vocabulary): focused_vocabulary.set_focused(false,vocabulary_vision)
 	focused_vocabulary = null
 	for target in targets:
+		if not friend_target_available(target.id):
+			continue
 		var d = player.position.distance_to(target.at)
 		if d<distance:
 			distance = d
@@ -730,6 +759,18 @@ func react(id: String, animation: String) -> void:
 		get_tree().create_timer(2).timeout.connect(func(): if is_instance_valid(anim): anim.play("idle",0.2))
 
 func interact(id: String) -> void:
+	if id in ["elisa","victor","victor_park"]:
+		if state.data.story.chapter_id=="chapter-05":
+			friendship_quest.talk(self,id)
+		else:
+			dialogue(id,"Hallo!","Hello!",[["Bis später!",resume_game]])
+		return
+	if friendship_quest.LEISURE.has(id):
+		if state.data.story.chapter_id=="chapter-05":
+			friendship_quest.inspect(self,id)
+		else:
+			toast(friendship_quest.LEISURE[id])
+		return
 	if id.begins_with("vocab:"):
 		for object in vocabulary_objects:
 			if object.object_id == id.trim_prefix("vocab:"):
@@ -1060,11 +1101,21 @@ func journal() -> void:
 			result += "\nChapter 4 unlocked · The Master.\n"
 	if state.data.story.chapter_id=="chapter-04":
 		button(p,"Wortopedia",Rect2(235,496,210,48),func(): open_learning("grammar"))
-		button(p,"Ask John",Rect2(490,496,210,48),open_ask_john)
+		if not can_start_next:
+			button(p,"Ask John",Rect2(490,496,210,48),open_ask_john)
 		if "chapter-04" in state.data.completed_chapters:
-			result += "\nChapter 5 · The New Friends is a future update.\n"
+			result += "\nChapter 5 unlocked · The New Friends.\n"
 		elif grammar_quest.step(self)==4 and state.data.grammar_quest.field_complete:
 			result += "\nAngel answered. Return to John.\n"
+	if state.data.story.chapter_id=="chapter-05":
+		button(p,"Leisure practice",Rect2(230,496,220,48),func(): open_learning("vocabulary","hobbies"))
+		button(p,"Ask John",Rect2(485,496,215,48),func():
+			open_ask_john()
+			modal.preset("When do I use am and um? What does halb vier mean?"))
+		if not state.data.friendship_quest.meeting.is_empty():
+			result += "\nCafé · %s · 15:30\n" % state.data.friendship_quest.meeting.day
+		if "chapter-05" in state.data.completed_chapters:
+			result += "\nChapter 6 · The Lost Postman is a future update.\n"
 	result += "\nLOCATION DISCOVERY\n"
 	var journal_locations = ["apartment_living","apartment_bedroom","apartment_kitchen","apartment_bathroom","bakery","supermarket","railway_station"]
 	journal_locations.append_array(WorldLearning.TOWN_INTERIORS.keys())
