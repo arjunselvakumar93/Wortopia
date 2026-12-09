@@ -94,6 +94,20 @@ jobs:
           server_pid=$!
           trap 'kill "$server_pid"' EXIT
           GAME_URL=http://127.0.0.1:8765/ node tools/browser/smoke.cjs
+      - name: Play Chapter 2 and Chapter 3 in Chromium
+        if: github.ref == 'refs/heads/feature/v061-chapter-03' || github.head_ref == 'feature/v061-chapter-03'
+        timeout-minutes: 30
+        shell: bash
+        run: |
+          set -euo pipefail
+          export XDG_DATA_HOME="$RUNNER_TEMP/wortopia-story"
+          godot --headless --path godot_project --script tests/chapter_test.gd -- --browser-fixture
+          PORT=8766 node tools/browser/static-server.cjs build/web >/tmp/wortopia-story-http.log 2>&1 &
+          server_pid=$!
+          trap 'kill "$server_pid"' EXIT
+          export GAME_URL=http://127.0.0.1:8766/
+          WORTOPIA_CHAPTER_FIXTURE="$XDG_DATA_HOME/Wortopia/completed_chapter_01_fixture.json" node tools/browser/chapter-02-test.cjs
+          WORTOPIA_CHAPTER_FIXTURE="$XDG_DATA_HOME/Wortopia/completed_chapter_02_fixture.json" node tools/browser/chapter-03-test.cjs
       - name: Preserve browser diagnostics
         if: always()
         uses: actions/upload-artifact@v4

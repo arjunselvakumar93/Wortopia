@@ -37,7 +37,7 @@ async function checkpoint(page, replacement) {
   }, replacement);
 }
 
-async function run() {
+async function run(chapter = 2) {
   const fixture = fs.readFileSync(process.env.WORTOPIA_CHAPTER_FIXTURE, 'utf8');
   const browser = await chromium.launch();
   const errors = [];
@@ -109,6 +109,7 @@ async function run() {
       }
       assert.fail('Expected checkpoint was not persisted');
     }
+    const snapshot = name => page.screenshot({path:`test-results/v061-chapter-0${chapter}-${name}.png`});
     await load();
     await click(220, 350);
     await click(640, 430);
@@ -124,8 +125,13 @@ async function run() {
     await page.keyboard.press('j');
     await page.waitForTimeout(900);
     await click(815, 594);
-    await page.screenshot({path:'test-results/v061-chapter-02-start.png'});
+    await snapshot('start');
     await click(383, 594);
+    if(chapter===3) {
+      await shoppingJourney();
+      assert.deepEqual(errors, []);
+      return;
+    }
     await walk(101,4);
     await walk(101,-4.6);
     await interact(96,-4.6,/bakery_learning/);
@@ -184,9 +190,78 @@ async function run() {
     await page.screenshot({path:'test-results/v061-chapter-02-reloaded.png'});
     assert.deepEqual(errors, []);
     console.log(JSON.stringify({chapter:saved.story.chapter_id, completed:saved.story.completed_objectives, room:saved.room, errors}));
+
+    async function shoppingJourney() {
+      const products = {
+        bread:[230.45,-4.65,/das Brot/],
+        apple:[236.65,-4.65,/der Apfel/],
+        banana:[239.75,-4.65,/die Banane/],
+        milk:[236.65,-1.55,/die Milch/],
+        tomato:[218.05,-1.55,/die Tomate/],
+      };
+      const regina = () => interact(227,9,/regina_checkout/);
+      async function grab(name, adds=0, removes=0, screenshot='') {
+        await interact(...products[name]);
+        for(let i=0;i<adds;i++) await click(872,595);
+        for(let i=0;i<removes;i++) await click(945,595);
+        if(screenshot) await snapshot(screenshot);
+        await click(850,554);
+      }
+      await interact(-23,4.2,/supermarket_learning/);
+      await regina();
+      await snapshot('regina');
+      await click(480,633);
+      for (const word of ['bread','apple','banana','milk']) await grab(word);
+      await regina();
+      await snapshot('list');
+      await click(480,633);
+      await grab('tomato',1);
+      await regina();
+      await click(480,633);
+      await snapshot('retry');
+      await click(480,633);
+      await grab('bread',1);
+      await grab('apple',3);
+      await grab('banana',2);
+      await grab('milk',1,0,'basket');
+      const mid = await persisted(s=>s.shopping_quest?.basket['die Milch']===1 && s.shopping_quest.basket['die Tomate']===1);
+      assert.equal(mid.shopping_quest.basket['der Apfel'],3);
+      await load(true);
+      await continueGame();
+      await grab('tomato',0,1);
+      await regina();
+      await click(480,633);
+      await snapshot('checkout');
+      await click(860,633);
+      await click(480,633);
+      await click(480,633);
+      await click(480,633);
+      await click(480,633);
+      await click(480,633);
+      await click(480,633);
+      const final = await persisted(s=>s.completed_chapters?.includes('chapter-03'));
+      assert.equal(final.coins,mid.coins+15);
+      assert.equal(final.xp,mid.xp+45);
+      assert.equal(final.claimed_story_rewards.length,16);
+      assert.ok(final.unlocked_story_chapters.includes('chapter-04'));
+      await snapshot('completed');
+      await load(true);
+      await continueGame();
+      await regina();
+      await click(480,633);
+      const restored = await checkpoint(page);
+      assert.deepEqual(restored.completed_chapters,['chapter-01','chapter-02','chapter-03']);
+      assert.equal(restored.xp,final.xp);
+      assert.equal(restored.coins,final.coins);
+      await page.keyboard.press('j');
+      await page.waitForTimeout(600);
+      await snapshot('reloaded');
+      console.log(JSON.stringify({chapter:restored.story.chapter_id,completed:restored.completed_chapters,coins:restored.coins,xp:restored.xp,errors}));
+    }
   } finally {
     await browser.close();
   }
 }
 
-run().catch(error => { console.error(error); process.exitCode = 1; });
+module.exports = run;
+if(require.main===module) run().catch(error => { console.error(error); process.exitCode = 1; });

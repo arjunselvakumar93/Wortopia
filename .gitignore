@@ -10,6 +10,7 @@ tools/browser/*
 !tools/browser/quality-presets-test.cjs
 !tools/browser/ask-john-test.cjs
 !tools/browser/chapter-02-test.cjs
+!tools/browser/chapter-03-test.cjs
 .tools/
 evidence/
 *.import
