@@ -4,6 +4,8 @@ Notable Wortopia changes follow [Keep a Changelog](https://keepachangelog.com/en
 
 ## [0.6.1] — Story feature branch
 
+- Added The New Friends with Elisa and Victor, branching invitations, structured appointment planning and a physical park task.
+
 - Added The Master, with John’s Academy lessons, sentence tiles, a town grammar task and a final A1 challenge.
 - Added saved lesson and tile progress, Wortopedia reference links and optional contextual Ask John prompts.
 
