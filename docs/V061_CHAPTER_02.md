@@ -22,4 +22,10 @@ Joseph asks for help with mixed-up orders. Inspect bread, bread rolls and pretze
 
 The native Chapter 2 journey drives the actual dialogue and product-card buttons. It covers early activation rejection, both kinds of incorrect basket, correction, mid-order reload, a retryable article mistake, completion and reward replay protection.
 
+The Godot 4.7.2 single-threaded web package passed the Chromium smoke test. The dedicated local Playwright journey loaded a completed Chapter 1 fixture produced by the native playthrough, started Chapter 2 via the journal, spoke to Joseph with **E**, accepted the quest, and reloaded through **Continue**. The browser saved `meet-joseph` in `bakery_learning` and reported zero page, request or Godot runtime errors. Quantity correction, chapter completion and post-completion reload were exercised in the native suite. Browser coverage stopped after the opening objective.
+
+- [Chapter 2 activation](screenshots/v061-chapter-02-start.png)
+- [Joseph in the expanded bakery](screenshots/v061-chapter-02-joseph.png)
+- [Journal after browser reload](screenshots/v061-chapter-02-reloaded.png)
+
 The preview uses device speech synthesis for the customer order where available. English translations follow the existing translation setting. The German lines were checked in project context. Independent linguistic sign-off remains outstanding.
