@@ -20,6 +20,7 @@ var modal: Control
 var hud: Control
 var money: Label
 var mission: Label
+var chapter_heading: Label
 var prompt: Label
 var prompt_panel: Panel
 var location_label: Label
@@ -495,7 +496,7 @@ func build_hud() -> void:
 	location_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	button(hud,"  Menu",Rect2(1110,24,146,46),pause_menu)
 	var objective = panel(hud,Rect2(24,548,370,145))
-	text(objective,"CHAPTER 01  /  A NEW BEGINNING",Rect2(18,13,340,20),12)
+	chapter_heading = text(objective,"CHAPTER 01  /  A NEW BEGINNING",Rect2(18,13,340,20),12)
 	mission = text(objective,"",Rect2(18,40,334,62),19)
 	navigation = text(objective,"",Rect2(18,109,335,23),14)
 	var controls = panel(hud,Rect2(900,592,356,101),Color(0.96,0.94,0.86,0.95))
@@ -522,6 +523,7 @@ func update_hud() -> void:
 	money.text = "  %d coins     +  %d XP" % [state.data.coins,state.data.xp]
 	xp_bar.value = state.data.xp
 	mission.text = State.story.current_text(state.data.story)
+	chapter_heading.text = "CHAPTER 02  /  THE ANGRY BAKER" if state.data.story.chapter_id == "chapter-02" else "CHAPTER 01  /  A NEW BEGINNING"
 	var location_names = {"town":"Wortopia · Marktplatz","home":"Lindenhof · Leo's apartment","bakery":"Joseph's bakery","apartment_learning":"Leo's apartment · four rooms","bakery_learning":"Joseph's bakery · Backstube","supermarket":"Regina's supermarket","railway_learning":"Wortopia railway station","school":"German school · John Durairaj","hospital":"Hospital · Doctor Angel","restaurant":"Raayan's restaurant","library":"Wortopia library","post_office":"Post office · David","town_hall":"Town hall · Micheal","clothing_shop":"Clothing shop","workplace":"Workplace · Office","police_station":"Police station · Alex","park":"Town park and streets"}
 	location_label.text = location_names.get(room,"Wortopia · "+room.replace("_"," ").capitalize())
 	if room == "town" and player.position.z>14:
@@ -994,6 +996,7 @@ func journal() -> void:
 		button(p,"Start Chapter 2",Rect2(415,496,285,48),func():
 			if state.activate_chapter("chapter-02"):
 				checkpoint()
+				update_hud()
 				journal())
 	if state.data.story.chapter_id == "chapter-02":
 		button(p,"Practice bakery listening",Rect2(395,496,305,48),func(): open_learning("listening","food"))

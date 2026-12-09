@@ -142,6 +142,7 @@ func run() -> void:
 	game.state.save()
 	if "--browser-fixture" in OS.get_cmdline_user_args():
 		game.interact("bakery_learning")
+		game.teleport(game.WorldLearning.BAKERY+Vector3(-5,0,7),"bakery_learning")
 		var fixture = FileAccess.open("user://completed_chapter_01_fixture.json",FileAccess.WRITE)
 		fixture.store_string(JSON.stringify(game.state.data))
 		fixture.close()
@@ -155,6 +156,12 @@ func run() -> void:
 
 func bakery_chapter() -> void:
 	var before: Dictionary = game.state.data.duplicate(true)
+	var phase_one := before.duplicate(true)
+	for field in ["completed_chapters","claimed_story_rewards","unlocked_story_chapters","bakery_quest"]:
+		phase_one.erase(field)
+	var legacy_file := FileAccess.open(game.State.SAVE_PATH,FileAccess.WRITE)
+	legacy_file.store_string(JSON.stringify(phase_one))
+	legacy_file.close()
 	var fresh_state = game.State.new()
 	check(not fresh_state.activate_chapter("chapter-02"),"Chapter 2 cannot start before Chapter 1")
 	check(game.state.load_save(),"Completed Phase 1 save loads")

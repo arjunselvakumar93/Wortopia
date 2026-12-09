@@ -83,15 +83,16 @@ async function run() {
     await click(815, 594);
     await page.screenshot({path:'test-results/v061-chapter-02-start.png'});
     await click(383, 594);
-    await page.keyboard.down('a');
-    await page.waitForTimeout(2700);
-    await page.keyboard.up('a');
     await page.keyboard.press('e');
     await page.waitForTimeout(1100);
     await page.screenshot({path:'test-results/v061-chapter-02-joseph.png'});
     await click(480, 633);
-    await page.waitForTimeout(2500);
-    const saved = await checkpoint(page);
+    let saved;
+    for (let attempt = 0; attempt < 20; attempt++) {
+      await page.waitForTimeout(700);
+      saved = await checkpoint(page);
+      if (saved?.story.completed_objectives.includes('meet-joseph')) break;
+    }
     assert.equal(saved.story.chapter_id, 'chapter-02');
     assert.deepEqual(saved.story.completed_objectives, ['meet-joseph']);
     await load(true);
