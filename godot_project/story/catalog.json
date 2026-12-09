@@ -1,0 +1,18 @@
+{
+  "chapters": [
+    {
+      "id": "chapter-01",
+      "title": "The keys to a new life",
+      "completion": "Chapter complete! Explore, learn, or visit Tiger in the square.",
+      "unlocks": "chapter-02",
+      "objectives": [
+        {"id":"meet-monica","text":"Find Monica by the fountain · receive your apartment keys","xp":25,"coins":5,"items":["Key: Apartment keys"]},
+        {"id":"enter-apartment","text":"Enter your apartment · the front door on Lindenstraße","xp":25,"coins":5},
+        {"id":"inspect-household","text":"Explore three household objects · E near an object","xp":25,"coins":5},
+        {"id":"greet-angel","text":"Meet Angel outside · practise a German greeting","xp":25,"coins":5},
+        {"id":"order-bread","text":"Visit Joseph at the bakery · order a Brötchen","xp":25,"coins":15,"items":["Food: Fresh Brötchen"]}
+      ]
+    }
+  ],
+  "planned_chapters": ["chapter-02"]
+}

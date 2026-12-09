@@ -1,18 +1,12 @@
 extends RefCounted
 
 const SAVE_PATH = "user://chapter_one_v2.json"
-const OBJECTIVES = [
-	"Find Monica by the fountain · receive your apartment keys",
-	"Enter your apartment · the front door on Lindenstraße",
-	"Explore three household objects · E near an object",
-	"Meet Angel outside · practise a German greeting",
-	"Visit Joseph at the bakery · order a Brötchen",
-	"Chapter complete! Explore, learn, or visit Tiger in the square."
-]
+const Story = preload("res://scripts/StoryEngine.gd")
+static var story = Story.new()
 var data: Dictionary = fresh()
 
 static func fresh() -> Dictionary:
-	return {"version":4,"stage":0,"coins":20,"xp":0,"items":["Bag: Suitcase"],"vocabulary":[],"objects":[],"activities":[],"mistakes":[],"position":[0,0,17],"room":"town","sensitivity":0.003,"translation":true,"sun_shadows":false,"graphics_quality":"Medium" if OS.has_feature("web") else "High","text_scale":1.0,"learning":{},"bookmarks":[],"session_history":[],"rewarded_exercises":[],"source_import_status":"960/960 supplied rows reconciled","discovered_vocabulary":[],"discovered_objects":[],"location_discovery":{},"completed_world_missions":[],"current_world_mission":{},"vocabulary_vision":false,"world_labels":true}
+	return {"version":5,"story":story.progress_from_count(Story.FIRST,0),"stage":0,"coins":20,"xp":0,"items":["Bag: Suitcase"],"vocabulary":[],"objects":[],"activities":[],"mistakes":[],"position":[0,0,17],"room":"town","sensitivity":0.003,"translation":true,"sun_shadows":false,"graphics_quality":"Medium" if OS.has_feature("web") else "High","text_scale":1.0,"learning":{},"bookmarks":[],"session_history":[],"rewarded_exercises":[],"source_import_status":"960/960 supplied rows reconciled","discovered_vocabulary":[],"discovered_objects":[],"location_discovery":{},"completed_world_missions":[],"current_world_mission":{},"vocabulary_vision":false,"world_labels":true}
 
 func reset() -> void:
 	data = fresh()
@@ -30,20 +24,38 @@ func load_save() -> bool:
 	if not FileAccess.file_exists(SAVE_PATH):
 		return false
 	var parsed = JSON.parse_string(FileAccess.get_file_as_string(SAVE_PATH))
-	if not parsed is Dictionary or int(parsed.get("version",0)) not in [2,3,4]:
+	if not parsed is Dictionary:
+		return false
+	var version = parsed.get("version")
+	if not (version is int or version is float) or version != floor(version) or int(version) not in [2,3,4,5]:
 		return false
 	if not parsed.get("stage") is float and not parsed.get("stage") is int:
 		return false
-	if int(parsed.stage) < 0 or int(parsed.stage) > 5:
+	if parsed.stage != floor(parsed.stage) or parsed.stage < 0 or parsed.stage > 5:
 		return false
 	for key in ["items","vocabulary","objects","activities","mistakes","position"]:
 		if not parsed.get(key) is Array:
 			return false
 	if parsed.position.size() != 3:
 		return false
+	var progress: Dictionary
+	if parsed.version == 5:
+		if not parsed.get("story") is Dictionary:
+			return false
+		var chapter_id = parsed.story.get("chapter_id")
+		var completed = parsed.story.get("completed_objectives")
+		if not chapter_id is String or not story.chapters.has(chapter_id) or not completed is Array:
+			return false
+		progress = story.progress_from_count(chapter_id,completed.size())
+		if JSON.stringify(progress) != JSON.stringify(parsed.story):
+			return false
+	else:
+		progress = story.progress_from_count(Story.FIRST,int(parsed.stage))
 	data = fresh()
 	data.merge(parsed,true)
-	data.version = 4
+	data.version = 5
+	data.story = progress
+	data.stage = progress.completed_objectives.size()
 	for key in ["learning","bookmarks","session_history","rewarded_exercises"]:
 		if not data.has(key) or (key=="learning" and not data[key] is Dictionary) or (key!="learning" and not data[key] is Array):
 			data[key] = {} if key=="learning" else []
@@ -125,12 +137,17 @@ func toggle_bookmark(entry_id: String) -> bool:
 	save()
 	return entry_id in data.bookmarks
 
-func advance(expected: int) -> bool:
-	if int(data.stage) != expected or expected >= 5:
+func complete_objective(objective_id: String) -> bool:
+	var result: Dictionary = story.complete(data.story,objective_id)
+	if result.is_empty():
 		return false
-	data.stage = expected + 1
-	data.xp += 25
-	data.coins += 5
+	data.story = result.progress
+	data.stage = data.story.completed_objectives.size()
+	data.xp += result.xp
+	data.coins += result.coins
+	for item in result.items:
+		if item not in data.items:
+			data.items.append(item)
 	save()
 	return true
 

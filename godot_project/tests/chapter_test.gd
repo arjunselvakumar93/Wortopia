@@ -79,6 +79,8 @@ func run() -> void:
 	check(game.state.data.stage==5,"Correct order completes chapter")
 	check("Food: Fresh Brötchen" in game.state.data.items,"Bread reward granted")
 	check(game.state.data.xp==125 and game.state.data.coins==55,"Chapter rewards have exact totals")
+	check(game.state.data.story.unlocked_chapters.has("chapter-02") and not game.State.story.chapters.has("chapter-02"),"Chapter 2 unlocks as a planned chapter only")
+	check(not game.state.complete_objective("order-bread") and game.state.data.xp==125 and game.state.data.coins==55,"Completing an objective twice cannot replay its rewards")
 	game.resume_game()
 	game.player.position.z=5.4
 	await process_frame
@@ -88,6 +90,7 @@ func run() -> void:
 	var saved = game.state.data.duplicate(true)
 	game.state.data = game.State.fresh()
 	check(game.state.load_save(),"Checkpoint can be read")
+	check(game.state.data.story.unlocked_chapters.has("chapter-02") and not game.state.complete_objective("order-bread"),"Reload preserves unlock and blocks reward replay")
 	check(game.state.data.stage==5 and game.state.data.items==saved.items,"Story and inventory survive load")
 	game.restore_position()
 	check(game.room=="bakery" and absf(game.player.position.x-96)<0.1,"Room and position restore")

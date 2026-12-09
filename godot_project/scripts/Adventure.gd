@@ -1,6 +1,6 @@
 extends Node3D
 
-const VERSION = "0.5.0 · Ask John Preview"
+const VERSION = "0.6.1 · Story Foundation"
 const State = preload("res://scripts/ChapterState.gd")
 const Player = preload("res://scripts/AdventurePlayer.gd")
 const Village = preload("res://scripts/Village.gd")
@@ -519,7 +519,7 @@ func build_hud() -> void:
 func update_hud() -> void:
 	money.text = "  %d coins     +  %d XP" % [state.data.coins,state.data.xp]
 	xp_bar.value = state.data.xp
-	mission.text = State.OBJECTIVES[int(state.data.stage)]
+	mission.text = State.story.current_text(state.data.story)
 	var location_names = {"town":"Wortopia · Marktplatz","home":"Lindenhof · Leo's apartment","bakery":"Joseph's bakery","apartment_learning":"Leo's apartment · four rooms","bakery_learning":"Joseph's bakery · Backstube","supermarket":"Regina's supermarket","railway_learning":"Wortopia railway station","school":"German school · John Durairaj","hospital":"Hospital · Doctor Angel","restaurant":"Raayan's restaurant","library":"Wortopia library","post_office":"Post office · David","town_hall":"Town hall · Micheal","clothing_shop":"Clothing shop","workplace":"Workplace · Office","police_station":"Police station · Alex","park":"Town park and streets"}
 	location_label.text = location_names.get(room,"Wortopia · "+room.replace("_"," ").capitalize())
 	if room == "town" and player.position.z>14:
@@ -717,8 +717,7 @@ func interact(id: String) -> void:
 		"monica":
 			react(id,"interact-right")
 			dialogue(id,"Guten Tag! Ich bin Monica. Hier ist dein Schlüssel. Willkommen zu Hause!","Good day! I'm Monica. Here is your key. Welcome home! And remember: no elephants in the stairwell.",[["Danke, Monica!",func():
-				if state.advance(0):
-					state.data.items.append("Key: Apartment keys")
+				if state.complete_objective("meet-monica"):
 					state.learn("der Schlüssel · the key")
 				checkpoint()
 				resume_game()], ["Practice personal info",func(): open_learning("writing","personal")]])
@@ -726,7 +725,7 @@ func interact(id: String) -> void:
 			if int(state.data.stage)<1:
 				toast("The door is locked. Monica has your keys by the fountain.")
 			else:
-				state.advance(1)
+				state.complete_objective("enter-apartment")
 				teleport(village.apartment_spawn,"home")
 		"exit_home": teleport(Vector3(-13,0,-2.5),"town")
 		"bakery": teleport(village.bakery_spawn,"bakery")
@@ -747,7 +746,7 @@ func interact(id: String) -> void:
 			var words = {"bed":"das Bett · the bed","table":"der Tisch · the table","fridge":"der Kühlschrank · the refrigerator"}
 			state.learn(words[id])
 			if id not in state.data.objects: state.data.objects.append(id)
-			if state.data.objects.size()>=3: state.advance(2)
+			if state.data.objects.size()>=3: state.complete_objective("inspect-household")
 			checkpoint()
 			toast(words[id]+"  —  added to your vocabulary")
 		"angel":
@@ -755,7 +754,7 @@ func interact(id: String) -> void:
 			dialogue(id,"Hallo! Ich heiße Angel. Wie heißt du?","Hello! My name is Angel. What's your name? Say: Ich heiße Leo. I have already told the entire street you're here. Twice.",[["Ich heiße Leo. Freut mich!",func():
 				state.learn("Hallo · hello")
 				state.learn("Ich heiße Leo. · My name is Leo.")
-				state.advance(3)
+				state.complete_objective("greet-angel")
 				checkpoint()
 				react("angel","emote-yes")
 				resume_game()], ["Practise greetings",func(): open_learning("vocabulary","greetings")]])
@@ -878,10 +877,7 @@ func bread_challenge() -> void:
 	dialogue("joseph","Guten Morgen! Was möchtest du?","Good morning! What would you like? Order one bread roll politely.",[["Ein Brötchen, bitte.",func():
 			state.learn("das Brötchen · bread roll")
 			state.learn("das Brot · bread")
-			if int(state.data.stage)==4:
-				state.advance(4)
-				state.data.items.append("Food: Fresh Brötchen")
-				state.data.coins += 10
+			if state.complete_objective("order-bread"):
 				checkpoint()
 			react("joseph","emote-yes")
 			dialogue("joseph","Sehr gut! Ein Brötchen für dich. Willkommen in Wortopia!","Very good! A bread roll for you. Complete Monica, the apartment and Angel first to finish the chapter. Rewards are granted once.",[["Vielen Dank!",resume_game]])],
@@ -970,10 +966,13 @@ func inventory() -> void:
 		text(card,state.data.items[i].get_slice(":",1).strip_edges(),Rect2(100,20,550,48),25)
 
 func journal() -> void:
-	var p = overlay("Quest and discovery journal","Chapter 01 plus immersive location vocabulary.")
+	var chapter: Dictionary = State.story.chapters[state.data.story.chapter_id]
+	var p = overlay("Quest and discovery journal",chapter.title)
 	var result = ""
-	for i in range(5):
-		result += ("OK  " if i<int(state.data.stage) else "o  ")+State.OBJECTIVES[i]+"\n"
+	for objective in chapter.objectives:
+		result += ("OK  " if objective.id in state.data.story.completed_objectives else "o  ")+objective.text+"\n"
+	if "chapter-02" in state.data.story.unlocked_chapters:
+		result += "\nChapter 2 unlocked · Coming in a future update.\n"
 	result += "\nLOCATION DISCOVERY\n"
 	var journal_locations = ["apartment_living","apartment_bedroom","apartment_kitchen","apartment_bathroom","bakery","supermarket","railway_station"]
 	journal_locations.append_array(WorldLearning.TOWN_INTERIORS.keys())
