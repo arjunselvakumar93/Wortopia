@@ -130,6 +130,11 @@ async function run(chapter = 2) {
     await click(815, 594);
     await snapshot('start');
     await click(383, 594);
+    if(chapter===5) {
+      await friendshipJourney();
+      assert.deepEqual(errors, []);
+      return;
+    }
     if(chapter===4) {
       await masterJourney();
       assert.deepEqual(errors, []);
@@ -198,6 +203,82 @@ async function run(chapter = 2) {
     await page.screenshot({path:'test-results/v061-chapter-02-reloaded.png'});
     assert.deepEqual(errors, []);
     console.log(JSON.stringify({chapter:saved.story.chapter_id, completed:saved.story.completed_objectives, room:saved.room, errors}));
+
+    async function friendshipJourney() {
+      const elisa = () => interact(-4,9.5,/\belisa\b/i);
+      const first = () => click(480,633);
+      const second = () => click(860,633);
+      const back = () => click(383,594);
+      await elisa();
+      await snapshot('elisa');
+      await first();
+      await first();
+      await interact(4,9.5,/\bvictor\b/i);
+      await snapshot('hobbies');
+      await first();
+      await snapshot('victor');
+      await first();
+      await interact(-2,12,/friend_book/);
+      await snapshot('leisure');
+      await back();
+      await interact(2,12,/friend_cup/);
+      await back();
+      await elisa();
+      await snapshot('invitation');
+      await first();
+      await persisted(s=>s.friendship_quest?.branch==='accept');
+      await load(true);
+      await continueGame();
+      await elisa();
+      await first();
+      await elisa();
+      await second();
+      await snapshot('feedback');
+      await first();
+      await first();
+      const mid = await persisted(s=>s.friendship_quest?.planning===1 && s.mistakes.some(m=>m.id==='friend-day'));
+      await snapshot('planner');
+      await load(true);
+      await continueGame();
+      await elisa();
+      await first();
+      await first();
+      await walk(4,8.5);
+      await walk(11,8.5);
+      await interact(12,14.5,/victor_park/);
+      await snapshot('park');
+      await first();
+      await walk(11,8.5);
+      await walk(4,8.5);
+      await elisa();
+      await snapshot('finale');
+      await first();
+      await first();
+      await first();
+      for (const index of [2,1,3,0]) await click(375+165*index,266);
+      await click(815,442);
+      await snapshot('completed');
+      await first();
+      const final = await persisted(s=>s.completed_chapters?.includes('chapter-05'));
+      assert.equal(final.coins,mid.coins+20);
+      assert.equal(final.xp,mid.xp+50);
+      assert.equal(final.friendship_quest.meeting.minute,930);
+      assert.equal(final.friendship_quest.meeting.day,'Samstag');
+      assert.equal(final.claimed_story_rewards.length,29);
+      assert.ok(final.unlocked_story_chapters.includes('chapter-06'));
+      await load(true);
+      await continueGame();
+      await elisa();
+      await first();
+      const restored = await checkpoint(page);
+      assert.deepEqual(restored.completed_chapters,['chapter-01','chapter-02','chapter-03','chapter-04','chapter-05']);
+      assert.equal(restored.coins,final.coins);
+      assert.equal(restored.xp,final.xp);
+      await page.keyboard.press('j');
+      await page.waitForTimeout(700);
+      await snapshot('reloaded');
+      console.log(JSON.stringify({chapter:restored.story.chapter_id,completed:restored.completed_chapters,coins:restored.coins,xp:restored.xp,errors}));
+    }
 
     async function masterJourney() {
       const option = index => click(395+225*index,411);
