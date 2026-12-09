@@ -12,7 +12,20 @@
         {"id":"greet-angel","text":"Meet Angel outside · practise a German greeting","xp":25,"coins":5},
         {"id":"order-bread","text":"Visit Joseph at the bakery · order a Brötchen","xp":25,"coins":15,"items":["Food: Fresh Brötchen"]}
       ]
+    },
+    {
+      "id": "chapter-02",
+      "title": "The Angry Baker",
+      "completion": "Order delivered! Chapter 3 is a future update.",
+      "unlocks": "chapter-03",
+      "objectives": [
+        {"id":"meet-joseph","text":"Meet Joseph in the expanded bakery","xp":10,"coins":0},
+        {"id":"learn-bakery-words","text":"Inspect Brötchen, Brezel and Brot in the bakery","xp":10,"coins":0},
+        {"id":"review-order","text":"Read or listen to the customer's order with Joseph","xp":10,"coins":0},
+        {"id":"fill-basket","text":"Fill the basket and return to Joseph","xp":10,"coins":0},
+        {"id":"finish-bakery-order","text":"Help Joseph with the final article question","xp":20,"coins":15}
+      ]
     }
   ],
-  "planned_chapters": ["chapter-02"]
+  "planned_chapters": ["chapter-03"]
 }

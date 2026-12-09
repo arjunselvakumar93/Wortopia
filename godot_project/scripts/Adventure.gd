@@ -1,6 +1,6 @@
 extends Node3D
 
-const VERSION = "0.6.1 · Story Foundation"
+const VERSION = "0.6.1 · The Angry Baker"
 const State = preload("res://scripts/ChapterState.gd")
 const Player = preload("res://scripts/AdventurePlayer.gd")
 const Village = preload("res://scripts/Village.gd")
@@ -52,6 +52,7 @@ var vocabulary_objects: Array[Node3D] = []
 var focused_vocabulary: Node3D
 var vocabulary_vision := false
 var world_learning = WorldLearning.new()
+var bakery_quest = preload("res://scripts/BakeryQuest.gd").new()
 
 func _ready() -> void:
 	Engine.max_fps = 0 if OS.has_feature("web") else 60
@@ -293,6 +294,7 @@ func spawn_npcs() -> void:
 	village.box(monica,Vector3(-0.65,0.8,0.2),Vector3(0.35,0.5,0.06),Color("a68658"))
 	npc("angel","Angel · Neighbour","character-female-b",Vector3(-9,0.12,-1))
 	var joseph = npc("joseph","Joseph · Baker","character-male-f",Vector3(96,0,-3.3))
+	npc("joseph_workbench","Joseph · Baker","character-male-f",WorldLearning.BAKERY+Vector3(-5,0,6))
 	village.cylinder(joseph,Vector3(0,2.0,0),0.38,0.3,Color("f4ead2"))
 	for x in [-0.2,0,0.2]:
 		village.orb(joseph,Vector3(x,2.2,0),Vector3(0.44,0.36,0.45),Color("fff2dc"))
@@ -527,8 +529,16 @@ func update_hud() -> void:
 	var goal = objective_position()
 	var delta = goal-player.position
 	navigation.text = "*  Objective  %d m  ·  M opens your town map" % int(Vector2(delta.x,delta.z).length())
+	if bakery_quest.active(self) and bakery_quest.step(self) == 3:
+		navigation.text = "Basket progress · J opens your order"
 
 func objective_position() -> Vector3:
+	if bakery_quest.active(self):
+		if room == "bakery_learning":
+			return WorldLearning.BAKERY + Vector3(-5,0,6)
+		if room == "bakery":
+			return Vector3(96,0,-4)
+		return Vector3(13,0,-4.5)
 	if room == "home":
 		if int(state.data.stage)==2:
 			for target in targets:
@@ -759,6 +769,11 @@ func interact(id: String) -> void:
 				react("angel","emote-yes")
 				resume_game()], ["Practise greetings",func(): open_learning("vocabulary","greetings")]])
 		"joseph": bakery_lesson()
+		"joseph_workbench":
+			if state.data.story.chapter_id == "chapter-02":
+				bakery_quest.talk(self)
+			else:
+				toast("Joseph is sorting orders. Check your journal after Chapter 1.")
 		"msd": dialogue(id,"Guten Tag! Der Bahnhof ist hier. Eins, zwei, drei ... Gleis drei!","Hello! The station is here. One, two, three ... platform three! Don't worry, even the pigeons miss their train.",[["Danke!",resume_game],["Train listening",func(): open_learning("listening","travel")]])
 		"regina": dialogue(id,"Ein Apfel, eine Banane, ein Brot. Der, die, das — alles frisch!","An apple, a banana, a loaf of bread. Everything fresh! Visit Wortopedia to discover German articles.",[["Bis später!",resume_game],["Shopping practice",func(): open_learning("mini_game","shopping")]])
 		"john": dialogue(id,"Hallo, ich bin John. Grammatik ist kein Monster. Höchstens ein sehr kleines Monster mit Tabellen.","Hello, I am John. Ask me about A1 German, or use the reviewed Wortopedia library when offline.",[["Ask John",open_ask_john],["Open grammar library",func(): open_learning("grammar")],["Not now",resume_game]])
@@ -785,6 +800,7 @@ func inspect_vocabulary_object(object: Node3D) -> void:
 	var mission_complete = state.complete_world_mission(object.vocabulary_id)
 	clear_overlay(); screen="vocabulary_card"; player.enabled=false; hud.hide()
 	var p = panel(ui,Rect2(250,105,780,510),Color(0.97,0.94,0.85,0.98))
+	modal = p
 	var entry: Dictionary = object.entry
 	text(p,"DISCOVERED IN "+object.location_id.replace("_"," ").to_upper(),Rect2(36,28,700,25),13,Color("607068"))
 	text(p,str(entry.get("display_german","")),Rect2(36,66,700,58),38)
@@ -804,6 +820,7 @@ func inspect_vocabulary_object(object: Node3D) -> void:
 	button(p,"▶ Pronunciation",Rect2(36,425,210,48),func(): speak(str(entry.get("display_german",""))))
 	button(p,"★ Bookmark",Rect2(264,425,190,48),func(): state.toggle_bookmark(object.vocabulary_id); toast("Bookmark updated"))
 	button(p,"Continue exploring",Rect2(472,425,270,48),resume_game)
+	bakery_quest.inspect(self,p,str(entry.get("display_german","")),object.location_id)
 
 func start_world_mission(id: String, title: String, target_display: String, instruction: String, reward: int) -> void:
 	var entry = curriculum.find_vocabulary(target_display)
@@ -971,8 +988,21 @@ func journal() -> void:
 	var result = ""
 	for objective in chapter.objectives:
 		result += ("OK  " if objective.id in state.data.story.completed_objectives else "o  ")+objective.text+"\n"
-	if "chapter-02" in state.data.story.unlocked_chapters:
-		result += "\nChapter 2 unlocked · Coming in a future update.\n"
+	if "chapter-01" in state.data.get("completed_chapters",[]):
+		result = "Chapter 1 completed\n" + result
+	if state.data.story.chapter_id == "chapter-01" and "chapter-02" in state.data.story.unlocked_chapters:
+		button(p,"Start Chapter 2",Rect2(415,496,285,48),func():
+			if state.activate_chapter("chapter-02"):
+				checkpoint()
+				journal())
+	if state.data.story.chapter_id == "chapter-02":
+		button(p,"Practice bakery listening",Rect2(395,496,305,48),func(): open_learning("listening","food"))
+		if "chapter-02" in state.data.completed_chapters:
+			result += "\nChapter 2 completed · Chapter 3 is a future update.\n"
+		elif bakery_quest.step(self) >= 3:
+			result += "\n" + bakery_quest.CUSTOMER + "\n" + bakery_quest.summary(state.data.bakery_quest.basket) + "\n"
+		else:
+			result += "\nReach Joseph through the expanded bakery entrance.\n"
 	result += "\nLOCATION DISCOVERY\n"
 	var journal_locations = ["apartment_living","apartment_bedroom","apartment_kitchen","apartment_bathroom","bakery","supermarket","railway_station"]
 	journal_locations.append_array(WorldLearning.TOWN_INTERIORS.keys())

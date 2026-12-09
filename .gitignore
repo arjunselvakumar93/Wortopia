@@ -9,6 +9,7 @@ tools/browser/*
 !tools/browser/static-server.cjs
 !tools/browser/quality-presets-test.cjs
 !tools/browser/ask-john-test.cjs
+!tools/browser/chapter-02-test.cjs
 .tools/
 evidence/
 *.import

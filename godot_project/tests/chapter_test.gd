@@ -16,7 +16,8 @@ func check(condition: bool, message: String) -> void:
 		print("PASS: "+message)
 
 func choose(value: String) -> void:
-	for node in game.ui.find_children("*","Button",true,false):
+	var container: Control = game.modal if is_instance_valid(game.modal) else game.ui
+	for node in container.find_children("*","Button",true,false):
 		if node.text == value and not node.is_queued_for_deletion() and node.is_visible_in_tree():
 			node.pressed.emit()
 			return
@@ -79,7 +80,7 @@ func run() -> void:
 	check(game.state.data.stage==5,"Correct order completes chapter")
 	check("Food: Fresh Brötchen" in game.state.data.items,"Bread reward granted")
 	check(game.state.data.xp==125 and game.state.data.coins==55,"Chapter rewards have exact totals")
-	check(game.state.data.story.unlocked_chapters.has("chapter-02") and not game.State.story.chapters.has("chapter-02"),"Chapter 2 unlocks as a planned chapter only")
+	check(game.state.data.story.unlocked_chapters.has("chapter-02") and game.state.data.story.chapter_id=="chapter-01","Chapter 2 unlocks without interrupting Chapter 1")
 	check(not game.state.complete_objective("order-bread") and game.state.data.xp==125 and game.state.data.coins==55,"Completing an objective twice cannot replay its rewards")
 	game.resume_game()
 	game.player.position.z=5.4
@@ -139,8 +140,80 @@ func run() -> void:
 	check(not game.state.load_save(),"Malformed checkpoint is rejected")
 	game.state.data=saved
 	game.state.save()
+	if "--browser-fixture" in OS.get_cmdline_user_args():
+		game.interact("bakery_learning")
+		var fixture = FileAccess.open("user://completed_chapter_01_fixture.json",FileAccess.WRITE)
+		fixture.store_string(JSON.stringify(game.state.data))
+		fixture.close()
+		game.state.data=saved
+	await bakery_chapter()
 	print("RESULT: %d checks; %d failures" % [checks,failures.size()])
 	game.queue_free()
 	await process_frame
 	await process_frame
 	quit(0 if failures.is_empty() else 1)
+
+func bakery_chapter() -> void:
+	var before: Dictionary = game.state.data.duplicate(true)
+	var fresh_state = game.State.new()
+	check(not fresh_state.activate_chapter("chapter-02"),"Chapter 2 cannot start before Chapter 1")
+	check(game.state.load_save(),"Completed Phase 1 save loads")
+	game.restore_position()
+	game.resume_game()
+	game.journal()
+	choose("Start Chapter 2")
+	check(game.state.data.story.chapter_id=="chapter-02" and game.state.data.stage==5,"Journal activates Chapter 2 while preserving legacy stage")
+	check(game.state.data.completed_chapters==["chapter-01"] and game.state.data.claimed_story_rewards.size()==5,"Chapter 1 history and claims survive activation")
+	check(game.state.data.items==before.items and game.state.data.coins==before.coins and game.state.data.xp==before.xp,"Activation preserves inventory and balances")
+	check(not game.state.complete_objective("finish-bakery-order"),"Final challenge cannot complete out of order")
+	game.interact("bakery_learning")
+	game.interact("joseph_workbench")
+	choose("Ja, gern!")
+	for word in ["das Brötchen","die Brezel","das Brot"]:
+		inspect_bakery(word)
+		choose("Continue exploring")
+	check(game.state.data.story.completed_objectives==["meet-joseph","learn-bakery-words"],"Physical cards teach three words before the order")
+	game.interact("joseph_workbench")
+	choose("Bestellung merken")
+	inspect_bakery("das Brötchen")
+	choose("+1")
+	choose("Continue exploring")
+	game.interact("joseph_workbench")
+	choose("Korb abgeben")
+	check(game.bakery_quest.step(game)==3,"An incomplete quantity cannot be delivered")
+	choose("Ich versuche es noch mal")
+	inspect_bakery("das Brot")
+	choose("+1")
+	choose("Continue exploring")
+	inspect_bakery("die Brezel")
+	choose("+1")
+	choose("Continue exploring")
+	check(game.state.load_save() and game.state.data.room=="bakery_learning" and game.state.data.bakery_quest.basket.size()==3,"Mid-order reload restores location and basket")
+	game.restore_position()
+	inspect_bakery("das Brötchen")
+	choose("+1")
+	choose("Continue exploring")
+	game.interact("joseph_workbench")
+	choose("Korb abgeben")
+	check(game.bakery_quest.step(game)==3,"An extra product blocks an otherwise correct order")
+	choose("Ich versuche es noch mal")
+	inspect_bakery("das Brot")
+	choose("−1")
+	choose("Continue exploring")
+	game.interact("joseph_workbench")
+	choose("Korb abgeben")
+	check(game.bakery_quest.step(game)==4,"Correct quantities advance to the final challenge")
+	choose("Eine Brot")
+	check(game.state.data.mistakes[-1].answer=="eine Brot","Article mistakes enter revision")
+	choose("Noch einmal")
+	choose("Ein Brot")
+	check(game.state.load_save() and game.state.data.completed_chapters==["chapter-01","chapter-02"],"Chapter completion survives reload alongside Chapter 1")
+	check(game.state.data.claimed_story_rewards.size()==10 and not game.state.complete_objective("finish-bakery-order"),"Completed reward cannot be replayed")
+	check("chapter-03" in game.state.data.unlocked_story_chapters and not game.state.activate_chapter("chapter-03"),"Chapter 3 stays unavailable")
+
+func inspect_bakery(word: String) -> void:
+	for object in game.vocabulary_objects:
+		if object.location_id=="bakery" and object.entry.display_german==word:
+			game.interact("vocab:"+object.object_id)
+			return
+	check(false,"Bakery product exists: "+word)

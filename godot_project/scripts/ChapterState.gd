@@ -55,7 +55,10 @@ func load_save() -> bool:
 	data.merge(parsed,true)
 	data.version = 5
 	data.story = progress
-	data.stage = progress.completed_objectives.size()
+	data.stage = progress.completed_objectives.size() if progress.chapter_id == Story.FIRST else 5
+	rebuild_story_history()
+	var basket = data.get("bakery_quest",{})
+	data.bakery_quest = BakeryQuest.restore(basket) if progress.chapter_id == "chapter-02" else {}
 	for key in ["learning","bookmarks","session_history","rewarded_exercises"]:
 		if not data.has(key) or (key=="learning" and not data[key] is Dictionary) or (key!="learning" and not data[key] is Array):
 			data[key] = {} if key=="learning" else []
@@ -142,12 +145,45 @@ func complete_objective(objective_id: String) -> bool:
 	if result.is_empty():
 		return false
 	data.story = result.progress
-	data.stage = data.story.completed_objectives.size()
+	if data.story.chapter_id == Story.FIRST:
+		data.stage = data.story.completed_objectives.size()
+	rebuild_story_history()
 	data.xp += result.xp
 	data.coins += result.coins
 	for item in result.items:
 		if item not in data.items:
 			data.items.append(item)
+	save()
+	return true
+
+const BakeryQuest = preload("res://scripts/BakeryQuest.gd")
+
+func rebuild_story_history() -> void:
+	var completed_chapters: Array = []
+	var claimed: Array = []
+	var unlocked := [Story.FIRST]
+	if data.story.chapter_id == "chapter-02":
+		completed_chapters.append(Story.FIRST)
+		unlocked.append("chapter-02")
+		for objective in story.chapters[Story.FIRST].objectives:
+			claimed.append(Story.FIRST + "/" + objective.id)
+	for id in data.story.completed_objectives:
+		claimed.append(data.story.chapter_id + "/" + id)
+	if data.story.completed_objectives.size() == story.chapters[data.story.chapter_id].objectives.size():
+		completed_chapters.append(data.story.chapter_id)
+		for id in data.story.unlocked_chapters:
+			if id not in unlocked:
+				unlocked.append(id)
+	data.completed_chapters = completed_chapters
+	data.claimed_story_rewards = claimed
+	data.unlocked_story_chapters = unlocked
+
+func activate_chapter(chapter_id: String) -> bool:
+	if chapter_id != "chapter-02" or data.story.chapter_id != Story.FIRST or chapter_id not in data.story.unlocked_chapters:
+		return false
+	data.story = story.progress_from_count(chapter_id,0)
+	data.bakery_quest = BakeryQuest.restore({})
+	rebuild_story_history()
 	save()
 	return true
 
