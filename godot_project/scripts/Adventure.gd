@@ -54,8 +54,10 @@ var focused_vocabulary: Node3D
 var vocabulary_vision := false
 var world_learning = WorldLearning.new()
 var bakery_quest = preload("res://scripts/BakeryQuest.gd").new()
+var browser_test_observation := false
 
 func _ready() -> void:
+	browser_test_observation = OS.has_feature("web") and "--observe-browser-test" in OS.get_cmdline_user_args()
 	Engine.max_fps = 0 if OS.has_feature("web") else 60
 	if OS.has_feature("web"):
 		get_viewport().msaa_3d = Viewport.MSAA_DISABLED
@@ -596,6 +598,9 @@ func finish_cinematic() -> void:
 	toast("Monica: Your apartment is Lindenhof 4. Find me by the fountain!")
 
 func _process(delta: float) -> void:
+	if browser_test_observation:
+		var observed := {"x":player.position.x,"z":player.position.z,"screen":screen,"room":room,"nearest":nearest.get("id",""),"title":nearest.get("title","")}
+		JavaScriptBridge.eval("window.wortopiaObservation = " + JSON.stringify(observed))
 	clock += delta
 	if clock>15 and not performance_reported:
 		performance_reported = true

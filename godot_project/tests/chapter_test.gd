@@ -141,8 +141,6 @@ func run() -> void:
 	game.state.data=saved
 	game.state.save()
 	if "--browser-fixture" in OS.get_cmdline_user_args():
-		game.interact("bakery_learning")
-		game.teleport(game.WorldLearning.BAKERY+Vector3(-5,0,7),"bakery_learning")
 		var fixture = FileAccess.open("user://completed_chapter_01_fixture.json",FileAccess.WRITE)
 		fixture.store_string(JSON.stringify(game.state.data))
 		fixture.close()
