@@ -149,6 +149,7 @@ func run() -> void:
 	await shopping_chapter()
 	await master_chapter()
 	await friendship_chapter()
+	postal_chapter()
 	print("RESULT: %d checks; %d failures" % [checks,failures.size()])
 	game.queue_free()
 	await process_frame
@@ -426,4 +427,59 @@ func friendship_chapter() -> void:
 	choose("Bis später!")
 	check(game.state.load_save() and game.state.data.completed_chapters.size()==5 and game.state.data.claimed_story_rewards.size()==29,"All five chapters and reward claims restore")
 	check(game.state.data.coins==coins+20 and not game.state.complete_objective("friendship-finale"),"Friendship reward grants once")
-	check("chapter-06" in game.state.data.unlocked_story_chapters and not game.state.activate_chapter("chapter-06"),"The Lost Postman remains a future chapter")
+	check("chapter-06" in game.state.data.unlocked_story_chapters,"The Lost Postman is eligible after Chapter 5")
+	if "--browser-fixture" in OS.get_cmdline_user_args():
+		var fixture = FileAccess.open("user://completed_chapter_05_fixture.json",FileAccess.WRITE)
+		fixture.store_string(JSON.stringify(game.state.data))
+		fixture.close()
+
+func postal_chapter() -> void:
+	var quest = game.postal_quest
+	var engine = quest.delivery
+	var completed: Array = []
+	check(engine.validate(),"Postal catalog references are valid")
+	check(not engine.valid_address({"street":"Lindenstraße","number":0,"postal_code":"00006","town":"Lindenhof"}),"House number must be positive")
+	check(engine.attempt("monica-letter","residential","joseph",quest.Route.NORMAL,completed)=="wrong-recipient","Wrong recipient preserves the letter")
+	check(not game.State.new().activate_chapter("chapter-06"),"Chapter 6 cannot start early")
+	var coins: int = game.state.data.coins
+	check(game.state.activate_chapter("chapter-06") and game.state.data.completed_chapters.size()==5,"Postal activation retains Chapter 1–5 history")
+	game.room = "town"
+	game.interact("david_square")
+	choose("Ja, gern!")
+	game.interact("david_square")
+	for row in quest.ADDRESS:
+		choose(row[1])
+	check(quest.step(game)==2,"Address card covers all six fields")
+	game.interact("postal-sign")
+	check(quest.step(game)==2,"Postal sign requires directions first")
+	game.interact("david_square")
+	choose("Zur Straße")
+	game.interact("postal-sign")
+	game.interact("david_square")
+	for row in quest.SORT:
+		choose(row[1])
+	game.interact("monica")
+	choose(quest.description("regina-letter"))
+	check(game.state.data.postal_quest.completed.is_empty(),"Wrong destination preserves all items")
+	choose("Try again")
+	choose(quest.description("monica-letter"))
+	check(game.state.load_save() and game.state.data.postal_quest.completed==["monica-letter"],"Mid-route reload restores delivered items")
+	game.room = "supermarket"
+	game.interact("regina_checkout")
+	choose(quest.description("regina-letter"))
+	game.room = "bakery_learning"
+	game.interact("joseph_workbench")
+	choose(quest.description("joseph-parcel"))
+	check(quest.step(game)==5 and game.state.data.coins==coins,"Flexible delivery order leaves coins intact")
+	game.room = "town"
+	game.interact("monica")
+	choose("Entschuldigung, wo ist der Park?")
+	check(game.state.load_save() and game.state.data.postal_quest.asked,"Missing parcel conversation restores")
+	game.interact("victor_postal")
+	choose(quest.description("victor-parcel"))
+	game.interact("david_square")
+	for row in quest.FINAL:
+		choose(row[1])
+	check(game.state.load_save() and game.state.data.completed_chapters.size()==6,"Chapter 6 completion restores")
+	check("chapter-07" in game.state.data.unlocked_story_chapters and not game.state.activate_chapter("chapter-07"),"The Missing Train is a future unlock")
+	check(game.state.data.coins==coins+20 and not game.state.complete_objective("postal-finale"),"Postal reward grants once")

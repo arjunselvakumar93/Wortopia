@@ -110,6 +110,7 @@ jobs:
           WORTOPIA_CHAPTER_FIXTURE="$XDG_DATA_HOME/Wortopia/completed_chapter_02_fixture.json" node tools/browser/chapter-03-test.cjs
           WORTOPIA_CHAPTER_FIXTURE="$XDG_DATA_HOME/Wortopia/completed_chapter_03_fixture.json" node tools/browser/chapter-04-test.cjs
           WORTOPIA_CHAPTER_FIXTURE="$XDG_DATA_HOME/Wortopia/completed_chapter_04_fixture.json" node tools/browser/chapter-05-test.cjs
+          WORTOPIA_CHAPTER_FIXTURE="$XDG_DATA_HOME/Wortopia/completed_chapter_05_fixture.json" node tools/browser/chapter-06-test.cjs
       - name: Preserve browser diagnostics
         if: always()
         uses: actions/upload-artifact@v4
