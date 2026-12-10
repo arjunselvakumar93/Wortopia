@@ -1,6 +1,9 @@
 extends RefCounted
 
 const Route = preload("res://scripts/PostalRoute.gd")
+const Conversation = preload("res://scripts/ConversationEngine.gd")
+const WorldLearning = preload("res://scripts/WorldLearning.gd")
+const Builder = preload("res://scripts/SentenceBuilder.gd")
 const DAVID := "david_square"
 const STEPS := ["meet-david","read-address","walk-directions","sort-mail","deliver-mail","missing-parcel","postal-finale"]
 const TARGETS := {
@@ -28,14 +31,50 @@ const FINAL := [
 	["Wie fragt Leo höflich nach dem Bahnhof?", "Wie komme ich zum Bahnhof?", "Geh zum Bahnhof!", "Eine Frage ist hier höflicher als ein Befehl."],
 	["Die Person wartet gegenüber der Post. Wo ist sie?", "Auf der anderen Seite", "Direkt neben der Post", "Gegenüber bedeutet auf der anderen Seite."],
 ]
+const QUESTION_TILES := ["die Post?","ist","wo","Entschuldigung,"]
+const POLITE_QUESTION := "Entschuldigung, wo ist die Post?"
+const QUESTION_REFERENCES := {
+	1: ["a1-01-002","a1-01-002","src-01-007","src-01-008","src-01-009","a1-01-002"],
+	3: ["a1-01-002","a1-01-002","a1-01-002"],
+	6: ["a1-01-002","src-01-008","a1-15-002",""],
+}
+const MONICA_DIRECTIONS := {
+	"de":"Suchen Sie jemanden?",
+	"en":"Ask which way to the park.",
+	"choices":[
+		{"text":"Entschuldigung, wo ist der Park?","next":"park"},
+		{"text":"Wo ist der Bahnhof?","next":"retry"},
+	],
+}
 var delivery = Route.engine()
 
 func step(game) -> int:
 	return game.state.data.story.completed_objectives.size()
 
+func objective_position(game) -> Vector3:
+	var progress: Dictionary = game.state.data.postal_quest
+	match step(game):
+		2:
+			return Route.PRACTICE if progress.checkpoint == 1 else Route.DAVID
+		4:
+			match game.room:
+				"bakery": return Vector3(96,0,-4)
+				"bakery_learning": return WorldLearning.BAKERY + Vector3(-5,0,6)
+				"supermarket": return WorldLearning.SUPERMARKET + Vector3(-5,0,9)
+			if "monica-letter" not in progress.completed:
+				return Vector3(-3.8,0,2.4)
+			if "joseph-parcel" not in progress.completed:
+				return Vector3(13,0,-4.5)
+			return Vector3(-23,0,3)
+		5:
+			if progress.asked:
+				return game.friendship_quest.PARK
+	return Route.DAVID
+
 func advance(game) -> void:
 	var progress: Dictionary = game.state.data.postal_quest
 	progress.checkpoint = 0
+	progress.tiles.clear()
 	game.state.complete_objective(STEPS[step(game)])
 	game.checkpoint()
 	game.resume_game()
@@ -44,14 +83,24 @@ func questions(game, rows: Array, heading: String) -> void:
 	var progress: Dictionary = game.state.data.postal_quest
 	var index: int = progress.checkpoint
 	var row: Array = rows[index]
+	var reference: String = QUESTION_REFERENCES[step(game)][index]
 	var correct := func():
+		if not reference.is_empty():
+			game.state.record_learning(reference,true,"postal",row[1],row[1])
 		if index + 1 == rows.size():
-			advance(game)
+			if step(game) == 6:
+				progress.checkpoint += 1
+				game.checkpoint()
+				final_question(game)
+			else:
+				advance(game)
 		else:
 			progress.checkpoint += 1
 			game.checkpoint()
 			questions(game, rows, heading)
 	var wrong := func():
+		if not reference.is_empty():
+			game.state.record_learning(reference,false,"postal",row[2],row[1])
 		game.dialogue(DAVID, row[3], "Review the address or direction and try again.", [["Try again", func(): questions(game, rows, heading)]])
 	var options := [[row[1],correct],[row[2],wrong]]
 	if index % 2:
@@ -76,9 +125,15 @@ func talk(game, id: String) -> bool:
 			4:
 				game.dialogue(id, "Hier sind die Briefe und das Paket.", "Deliver in any order. Keep the envelopes in your journal for reference.", [["Journal",game.journal],["Weiter",game.resume_game]])
 			5:
-				game.dialogue(id, "Das Paket ist für Victor. Er wartet im Park.", "David almost sent the parcel to a bakery. Ask Monica where to find Victor.", [["Verstanden",game.resume_game]])
+				game.dialogue(id, "Das Paket ist für Victor. Er wartet im Park.", "David almost sent the parcel to a bakery. Ask Monica where to find Victor.", [["Verstanden",func():
+					progress.checkpoint = 1
+					game.checkpoint()
+					game.resume_game()]])
 			6:
-				questions(game, FINAL, "Monica · Lindenstraße 12 · 00006 Lindenhof\nGegenüber = opposite. Wie komme ich zum Bahnhof? = How do I get to the station?")
+				if progress.checkpoint == FINAL.size():
+					final_question(game)
+				else:
+					questions(game, FINAL, "Monica · Lindenstraße 12 · 00006 Lindenhof\nGegenüber = opposite. Wie komme ich zum Bahnhof? = How do I get to the station?")
 			_:
 				game.dialogue(id, "Danke! Alles ist angekommen.", "Thanks! Everything arrived.", [["Gern!",game.resume_game]])
 		return true
@@ -86,13 +141,16 @@ func talk(game, id: String) -> bool:
 		advance(game)
 		return true
 	if step(game) == 5 and id == "monica":
-		game.dialogue(id, "Suchen Sie jemanden?", "Ask which way to the park.", [
-			["Entschuldigung, wo ist der Park?",func():
-				progress.asked = true
-				game.checkpoint()
-				game.dialogue(id,"Victor wartet am Parkweg.", "Look for Victor by the park lawn.", [["Vielen Dank!",game.resume_game]])],
-			["Wo ist der Bahnhof?",func(): talk(game,id)],
-		])
+		if progress.checkpoint == 0:
+			game.dialogue(id,"Frag bitte David.","Ask David about the missing parcel first.",[["Weiter",game.resume_game]])
+			return true
+		Conversation.show_node(game,id,MONICA_DIRECTIONS,func(next: String):
+			if next == "retry":
+				talk(game,id)
+				return
+			progress.asked = true
+			game.checkpoint()
+			game.dialogue(id,"Victor wartet am Parkweg.", "Look for Victor by the park lawn.", [["Vielen Dank!",game.resume_game]]))
 		return true
 	if not TARGETS.has(id) or step(game) not in [4,5]:
 		return false
@@ -113,6 +171,29 @@ func description(id: String) -> String:
 	var item: Dictionary = delivery.deliveries[id]
 	var address: Dictionary = delivery.destinations[item.destination].address
 	return "%s · %s · %s %d" % [item.item,item.name,address.street,address.number]
+
+func final_question(game) -> void:
+	var panel: Control = game.overlay("At the post office","Build a polite question. Start with Entschuldigung, then wo ist …")
+	var chosen: Array = game.state.data.postal_quest.tiles
+	var line: Label = game.text(panel,Builder.answer(QUESTION_TILES,chosen),Rect2(30,257,675,70),24)
+	for index in QUESTION_TILES.size():
+		var tile: Button = game.button(panel,QUESTION_TILES[index],Rect2(30+index*165,168,155,48),func(): pass)
+		tile.disabled = index in chosen
+		tile.pressed.connect(func():
+			chosen.append(index)
+			tile.disabled = true
+			line.text = Builder.answer(QUESTION_TILES,chosen)
+			game.checkpoint())
+	game.button(panel,"Reset",Rect2(30,345,145,45),func():
+		chosen.clear()
+		game.checkpoint()
+		final_question(game))
+	game.button(panel,"Confirm question",Rect2(420,345,260,45),func():
+		if not Builder.accepts(QUESTION_TILES,chosen,[POLITE_QUESTION]):
+			line.text = "Try Reset. Begin with Entschuldigung, wo ist …"
+			return
+		advance(game)
+		game.dialogue(DAVID,"Danke, Leo! Der letzte Brief ist angekommen.","Thanks, Leo! The last letter has arrived.",[["Gern!",game.resume_game]]))
 
 func hand_over(game, id: String, mail: String, issued: Array) -> void:
 	var progress: Dictionary = game.state.data.postal_quest

@@ -58,6 +58,7 @@ var shopping_quest = preload("res://scripts/ShoppingQuest.gd").new()
 var grammar_quest = preload("res://scripts/GrammarQuest.gd").new()
 var friendship_quest = preload("res://scripts/FriendshipQuest.gd").new()
 var postal_quest = preload("res://scripts/PostalQuest.gd").new()
+var postal_sign: Label3D
 var browser_test_observation := false
 
 func _ready() -> void:
@@ -93,12 +94,13 @@ func _ready() -> void:
 	npc("david_square","David · Postbote","character-male-e",postal_quest.Route.DAVID).hide()
 	npc("victor_postal","Victor","character-male-e",friendship_quest.PARK).hide()
 	add_target("postal-sign","Post · Lindenhof",postal_quest.Route.PRACTICE)
-	var postal_sign := Label3D.new()
+	postal_sign = Label3D.new()
 	postal_sign.text = "POST · Marktplatz"
 	postal_sign.font_size = 44
 	postal_sign.pixel_size = 0.008
 	postal_sign.billboard = BaseMaterial3D.BILLBOARD_ENABLED
 	postal_sign.position = postal_quest.Route.PRACTICE + Vector3(0,1.3,0)
+	postal_sign.hide()
 	add_child(postal_sign)
 	village.asset("furniture/books",Vector3(-2,0.2,12),Vector3(0.7,0.4,0.6))
 	village.asset("food/cup",Vector3(2,0.2,12),Vector3(0.5,0.55,0.5))
@@ -551,6 +553,7 @@ func update_hud() -> void:
 		actors[friend].root.visible = friend_target_available(friend)
 	actors.david_square.root.visible = friend_target_available("david_square")
 	actors.victor_postal.root.visible = friend_target_available("victor_postal")
+	postal_sign.visible = state.data.story.chapter_id == "chapter-06"
 	money.text = "  %d coins     +  %d XP" % [state.data.coins,state.data.xp]
 	xp_bar.value = state.data.xp
 	mission.text = State.story.current_text(state.data.story)
@@ -592,11 +595,7 @@ func friend_target_available(id: String) -> bool:
 
 func objective_position() -> Vector3:
 	if state.data.story.chapter_id == "chapter-06":
-		if postal_quest.step(self) == 2:
-			return postal_quest.Route.PRACTICE
-		if postal_quest.step(self) == 5 and state.data.postal_quest.asked:
-			return friendship_quest.PARK
-		return postal_quest.Route.DAVID
+		return postal_quest.objective_position(self)
 	if state.data.story.chapter_id=="chapter-05":
 		match friendship_quest.step(self):
 			1: return friendship_quest.VICTOR
@@ -1152,6 +1151,8 @@ func journal() -> void:
 			result += "\nChapter 6 unlocked · The Lost Postman.\n"
 	if state.data.story.chapter_id == "chapter-06":
 		button(p,"Public places",Rect2(230,496,220,48),func(): open_learning("vocabulary","public"))
+		button(p,"Numbers",Rect2(390,91,136,38),func(): open_learning("vocabulary","numbers"))
+		button(p,"Town listening",Rect2(535,91,165,38),func(): open_learning("listening","public"))
 		button(p,"Ask John",Rect2(485,496,215,48),func():
 			open_ask_john()
 			modal.preset("How do I write a German address? What does geradeaus mean?"))

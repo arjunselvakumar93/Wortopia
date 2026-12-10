@@ -472,6 +472,8 @@ func postal_chapter() -> void:
 	choose(quest.description("joseph-parcel"))
 	check(quest.step(game)==5 and game.state.data.coins==coins,"Flexible delivery order leaves coins intact")
 	game.room = "town"
+	game.interact("david_square")
+	choose("Verstanden")
 	game.interact("monica")
 	choose("Entschuldigung, wo ist der Park?")
 	check(game.state.load_save() and game.state.data.postal_quest.asked,"Missing parcel conversation restores")
@@ -480,6 +482,10 @@ func postal_chapter() -> void:
 	game.interact("david_square")
 	for row in quest.FINAL:
 		choose(row[1])
+	for tile in ["Entschuldigung,","wo","ist","die Post?"]:
+		choose(tile)
+	choose("Confirm question")
+	choose("Gern!")
 	check(game.state.load_save() and game.state.data.completed_chapters.size()==6,"Chapter 6 completion restores")
 	check("chapter-07" in game.state.data.unlocked_story_chapters and not game.state.activate_chapter("chapter-07"),"The Missing Train is a future unlock")
 	check(game.state.data.coins==coins+20 and not game.state.complete_objective("postal-finale"),"Postal reward grants once")

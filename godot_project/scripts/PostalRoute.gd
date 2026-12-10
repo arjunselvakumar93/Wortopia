@@ -1,6 +1,7 @@
 extends RefCounted
 
 const DeliveryEngine = preload("res://scripts/DeliveryEngine.gd")
+const Builder = preload("res://scripts/SentenceBuilder.gd")
 const DAVID := Vector3(0, 0, 13)
 const PRACTICE := Vector3(0, 0, 8)
 const NORMAL := ["monica-letter", "joseph-parcel", "regina-letter"]
@@ -28,10 +29,16 @@ static func restore(raw: Variant, objective: int) -> Dictionary:
 	var completed: Array = NORMAL.duplicate() if objective >= 5 else []
 	if objective == 4:
 		completed = engine().restore_completed(saved.get("completed"), NORMAL)
-	if objective >= 6 or (asked and MISSING in engine().restore_completed(saved.get("completed"), [MISSING])):
+		if completed.size() == NORMAL.size():
+			completed.pop_back()
+	if objective >= 6:
 		completed.append(MISSING)
 	var checkpoint = saved.get("checkpoint", 0)
 	if not (checkpoint is int or checkpoint is float) or checkpoint != floor(checkpoint):
 		checkpoint = 0
-	var limit: int = {1: 5, 2: 1, 3: 2, 6: 3}.get(objective, 0)
-	return {"completed": completed, "asked": asked, "checkpoint": clampi(int(checkpoint), 0, limit)}
+	var limit: int = {1: 5, 2: 1, 3: 2, 5: 1, 6: 4}.get(objective, 0)
+	checkpoint = clampi(int(checkpoint), 0, limit)
+	if objective == 5 and asked:
+		checkpoint = 1
+	var tiles: Array = Builder.restore(saved.get("tiles"),4) if objective == 6 and checkpoint == 4 else []
+	return {"completed": completed, "asked": asked, "checkpoint": checkpoint, "tiles": tiles}

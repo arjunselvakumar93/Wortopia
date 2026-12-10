@@ -117,14 +117,23 @@ async function run(chapter = 2) {
     await click(220, 350);
     await click(640, 430);
     await page.keyboard.press('Escape');
-    let existing;
-    for (let attempt = 0; attempt < 20 && !existing; attempt++) {
-      await page.waitForTimeout(700);
-      existing = await checkpoint(page, fixture);
+    await page.waitForFunction(() => ['play','overlay'].includes(window.wortopiaObservation?.screen));
+    if (await page.evaluate(() => window.wortopiaObservation.screen === 'play')) {
+      await page.keyboard.press('Escape');
     }
-    assert.ok(existing, 'Browser created its own save slot');
+    await page.waitForFunction(() => window.wortopiaObservation?.screen === 'overlay');
+    await click(810,410);
+    await page.waitForFunction(() => window.wortopiaObservation?.screen === 'menu');
     const seed = JSON.parse(fixture);
-    await persisted(saved => saved.story.chapter_id === seed.story.chapter_id);
+    let seeded;
+    for (let attempt = 0; attempt < 20 && !seeded; attempt++) {
+      await page.waitForTimeout(700);
+      if (await checkpoint(page, fixture)) {
+        await page.waitForTimeout(500);
+        seeded = (await checkpoint(page))?.story.chapter_id === seed.story.chapter_id;
+      }
+    }
+    assert.ok(seeded, 'Browser save slot retains the completed-chapter fixture');
     await load(true);
     await persisted(saved => saved.story.chapter_id === seed.story.chapter_id);
     await continueGame();
@@ -334,6 +343,7 @@ async function run(chapter = 2) {
       await first();
       await interact(232,11,/exit_supermarket/);
       await walk(-18,0);
+      await walk(-18,6);
       await walk(0,6);
       await walk(13,2);
       await interact(13,-4.5,/\bbakery\b/i);
@@ -361,6 +371,9 @@ async function run(chapter = 2) {
       await david();
       await snapshot('final');
       for (let i=0;i<4;i++) await (i%2 ? second() : first());
+      for (const index of [3,2,1,0]) await click(375+165*index,266);
+      await click(815,442);
+      await first();
       const final = await persisted(s=>s.completed_chapters?.includes('chapter-06'));
       assert.equal(final.coins,baseline.coins+20);
       assert.equal(final.xp,baseline.xp+90);
