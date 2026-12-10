@@ -579,6 +579,8 @@ func update_hud() -> void:
 		navigation.text = "Shopping list and basket · J"
 
 func friend_target_available(id: String) -> bool:
+	if id == "elisa" and state.data.story.chapter_id == "chapter-06":
+		return true
 	if id in ["david_square","victor_postal","postal-sign"]:
 		if state.data.story.chapter_id != "chapter-06":
 			return false
@@ -1151,6 +1153,7 @@ func journal() -> void:
 			result += "\nChapter 6 unlocked · The Lost Postman.\n"
 	if state.data.story.chapter_id == "chapter-06":
 		button(p,"Public places",Rect2(230,496,220,48),func(): open_learning("vocabulary","public"))
+		button(p,"Postal notes",Rect2(245,91,136,38),func(): postal_quest.field_notes(self))
 		button(p,"Numbers",Rect2(390,91,136,38),func(): open_learning("vocabulary","numbers"))
 		button(p,"Town listening",Rect2(535,91,165,38),func(): open_learning("listening","public"))
 		button(p,"Ask John",Rect2(485,496,215,48),func():
@@ -1161,6 +1164,11 @@ func journal() -> void:
 			for mail in postal_quest.Route.NORMAL:
 				var status := "Delivered" if mail in state.data.postal_quest.completed else "Pending"
 				result += "%s · %s\n" % [postal_quest.description(mail),status]
+			var postal_step: int = postal_quest.step(self)
+			if postal_step == 5 and state.data.postal_quest.checkpoint == 1:
+				result += "Pending · Das Paket ist für Victor. Er wartet im Park.\n"
+			elif postal_step >= 6:
+				result += "Delivered · das Paket · Victor · Parkweg 2\n"
 		if "chapter-06" in state.data.completed_chapters:
 			result += "\nChapter 7 · The Missing Train is a future update.\n"
 	result += "\nLOCATION DISCOVERY\n"

@@ -10,7 +10,7 @@ const TARGETS := {
 	"monica": ["residential","monica"],
 	"joseph_workbench": ["bakery","joseph"],
 	"regina_checkout": ["market","regina"],
-	"victor_postal": ["park","victor_postal"],
+	"victor_postal": ["park","victor"],
 }
 const ADDRESS := [
 	["Wer ist der Empfänger?", "Monica", "David", "Der Empfänger bekommt den Brief."],
@@ -46,6 +46,18 @@ const MONICA_DIRECTIONS := {
 		{"text":"Wo ist der Bahnhof?","next":"retry"},
 	],
 }
+const FIELD_NOTES := [
+	["The envelope","die Adresse · die Straße · die Hausnummer · die Postleitzahl\nder Brief · das Paket · der Briefkasten · die Post\nder Absender · der Empfänger",
+		"Address, street, house number, postal code. Letter, parcel, mailbox, post office. Sender and recipient. On the front, write the recipient’s name, street and number, then postal code and town."],
+	["Ask politely","Entschuldigung, wo ist die Post?\nWo ist der Supermarkt? Wie komme ich zum Bahnhof?\nIst die Bäckerei hier in der Nähe? Können Sie mir helfen?",
+		"Excuse me, where is the post office? Where is the supermarket? How do I get to the station? Is the bakery nearby? Can you help me?"],
+	["Follow directions","Gehen Sie geradeaus. Gehen Sie nach links. Gehen Sie nach rechts.\nBiegen Sie links ab. Biegen Sie rechts ab. Die Post ist dort.",
+		"Go straight ahead. Go left. Go right. Turn left. Turn right. The post office is over there."],
+	["Describe a location","Die Post ist links. Der Park ist rechts. Die Bäckerei ist in der Nähe.\nDer Briefkasten ist neben der Tür. Ich warte vor der Post.\nDer Garten ist hinter dem Haus. Der Park ist zwischen zwei Straßen.\nDer Bahnhof ist gegenüber dem Park.",
+		"Left, right, nearby, next to, in front of, behind, between and opposite. These are language examples. Use the in-world signs for the delivery route."],
+	["Confirm the details","Monica, Lindenstraße zwölf, null null null null sechs Lindenhof.\nKönnen Sie den Namen bitte buchstabieren? M – O – N – I – C – A.\nIst das Ihr Paket? Nein, es ist für Victor.",
+		"Say the house number as a number and read this fictional postal code digit by digit. Ask for the spelling of a name, then confirm who should get the parcel."],
+]
 var delivery = Route.engine()
 
 func step(game) -> int:
@@ -109,6 +121,12 @@ func questions(game, rows: Array, heading: String) -> void:
 
 func talk(game, id: String) -> bool:
 	var progress: Dictionary = game.state.data.postal_quest
+	if id == "elisa":
+		game.dialogue(id,"Monica schreibt ihren Namen mit C: M – O – N – I – C – A.","Elisa helps Leo check the spelling. Monica spells her name with a C.",[["Danke!",game.resume_game]])
+		return true
+	if id == "alex":
+		game.dialogue(id,"Entschuldigung, können Sie mir helfen? So fragt man höflich.","Alex gives Leo a polite phrase to use when asking a stranger for help.",[["Vielen Dank!",game.resume_game]])
+		return true
 	if id == DAVID:
 		match step(game):
 			0:
@@ -171,6 +189,39 @@ func description(id: String) -> String:
 	var item: Dictionary = delivery.deliveries[id]
 	var address: Dictionary = delivery.destinations[item.destination].address
 	return "%s · %s · %s %d" % [item.item,item.name,address.street,address.number]
+
+func field_notes(game) -> void:
+	var panel: Control = game.overlay("Postal field notes","Lindenhof · Addresses and directions")
+	var scroll := ScrollContainer.new()
+	panel.add_child(scroll)
+	scroll.position = Vector2(30,145)
+	scroll.size = Vector2(680,330)
+	var cards := VBoxContainer.new()
+	scroll.add_child(cards)
+	cards.custom_minimum_size.x = 650
+	for note in FIELD_NOTES:
+		var title := Label.new()
+		title.text = note[0]
+		title.add_theme_color_override("font_color",Color("264438"))
+		title.add_theme_font_size_override("font_size",22)
+		cards.add_child(title)
+		var german := Label.new()
+		german.text = note[1]
+		german.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		german.add_theme_color_override("font_color",Color("264438"))
+		cards.add_child(german)
+		if game.state.data.translation:
+			var english := Label.new()
+			english.text = note[2]
+			english.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+			english.add_theme_color_override("font_color",Color("647260"))
+			cards.add_child(english)
+		var listen := Button.new()
+		listen.text = "Listen"
+		listen.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+		listen.pressed.connect(func(): game.speak(note[1]))
+		cards.add_child(listen)
+	game.button(panel,"Journal",Rect2(230,496,220,48),game.journal)
 
 func final_question(game) -> void:
 	var panel: Control = game.overlay("At the post office","Build a polite question. Start with Entschuldigung, then wo ist …")

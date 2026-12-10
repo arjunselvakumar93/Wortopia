@@ -443,6 +443,11 @@ func postal_chapter() -> void:
 	check(not game.State.new().activate_chapter("chapter-06"),"Chapter 6 cannot start early")
 	var coins: int = game.state.data.coins
 	check(game.state.activate_chapter("chapter-06") and game.state.data.completed_chapters.size()==5,"Postal activation retains Chapter 1–5 history")
+	game.journal()
+	choose("Postal notes")
+	check(game.modal.find_children("*","ScrollContainer",true,false).size()==1,"Postal field notes open from the journal")
+	choose("Journal")
+	game.resume_game()
 	game.room = "town"
 	game.interact("david_square")
 	choose("Ja, gern!")

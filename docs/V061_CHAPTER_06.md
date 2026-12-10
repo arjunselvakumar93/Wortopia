@@ -2,7 +2,7 @@
 
 After The New Friends, activate Chapter 6 in the journal. Meet David in the square, read a fictional envelope, follow his directions to the postal sign, and sort three items. Deliver the letter to Monica and visit Joseph and Regina inside their shops. Ask Monica about Victor, bring his parcel to the park lawn, then return to David.
 
-The route uses fictional Lindenhof addresses. The address activity distinguishes sender, recipient, street, house number, postal code and town. The directions begin from David facing the fountain, with the postal sign straight ahead. Practice and assessment run offline. The journal links to public-place vocabulary, number practice and town listening, and offers a contextual Ask John prompt.
+The route uses fictional Lindenhof addresses. The address activity distinguishes sender, recipient, street, house number, postal code and town. The directions begin from David facing the fountain, with the postal sign straight ahead. Practice and assessment run offline. Elisa offers a spelling hint and Alex models a polite request. The journal links to public-place vocabulary, number practice and town listening. It also offers a contextual Ask John prompt and postal field notes with optional English and speech replay.
 
 ## Code and save behavior
 
@@ -13,7 +13,7 @@ The route uses fictional Lindenhof addresses. The address activity distinguishes
 
 ## Validation checkpoint
 
-The Chapter 5 gameplay commit passed [GitHub Actions](https://github.com/arjunselvakumar93/Wortopia/actions/runs/48429534820). Its final documentation checkpoint is `8caf59c682665e91ebefb64ac028848a9ba2b3a5`. The Chapter 6 native story suite passed 112 checks, the curriculum suite passed 63, and the unchanged tutor backend passed 16 tests and five grounded evaluations. Godot 4.7.2 exported the web build successfully.
+The Chapter 5 gameplay commit passed [GitHub Actions](https://github.com/arjunselvakumar93/Wortopia/actions/runs/48429534820). Its final documentation checkpoint is `8caf59c682665e91ebefb64ac028848a9ba2b3a5`. The Chapter 6 native story suite passed 113 checks, the curriculum suite passed 63, and the unchanged tutor backend passed 16 tests and five grounded evaluations. Godot 4.7.2 exported the web build successfully.
 
 The local Chromium checkpoint activated Chapter 6, met David, completed the address card and directions walk, sorted the mail, corrected an incorrect handover, reloaded between stops, and delivered to Regina. The next leg met a collision on the direct west-to-east line through the fountain. The driver now routes through the open street at z = 6. The bakery visit, missing parcel, finale and completion reload still require a successful end-to-end run. Independent linguistic review remains outstanding.
 

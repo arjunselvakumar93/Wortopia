@@ -15,12 +15,12 @@ static func engine():
 		"residential": {"address": address("Lindenstraße", 12), "recipients": ["monica"], "room": "town"},
 		"bakery": {"address": address("Bäckergasse", 4), "recipients": ["joseph"], "room": "bakery_learning"},
 		"market": {"address": address("Marktplatz", 8), "recipients": ["regina"], "room": "supermarket"},
-		"park": {"address": address("Parkweg", 2), "recipients": ["victor_postal"], "room": "town"},
+		"park": {"address": address("Parkweg", 2), "recipients": ["victor"], "room": "town"},
 	}, {
 		"monica-letter": {"destination": "residential", "recipient": "monica", "name": "Monica", "item": "der Brief"},
 		"joseph-parcel": {"destination": "bakery", "recipient": "joseph", "name": "Joseph", "item": "das Paket"},
 		"regina-letter": {"destination": "market", "recipient": "regina", "name": "Regina", "item": "der Brief"},
-		"victor-parcel": {"destination": "park", "recipient": "victor_postal", "name": "Victor", "item": "das Paket"},
+		"victor-parcel": {"destination": "park", "recipient": "victor", "name": "Victor", "item": "das Paket"},
 	})
 
 static func restore(raw: Variant, objective: int) -> Dictionary:

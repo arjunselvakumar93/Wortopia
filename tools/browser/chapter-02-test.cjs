@@ -323,6 +323,9 @@ async function run(chapter = 2) {
       await page.keyboard.press('j');
       await page.waitForTimeout(700);
       await snapshot('inventory');
+      await click(580,184);
+      await snapshot('notes');
+      await click(580,594);
       await click(383,594);
       await walk(0,6);
       await monica();
