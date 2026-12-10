@@ -125,21 +125,25 @@ async function run(chapter = 2) {
     await click(810,410);
     await page.waitForFunction(() => window.wortopiaObservation?.screen === 'menu');
     const seed = JSON.parse(fixture);
+    const matchesFixture = saved => saved?.story.chapter_id === seed.story.chapter_id
+      && saved.story.completed_objectives.join(',') === seed.story.completed_objectives.join(',')
+      && saved.xp === seed.xp && saved.coins === seed.coins;
     let seeded;
     for (let attempt = 0; attempt < 20 && !seeded; attempt++) {
       await page.waitForTimeout(700);
       if (await checkpoint(page, fixture)) {
         await page.waitForTimeout(500);
-        seeded = (await checkpoint(page))?.story.chapter_id === seed.story.chapter_id;
+        seeded = matchesFixture(await checkpoint(page));
       }
     }
     assert.ok(seeded, 'Browser save slot retains the completed-chapter fixture');
     await load(true);
-    await persisted(saved => saved.story.chapter_id === seed.story.chapter_id);
+    await persisted(matchesFixture);
     await continueGame();
     await page.keyboard.press('j');
     await page.waitForTimeout(900);
     await click(815, 594);
+    await persisted(saved => saved.story.chapter_id === `chapter-0${chapter}`);
     await snapshot('start');
     await click(383, 594);
     if(chapter===6) {
