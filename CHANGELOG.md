@@ -4,6 +4,8 @@ Notable Wortopia changes follow [Keep a Changelog](https://keepachangelog.com/en
 
 ## [0.6.1] — Story feature branch
 
+- Added The Lost Postman with structured address cards, a guided walk, retryable physical deliveries and saved route progress.
+
 - Added The New Friends with Elisa and Victor, branching invitations, structured appointment planning and a physical park task.
 
 - Added The Master, with John’s Academy lessons, sentence tiles, a town grammar task and a final A1 challenge.
