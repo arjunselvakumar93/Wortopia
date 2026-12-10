@@ -123,7 +123,10 @@ async function run(chapter = 2) {
       existing = await checkpoint(page, fixture);
     }
     assert.ok(existing, 'Browser created its own save slot');
+    const seed = JSON.parse(fixture);
+    await persisted(saved => saved.story.chapter_id === seed.story.chapter_id);
     await load(true);
+    await persisted(saved => saved.story.chapter_id === seed.story.chapter_id);
     await continueGame();
     await page.keyboard.press('j');
     await page.waitForTimeout(900);
