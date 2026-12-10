@@ -345,6 +345,7 @@ async function run(chapter = 2) {
       await interact(227,9,/regina_checkout/);
       await click(860,602);
       await first();
+      await persisted(s=>s.postal_quest?.completed.join(',')==='monica-letter,regina-letter');
       await interact(232,11,/exit_supermarket/);
       await walk(-18,0);
       await walk(-18,6);
@@ -356,6 +357,8 @@ async function run(chapter = 2) {
       await interact(96,-4.6,/bakery_learning/);
       await interact(183,6.8,/joseph_workbench/);
       await first();
+      await first();
+      await persisted(s=>s.story.completed_objectives.includes('deliver-mail'));
       await interact(188,8,/exit_bakery_learning/);
       await walk(13,4);
       await walk(0,8.5);
@@ -369,6 +372,7 @@ async function run(chapter = 2) {
       await walk(4,8.5);
       await walk(11,8.5);
       await interact(12,14.5,/victor_postal/);
+      await first();
       await first();
       await walk(11,8.5);
       await walk(4,8.5);
