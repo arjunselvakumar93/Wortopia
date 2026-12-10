@@ -57,7 +57,7 @@
     {
       "id": "chapter-05",
       "title": "The New Friends",
-      "completion": "Friends reunited! Chapter 6 · The Lost Postman is a future update.",
+      "completion": "Friends reunited! Chapter 6 · The Lost Postman is available in the journal.",
       "unlocks": "chapter-06",
       "objectives": [
         {"id":"meet-elisa","text":"Meet Elisa by the town square","xp":10,"coins":0},
@@ -68,7 +68,22 @@
         {"id":"resolve-misunderstanding","text":"Find Victor by the park lawn and return to Elisa","xp":15,"coins":0},
         {"id":"friendship-finale","text":"Confirm the café plan with Elisa","xp":20,"coins":20}
       ]
+    },
+    {
+      "id": "chapter-06",
+      "title": "The Lost Postman",
+      "completion": "Route complete! Chapter 7 · The Missing Train is a future update.",
+      "unlocks": "chapter-07",
+      "objectives": [
+        {"id":"meet-david","text":"Meet David near the fountain","xp":10,"coins":0},
+        {"id":"read-address","text":"Read David’s sample envelope","xp":10,"coins":0},
+        {"id":"walk-directions","text":"Ask David for directions and walk to the postal sign","xp":10,"coins":0},
+        {"id":"sort-mail","text":"Return to David and sort the mail","xp":10,"coins":0},
+        {"id":"deliver-mail","text":"Deliver the mail to Monica, Joseph and Regina · J shows addresses","xp":15,"coins":0},
+        {"id":"missing-parcel","text":"Read David’s clue, ask Monica, then find Victor at the park lawn","xp":15,"coins":0},
+        {"id":"postal-finale","text":"Return to David for the final postal challenge","xp":20,"coins":20}
+      ]
     }
   ],
-  "planned_chapters": ["chapter-06"]
+  "planned_chapters": ["chapter-07"]
 }

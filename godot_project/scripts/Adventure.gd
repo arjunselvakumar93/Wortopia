@@ -57,6 +57,7 @@ var bakery_quest = preload("res://scripts/BakeryQuest.gd").new()
 var shopping_quest = preload("res://scripts/ShoppingQuest.gd").new()
 var grammar_quest = preload("res://scripts/GrammarQuest.gd").new()
 var friendship_quest = preload("res://scripts/FriendshipQuest.gd").new()
+var postal_quest = preload("res://scripts/PostalQuest.gd").new()
 var browser_test_observation := false
 
 func _ready() -> void:
@@ -89,6 +90,16 @@ func _ready() -> void:
 	npc("elisa","Elisa","character-female-d",friendship_quest.ELISA).hide()
 	npc("victor","Victor","character-male-e",friendship_quest.VICTOR).hide()
 	npc("victor_park","Victor","character-male-e",friendship_quest.PARK).hide()
+	npc("david_square","David · Postbote","character-male-e",postal_quest.Route.DAVID).hide()
+	npc("victor_postal","Victor","character-male-e",friendship_quest.PARK).hide()
+	add_target("postal-sign","Post · Lindenhof",postal_quest.Route.PRACTICE)
+	var postal_sign := Label3D.new()
+	postal_sign.text = "POST · Marktplatz"
+	postal_sign.font_size = 44
+	postal_sign.pixel_size = 0.008
+	postal_sign.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+	postal_sign.position = postal_quest.Route.PRACTICE + Vector3(0,1.3,0)
+	add_child(postal_sign)
 	village.asset("furniture/books",Vector3(-2,0.2,12),Vector3(0.7,0.4,0.6))
 	village.asset("food/cup",Vector3(2,0.2,12),Vector3(0.5,0.55,0.5))
 	add_target("friend_book","das Buch · reading",Vector3(-2,0,12))
@@ -538,6 +549,8 @@ func update_hud() -> void:
 	var friends_active: bool = state.data.story.chapter_id=="chapter-05"
 	for friend in ["elisa","victor","victor_park"]:
 		actors[friend].root.visible = friend_target_available(friend)
+	actors.david_square.root.visible = friend_target_available("david_square")
+	actors.victor_postal.root.visible = friend_target_available("victor_postal")
 	money.text = "  %d coins     +  %d XP" % [state.data.coins,state.data.xp]
 	xp_bar.value = state.data.xp
 	mission.text = State.story.current_text(state.data.story)
@@ -548,6 +561,8 @@ func update_hud() -> void:
 		chapter_heading.text = "CHAPTER 04  /  THE MASTER"
 	elif friends_active:
 		chapter_heading.text = "CHAPTER 05  /  THE NEW FRIENDS"
+	elif state.data.story.chapter_id == "chapter-06":
+		chapter_heading.text = "CHAPTER 06  /  THE LOST POSTMAN"
 	var location_names = {"town":"Wortopia · Marktplatz","home":"Lindenhof · Leo's apartment","bakery":"Joseph's bakery","apartment_learning":"Leo's apartment · four rooms","bakery_learning":"Joseph's bakery · Backstube","supermarket":"Regina's supermarket","railway_learning":"Wortopia railway station","school":"German school · John Durairaj","hospital":"Hospital · Doctor Angel","restaurant":"Raayan's restaurant","library":"Wortopia library","post_office":"Post office · David","town_hall":"Town hall · Micheal","clothing_shop":"Clothing shop","workplace":"Workplace · Office","police_station":"Police station · Alex","park":"Town park and streets"}
 	location_label.text = location_names.get(room,"Wortopia · "+room.replace("_"," ").capitalize())
 	if room == "town" and player.position.z>14:
@@ -561,6 +576,13 @@ func update_hud() -> void:
 		navigation.text = "Shopping list and basket · J"
 
 func friend_target_available(id: String) -> bool:
+	if id in ["david_square","victor_postal","postal-sign"]:
+		if state.data.story.chapter_id != "chapter-06":
+			return false
+		match id:
+			"victor_postal": return postal_quest.step(self) == 5 and state.data.postal_quest.asked
+			"postal-sign": return postal_quest.step(self) == 2 and state.data.postal_quest.checkpoint == 1
+			_: return true
 	if id not in ["elisa","victor","victor_park"] and not friendship_quest.LEISURE.has(id):
 		return true
 	if state.data.story.chapter_id!="chapter-05":
@@ -569,6 +591,12 @@ func friend_target_available(id: String) -> bool:
 	return (id!="victor_park" or at_park) and (id!="victor" or not at_park)
 
 func objective_position() -> Vector3:
+	if state.data.story.chapter_id == "chapter-06":
+		if postal_quest.step(self) == 2:
+			return postal_quest.Route.PRACTICE
+		if postal_quest.step(self) == 5 and state.data.postal_quest.asked:
+			return friendship_quest.PARK
+		return postal_quest.Route.DAVID
 	if state.data.story.chapter_id=="chapter-05":
 		match friendship_quest.step(self):
 			1: return friendship_quest.VICTOR
@@ -759,6 +787,8 @@ func react(id: String, animation: String) -> void:
 		get_tree().create_timer(2).timeout.connect(func(): if is_instance_valid(anim): anim.play("idle",0.2))
 
 func interact(id: String) -> void:
+	if state.data.story.chapter_id == "chapter-06" and postal_quest.talk(self,id):
+		return
 	if id in ["elisa","victor","victor_park"]:
 		if state.data.story.chapter_id=="chapter-05":
 			friendship_quest.talk(self,id)
@@ -964,7 +994,10 @@ func dialogue(id: String, german: String, english: String, choices: Array) -> vo
 		text(modal,english,Rect2(178,147,725,78),17,Color("647260"))
 	button(modal,"Listen",Rect2(22,207,130,44),func(): speak(german))
 	for i in choices.size():
-		button(modal,choices[i][0],Rect2(178+i*360,248,345,48),choices[i][1])
+		var bounds := Rect2(178+i*360,248,345,48)
+		if choices.size() > 2:
+			bounds = Rect2(178+(i%2)*360,222+floori(i/2.0)*45,345,40)
+		button(modal,choices[i][0],bounds,choices[i][1])
 
 func bakery_lesson() -> void:
 	react("joseph","interact-right")
@@ -1109,13 +1142,26 @@ func journal() -> void:
 			result += "\nAngel answered. Return to John.\n"
 	if state.data.story.chapter_id=="chapter-05":
 		button(p,"Leisure practice",Rect2(230,496,220,48),func(): open_learning("vocabulary","hobbies"))
-		button(p,"Ask John",Rect2(485,496,215,48),func():
-			open_ask_john()
-			modal.preset("When do I use am and um? What does halb vier mean?"))
+		if not can_start_next:
+			button(p,"Ask John",Rect2(485,496,215,48),func():
+				open_ask_john()
+				modal.preset("When do I use am and um? What does halb vier mean?"))
 		if not state.data.friendship_quest.meeting.is_empty():
 			result += "\nCafé · %s · 15:30\n" % state.data.friendship_quest.meeting.day
 		if "chapter-05" in state.data.completed_chapters:
-			result += "\nChapter 6 · The Lost Postman is a future update.\n"
+			result += "\nChapter 6 unlocked · The Lost Postman.\n"
+	if state.data.story.chapter_id == "chapter-06":
+		button(p,"Public places",Rect2(230,496,220,48),func(): open_learning("vocabulary","public"))
+		button(p,"Ask John",Rect2(485,496,215,48),func():
+			open_ask_john()
+			modal.preset("How do I write a German address? What does geradeaus mean?"))
+		if postal_quest.step(self) >= 4:
+			result += "\nPOST · 00006 Lindenhof (fictional)\n"
+			for mail in postal_quest.Route.NORMAL:
+				var status := "Delivered" if mail in state.data.postal_quest.completed else "Pending"
+				result += "%s · %s\n" % [postal_quest.description(mail),status]
+		if "chapter-06" in state.data.completed_chapters:
+			result += "\nChapter 7 · The Missing Train is a future update.\n"
 	result += "\nLOCATION DISCOVERY\n"
 	var journal_locations = ["apartment_living","apartment_bedroom","apartment_kitchen","apartment_bathroom","bakery","supermarket","railway_station"]
 	journal_locations.append_array(WorldLearning.TOWN_INTERIORS.keys())
