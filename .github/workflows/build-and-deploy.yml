@@ -96,7 +96,7 @@ jobs:
           GAME_URL=http://127.0.0.1:8765/ node tools/browser/smoke.cjs
       - name: Play story chapters in Chromium
         if: startsWith(github.ref, 'refs/heads/feature/v061-chapter-0') || startsWith(github.head_ref, 'feature/v061-chapter-0')
-        timeout-minutes: 30
+        timeout-minutes: 45
         shell: bash
         run: |
           set -euo pipefail
@@ -111,6 +111,8 @@ jobs:
           WORTOPIA_CHAPTER_FIXTURE="$XDG_DATA_HOME/Wortopia/completed_chapter_03_fixture.json" node tools/browser/chapter-04-test.cjs
           WORTOPIA_CHAPTER_FIXTURE="$XDG_DATA_HOME/Wortopia/completed_chapter_04_fixture.json" node tools/browser/chapter-05-test.cjs
           WORTOPIA_CHAPTER_FIXTURE="$XDG_DATA_HOME/Wortopia/completed_chapter_05_fixture.json" node tools/browser/chapter-06-test.cjs
+          godot --headless --path godot_project --script tests/rail_test.gd
+          WORTOPIA_CHAPTER_FIXTURE="$XDG_DATA_HOME/Wortopia/completed_chapter_06_fixture.json" node tools/browser/chapter-07-test.cjs
       - name: Preserve browser diagnostics
         if: always()
         uses: actions/upload-artifact@v4

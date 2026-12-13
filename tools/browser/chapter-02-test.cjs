@@ -146,6 +146,11 @@ async function run(chapter = 2) {
     await persisted(saved => saved.story.chapter_id === `chapter-0${chapter}`);
     await snapshot('start');
     await click(383, 594);
+    if(chapter===7) {
+      await trainJourney();
+      assert.deepEqual(errors, []);
+      return;
+    }
     if(chapter===6) {
       await postalJourney();
       assert.deepEqual(errors, []);
@@ -299,6 +304,95 @@ async function run(chapter = 2) {
       await page.waitForTimeout(700);
       await snapshot('reloaded');
       console.log(JSON.stringify({chapter:restored.story.chapter_id,completed:restored.completed_chapters,coins:restored.coins,xp:restored.xp,errors}));
+    }
+
+    async function trainJourney() {
+      const conductor = () => interact(3.2,19.5,/\bmsd\b/i);
+      const enter = async () => {
+        await walk(0,20.8);
+        await interact(0,20.8,/station_learning/);
+      };
+      const leave = () => interact(276,9,/exit_station_learning/);
+      const first = () => click(480,633);
+      const answer = i => click(i%2 ? 785 : 455,465);
+      const ticket = i => click(i ? 785 : 455,420);
+      const baseline = JSON.parse(fixture);
+      await conductor();
+      await snapshot('msd');
+      await first();
+      await enter();
+      for (const [index,word] of [[0,'Bahnhof'],[1,'Zug'],[2,'Gleis'],[4,'Fahrplan'],[5,'Uhr'],[6,'Koffer'],[8,'Automat'],[12,'Information']]) {
+        const x = 276 + ((index%6)-2.5)*3.1;
+        const z = (Math.floor(index/6)-2)*3.1;
+        await interact(x,z,new RegExp(word,'i'));
+        if(index===1) await snapshot('vocabulary');
+        await click(850,554);
+      }
+      await leave();
+      await conductor();
+      await snapshot('timetable');
+      await answer(1);
+      await first();
+      for(let i=0;i<5;i++) await answer(i);
+      await conductor();
+      await snapshot('ticket-machine');
+      await ticket(1);
+      for(let i=0;i<4;i++) await ticket(0);
+      await click(760,470);
+      await snapshot('ticket-feedback');
+      await first();
+      await ticket(0);
+      await persisted(s=>s.train_quest?.draft.route==='re-202');
+      await load(true);
+      await continueGame();
+      await conductor();
+      for(let i=0;i<4;i++) await ticket(0);
+      await click(760,470);
+      const bought = await persisted(s=>s.story.completed_objectives.includes('buy-tickets'));
+      assert.equal(bought.coins,baseline.coins);
+      await page.keyboard.press('j');
+      await page.waitForTimeout(700);
+      await snapshot('ticket-purchased');
+      await click(383,594);
+      await conductor();
+      await snapshot('announcement');
+      await answer(0);
+      await persisted(s=>s.train_quest.cursor===1);
+      await load(true);
+      await continueGame();
+      await conductor();
+      await answer(1);
+      await answer(2);
+      await conductor();
+      await first();
+      await enter();
+      await interact(284,6,/rail-platform-2/);
+      await snapshot('wrong-platform');
+      await interact(288,6,/rail-platform-3/);
+      await snapshot('train');
+      await first();
+      await leave();
+      await conductor();
+      for(let i=0;i<3;i++) await answer(i);
+      await snapshot('final');
+      for(const i of [2,3,0,1]) await click(375+165*i,350);
+      await click(780,455);
+      await snapshot('completed');
+      await first();
+      const final = await persisted(s=>s.completed_chapters?.includes('chapter-07'));
+      assert.equal(final.coins,baseline.coins+20);
+      assert.ok(final.unlocked_story_chapters.includes('chapter-08'));
+      await load(true);
+      await continueGame();
+      await conductor();
+      await first();
+      const restored = await checkpoint(page);
+      assert.equal(restored.xp,final.xp);
+      assert.equal(restored.coins,final.coins);
+      await page.keyboard.press('j');
+      await page.waitForTimeout(700);
+      await snapshot('reloaded');
+      console.log(JSON.stringify({chapter:restored.story.chapter_id,xp:restored.xp,coins:restored.coins,errors}));
     }
 
     async function postalJourney() {
