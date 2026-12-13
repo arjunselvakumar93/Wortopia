@@ -4,6 +4,8 @@ Notable Wortopia changes follow [Keep a Changelog](https://keepachangelog.com/en
 
 ## [0.6.1] — Story feature branch
 
+- Added The Missing Train with station discoveries, a fictional timetable, ticket purchase, platform reassignment and a sentence-building finale.
+
 - Added The Lost Postman with structured address cards, a guided walk, retryable physical deliveries and saved route progress.
 
 - Added The New Friends with Elisa and Victor, branching invitations, structured appointment planning and a physical park task.
