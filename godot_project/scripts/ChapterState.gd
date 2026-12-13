@@ -66,6 +66,8 @@ func load_save() -> bool:
 		data.friendship_quest = FriendshipQuest.restore(data.get("friendship_quest"))
 	if progress.chapter_id == "chapter-06":
 		data.postal_quest = PostalRoute.restore(data.get("postal_quest"),progress.completed_objectives.size())
+	if progress.chapter_id == "chapter-07":
+		data.train_quest = TrainQuest.restore(data.get("train_quest"),progress.completed_objectives.size())
 	for key in ["learning","bookmarks","session_history","rewarded_exercises"]:
 		if not data.has(key) or (key=="learning" and not data[key] is Dictionary) or (key!="learning" and not data[key] is Array):
 			data[key] = {} if key=="learning" else []
@@ -168,6 +170,7 @@ const ShoppingQuest = preload("res://scripts/ShoppingQuest.gd")
 const GrammarQuest = preload("res://scripts/GrammarQuest.gd")
 const FriendshipQuest = preload("res://scripts/FriendshipQuest.gd")
 const PostalRoute = preload("res://scripts/PostalRoute.gd")
+const TrainQuest = preload("res://scripts/TrainQuest.gd")
 
 func rebuild_story_history() -> void:
 	var completed_chapters: Array = []
@@ -206,6 +209,8 @@ func activate_chapter(chapter_id: String) -> bool:
 		data.friendship_quest = FriendshipQuest.restore({})
 	elif chapter_id == "chapter-06":
 		data.postal_quest = PostalRoute.restore({},0)
+	elif chapter_id == "chapter-07":
+		data.train_quest = TrainQuest.restore({},0)
 	rebuild_story_history()
 	save()
 	return true

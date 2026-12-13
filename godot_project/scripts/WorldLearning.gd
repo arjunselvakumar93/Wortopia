@@ -62,6 +62,14 @@ func build(owner: Node3D, world: Node3D) -> void:
 
 	build_room_shell(STATION,Vector3(35,0.3,21),"BAHNHOF · GLEIS UND FAHRPLAN")
 	place_grid(STATION_WORDS,STATION,"railway_station",6,3.1)
+	for platform in range(1,4):
+		var at := STATION + Vector3(4*platform,0,6)
+		village.sign_text("Gleis %d" % platform,at+Vector3(0,2.8,0),2.7,village)
+		game.add_target("rail-platform-%d" % platform,"Gleis %d" % platform,at)
+	var train_at := STATION + Vector3(15,0,2)
+	village.box(village,train_at,Vector3(2.8,0.3,12),Color("586872"),true)
+	village.asset("train/train-electric-city-a",train_at+Vector3(0,0.2,0),Vector3(2.6,2.8,8))
+	village.box(village,train_at+Vector3(-1.6,0.4,0),Vector3(0.16,0.8,12),Color("e1b45d"),true)
 	game.add_target("exit_station_learning","Return to Wortopia station",STATION+Vector3(0,0,9))
 	game.add_target("mission_station","Platform challenge · find die Fahrkarte",STATION+Vector3(0,0,6))
 

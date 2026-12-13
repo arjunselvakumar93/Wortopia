@@ -32,6 +32,12 @@ static func ticket_total(route_id: String, kind: String, passengers: int) -> int
 	return ROUTES[route_id].fare * passengers * (2 if kind == "return" else 1)
 
 static func ticket_error(selection: Dictionary, requirement: Dictionary) -> String:
+	if selection.get("route") not in ROUTES: return "route"
+	if selection.get("kind") not in ["one-way","return"]: return "kind"
+	var count = selection.get("passengers")
+	if not (count is int or count is float) or count != floor(count) or count < 1 or count > 6:
+		return "passengers"
+	if selection.get("day") not in ["saturday","sunday"]: return "day"
 	for key in ["route","kind","passengers","day"]:
 		if not requirement.has(key) or selection.get(key) != requirement[key]:
 			return key

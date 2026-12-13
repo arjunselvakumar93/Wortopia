@@ -72,7 +72,7 @@
     {
       "id": "chapter-06",
       "title": "The Lost Postman",
-      "completion": "Route complete! Chapter 7 · The Missing Train is a future update.",
+      "completion": "Route complete! Start The Missing Train in the journal.",
       "unlocks": "chapter-07",
       "objectives": [
         {"id":"meet-david","text":"Meet David near the fountain","xp":10,"coins":0},
@@ -83,7 +83,19 @@
         {"id":"missing-parcel","text":"Read David’s clue, ask Monica, then find Victor at the park lawn","xp":15,"coins":0},
         {"id":"postal-finale","text":"Return to David for the final postal challenge","xp":20,"coins":20}
       ]
+    },
+    {
+      "id":"chapter-07","title":"The Missing Train","completion":"Gute Reise! Chapter 8 · Raayan’s Kitchen is a future update.","unlocks":"chapter-08",
+      "objectives":[
+        {"id":"meet-conductor","text":"Meet MSD by the station entrance","xp":10,"coins":0},
+        {"id":"explore-station","text":"Inspect the eight station objects listed in the journal","xp":10,"coins":0},
+        {"id":"read-timetable","text":"Read the timetable with MSD","xp":10,"coins":0},
+        {"id":"buy-tickets","text":"Buy three one-way tickets with MSD","xp":10,"coins":0},
+        {"id":"hear-announcement","text":"Ask MSD about the platform change","xp":10,"coins":0},
+        {"id":"find-train","text":"Ask MSD for directions and find the train in the station hall","xp":15,"coins":0},
+        {"id":"travel-finale","text":"Return to MSD and confirm the journey","xp":20,"coins":20}
+      ]
     }
   ],
-  "planned_chapters": ["chapter-07"]
+  "planned_chapters": ["chapter-08"]
 }
