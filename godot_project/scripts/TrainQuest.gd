@@ -39,6 +39,8 @@ static func restore(raw: Variant, stage: int) -> Dictionary:
 	for word in WORDS:
 		if stage > 1 or (stage == 1 and saved.get("seen") is Array and word in saved.seen):
 			seen.append(word)
+	if stage == 1 and seen.size() == WORDS.size():
+		seen.pop_back()
 	var draft := {}
 	if stage >= 3 and saved.get("draft") is Dictionary:
 		for i in FIELDS.size():
@@ -143,6 +145,13 @@ func sentence(g) -> void:
 
 func interact(g, id: String) -> bool:
 	var stage := step(g)
+	if id == "rail-board":
+		if stage == 2:
+			quiz(g,LESSON,board(g)+"\nHalb elf = 10:30. Von 10:30 bis 11:10 sind es 40 Minuten.")
+		else:
+			var display = g.overlay("Abfahrten","Lindenhof · Fahrplan")
+			g.text(display,board(g),Rect2(30,165,675,230),21)
+		return true
 	if id in ["elisa_rail","victor_rail"]:
 		g.dialogue(id,"Die Fahrkarten sind da. Jetzt fehlt nur noch unser Picknick!","We have the tickets. Now we just need our picnic!",[["Gute Reise!",g.resume_game]])
 		return true

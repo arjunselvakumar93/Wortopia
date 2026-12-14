@@ -59,6 +59,8 @@ var grammar_quest = preload("res://scripts/GrammarQuest.gd").new()
 var friendship_quest = preload("res://scripts/FriendshipQuest.gd").new()
 var postal_quest = preload("res://scripts/PostalQuest.gd").new()
 var train_quest = preload("res://scripts/TrainQuest.gd").new()
+var departures_display := Label3D.new()
+var displayed_rail_event := "uninitialized"
 var postal_sign: Label3D
 var browser_test_observation := false
 
@@ -96,6 +98,13 @@ func _ready() -> void:
 	npc("victor_postal","Victor","character-male-e",friendship_quest.PARK).hide()
 	npc("elisa_rail","Elisa","character-female-d",WorldLearning.STATION+Vector3(10,0,3)).hide()
 	npc("victor_rail","Victor","character-male-e",WorldLearning.STATION+Vector3(12,0,3)).hide()
+	departures_display.position = WorldLearning.STATION + Vector3(0,2.4,-9.6)
+	departures_display.font_size = 44
+	departures_display.pixel_size = 0.006
+	departures_display.outline_size = 8
+	add_child(departures_display)
+	departures_display.hide()
+	add_target("rail-board","Abfahrten · timetable",WorldLearning.STATION+Vector3(0,0,-8))
 	add_target("postal-sign","Post · Lindenhof",postal_quest.Route.PRACTICE)
 	postal_sign = Label3D.new()
 	postal_sign.text = "POST · Marktplatz"
@@ -556,6 +565,13 @@ func update_hud() -> void:
 		actors[friend].root.visible = friend_target_available(friend)
 	actors.david_square.root.visible = friend_target_available("david_square")
 	actors.victor_postal.root.visible = friend_target_available("victor_postal")
+	departures_display.visible = state.data.story.chapter_id == "chapter-07"
+	if departures_display.visible:
+		var event := "bergdorf-delay" if train_quest.step(self)>=4 else ""
+		if displayed_rail_event != event:
+			displayed_rail_event = event
+			var service: Dictionary = train_quest.Rail.service("re-202",event)
+			departures_display.text = "RE 202   Bergdorf   %s   Gleis %d" % [train_quest.Rail.clock(service.departure),service.platform]
 	for id in ["elisa_rail","victor_rail"]:
 		actors[id].root.visible = friend_target_available(id)
 	postal_sign.visible = state.data.story.chapter_id == "chapter-06"
@@ -586,6 +602,7 @@ func update_hud() -> void:
 		navigation.text = "Shopping list and basket · J"
 
 func friend_target_available(id: String) -> bool:
+	if id == "rail-board": return state.data.story.chapter_id == "chapter-07"
 	if id in ["elisa_rail","victor_rail"]:
 		return state.data.story.chapter_id == "chapter-07" and train_quest.step(self) >= 6
 	if id.begins_with("rail-platform-"):
@@ -947,6 +964,12 @@ func inspect_vocabulary_object(object: Node3D) -> void:
 	button(p,"▶ Pronunciation",Rect2(36,425,210,48),func(): speak(str(entry.get("display_german",""))))
 	button(p,"★ Bookmark",Rect2(264,425,190,48),func(): state.toggle_bookmark(object.vocabulary_id); toast("Bookmark updated"))
 	button(p,"Continue exploring",Rect2(472,425,270,48),resume_game)
+	if state.data.story.chapter_id == "chapter-07" and object.location_id == "railway_station":
+		var rail_word: String = entry.get("display_german","")
+		if train_quest.step(self) == 3 and rail_word == "der Automat":
+			button(p,"Fahrkarte kaufen",Rect2(460,345,280,48),func(): train_quest.tickets(self))
+		elif train_quest.step(self) == 2 and rail_word == "der Fahrplan":
+			button(p,"Fahrplan lesen",Rect2(460,345,280,48),func(): train_quest.interact(self,"rail-board"))
 	bakery_quest.inspect(self,p,str(entry.get("display_german","")),object.location_id)
 	shopping_quest.inspect(self,p,str(entry.get("display_german","")),object.location_id)
 
@@ -1194,6 +1217,14 @@ func journal() -> void:
 		for word in train_quest.WORDS:
 			result += ("✓ " if word in state.data.train_quest.seen else "○ ")+word+"  "
 		if train_quest.step(self) >= 4: result += "\nFahrkarte · 3 Personen · Bergdorf · Samstag · 13,50 €\n"
+		result += "\nREISENOTIZEN\nDer Fahrgast wartet auf dem Bahnsteig. Der Zug steht auf dem Gleis. Der Schaffner kontrolliert die Fahrkarte (das Ticket). Der Fahrkartenautomat verkauft Fahrkarten. Der Bus hält an der Haltestelle.\n"
+		result += "\nWann fährt der Zug ab? Wann kommt er an? Muss ich umsteigen? Hat der Zug Verspätung? Wie viel kostet die Fahrkarte?\n"
+		result += "\n10:15 = Viertel nach zehn · 10:30 = halb elf · 10:45 = Viertel vor elf. 14:30 Uhr ist halb drei am Nachmittag.\n"
+		result += "\nIch möchte eine Fahrkarte nach Bergdorf. Eine einfache Fahrt, bitte. Hin und zurück, bitte. Kann ich bar bezahlen? Mit Karte, bitte.\n"
+		if state.data.translation:
+			result += "\nA platform is where passengers wait. A track is where the train runs. A one-way ticket is for the outward journey. A return ticket covers both directions. In halb elf the named hour is the next one.\n"
+		button(p,"Time",Rect2(340,91,130,38),func(): open_learning("vocabulary","numbers"))
+		button(p,"Grammar",Rect2(480,91,180,38),func(): open_learning("grammar"))
 		button(p,"Train listening",Rect2(230,496,220,48),func(): open_learning("listening","travel"))
 		button(p,"Ask John",Rect2(485,496,215,48),func():
 			open_ask_john()

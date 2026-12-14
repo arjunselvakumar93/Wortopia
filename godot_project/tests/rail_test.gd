@@ -23,6 +23,15 @@ func _init() -> void:
 	checks.append(Rail.ticket_error(ticket,required) == "")
 	ticket.passengers = 1
 	checks.append(Rail.ticket_error(ticket,required) == "passengers")
+	for key in ["route","kind","day"]:
+		var wrong := required.duplicate()
+		wrong.payment = "card"
+		wrong[key] = "unknown"
+		checks.append(Rail.ticket_error(wrong,required) == key)
+	ticket = required.duplicate()
+	ticket.payment = "unknown"
+	checks.append(Rail.ticket_error(ticket,required) == "payment")
+	checks.append(Rail.service("re-202","unknown").is_empty())
 	var failures := checks.count(false)
 	print("RESULT: %d rail checks; %d failures" % [checks.size(),failures])
 	quit(1 if failures else 0)

@@ -346,6 +346,7 @@ async function run(chapter = 2) {
       await load(true);
       await continueGame();
       await conductor();
+      assert.equal((await checkpoint(page)).train_quest.draft.route,'re-202');
       for(let i=0;i<4;i++) await ticket(0);
       await click(760,470);
       const bought = await persisted(s=>s.story.completed_objectives.includes('buy-tickets'));
@@ -368,6 +369,7 @@ async function run(chapter = 2) {
       await enter();
       await interact(284,6,/rail-platform-2/);
       await snapshot('wrong-platform');
+      assert.equal((await checkpoint(page)).story.completed_objectives.length,5);
       await interact(288,6,/rail-platform-3/);
       await snapshot('train');
       await first();
@@ -380,6 +382,7 @@ async function run(chapter = 2) {
       await snapshot('completed');
       await first();
       const final = await persisted(s=>s.completed_chapters?.includes('chapter-07'));
+      assert.equal(final.claimed_story_rewards.length,baseline.claimed_story_rewards.length+7);
       assert.equal(final.coins,baseline.coins+20);
       assert.ok(final.unlocked_story_chapters.includes('chapter-08'));
       await load(true);
@@ -392,6 +395,23 @@ async function run(chapter = 2) {
       await page.keyboard.press('j');
       await page.waitForTimeout(700);
       await snapshot('reloaded');
+      await click(383,594);
+      await enter();
+      for (const [quality,y] of [['Low',285],['High',353],['Medium',319]]) {
+        await page.keyboard.press('Escape');
+        await click(450,410);
+        await click(760,243);
+        await click(760,y);
+        await persisted(s=>s.graphics_quality===quality);
+        await click(383,594);
+        await page.mouse.move(480,258);
+        await page.mouse.down({button:'right'});
+        await page.mouse.move(505,253,{steps:8});
+        await page.mouse.up({button:'right'});
+        await page.mouse.wheel(0,-100);
+        await page.waitForTimeout(600);
+        await snapshot('station-'+quality.toLowerCase());
+      }
       console.log(JSON.stringify({chapter:restored.story.chapter_id,xp:restored.xp,coins:restored.coins,errors}));
     }
 
