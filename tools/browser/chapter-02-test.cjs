@@ -351,9 +351,14 @@ async function run(chapter = 2) {
       await click(760,470);
       const bought = await persisted(s=>s.story.completed_objectives.includes('buy-tickets'));
       assert.equal(bought.coins,baseline.coins);
+      assert.deepEqual(bought.train_quest.draft,{route:'re-202',kind:'one-way',passengers:3,day:'saturday',payment:'card'});
       await page.keyboard.press('j');
       await page.waitForTimeout(700);
       await snapshot('ticket-purchased');
+      await page.mouse.move(510,290);
+      await page.mouse.wheel(0,305);
+      await page.waitForTimeout(700);
+      await snapshot('updated-board');
       await click(383,594);
       await conductor();
       await snapshot('announcement');
