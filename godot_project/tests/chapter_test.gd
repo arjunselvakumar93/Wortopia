@@ -546,6 +546,8 @@ func kitchen_chapter() -> void:
 	var fresh = game.State.new()
 	check(not fresh.activate_chapter("chapter-08"),"A fresh game cannot activate the kitchen")
 	check(game.state.activate_chapter("chapter-08"),"A completed rail journey admits the player to the kitchen")
+	for row in recipe.TOOLS.values()+recipe.INGREDIENTS.values():
+		check(game.curriculum.find_vocabulary(row[0]).get("id")==row.back(),"Kitchen object maps to the existing vocabulary entry for "+row[0])
 	check(recipe.restore({"recipe":"unknown","basket":{"onion":2}},3).basket.is_empty(),"Unknown recipe cannot supply ingredients")
 	check(recipe.restore({"recipe":recipe.ID,"done":["sink","serve"]},4).done == ["sink"],"Out-of-order preparation checkpoint stops at the last valid action")
 	game.interact("raayan")

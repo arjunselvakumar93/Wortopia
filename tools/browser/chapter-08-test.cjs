@@ -26,7 +26,7 @@ async function kitchenJourney({page, click, interact, walk, persisted, checkpoin
   const tile = i => click(i%2 ? 808 : 460,i<2 ? 345 : 408);
   await walk(0,10);
   await walk(21,10);
-  await interact(25,8,/enter_location:restaurant/);
+  await interact(25,10,/enter_location:restaurant/);
   await chef();
   await snapshot('raayan');
   await click(480,633);
@@ -126,6 +126,8 @@ async function kitchenJourney({page, click, interact, walk, persisted, checkpoin
   assert.deepEqual(restored.claimed_story_rewards,final.claimed_story_rewards);
   await close();
   await walk(410,12);
+  await walk(412,12);
+  await walk(412,18.5);
   await walk(416,18.5);
   for(const [quality,y] of [['Low',285],['High',353],['Medium',319]]) {
     await page.keyboard.press('Escape');

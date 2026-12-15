@@ -34,12 +34,20 @@ func goal(g) -> Vector3:
 	return Kitchen.ORIGIN + Vector3(-6,0,5)
 
 func recipe_card(g) -> void:
-	var p = g.overlay("Raayans Tomatensuppe","Rezept für unsere Freunde · "+AMOUNTS)
-	var lines := PackedStringArray()
+	var p = g.overlay("Raayans Tomatensuppe","Rezept für unsere Freunde")
+	var lines := PackedStringArray([AMOUNTS,""])
 	for i in Recipe.DE.size():
 		lines.append("%d. %s%s" % [i+1,Recipe.DE[i],"  ·  "+Recipe.EN[i] if g.state.data.translation else ""])
-	g.text(p,"\n".join(lines),Rect2(30,148,680,200),19)
-	g.text(p,"Die Tomate → die Tomaten. Ein Liter = 1000 ml. Ein halber Liter = 500 ml.\nZuerst = first · dann / danach = then / after that · zum Schluss = finally.",Rect2(30,360,680,100),17)
+	lines.append("\nDie Tomate → die Tomaten. Ein Liter = 1000 ml. Ein halber Liter = 500 ml.")
+	if g.state.data.translation: lines.append("Zuerst = first · dann / danach = then / after that · zum Schluss = finally.")
+	var scroll := ScrollContainer.new()
+	p.add_child(scroll)
+	scroll.position = Vector2(30,148)
+	scroll.size = Vector2(680,330)
+	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	var instructions = g.text(scroll,"\n".join(lines),Rect2(0,0,650,300),18)
+	instructions.custom_minimum_size = Vector2(645,0)
+	instructions.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	g.button(p,"Anhören",Rect2(230,496,180,48),func(): g.speak(AMOUNTS+". "+" ".join(Recipe.DE)))
 	if stage(g) == 2:
 		g.button(p,"Zutaten sammeln",Rect2(430,496,265,48),func(): advance(g))
@@ -80,6 +88,7 @@ func tool(g, id: String) -> void:
 			return
 		q.done.append(id)
 		q.station = id
+		g.player.animate("interact-right")
 		if q.done.size() == Recipe.ACTIONS.size(): advance(g)
 		else: g.checkpoint(); g.resume_game()
 		g.toast("Sehr gut! "+instruction))
@@ -117,6 +126,9 @@ func finale(g) -> void:
 			else: g.toast("Schau ins Rezept: "+row[1]))
 
 func interact(g, id: String) -> bool:
+	if id == "elisa_dinner":
+		g.dialogue(id,"Die Suppe duftet! Danke, Leo. Kannst du mir das Rezept geben?","The soup smells lovely. Elisa would like a copy of the recipe.",[["Das Rezept",func(): recipe_card(g)],["Guten Appetit!",g.resume_game]])
+		return true
 	if id.begins_with("cook-"): tool(g,id.trim_prefix("cook-")); return true
 	if id.begins_with("pantry-"): pantry(g,id.trim_prefix("pantry-")); return true
 	if id != "raayan": return false
@@ -138,6 +150,7 @@ func interact(g, id: String) -> bool:
 func journal(g,p) -> String:
 	var q: Dictionary = g.state.data.cooking_quest
 	g.button(p,"Rezept",Rect2(230,496,135,48),func(): recipe_card(g))
+	g.button(p,"Wortopedia",Rect2(475,91,180,38),func(): g.open_learning("grammar"))
 	g.button(p,"Food practice",Rect2(375,496,165,48),func(): g.open_learning("vocabulary","food"))
 	g.button(p,"Ask John",Rect2(550,496,145,48),func():
 		g.open_ask_john()

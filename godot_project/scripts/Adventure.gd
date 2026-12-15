@@ -1,6 +1,6 @@
 extends Node3D
 
-const VERSION = "0.6.1 · The New Friends"
+const VERSION = "0.6.1 · Raayan’s Kitchen"
 const State = preload("res://scripts/ChapterState.gd")
 const Player = preload("res://scripts/AdventurePlayer.gd")
 const Village = preload("res://scripts/Village.gd")
@@ -101,6 +101,7 @@ func _ready() -> void:
 	npc("victor_postal","Victor","character-male-e",friendship_quest.PARK).hide()
 	npc("elisa_rail","Elisa","character-female-d",WorldLearning.STATION+Vector3(10,0,3)).hide()
 	npc("victor_rail","Victor","character-male-e",WorldLearning.STATION+Vector3(12,0,3)).hide()
+	npc("elisa_dinner","Elisa","character-female-d",cooking_quest.Kitchen.place("serve")+Vector3(1.7,0,1.3)).hide()
 	departures_display.position = WorldLearning.STATION + Vector3(0,2.4,-9.6)
 	departures_display.font_size = 44
 	departures_display.pixel_size = 0.006
@@ -595,6 +596,7 @@ func update_hud() -> void:
 	elif state.data.story.chapter_id == "chapter-08":
 		chapter_heading.text = "CHAPTER 08  /  RAAYAN'S KITCHEN"
 	soup_dish.visible = "chapter-08" in state.data.get("completed_chapters",[]) or (state.data.story.chapter_id == "chapter-08" and cooking_quest.stage(self) >= 5)
+	actors.elisa_dinner.root.visible = friend_target_available("elisa_dinner")
 	var location_names = {"town":"Wortopia · Marktplatz","home":"Lindenhof · Leo's apartment","bakery":"Joseph's bakery","apartment_learning":"Leo's apartment · four rooms","bakery_learning":"Joseph's bakery · Backstube","supermarket":"Regina's supermarket","railway_learning":"Wortopia railway station","school":"German school · John Durairaj","hospital":"Hospital · Doctor Angel","restaurant":"Raayan's restaurant","library":"Wortopia library","post_office":"Post office · David","town_hall":"Town hall · Micheal","clothing_shop":"Clothing shop","workplace":"Workplace · Office","police_station":"Police station · Alex","park":"Town park and streets"}
 	location_label.text = location_names.get(room,"Wortopia · "+room.replace("_"," ").capitalize())
 	if room == "town" and player.position.z>14:
@@ -608,6 +610,7 @@ func update_hud() -> void:
 		navigation.text = "Shopping list and basket · J"
 
 func friend_target_available(id: String) -> bool:
+	if id == "elisa_dinner": return state.data.story.chapter_id == "chapter-08" and cooking_quest.stage(self) >= 5
 	if id.begins_with("cook-") or id.begins_with("pantry-"): return state.data.story.chapter_id == "chapter-08"
 	if id == "rail-board": return state.data.story.chapter_id == "chapter-07"
 	if id in ["elisa_rail","victor_rail"]:
