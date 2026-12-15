@@ -85,7 +85,7 @@
       ]
     },
     {
-      "id":"chapter-07","title":"The Missing Train","completion":"Gute Reise! Chapter 8 · Raayan’s Kitchen is a future update.","unlocks":"chapter-08",
+      "id":"chapter-07","title":"The Missing Train","completion":"Gute Reise! Start Raayan’s Kitchen in the journal.","unlocks":"chapter-08",
       "objectives":[
         {"id":"meet-conductor","text":"Meet MSD by the station entrance","xp":10,"coins":0},
         {"id":"explore-station","text":"Inspect the eight station objects listed in the journal","xp":10,"coins":0},
@@ -95,7 +95,19 @@
         {"id":"find-train","text":"Ask MSD for directions and find the train in the station hall","xp":15,"coins":0},
         {"id":"travel-finale","text":"Return to MSD and confirm the journey","xp":20,"coins":20}
       ]
+    },
+    {
+      "id":"chapter-08","title":"Raayan’s Kitchen","completion":"Guten Appetit! Chapter 9 · Where Is Tiger? is a future update.","unlocks":"chapter-09",
+      "objectives":[
+        {"id":"meet-chef","text":"Visit Raayan inside the restaurant east of the square","xp":10,"coins":0},
+        {"id":"tour-kitchen","text":"Inspect the nine kitchen tools beyond the dining room · J shows the list","xp":10,"coins":0},
+        {"id":"read-recipe","text":"Read Raayan’s soup recipe with him or in your journal","xp":10,"coins":0},
+        {"id":"stock-pot","text":"Gather portions at the pantry counters and show Raayan your basket","xp":10,"coins":0},
+        {"id":"cook-soup","text":"Prepare the soup at the six stations · J opens the recipe","xp":15,"coins":0},
+        {"id":"sort-recipe","text":"Put Raayan’s mixed-up instructions in order with him","xp":15,"coins":0},
+        {"id":"serve-friends","text":"Return to Raayan for the meal","xp":20,"coins":20}
+      ]
     }
   ],
-  "planned_chapters": ["chapter-08"]
+  "planned_chapters": ["chapter-09"]
 }

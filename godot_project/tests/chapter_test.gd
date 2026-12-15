@@ -150,6 +150,7 @@ func run() -> void:
 	await master_chapter()
 	await friendship_chapter()
 	postal_chapter()
+	kitchen_chapter()
 	print("RESULT: %d checks; %d failures" % [checks,failures.size()])
 	game.queue_free()
 	await process_frame
@@ -530,5 +531,74 @@ func postal_chapter() -> void:
 	game.interact("msd")
 	for row in rail.FINAL: choose(row[1])
 	for tile in ["Wir","fahren","nach","Bergdorf","Bestätigen","Danke!"]: choose(tile)
-	check(game.state.load_save() and "chapter-08" in game.state.data.unlocked_story_chapters and not game.state.activate_chapter("chapter-08"),"Completed rail journey unlocks future kitchen chapter")
+	check(game.state.load_save() and "chapter-08" in game.state.data.unlocked_story_chapters,"Completed rail journey unlocks the kitchen")
 	check(game.state.data.coins==paid_balance+20 and not game.state.complete_objective("travel-finale"),"Train reward grants once")
+	if "--browser-fixture" in OS.get_cmdline_user_args():
+		var fixture = FileAccess.open("user://completed_chapter_07_fixture.json",FileAccess.WRITE)
+		fixture.store_string(JSON.stringify(game.state.data))
+		fixture.close()
+
+func kitchen_chapter() -> void:
+	var quest = game.cooking_quest
+	var recipe = quest.Recipe
+	var coins: int = game.state.data.coins
+	var claims: int = game.state.data.claimed_story_rewards.size()
+	var fresh = game.State.new()
+	check(not fresh.activate_chapter("chapter-08"),"A fresh game cannot activate the kitchen")
+	check(game.state.activate_chapter("chapter-08"),"A completed rail journey admits the player to the kitchen")
+	check(recipe.restore({"recipe":"unknown","basket":{"onion":2}},3).basket.is_empty(),"Unknown recipe cannot supply ingredients")
+	check(recipe.restore({"recipe":recipe.ID,"done":["sink","serve"]},4).done == ["sink"],"Out-of-order preparation checkpoint stops at the last valid action")
+	game.interact("raayan")
+	choose("In die Küche")
+	for id in recipe.TOOLS:
+		game.interact("cook-"+id)
+	var discovery_xp: int = game.state.data.xp
+	game.interact("cook-pot")
+	check(game.state.data.xp == discovery_xp and quest.stage(game)==2,"Nine stations advance once and repeated discoveries preserve XP")
+	game.interact("raayan")
+	choose("Zutaten sammeln")
+	game.interact("pantry-potato")
+	choose("+ Portion")
+	game.interact("raayan")
+	check(quest.stage(game)==3,"An extra potato blocks the recipe")
+	game.interact("pantry-potato")
+	choose("− Portion")
+	for id in recipe.ORDER:
+		game.interact("pantry-"+id)
+		for i in recipe.ORDER[id]: choose("+ Portion")
+		if id == "tomato":
+			choose("+ Portion")
+			check(game.state.load_save() and game.state.data.cooking_quest.basket.tomato==3,"Ingredient quantities survive reload")
+			check(not recipe.ingredient_error(game.state.data.cooking_quest.basket).is_empty(),"Three tomatoes require a correction")
+			game.interact("pantry-tomato")
+			choose("− Portion")
+	game.interact("raayan")
+	check(quest.stage(game)==4,"Correct ingredients start preparation")
+	game.interact("cook-stove")
+	choose("Hier arbeiten")
+	check(game.state.data.cooking_quest.done.is_empty(),"Premature cooking keeps the next step available")
+	for id in recipe.ACTIONS:
+		game.interact("cook-"+id)
+		choose("Hier arbeiten")
+		if id == "knife":
+			check(game.state.load_save() and game.state.data.cooking_quest.done == ["sink","knife"] and game.state.data.cooking_quest.station=="knife","Preparation and last station survive reload")
+	game.interact("raayan")
+	choose(recipe.SEQUENCE[0])
+	choose("Undo")
+	choose(recipe.SEQUENCE[1])
+	choose("Reset")
+	check(game.state.data.cooking_quest.sequence.is_empty(),"Undo and Reset clear selected recipe lines")
+	choose(recipe.SEQUENCE[2])
+	check(game.state.load_save() and game.state.data.cooking_quest.sequence == [2],"Partial sequence survives reload")
+	game.interact("raayan")
+	for i in [3,0,1]: choose(recipe.SEQUENCE[i])
+	choose("Bestätigen")
+	game.interact("raayan")
+	for row in quest.FINAL: choose(row[1])
+	for i in [2,1,3,0]: choose(recipe.SENTENCE[i])
+	choose("Bestätigen")
+	choose("Guten Appetit!")
+	var xp: int = game.state.data.xp
+	check(game.state.load_save() and game.state.data.completed_chapters.size()==8 and "chapter-09" in game.state.data.unlocked_story_chapters and not game.state.activate_chapter("chapter-09"),"Serving dinner unlocks the future ninth chapter")
+	game.interact("raayan")
+	check(game.state.data.coins == coins+20 and game.state.data.claimed_story_rewards.size()==claims+7 and not game.state.complete_objective("serve-friends") and game.state.data.xp==xp,"Revisiting Raayan preserves rewards and chapter history")

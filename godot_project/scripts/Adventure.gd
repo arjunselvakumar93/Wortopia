@@ -59,6 +59,8 @@ var grammar_quest = preload("res://scripts/GrammarQuest.gd").new()
 var friendship_quest = preload("res://scripts/FriendshipQuest.gd").new()
 var postal_quest = preload("res://scripts/PostalQuest.gd").new()
 var train_quest = preload("res://scripts/TrainQuest.gd").new()
+var cooking_quest = preload("res://scripts/CookingQuest.gd").new()
+var soup_dish: Node3D
 var departures_display := Label3D.new()
 var displayed_rail_event := "uninitialized"
 var postal_sign: Label3D
@@ -89,6 +91,7 @@ func _ready() -> void:
 		add_child(village)
 		village.build()
 	world_learning.build(self,village)
+	soup_dish = cooking_quest.Kitchen.build(self,village)
 	print("Village ready")
 	spawn_npcs()
 	npc("elisa","Elisa","character-female-d",friendship_quest.ELISA).hide()
@@ -589,6 +592,9 @@ func update_hud() -> void:
 		chapter_heading.text = "CHAPTER 06  /  THE LOST POSTMAN"
 	elif state.data.story.chapter_id == "chapter-07":
 		chapter_heading.text = "CHAPTER 07  /  THE MISSING TRAIN"
+	elif state.data.story.chapter_id == "chapter-08":
+		chapter_heading.text = "CHAPTER 08  /  RAAYAN'S KITCHEN"
+	soup_dish.visible = "chapter-08" in state.data.get("completed_chapters",[]) or (state.data.story.chapter_id == "chapter-08" and cooking_quest.stage(self) >= 5)
 	var location_names = {"town":"Wortopia · Marktplatz","home":"Lindenhof · Leo's apartment","bakery":"Joseph's bakery","apartment_learning":"Leo's apartment · four rooms","bakery_learning":"Joseph's bakery · Backstube","supermarket":"Regina's supermarket","railway_learning":"Wortopia railway station","school":"German school · John Durairaj","hospital":"Hospital · Doctor Angel","restaurant":"Raayan's restaurant","library":"Wortopia library","post_office":"Post office · David","town_hall":"Town hall · Micheal","clothing_shop":"Clothing shop","workplace":"Workplace · Office","police_station":"Police station · Alex","park":"Town park and streets"}
 	location_label.text = location_names.get(room,"Wortopia · "+room.replace("_"," ").capitalize())
 	if room == "town" and player.position.z>14:
@@ -602,6 +608,7 @@ func update_hud() -> void:
 		navigation.text = "Shopping list and basket · J"
 
 func friend_target_available(id: String) -> bool:
+	if id.begins_with("cook-") or id.begins_with("pantry-"): return state.data.story.chapter_id == "chapter-08"
 	if id == "rail-board": return state.data.story.chapter_id == "chapter-07"
 	if id in ["elisa_rail","victor_rail"]:
 		return state.data.story.chapter_id == "chapter-07" and train_quest.step(self) >= 6
@@ -624,6 +631,7 @@ func friend_target_available(id: String) -> bool:
 	return (id!="victor_park" or at_park) and (id!="victor" or not at_park)
 
 func objective_position() -> Vector3:
+	if state.data.story.chapter_id == "chapter-08": return cooking_quest.goal(self)
 	if state.data.story.chapter_id == "chapter-07":
 		if train_quest.step(self) in [1,5] and room == "railway_learning":
 			return WorldLearning.STATION + Vector3(12,0,6)
@@ -820,6 +828,7 @@ func react(id: String, animation: String) -> void:
 		get_tree().create_timer(2).timeout.connect(func(): if is_instance_valid(anim): anim.play("idle",0.2))
 
 func interact(id: String) -> void:
+	if state.data.story.chapter_id == "chapter-08" and cooking_quest.interact(self,id): return
 	if state.data.story.chapter_id == "chapter-07" and train_quest.interact(self,id): return
 	if state.data.story.chapter_id == "chapter-06" and postal_quest.talk(self,id):
 		return
@@ -1225,10 +1234,13 @@ func journal() -> void:
 			result += "\nA platform is where passengers wait. A track is where the train runs. A one-way ticket is for the outward journey. A return ticket covers both directions. In halb elf the named hour is the next one.\n"
 		button(p,"Time",Rect2(340,91,130,38),func(): open_learning("vocabulary","numbers"))
 		button(p,"Grammar",Rect2(480,91,180,38),func(): open_learning("grammar"))
-		button(p,"Train listening",Rect2(230,496,220,48),func(): open_learning("listening","travel"))
-		button(p,"Ask John",Rect2(485,496,215,48),func():
-			open_ask_john()
-			modal.preset("Why does abfahren become fährt ab?"))
+		button(p,"Train listening",Rect2(220,496,185,48),func(): open_learning("listening","travel"))
+		if not can_start_next:
+			button(p,"Ask John",Rect2(485,496,215,48),func():
+				open_ask_john()
+				modal.preset("Why does abfahren become fährt ab?"))
+	if state.data.story.chapter_id == "chapter-08":
+		result += cooking_quest.journal(self,p)
 	result += "\nLOCATION DISCOVERY\n"
 	var journal_locations = ["apartment_living","apartment_bedroom","apartment_kitchen","apartment_bathroom","bakery","supermarket","railway_station"]
 	journal_locations.append_array(WorldLearning.TOWN_INTERIORS.keys())
