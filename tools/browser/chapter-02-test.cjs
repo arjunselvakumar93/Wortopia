@@ -41,9 +41,10 @@ async function run(chapter = 2) {
   const fixture = fs.readFileSync(process.env.WORTOPIA_CHAPTER_FIXTURE, 'utf8');
   const browser = await chromium.launch();
   const errors = [];
+  let page;
   fs.mkdirSync('test-results', { recursive: true });
   try {
-    const page = await browser.newPage({ viewport: { width: 960, height: 540 } });
+    page = await browser.newPage({ viewport: { width: 960, height: 540 } });
     await page.route(/\/$/, async route => {
       const response = await route.fetch();
       const html = await response.text();
@@ -146,6 +147,11 @@ async function run(chapter = 2) {
     await persisted(saved => saved.story.chapter_id === `chapter-0${chapter}`);
     await snapshot('start');
     await click(383, 594);
+    if(chapter===8) {
+      await require('./chapter-08-test.cjs')({page,click,interact,walk,persisted,checkpoint,load,continueGame,snapshot,seed});
+      assert.deepEqual(errors, []);
+      return;
+    }
     if(chapter===7) {
       await trainJourney();
       assert.deepEqual(errors, []);
@@ -684,6 +690,12 @@ async function run(chapter = 2) {
       await snapshot('reloaded');
       console.log(JSON.stringify({chapter:restored.story.chapter_id,completed:restored.completed_chapters,coins:restored.coins,xp:restored.xp,errors}));
     }
+  } catch (error) {
+    if (page && !page.isClosed()) {
+      await page.screenshot({path:`test-results/v061-chapter-0${chapter}-failure.png`}).catch(()=>{});
+      console.error('Browser diagnostics',errors,await page.evaluate(()=>window.wortopiaObservation).catch(()=>null));
+    }
+    throw error;
   } finally {
     await browser.close();
   }
