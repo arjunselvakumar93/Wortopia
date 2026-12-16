@@ -1,5 +1,7 @@
 # Wortopia v0.6.1 story foundation
 
+Chapter 8 extends schema 5 with a separate ingredient basket, ordered preparation steps and saved recipe selections. [Kitchen architecture and save behavior](V061_CHAPTER_08.md)
+
 Chapter 7 uses the schema 5 active objective and a validated train quest payload to preserve travel progress. [Railway architecture and save behavior](V061_CHAPTER_07.md)
 
 The original foundation checkpoint is described below. Chapter 6 extends the same schema with an objective-scoped delivery payload. Its issued inventory is determined by the story objective, and restored deliveries are filtered against stable catalog IDs. [Chapter 6 architecture and validation](V061_CHAPTER_06.md)
