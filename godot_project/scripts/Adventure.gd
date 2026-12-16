@@ -349,7 +349,7 @@ func spawn_npcs() -> void:
 	var academy_john = npc("john_academy","John Durairaj · Teacher","character-male-d",WorldLearning.TOWN_INTERIORS.school.center+Vector3(-6,0.12,8.5))
 	village.box(academy_john,Vector3(0,0.85,0.34),Vector3(0.46,0.56,0.05),Color("5a7291"))
 	npc("doctor_angel","Doctor Angel · Ärztin","character-female-a",world_learning.interior_center("hospital")+Vector3(-6,0.12,5))
-	npc("raayan","Raayan · Koch","character-male-f",world_learning.interior_center("restaurant")+Vector3(-6,0.12,5))
+	npc("raayan","Raayan · Koch","character-male-f",cooking_quest.Kitchen.CHEF)
 	npc("david","David · Postbote","character-male-e",world_learning.interior_center("post_office")+Vector3(-6,0.12,5))
 	npc("micheal","Micheal · Rathaus","character-male-e",world_learning.interior_center("town_hall")+Vector3(-6,0.12,5))
 	npc("alex","Alex · Polizei","character-female-b",world_learning.interior_center("police_station")+Vector3(-6,0.12,5))

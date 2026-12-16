@@ -31,7 +31,7 @@ func goal(g) -> Vector3:
 				if q.basket.get(id,0) != Recipe.ORDER[id]: return Kitchen.place(id)
 		4:
 			if q.done.size() < Recipe.ACTIONS.size(): return Kitchen.place(Recipe.ACTIONS[q.done.size()])
-	return Kitchen.ORIGIN + Vector3(-6,0,5)
+	return Kitchen.CHEF
 
 func recipe_card(g) -> void:
 	var p = g.overlay("Raayans Tomatensuppe","Rezept für unsere Freunde")

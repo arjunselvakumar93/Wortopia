@@ -2,7 +2,7 @@ const assert = require('node:assert/strict');
 
 async function kitchenJourney({page, click, interact, walk, persisted, checkpoint, load, continueGame, snapshot, seed}) {
   const close = () => click(383,594);
-  const chef = () => interact(410,5,/raayan/i);
+  const chef = () => interact(410,12,/raayan/i);
   const aisles = { tools:15, pantry:21, back:29 };
   const xs = [406,410,414,418,422,426];
   async function cross(z) {

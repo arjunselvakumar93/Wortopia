@@ -2,6 +2,7 @@ extends RefCounted
 
 const Recipe = preload("res://scripts/SoupRecipe.gd")
 const ORIGIN := Vector3(416,0,0)
+const CHEF := ORIGIN + Vector3(-6,0.12,12)
 
 static func place(id: String) -> Vector3:
 	var i := Recipe.TOOLS.keys().find(id)
