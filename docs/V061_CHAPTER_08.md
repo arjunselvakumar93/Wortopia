@@ -48,3 +48,5 @@ The local suites passed 152 native story checks, 17 railway checks, 63 curriculu
 | Preparation | [Wrong station](screenshots/v061-chapter-08-wrong-station.png) · [Cooking station](screenshots/v061-chapter-08-cooking.png) · [Restored recipe ordering](screenshots/v061-chapter-08-sequence.png) |
 | Dinner | [Final challenge](screenshots/v061-chapter-08-final.png) · [Completion](screenshots/v061-chapter-08-completed.png) · [Restored journal](screenshots/v061-chapter-08-reloaded.png) |
 | Kitchen camera | [Low](screenshots/v061-chapter-08-kitchen-low.png) · [Medium](screenshots/v061-chapter-08-kitchen-medium.png) · [High](screenshots/v061-chapter-08-kitchen-high.png) |
+
+The hosted validation job passed in 45m 43s. Its Chromium journeys completed Chapters 2–8 against one export. Chapter 8 restored 790 XP, 185 coins and 50 claims on the hosted runner as well. [GitHub Actions validation](https://github.com/arjunselvakumar93/Wortopia/actions/runs/49911562718)
