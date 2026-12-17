@@ -75,19 +75,23 @@ async function investigate({page,click,walk,interact,persisted,checkpoint,load,c
   await first();
   await interact(3,4,/^tiger Tiger/);
   await page.keyboard.press('j');
+  await page.waitForFunction(()=>window.wortopiaObservation?.screen==='overlay');
   await snapshot('reloaded');
   const restored = await checkpoint(page);
   assert.equal(restored.xp,final.xp);
   assert.equal(restored.coins,final.coins);
   assert.deepEqual(restored.claimed_story_rewards,final.claimed_story_rewards);
-  await close();
+  await page.keyboard.press('Escape');
+  await page.waitForFunction(()=>window.wortopiaObservation?.screen==='play');
   for (const [quality,y] of [['Low',285],['High',353],['Medium',319]]) {
-    await page.keyboard.press('Escape');
+    await click(1180,46);
+    await page.waitForFunction(()=>window.wortopiaObservation?.screen==='overlay');
     await click(450,410);
     await click(760,243);
     await click(760,y);
     await persisted(saved=>saved.graphics_quality===quality);
     await close();
+    await page.waitForFunction(()=>window.wortopiaObservation?.screen==='play');
     await page.mouse.move(480,258);
     await page.mouse.down({button:'right'});
     await page.mouse.move(505,253,{steps:8});
