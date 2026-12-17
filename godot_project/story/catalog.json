@@ -109,7 +109,7 @@
       ]
     },
     {
-      "id":"chapter-09","title":"Where Is Tiger?","completion":"Tiger is home! Chapter 10 · The Town Festival is a future update.","unlocks":"chapter-10",
+      "id":"chapter-09","title":"Where Is Tiger?","completion":"Tiger is home! Start The Town Festival from the journal.","unlocks":"chapter-10",
       "objectives":[
         {"id":"missing-tiger","text":"Meet Alex by the town square","xp":10,"coins":0},
         {"id":"cat-poster","text":"Build Tiger’s missing-cat poster with Alex","xp":10,"coins":0},
@@ -119,7 +119,20 @@
         {"id":"find-tiger","text":"Follow the paw prints into the garden","xp":15,"coins":0},
         {"id":"tiger-reunion","text":"Return to Alex and report where Tiger was","xp":20,"coins":20}
       ]
+    },
+    {
+      "id":"chapter-10","title":"The Town Festival","completion":"A1 Storyline Completed · Keep exploring Lindenhof.","unlocks":"chapter-11",
+      "objectives":[
+        {"id":"meet-mayor","text":"Meet Micheal in the town square","xp":10,"coins":0},
+        {"id":"festival-market","text":"Collect market supplies for Joseph","xp":10,"coins":0},
+        {"id":"festival-invitations","text":"Get David’s invitations and visit Monica and Victor","xp":10,"coins":0},
+        {"id":"festival-visitors","text":"Help MSD with festival directions","xp":10,"coins":0},
+        {"id":"festival-meal","text":"Help Raayan in the restaurant kitchen","xp":10,"coins":0},
+        {"id":"festival-activities","text":"Plan an activity with Elisa","xp":10,"coins":0},
+        {"id":"festival-assessment","text":"Complete John’s festival language challenge","xp":25,"coins":0},
+        {"id":"festival-celebration","text":"Celebrate with Micheal in the square","xp":25,"coins":25}
+      ]
     }
   ],
-  "planned_chapters": ["chapter-10"]
+  "planned_chapters": ["chapter-11"]
 }

@@ -62,6 +62,7 @@ var train_quest = preload("res://scripts/TrainQuest.gd").new()
 var cooking_quest = preload("res://scripts/CookingQuest.gd").new()
 var soup_dish: Node3D
 var investigation = preload("res://scripts/InvestigationQuest.gd").new()
+var festival = preload("res://scripts/FestivalQuest.gd").new()
 var departures_display := Label3D.new()
 var displayed_rail_event := "uninitialized"
 var postal_sign: Label3D
@@ -104,6 +105,7 @@ func _ready() -> void:
 	npc("victor_rail","Victor","character-male-e",WorldLearning.STATION+Vector3(12,0,3)).hide()
 	npc("elisa_dinner","Elisa","character-female-d",cooking_quest.Kitchen.place("serve")+Vector3(1.7,0,1.3)).hide()
 	investigation.build(self)
+	festival.build(self)
 	departures_display.position = WorldLearning.STATION + Vector3(0,2.4,-9.6)
 	departures_display.font_size = 44
 	departures_display.pixel_size = 0.006
@@ -599,6 +601,8 @@ func update_hud() -> void:
 		chapter_heading.text = "CHAPTER 08  /  RAAYAN'S KITCHEN"
 	elif state.data.story.chapter_id == "chapter-09":
 		chapter_heading.text = "CHAPTER 09  /  WHERE IS TIGER?"
+	elif festival.active(self):
+		chapter_heading.text = "CHAPTER 10  /  THE TOWN FESTIVAL"
 	soup_dish.visible = "chapter-08" in state.data.get("completed_chapters",[]) or (state.data.story.chapter_id == "chapter-08" and cooking_quest.stage(self) >= 5)
 	actors.elisa_dinner.root.visible = friend_target_available("elisa_dinner")
 	var location_names = {"town":"Wortopia · Marktplatz","home":"Lindenhof · Leo's apartment","bakery":"Joseph's bakery","apartment_learning":"Leo's apartment · four rooms","bakery_learning":"Joseph's bakery · Backstube","supermarket":"Regina's supermarket","railway_learning":"Wortopia railway station","school":"German school · John Durairaj","hospital":"Hospital · Doctor Angel","restaurant":"Raayan's restaurant","library":"Wortopia library","post_office":"Post office · David","town_hall":"Town hall · Micheal","clothing_shop":"Clothing shop","workplace":"Workplace · Office","police_station":"Police station · Alex","park":"Town park and streets"}
@@ -614,6 +618,7 @@ func update_hud() -> void:
 		navigation.text = "Shopping list and basket · J"
 
 func friend_target_available(id: String) -> bool:
+	if id.begins_with("festival-"): return festival.available(self,id)
 	if id == "tiger" or id == "investigation-alex" or id.begins_with("tiger-") or id.begins_with("clue-") or id.begins_with("witness-"):
 		return investigation.available(self,id)
 	if id == "elisa_dinner": return state.data.story.chapter_id == "chapter-08" and cooking_quest.stage(self) >= 5
@@ -640,6 +645,7 @@ func friend_target_available(id: String) -> bool:
 	return (id!="victor_park" or at_park) and (id!="victor" or not at_park)
 
 func objective_position() -> Vector3:
+	if festival.active(self): return festival.MAYOR if festival.stage(self) != 6 else festival.ACTORS.john[1]
 	if state.data.story.chapter_id == "chapter-09": return investigation.goal(self)
 	if state.data.story.chapter_id == "chapter-08": return cooking_quest.goal(self)
 	if state.data.story.chapter_id == "chapter-07":
@@ -740,6 +746,7 @@ func _process(delta: float) -> void:
 	for id in investigation.Evidence.WITNESSES:
 		actors["witness-"+id].root.visible = investigation.available(self,"witness-"+id)
 	for prop in investigation.props: prop.visible = investigation.available(self,"clue-prints") or investigation.available(self,"tiger-garden")
+	festival.update_world(self)
 	if screen == "menu":
 		scene_camera.position = Vector3(24+sin(clock*0.07)*3,18,30)
 		scene_camera.look_at(Vector3(0,1.5,0))
@@ -846,6 +853,7 @@ func react(id: String, animation: String) -> void:
 		get_tree().create_timer(2).timeout.connect(func(): if is_instance_valid(anim): anim.play("idle",0.2))
 
 func interact(id: String) -> void:
+	if festival.active(self) and festival.interact(self,id): return
 	if state.data.story.chapter_id == "chapter-09" and investigation.interact(self,id): return
 	if state.data.story.chapter_id == "chapter-08" and cooking_quest.interact(self,id): return
 	if state.data.story.chapter_id == "chapter-07" and train_quest.interact(self,id): return
@@ -1263,9 +1271,18 @@ func journal() -> void:
 	if state.data.story.chapter_id == "chapter-09":
 		result += "\n"+investigation.notes(self)+"\n"
 		button(p,"Wortopedia",Rect2(475,91,180,38),func(): open_learning("grammar"))
-		button(p,"Ask John",Rect2(490,496,210,48),func():
+		if not can_start_next:
+			button(p,"Ask John",Rect2(490,496,210,48),func():
+				open_ask_john()
+				modal.preset("How do I describe a cat in German?"))
+	if festival.active(self):
+		result += "\n"+festival.notes(self)+"\n"
+		button(p,"Academy",Rect2(230,496,180,48),func(): open_learning())
+		button(p,"Ask John",Rect2(480,496,215,48),func():
 			open_ask_john()
-			modal.preset("How do I describe a cat in German?"))
+			modal.preset("How do I invite someone to a festival?"))
+		if festival.Tasks.campaign_complete(state.data.completed_chapters):
+			result = "A1 Storyline Completed · Chapter 11 is a future update.\n"+result
 	result += "\nLOCATION DISCOVERY\n"
 	var journal_locations = ["apartment_living","apartment_bedroom","apartment_kitchen","apartment_bathroom","bakery","supermarket","railway_station"]
 	journal_locations.append_array(WorldLearning.TOWN_INTERIORS.keys())

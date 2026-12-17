@@ -113,7 +113,7 @@ async function run(chapter = 2) {
       }
       assert.fail('Expected checkpoint was not persisted');
     }
-    const snapshot = name => page.screenshot({path:`test-results/v061-chapter-0${chapter}-${name}.png`});
+    const snapshot = name => page.screenshot({path:`test-results/v061-chapter-${String(chapter).padStart(2,'0')}-${name}.png`});
     await load();
     await click(220, 350);
     await click(640, 430);
@@ -144,9 +144,14 @@ async function run(chapter = 2) {
     await page.keyboard.press('j');
     await page.waitForTimeout(900);
     await click(815, 594);
-    await persisted(saved => saved.story.chapter_id === `chapter-0${chapter}`);
+    await persisted(saved => saved.story.chapter_id === `chapter-${String(chapter).padStart(2,'0')}`);
     await snapshot('start');
     await click(383, 594);
+    if(chapter===10) {
+      await require('./chapter-10-test.cjs')({page,click,interact,walk,persisted,checkpoint,load,continueGame,snapshot,seed});
+      assert.deepEqual(errors, []);
+      return;
+    }
     if(chapter===9) {
       await require('./chapter-09-test.cjs')({page,click,interact,walk,persisted,checkpoint,load,continueGame,snapshot,seed});
       assert.deepEqual(errors, []);

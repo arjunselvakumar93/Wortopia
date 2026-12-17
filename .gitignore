@@ -17,6 +17,7 @@ tools/browser/*
 !tools/browser/chapter-07-test.cjs
 !tools/browser/chapter-08-test.cjs
 !tools/browser/chapter-09-test.cjs
+!tools/browser/chapter-10-test.cjs
 .tools/
 evidence/
 *.import
