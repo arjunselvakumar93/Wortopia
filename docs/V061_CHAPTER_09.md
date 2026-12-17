@@ -4,8 +4,21 @@ After dinner, start Chapter 9 in the journal and meet Alex in the square. Make T
 
 `TigerEvidence.gd` holds the authored witness and clue records, accepted sentences and schema 5 restoration rules. `InvestigationQuest.gd` uses that evidence for the poster, dialogue, detective board and reunion. `Adventure.gd` reuses the existing Tiger model and derives its visibility and interaction point from the active objective and the hiding-place checkpoint. `ChapterState.gd` adds the investigation payload to the existing save path. The story catalog grants seven objective rewards and reserves Chapter 10 for the festival.
 
-The native suite passed 164 checks, including the Chapter 9 reunion and reload checks. The browser driver uses the native-generated Chapter 8 fixture and normal gameplay controls. Complete browser results and screenshots are pending. Independent linguistic review remains outstanding.
+Independent linguistic review remains outstanding.
 
-## Validation checkpoint
+## Validation
 
-The railway suite passed 17 checks and the curriculum suite passed 63. The Godot 4.7.2 web export is in `build/phase9`. The first Chromium attempt activated Chapter 9 and stopped inside the restaurant when the water discovery prompt took focus from the exit. The browser route now approaches the exit from the doorway side. Continue on `feature/v061-chapter-09` using `tools/browser/chapter-09-test.cjs` with `WORTOPIA_CHAPTER_FIXTURE` pointing to `.test-profile/phase9/Wortopia/completed_chapter_08_fixture.json` and `GAME_URL` pointing to the served export. Inspect the next browser result before recording any remaining gameplay evidence. Finish the camera and graphics preset coverage, verify hosted Chapters 2–9, and synchronize again after the evidence commit.
+The local Chromium journey and hosted run completed Chapter 9 from the native Chapter 8 fixture. Leo exited the restaurant, interviewed all three witnesses, inspected all three clues, corrected a wrong deduction, searched the park and then found Tiger in the garden. Reloads restored the pending interview, collected clue and deduction progress. After the reunion, Continue restored Tiger’s normal town-square interaction and preserved 885 XP, 205 coins and 57 reward claims. The chapter added 95 XP, 20 coins and seven claims. Chapter 10 appeared as a future unlock.
+
+The hosted workflow passed all eight Chromium journeys for Chapters 2–9 at commit `c98fc8f708bd40988597b9f910d8ba9a1b22dfbc`. The native suite passed 164 story, 17 railway and 63 curriculum checks. The Ask John backend passed 16 tests and five grounded evaluations. [Hosted validation](https://github.com/arjunselvakumar93/Wortopia/actions/runs/50075494008)
+
+## Gameplay screenshots
+
+- [Activation](screenshots/v061-chapter-09-start.png), [Alex](screenshots/v061-chapter-09-alex.png), [poster](screenshots/v061-chapter-09-poster.png)
+- [Witness](screenshots/v061-chapter-09-witness.png), [physical clue](screenshots/v061-chapter-09-clue.png), [journal](screenshots/v061-chapter-09-journal.png)
+- [Detective board](screenshots/v061-chapter-09-board.png), [incorrect deduction](screenshots/v061-chapter-09-incorrect.png), [restored evidence](screenshots/v061-chapter-09-restored-evidence.png)
+- [Garden](screenshots/v061-chapter-09-garden.png), [final challenge](screenshots/v061-chapter-09-final.png), [reunion](screenshots/v061-chapter-09-reunion.png), [restored journal](screenshots/v061-chapter-09-reloaded.png)
+
+- Town-square camera after rotation and zoom at [Low](screenshots/v061-chapter-09-square-low.png), [Medium](screenshots/v061-chapter-09-square-medium.png) and [High](screenshots/v061-chapter-09-square-high.png).
+
+A fresh local export passed the full journey again with the camera checks. The browser saved each selected preset and recorded no page, request or Godot script errors.
