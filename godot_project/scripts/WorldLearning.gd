@@ -43,12 +43,14 @@ func build(owner: Node3D, world: Node3D) -> void:
 		var center = APARTMENT + [Vector3(-10,0,-6),Vector3(10,0,-6),Vector3(-10,0,6),Vector3(10,0,6)][group_index]
 		village.sign_text(location.replace("apartment_","").to_upper(),center+Vector3(0,3,-4.8),8)
 		place_grid(APARTMENT_GROUPS[location],center,location,5,2.9)
+		if OS.has_feature("web"): await game.get_tree().process_frame
 		group_index += 1
 	game.add_target("exit_apartment_learning","Return to Lindenhof",APARTMENT+Vector3(0,0,11))
 	game.add_target("mission_apartment","John's object hunt · Wo ist die Lampe?",APARTMENT+Vector3(0,0,6))
 
 	build_room_shell(BAKERY,Vector3(31,0.3,19),"JOSEPHS BACKSTUBE · BAKERY BOSS")
 	place_grid(BAKERY_WORDS,BAKERY,"bakery",6,3.0)
+	if OS.has_feature("web"): await game.get_tree().process_frame
 	game.add_target("exit_bakery_learning","Return to the square",BAKERY+Vector3(0,0,8))
 	game.add_target("mission_bakery","Bakery Boss · collect Joseph's order",BAKERY+Vector3(0,0,5))
 
@@ -57,6 +59,7 @@ func build(owner: Node3D, world: Node3D) -> void:
 	village.box(village,SUPERMARKET+Vector3(-7.3,1.14,9),Vector3(2.55,0.14,1.25),Color("f4e3ba"))
 	village.sign_text("KASSE · CHECKOUT",SUPERMARKET+Vector3(-7.3,1.9,9.7),2.6,village)
 	place_grid(SUPERMARKET_WORDS,SUPERMARKET,"supermarket",10,3.1)
+	if OS.has_feature("web"): await game.get_tree().process_frame
 	game.add_target("exit_supermarket","Return to the square",SUPERMARKET+Vector3(0,0,11))
 	game.add_target("mission_supermarket","Regina's shopping list",SUPERMARKET+Vector3(0,0,7))
 
@@ -77,7 +80,7 @@ func build(owner: Node3D, world: Node3D) -> void:
 	game.add_target("bakery_learning","Enter the expanded bakery",Vector3(96,0,-4.0))
 	game.add_target("supermarket_learning","Enter Regina's supermarket",Vector3(-23,0,3.0))
 	game.add_target("station_learning","Explore the railway station",Vector3(0,0,23.0))
-	build_town_interiors()
+	await build_town_interiors()
 
 func build_town_interiors() -> void:
 	for location_id in TOWN_INTERIORS:
@@ -98,6 +101,7 @@ func build_town_interiors() -> void:
 		village.sign_text(str(config.title).get_slice(" · ",0),entry+Vector3(0,3.2,0),8.0)
 		village.box(village,entry+Vector3(0,0.08,0),Vector3(4.5,0.16,3.0),Color("d8c29d"))
 		game.add_target("enter_location:"+location_id,"Enter "+location_id.replace("_"," ").capitalize(),entry)
+		if OS.has_feature("web"): await game.get_tree().process_frame
 
 func topic_words(topics: Array, count: int) -> Array:
 	var result: Array = []

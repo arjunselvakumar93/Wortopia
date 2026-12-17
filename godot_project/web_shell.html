@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>$GODOT_PROJECT_NAME</title>
+  $GODOT_HEAD_INCLUDE
+  <style>
+    html, body { width:100%; height:100%; margin:0; background:#0f2823; }
+    canvas { display:block; outline:none; }
+    #loading { position:fixed; inset:0; display:grid; place-items:center; color:#f8edd3;
+      background:radial-gradient(ellipse at 50% 35%,#315749,#0f2823 74%);
+      font:16px/1.5 system-ui,sans-serif; }
+    #loading[hidden] { display:none; }
+    .card { width:min(25rem,calc(100% - 3rem)); }
+    h1 { margin:0 0 .45rem; font-size:clamp(2rem,7vw,3rem); font-weight:650; }
+    p { margin:0 0 1.15rem; }
+    progress { width:100%; height:.65rem; accent-color:#e4bb70; }
+  </style>
+</head>
+<body>
+  <canvas id="canvas">This game needs a browser with canvas support.</canvas>
+  <div id="loading">
+    <div class="card">
+      <h1>Wortopia</h1>
+      <p id="phase" role="status">Downloading the game…</p>
+      <progress id="progress" aria-label="Game download"></progress>
+      <noscript>Enable JavaScript to start Wortopia.</noscript>
+    </div>
+  </div>
+  <script src="$GODOT_URL"></script>
+  <script>
+    const config = $GODOT_CONFIG;
+    const engine = new Engine(config);
+    const overlay = document.getElementById('loading');
+    const phase = document.getElementById('phase');
+    const progress = document.getElementById('progress');
+    function loadingPhase(message) {
+      phase.textContent = message;
+      progress.removeAttribute('value');
+      progress.setAttribute('aria-label','Preparing Wortopia');
+    }
+    window.addEventListener('wortopia-loading', event => loadingPhase(event.detail));
+    window.addEventListener('wortopia-ready', () => { overlay.hidden = true; }, { once:true });
+    const missing = Engine.getMissingFeatures({threads:$GODOT_THREADS_ENABLED});
+    if (missing.length) {
+      phase.textContent = 'This browser cannot start Wortopia. ' + missing.join(' ');
+      progress.hidden = true;
+    } else {
+      engine.startGame({onProgress(current,total) {
+        if (total > 0) {
+          progress.max = total;
+          progress.value = current;
+          if (current >= total) loadingPhase('Starting the game engine…');
+        }
+      }}).catch(error => {
+        phase.textContent = 'Wortopia could not start. ' + error.message;
+        progress.hidden = true;
+        console.error(error);
+      });
+    }
+  </script>
+</body>
+</html>

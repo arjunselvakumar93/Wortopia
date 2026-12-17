@@ -67,13 +67,22 @@ var departures_display := Label3D.new()
 var displayed_rail_event := "uninitialized"
 var postal_sign: Label3D
 var browser_test_observation := false
+var model_scenes: Dictionary = {}
+var model_bounds_cache: Dictionary = {}
+var vocabulary_cells: Dictionary = {}
+var visible_vocabulary: Array = []
+const VOCABULARY_CELL_SIZE := 16.0
 
 func _ready() -> void:
+	set_process(false)
 	browser_test_observation = OS.has_feature("web") and "--observe-browser-test" in OS.get_cmdline_user_args()
 	Engine.max_fps = 0 if OS.has_feature("web") else 60
 	if OS.has_feature("web"):
 		get_viewport().msaa_3d = Viewport.MSAA_DISABLED
 	print("Wortopia "+VERSION+": loading village")
+	if OS.has_feature("web"):
+		JavaScriptBridge.eval("window.dispatchEvent(new CustomEvent('wortopia-loading',{detail:'Loading your save and learning catalog…'}))")
+		await get_tree().process_frame
 	state.load_save()
 	vocabulary_vision = bool(state.data.get("vocabulary_vision",false))
 	if not curriculum.load_catalog():
@@ -92,7 +101,9 @@ func _ready() -> void:
 		village.game = self
 		add_child(village)
 		village.build()
-	world_learning.build(self,village)
+	if OS.has_feature("web"):
+		JavaScriptBridge.eval("window.dispatchEvent(new CustomEvent('wortopia-loading',{detail:'Preparing Lindenhof and its learning locations…'}))")
+	await world_learning.build(self,village)
 	soup_dish = cooking_quest.Kitchen.build(self,village)
 	print("Village ready")
 	spawn_npcs()
@@ -148,6 +159,9 @@ func _ready() -> void:
 	build_theme()
 	build_hud()
 	main_menu()
+	set_process(true)
+	if OS.has_feature("web"):
+		JavaScriptBridge.eval("window.dispatchEvent(new Event('wortopia-ready'))")
 	print("WORTOPIA_READY "+VERSION)
 	if "--qa" in OS.get_cmdline_user_args():
 		qa_suite.call_deferred()
@@ -212,6 +226,8 @@ func apply_graphics_quality(value: String, persist: bool = true) -> void:
 	if OS.has_feature("web") and is_instance_valid(browser_view):
 		browser_view.size = browser_render_size(quality)
 		browser_view.msaa_3d = {"Low":Viewport.MSAA_DISABLED,"Medium":Viewport.MSAA_DISABLED,"High":Viewport.MSAA_2X}[quality]
+		if browser_view.render_target_update_mode == SubViewport.UPDATE_DISABLED:
+			browser_view.render_target_update_mode = SubViewport.UPDATE_ONCE
 	else:
 		get_viewport().msaa_3d = {"Low":Viewport.MSAA_DISABLED,"Medium":Viewport.MSAA_2X,"High":Viewport.MSAA_4X}[quality]
 	sun_light.shadow_enabled = quality == "High"
@@ -263,10 +279,22 @@ func model_bounds(root: Node3D) -> AABB:
 		first = false
 	return bounds
 
-func make_character(file: String, parent: Node3D, at: Vector3, height: float = 1.8) -> Node3D:
-	var model = load("res://assets/kenney/characters/"+file+".glb").instantiate()
+func instantiate_model(path: String, parent: Node3D) -> Node3D:
+	if not model_scenes.has(path):
+		model_scenes[path] = load(path)
+	var model: Node3D = model_scenes[path].instantiate()
 	parent.add_child(model)
-	var b = model_bounds(model)
+	return model
+
+func imported_model_bounds(path: String, model: Node3D) -> AABB:
+	if not model_bounds_cache.has(path):
+		model_bounds_cache[path] = model_bounds(model)
+	return model_bounds_cache[path]
+
+func make_character(file: String, parent: Node3D, at: Vector3, height: float = 1.8) -> Node3D:
+	var path := "res://assets/kenney/characters/"+file+".glb"
+	var model := instantiate_model(path,parent)
+	var b := imported_model_bounds(path,model)
 	var factor = height/maxf(b.size.y,0.1)
 	model.scale = Vector3.ONE*factor
 	model.position = at-Vector3(0,b.position.y*factor,0)
@@ -451,6 +479,10 @@ func main_menu() -> void:
 	screen = "menu"
 	hud.hide()
 	scene_camera.current = true
+	if is_instance_valid(browser_view):
+		scene_camera.position = Vector3(24,18,30)
+		scene_camera.look_at(Vector3(0,1.5,0))
+		browser_view.render_target_update_mode = SubViewport.UPDATE_ONCE
 	menu = panel(ui,Rect2(48,44,410,632),Color(0.97,0.94,0.85,0.97))
 	text(menu,"A LITTLE TOWN. A NEW LANGUAGE.",Rect2(30,26,350,28),13)
 	text(menu,"Wortopia",Rect2(26,60,360,80),59)
@@ -685,6 +717,8 @@ func objective_position() -> Vector3:
 
 func resume_game() -> void:
 	clear_overlay()
+	if is_instance_valid(browser_view):
+		browser_view.render_target_update_mode = SubViewport.UPDATE_ALWAYS
 	screen = "play"
 	hud.show()
 	player.enabled = true
@@ -707,6 +741,8 @@ func restore_position() -> void:
 
 func start_cinematic() -> void:
 	clear_overlay()
+	if is_instance_valid(browser_view):
+		browser_view.render_target_update_mode = SubViewport.UPDATE_ALWAYS
 	screen = "cinema"
 	hud.hide()
 	cinematic_time = 0
@@ -747,7 +783,7 @@ func _process(delta: float) -> void:
 		actors["witness-"+id].root.visible = investigation.available(self,"witness-"+id)
 	for prop in investigation.props: prop.visible = investigation.available(self,"clue-prints") or investigation.available(self,"tiger-garden")
 	festival.update_world(self)
-	if screen == "menu":
+	if screen == "menu" and not OS.has_feature("web"):
 		scene_camera.position = Vector3(24+sin(clock*0.07)*3,18,30)
 		scene_camera.look_at(Vector3(0,1.5,0))
 	if screen == "cinema":
@@ -784,7 +820,7 @@ func _process(delta: float) -> void:
 	# frame rates stop the player a little short. Vocabulary objects retain
 	# their own tighter interaction_distance below.
 	var distance = 3.2
-	if is_instance_valid(focused_vocabulary): focused_vocabulary.set_focused(false,vocabulary_vision)
+	var previous_focus = focused_vocabulary
 	focused_vocabulary = null
 	for target in targets:
 		if not friend_target_available(target.id):
@@ -793,14 +829,27 @@ func _process(delta: float) -> void:
 		if d<distance:
 			distance = d
 			nearest = target
-	for object in vocabulary_objects:
-		var d = player.position.distance_to(object.global_position)
-		object.set_focused(false,vocabulary_vision and d<12.0)
-		if d < minf(distance,object.interaction_distance):
-			distance = d
-			focused_vocabulary = object
-			nearest = {"id":"vocab:"+object.object_id,"title":object.prompt_title(object.vocabulary_id in state.data.discovered_vocabulary),"at":object.global_position}
-	if is_instance_valid(focused_vocabulary): focused_vocabulary.set_focused(true,vocabulary_vision)
+	var radius := 12.0 if vocabulary_vision else 2.8
+	var low := vocabulary_cell(player.position-Vector3(radius,0,radius))
+	var high := vocabulary_cell(player.position+Vector3(radius,0,radius))
+	var nearby: Array = []
+	for x in range(low.x,high.x+1):
+		for z in range(low.y,high.y+1):
+			for object in vocabulary_cells.get(Vector2i(x,z),[]):
+				var d = player.position.distance_to(object.global_position)
+				if vocabulary_vision and d<12.0: nearby.append(object)
+				if d < minf(distance,object.interaction_distance):
+					distance = d
+					focused_vocabulary = object
+					nearest = {"id":"vocab:"+object.object_id,"title":object.prompt_title(object.vocabulary_id in state.data.discovered_vocabulary),"at":object.global_position}
+	if is_instance_valid(focused_vocabulary) and focused_vocabulary not in nearby: nearby.append(focused_vocabulary)
+	for object in visible_vocabulary:
+		if object not in nearby: object.set_focused(false)
+	for object in nearby:
+		object.set_focused(object == focused_vocabulary,vocabulary_vision)
+	if previous_focus != focused_vocabulary and is_instance_valid(previous_focus):
+		previous_focus.visual.scale = previous_focus.base_scale
+	visible_vocabulary = nearby
 	prompt.text = nearest.title if not nearest.is_empty() else ""
 	prompt_panel.visible = not nearest.is_empty()
 	update_hud()
@@ -972,7 +1021,13 @@ func add_vocab_object(object_id: String, entry: Dictionary, location_id: String,
 	var component = VocabularyObject.new()
 	root.add_child(component)
 	component.setup(object_id,entry,location_id,visual)
+	var cell := vocabulary_cell(component.global_position)
+	if not vocabulary_cells.has(cell): vocabulary_cells[cell] = []
+	vocabulary_cells[cell].append(component)
 	vocabulary_objects.append(component)
+
+func vocabulary_cell(at: Vector3) -> Vector2i:
+	return Vector2i(floori(at.x/VOCABULARY_CELL_SIZE),floori(at.z/VOCABULARY_CELL_SIZE))
 
 func inspect_vocabulary_object(object: Node3D) -> void:
 	if state.data.story.chapter_id == "chapter-07": train_quest.inspect(self,object)

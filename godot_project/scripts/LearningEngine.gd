@@ -2,12 +2,18 @@ extends RefCounted
 
 const CATALOG_PATH = "res://curriculum/a1/catalog.json"
 var catalog: Dictionary = {}
+var vocabulary_by_display: Dictionary = {}
 
 func load_catalog() -> bool:
 	if not FileAccess.file_exists(CATALOG_PATH): return false
 	var parsed = JSON.parse_string(FileAccess.get_file_as_string(CATALOG_PATH))
 	if not parsed is Dictionary: return false
 	catalog = parsed
+	vocabulary_by_display.clear()
+	for item in catalog.get("vocabulary",[]):
+		var key := normalize(str(item.get("display_german","")))
+		if not vocabulary_by_display.has(key):
+			vocabulary_by_display[key] = item
 	return validate().errors.is_empty()
 
 func validate() -> Dictionary:
@@ -45,11 +51,7 @@ func grammar() -> Array: return catalog.get("grammar",[])
 func mini_games() -> Array: return catalog.get("mini_games",[])
 
 func find_vocabulary(display: String) -> Dictionary:
-	var wanted = normalize(display)
-	for item in catalog.get("vocabulary",[]):
-		if normalize(str(item.get("display_german",""))) == wanted:
-			return item
-	return {}
+	return vocabulary_by_display.get(normalize(display),{})
 
 func make_session(mode: String, topic: String, length: int, state: Dictionary) -> Array:
 	var source: Array

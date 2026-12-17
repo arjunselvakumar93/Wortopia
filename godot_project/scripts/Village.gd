@@ -73,8 +73,8 @@ func cylinder(parent: Node3D, at: Vector3, radius: float, height: float, color: 
 
 func asset(file: String, at: Vector3, size: Vector3, parent: Node3D = self, angle: float = 0) -> Node3D:
 	var path = file if file.contains("/") else "town/"+file
-	var node = load("res://assets/kenney/"+path+".glb").instantiate()
-	parent.add_child(node)
+	var resource_path: String = "res://assets/kenney/"+path+".glb"
+	var node: Node3D = game.instantiate_model(resource_path,parent)
 	if file == "roof-gable":
 		if not materials.has("roof"):
 			var shader = Shader.new()
@@ -85,7 +85,7 @@ func asset(file: String, at: Vector3, size: Vector3, parent: Node3D = self, angl
 			materials["roof"] = roof
 		for mesh in node.find_children("*","MeshInstance3D",true,false):
 			mesh.material_override = materials["roof"]
-	var bounds: AABB = game.model_bounds(node)
+	var bounds: AABB = game.imported_model_bounds(resource_path,node)
 	var factor = Vector3(size.x/maxf(bounds.size.x,0.01),size.y/maxf(bounds.size.y,0.01),size.z/maxf(bounds.size.z,0.01))
 	var holder = Node3D.new()
 	parent.add_child(holder)
