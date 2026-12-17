@@ -106,6 +106,7 @@ jobs:
           server_pid=$!
           trap 'kill "$server_pid"' EXIT
           export GAME_URL=http://127.0.0.1:8766/
+          node -e "require('./tools/browser/chapter-02-test.cjs')(1).catch(error => { console.error(error); process.exitCode = 1; })"
           WORTOPIA_CHAPTER_FIXTURE="$XDG_DATA_HOME/Wortopia/completed_chapter_01_fixture.json" node tools/browser/chapter-02-test.cjs
           WORTOPIA_CHAPTER_FIXTURE="$XDG_DATA_HOME/Wortopia/completed_chapter_02_fixture.json" node tools/browser/chapter-03-test.cjs
           WORTOPIA_CHAPTER_FIXTURE="$XDG_DATA_HOME/Wortopia/completed_chapter_03_fixture.json" node tools/browser/chapter-04-test.cjs

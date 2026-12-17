@@ -38,7 +38,7 @@ async function checkpoint(page, replacement) {
 }
 
 async function run(chapter = 2) {
-  const fixture = fs.readFileSync(process.env.WORTOPIA_CHAPTER_FIXTURE, 'utf8');
+  const fixture = chapter === 1 ? null : fs.readFileSync(process.env.WORTOPIA_CHAPTER_FIXTURE, 'utf8');
   const browser = await chromium.launch();
   const errors = [];
   let page;
@@ -119,6 +119,19 @@ async function run(chapter = 2) {
     await click(640, 430);
     await page.keyboard.press('Escape');
     await page.waitForFunction(() => ['play','overlay'].includes(window.wortopiaObservation?.screen));
+    if(chapter===1) {
+      if(await page.evaluate(()=>window.wortopiaObservation.screen==='overlay')) await page.keyboard.press('Escape');
+      await walk(0,8);
+      await walk(-4,8);
+      await interact(-3.8,2.4,/^monica /i);
+      await snapshot('monica');
+      await click(480,633);
+      const saved = await persisted(s=>s.story.chapter_id==='chapter-01' && s.story.completed_objectives.length===1);
+      assert.equal(saved.items.filter(item=>item==='Key: Apartment keys').length,1);
+      assert.deepEqual(errors,[]);
+      console.log(JSON.stringify({chapter:saved.story.chapter_id,objectives:saved.story.completed_objectives,errors}));
+      return;
+    }
     if (await page.evaluate(() => window.wortopiaObservation.screen === 'play')) {
       await page.keyboard.press('Escape');
     }

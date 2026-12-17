@@ -3,6 +3,25 @@ const assert = require('node:assert/strict');
 async function festival({page,click,walk,interact,persisted,checkpoint,load,continueGame,snapshot,seed}) {
   const first = () => click(480,633);
   const close = () => click(383,594);
+  async function camera(location) {
+    for (const [quality,y] of [['Low',285],['High',353],['Medium',319]]) {
+      await click(1180,46);
+      await page.waitForFunction(()=>window.wortopiaObservation?.screen==='overlay');
+      await click(450,410);
+      await click(760,243);
+      await click(760,y);
+      await persisted(s=>s.graphics_quality===quality);
+      await close();
+      await page.waitForFunction(()=>window.wortopiaObservation?.screen==='play');
+      await page.mouse.move(480,258);
+      await page.mouse.down({button:'right'});
+      await page.mouse.move(505,253,{steps:8});
+      await page.mouse.up({button:'right'});
+      await page.mouse.wheel(0,-100);
+      await page.waitForTimeout(600);
+      await snapshot(location+'-'+quality.toLowerCase());
+    }
+  }
   const mayor = () => interact(1,9,/festival-mayor/);
   if (seed.room === 'restaurant') {
     await interact(416,10.5,/exit_location:restaurant/);
@@ -53,8 +72,16 @@ async function festival({page,click,walk,interact,persisted,checkpoint,load,cont
   await first();
   await interact(25,10,/enter_location:restaurant/);
   await walk(410,12);
+  await interact(426,15,/festival-cook-serve/);
+  assert.equal((await checkpoint(page)).festival_quest.cook,0);
+  await snapshot('incorrect-cooking');
   for(const [x,id] of [[406,'sink'],[410,'knife'],[426,'serve']]) await interact(x,15,new RegExp('festival-cook-'+id));
   await snapshot('kitchen');
+  await persisted(s=>s.festival_quest.done.length===5);
+  await load(true);
+  await continueGame();
+  assert.equal((await checkpoint(page)).festival_quest.done.length,5);
+  await camera('kitchen');
   await walk(410,12);
   await interact(416,10.5,/exit_location:restaurant/);
   await walk(22,12);
@@ -71,8 +98,12 @@ async function festival({page,click,walk,interact,persisted,checkpoint,load,cont
   await continueGame();
   await john();
   await snapshot('restored-assessment');
-  for(let i=1;i<12;i++) await click(i%2 ? 800 : 450,490);
+  await click(450,490);
+  await click(800,490);
+  for(let i=2;i<12;i++) await click(i%2 ? 800 : 450,490);
+  await persisted(s=>s.festival_quest.answers.length===12 && s.festival_quest.answers[1]==='retry' && s.festival_quest.answers.filter(a=>a==='first').length===10);
   for(const i of [2,0,1]) await click(405+220*i,360);
+  await snapshot('phrase');
   await click(800,490);
   await mayor();
   await snapshot('celebration');
@@ -93,6 +124,9 @@ async function festival({page,click,walk,interact,persisted,checkpoint,load,cont
   await snapshot('reloaded');
   const restored = await checkpoint(page);
   for(const key of ['xp','coins','claimed_story_rewards']) assert.deepEqual(restored[key],final[key]);
+  await close();
+  await interact(3,4,/^tiger Tiger/);
+  await camera('square');
   console.log(JSON.stringify({chapter:restored.story.chapter_id,xp:restored.xp,coins:restored.coins,claims:restored.claimed_story_rewards.length}));
 }
 
