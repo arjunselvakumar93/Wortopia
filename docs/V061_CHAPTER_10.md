@@ -28,3 +28,5 @@ The revised export still totals 49,330,323 bytes, 14,360 bytes more than Chapter
 
 - [Ask John](screenshots/v061-chapter-10-ask-john.png), [Wortopedia](screenshots/v061-chapter-10-wortopedia.png), [Academy activity](screenshots/v061-chapter-10-tiger-academy.png)
 - Town square after rotation and zoom at [Low](screenshots/v061-chapter-10-square-low.png), [Medium](screenshots/v061-chapter-10-square-medium.png) and [High](screenshots/v061-chapter-10-square-high.png).
+
+GitHub Actions passed Chapter 1 onboarding and all nine fixture-based Chromium journeys for Chapters 2 through 10 in 1h 10m 43s on commit 2ad8b001bc805183ede3f1b169c2eaacf2031cea. [Final CI run](https://github.com/arjunselvakumar93/Wortopia/actions/runs/50128297257)
