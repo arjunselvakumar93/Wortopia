@@ -5,7 +5,7 @@ const MAYOR := Vector3(1,0,9)
 const ACTORS := {
 	"mayor":["micheal",MAYOR],"joseph":["joseph",Vector3(10,0,10)],
 	"david":["david_square",Vector3(-3,0,9)],"msd":["msd",Vector3(3.2,0,19.5)],
-	"raayan":["raayan",Vector3(25,0,12)],"elisa":["elisa",Vector3(16,0,12)],
+	"raayan":["raayan",Vector3(28,0,12)],"elisa":["elisa",Vector3(16,0,12)],
 	"monica":["monica",Vector3(-5,0,6)],"victor":["victor",Vector3(18,0,13)],
 	"john":["john",Vector3(5,0,10)]
 }

@@ -49,7 +49,7 @@ async function festival({page,click,walk,interact,persisted,checkpoint,load,cont
   await first();
   await walk(1,12);
   await walk(22,12);
-  await interact(25,12,/festival-raayan/);
+  await interact(28,12,/festival-raayan/);
   await first();
   await interact(25,10,/enter_location:restaurant/);
   await walk(410,12);
