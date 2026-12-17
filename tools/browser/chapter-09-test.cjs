@@ -9,7 +9,7 @@ async function investigate({page,click,walk,interact,persisted,checkpoint,load,c
     await click(785,491);
   };
   const reload = async () => { await load(true); await continueGame(); };
-  await interact(416,9,/exit_location:restaurant/);
+  await interact(416,10.5,/exit_location:restaurant/);
   await walk(22,12);
   await walk(1,12);
   await alex();
