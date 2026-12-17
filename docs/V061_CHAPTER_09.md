@@ -22,3 +22,5 @@ The hosted workflow passed all eight Chromium journeys for Chapters 2–9 at com
 - Town-square camera after rotation and zoom at [Low](screenshots/v061-chapter-09-square-low.png), [Medium](screenshots/v061-chapter-09-square-medium.png) and [High](screenshots/v061-chapter-09-square-high.png).
 
 A fresh local export passed the full journey again with the camera checks. The browser saved each selected preset and recorded no page, request or Godot script errors.
+
+The final hosted rerun passed Chapters 2–9 with the camera and graphics preset checks at commit 8344ff61a854cc929d10000a3a343533e8fe2e9a. [Final GitHub Actions validation](https://github.com/arjunselvakumar93/Wortopia/actions/runs/50089241726)
