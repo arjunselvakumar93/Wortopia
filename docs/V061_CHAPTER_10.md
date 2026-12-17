@@ -12,6 +12,19 @@ Chapter 9 baseline and Chapter 10 story suites passed 164 and 176 checks respect
 
 The backend passed 16 tests and five grounded evaluations. The local export files total 49,330,323 bytes, compared with 49,315,963 bytes for the Chapter 9 export in the same workspace. Startup timing and frame rate have yet to be measured.
 
-The Chromium driver is `tools/browser/chapter-10-test.cjs`. Its starting fixture is `.test-profile/phase10/Wortopia/completed_chapter_09_fixture.json`. Serve the pinned Godot export at `build/phase10`, set `GAME_URL` and `WORTOPIA_CHAPTER_FIXTURE`, and run the driver. Inspect its actual failures and capture results before publishing evidence. The Chapter 10 browser journey, Chapter 1 web regression, final hosted run, camera presets and performance comparison still need verification.
+## Browser evidence
 
-The first browser run tried to walk directly to town from the fixture’s saved restaurant position. The corrected route reached Micheal, fixed the market quantities, delivered both invitations, reloaded and completed MSD’s activity. It stopped when festival Raayan took focus from the restaurant entrance. His outdoor marker has moved from (25, 12) to (28, 12). Replay on the fresh `build/phase10-v2` export served at port 8792. Continue through the kitchen, assessment, celebration and post-reload revisit, then finish the remaining regression and documentation work.
+The local journey passed the eight objectives on the relocated-Raayan export and restored 995 XP, 230 coins and 65 reward claims. The Chapter 9 starting fixture held 885 XP, 205 coins and 57 claims. A fresh Chapter 1 browser profile reached Monica during onboarding and saved the first objective and one set of apartment keys. Chapters 2–10 use independent saves produced by the native suite.
+
+A subsequent run exercised the wrong cooking order, restored all five preparation flags, saved three kitchen graphics presets and verified ten unassisted first answers, one retry and one assisted answer. After the celebration, Tiger opened his usual Academy activity. The test now waits for that screen and closes it before town-square camera checks. The final local replay opened Ask John and Wortopedia, returned to free exploration after the Academy activity and passed the square camera checks. Chromium recorded zero page, request or Godot script errors.
+
+- [Activation](screenshots/v061-chapter-10-start.png), [Micheal](screenshots/v061-chapter-10-mayor.png), [task board](screenshots/v061-chapter-10-board.png)
+- [Market quantity correction](screenshots/v061-chapter-10-incorrect-market.png), [market total](screenshots/v061-chapter-10-market.png), [invitations](screenshots/v061-chapter-10-invitation.png), [transport](screenshots/v061-chapter-10-transport.png), [activity planning](screenshots/v061-chapter-10-activities.png)
+- [Wrong cooking step](screenshots/v061-chapter-10-incorrect-cooking.png), [kitchen](screenshots/v061-chapter-10-kitchen.png), [Low](screenshots/v061-chapter-10-kitchen-low.png), [Medium](screenshots/v061-chapter-10-kitchen-medium.png), [High](screenshots/v061-chapter-10-kitchen-high.png)
+- [Assessment](screenshots/v061-chapter-10-assessment.png), [wrong answer](screenshots/v061-chapter-10-incorrect-answer.png), [restored assessment](screenshots/v061-chapter-10-restored-assessment.png), [invitation phrase](screenshots/v061-chapter-10-phrase.png)
+- [Celebration](screenshots/v061-chapter-10-celebration.png), [campaign summary](screenshots/v061-chapter-10-campaign.png), [restored journal](screenshots/v061-chapter-10-reloaded.png)
+
+The revised export still totals 49,330,323 bytes, 14,360 bytes more than Chapter 9 under the same file-count method. Startup timing and frame rate were not measured. Voice playback depends on the device. Independent German-language review remains outstanding.
+
+- [Ask John](screenshots/v061-chapter-10-ask-john.png), [Wortopedia](screenshots/v061-chapter-10-wortopedia.png), [Academy activity](screenshots/v061-chapter-10-tiger-academy.png)
+- Town square after rotation and zoom at [Low](screenshots/v061-chapter-10-square-low.png), [Medium](screenshots/v061-chapter-10-square-medium.png) and [High](screenshots/v061-chapter-10-square-high.png).

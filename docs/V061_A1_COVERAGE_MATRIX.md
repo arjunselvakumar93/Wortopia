@@ -14,3 +14,5 @@
 | 10 · The Town Festival | Cumulative revision of food, invitations, transport, word order and time | Reading, listen or read, dialogue, practical interaction, constrained invitation |
 
 Food, everyday transactions, time and local navigation recur in the storyline. Family relationships, healthcare and employment receive less structured story practice. School and the Academy provide learning contexts, with more thematic exercises available through the Academy. Free writing and pronunciation require further review. The invitation task assesses authored phrase order and listening has a text alternative. Independent linguistic review remains outstanding.
+
+Curriculum references for festival revision include bread (`a1-11-001`), apple (`a1-11-003`), tomato (`src-11-027`), station (`a1-15-002`), timetable (`src-15-020`), cat (`src-19-022`) and invitation (`src-20-020`). Relevant Wortopedia entries include plurals (`grammar-05`), present tense (`grammar-08`), sentence order (`grammar-10`), W-questions (`grammar-11`) and modal verbs (`grammar-17`). These references map the material to Academy practice. The festival assessment stores its own attempt results.
