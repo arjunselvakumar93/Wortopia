@@ -702,7 +702,7 @@ async function run(chapter = 2) {
     }
   } catch (error) {
     if (page && !page.isClosed()) {
-      await page.screenshot({path:`test-results/v061-chapter-0${chapter}-failure.png`}).catch(()=>{});
+      await page.screenshot({path:`test-results/v061-chapter-${String(chapter).padStart(2,'0')}-failure.png`}).catch(()=>{});
       console.error('Browser diagnostics',errors,await page.evaluate(()=>window.wortopiaObservation).catch(()=>null));
     }
     throw error;

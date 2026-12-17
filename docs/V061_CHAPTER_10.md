@@ -10,4 +10,8 @@ The assessment has twelve choices and one invitation assembled from phrase tiles
 
 Chapter 9 baseline and Chapter 10 story suites passed 164 and 176 checks respectively. Railway passed 17 checks and curriculum passed 63. Native coverage includes parallel completion, quantity correction, assisted assessment restoration, the future Chapter 11 reservation and duplicate reward prevention.
 
+The backend passed 16 tests and five grounded evaluations. The local export files total 49,330,323 bytes, compared with 49,315,963 bytes for the Chapter 9 export in the same workspace. Startup timing and frame rate have yet to be measured.
+
 The Chromium driver is `tools/browser/chapter-10-test.cjs`. Its starting fixture is `.test-profile/phase10/Wortopia/completed_chapter_09_fixture.json`. Serve the pinned Godot export at `build/phase10`, set `GAME_URL` and `WORTOPIA_CHAPTER_FIXTURE`, and run the driver. Inspect its actual failures and capture results before publishing evidence. The Chapter 10 browser journey, Chapter 1 web regression, final hosted run, camera presets and performance comparison still need verification.
+
+The first browser run activated Chapter 10 but tried to walk directly to town from the fixture’s saved restaurant position. The driver now takes the verified restaurant exit before walking to Micheal. The next step is to inspect the rerun after that route change and continue through the parallel tasks, assessment and celebration.

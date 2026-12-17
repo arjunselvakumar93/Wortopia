@@ -4,6 +4,11 @@ async function festival({page,click,walk,interact,persisted,checkpoint,load,cont
   const first = () => click(480,633);
   const close = () => click(383,594);
   const mayor = () => interact(1,9,/festival-mayor/);
+  if (seed.room === 'restaurant') {
+    await interact(416,10.5,/exit_location:restaurant/);
+    await walk(22,12);
+    await walk(1,12);
+  }
   await mayor();
   await snapshot('mayor');
   await first();
@@ -39,7 +44,7 @@ async function festival({page,click,walk,interact,persisted,checkpoint,load,cont
   await continueGame();
   assert.equal((await checkpoint(page)).festival_quest.done.length,3);
   await walk(1,13);
-  await interact(3.2,19.5,/^msd /);
+  await interact(3.2,19.5,/^msd /i);
   await snapshot('transport');
   await first();
   await walk(1,12);
