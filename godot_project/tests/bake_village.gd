@@ -15,9 +15,12 @@ func own_nodes(node: Node, owner_node: Node) -> void:
 
 func bake() -> void:
 	var game = load("res://scenes/adventure.tscn").instantiate()
-	root.add_child(game)
-	await process_frame
-	var village = game.village
+	# Only bake static village geometry. Learning rooms and quest props are
+	# added at runtime and must never be embedded a second time.
+	var village = preload("res://scripts/Village.gd").new()
+	root.add_child(village)
+	village.game = game
+	village.build()
 	var geometry = Node3D.new()
 	geometry.name = "VillageGeometry"
 	root.add_child(geometry)
@@ -29,7 +32,8 @@ func bake() -> void:
 	if error==OK:
 		error = ResourceSaver.save(packed,"res://scenes/village_baked.scn",ResourceSaver.FLAG_COMPRESS)
 	print("Village bake: ",error_string(error))
-	game.queue_free()
+	game.free()
+	village.queue_free()
 	geometry.queue_free()
 	await process_frame
 	await process_frame

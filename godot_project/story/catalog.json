@@ -1,0 +1,138 @@
+{
+  "chapters": [
+    {
+      "id": "chapter-01",
+      "title": "The keys to a new life",
+      "completion": "Chapter complete! Explore, learn, or visit Tiger in the square.",
+      "unlocks": "chapter-02",
+      "objectives": [
+        {"id":"meet-monica","text":"Find Monica by the fountain · receive your apartment keys","xp":25,"coins":5,"items":["Key: Apartment keys"]},
+        {"id":"enter-apartment","text":"Enter your apartment · the front door on Lindenstraße","xp":25,"coins":5},
+        {"id":"inspect-household","text":"Explore three household objects · E near an object","xp":25,"coins":5},
+        {"id":"greet-angel","text":"Meet Angel outside · practise a German greeting","xp":25,"coins":5},
+        {"id":"order-bread","text":"Visit Joseph at the bakery · order a Brötchen","xp":25,"coins":15,"items":["Food: Fresh Brötchen"]}
+      ]
+    },
+    {
+      "id": "chapter-02",
+      "title": "The Angry Baker",
+      "completion": "Order delivered! Start Chapter 3 from the journal when ready.",
+      "unlocks": "chapter-03",
+      "objectives": [
+        {"id":"meet-joseph","text":"Meet Joseph in the expanded bakery","xp":10,"coins":0},
+        {"id":"learn-bakery-words","text":"Inspect Brötchen, Brezel and Brot in the bakery","xp":10,"coins":0},
+        {"id":"review-order","text":"Read or listen to the customer's order with Joseph","xp":10,"coins":0},
+        {"id":"fill-basket","text":"Fill the basket and return to Joseph","xp":10,"coins":0},
+        {"id":"finish-bakery-order","text":"Help Joseph with the final article question","xp":20,"coins":15}
+      ]
+    },
+    {
+      "id": "chapter-03",
+      "title": "Shopping Disaster",
+      "completion": "Shopping sorted! Start The Master from the journal when ready.",
+      "unlocks": "chapter-04",
+      "objectives": [
+        {"id":"meet-regina","text":"Meet Regina at the supermarket checkout","xp":10,"coins":0},
+        {"id":"learn-groceries","text":"Inspect apples, bananas, milk and bread","xp":10,"coins":0},
+        {"id":"read-shopping-list","text":"Review the shopping list with Regina","xp":10,"coins":0},
+        {"id":"collect-groceries","text":"Fill your basket and return to Regina","xp":10,"coins":0},
+        {"id":"pay-at-checkout","text":"Check the total and pay at the checkout","xp":15,"coins":0},
+        {"id":"pass-shopping-challenge","text":"Finish Regina’s checkout practice","xp":20,"coins":15}
+      ]
+    },
+    {
+      "id": "chapter-04",
+      "title": "The Master",
+      "completion": "Academy complete! Start The New Friends from the journal.",
+      "unlocks": "chapter-05",
+      "objectives": [
+        {"id":"meet-master","text":"Meet John Durairaj at the Academy","xp":10,"coins":0},
+        {"id":"pronoun-challenge","text":"Complete John’s pronoun challenge","xp":10,"coins":0},
+        {"id":"verb-workshop","text":"Practise verbs with John","xp":10,"coins":0},
+        {"id":"sentence-machine","text":"Build sentences in the Academy","xp":15,"coins":0},
+        {"id":"grammar-in-town","text":"Ask Angel where she lives, then return to John","xp":15,"coins":0},
+        {"id":"masters-challenge","text":"Finish the Master’s final challenge","xp":25,"coins":20}
+      ]
+    },
+    {
+      "id": "chapter-05",
+      "title": "The New Friends",
+      "completion": "Friends reunited! Chapter 6 · The Lost Postman is available in the journal.",
+      "unlocks": "chapter-06",
+      "objectives": [
+        {"id":"meet-elisa","text":"Meet Elisa by the town square","xp":10,"coins":0},
+        {"id":"meet-victor","text":"Discuss hobbies with Victor","xp":10,"coins":0},
+        {"id":"discover-leisure","text":"Find the book and cup near the square","xp":10,"coins":0},
+        {"id":"respond-invitation","text":"Reply to Elisa’s invitation","xp":10,"coins":0},
+        {"id":"arrange-meeting","text":"Agree on the day, time and meeting place","xp":15,"coins":0},
+        {"id":"resolve-misunderstanding","text":"Find Victor by the park lawn and return to Elisa","xp":15,"coins":0},
+        {"id":"friendship-finale","text":"Confirm the café plan with Elisa","xp":20,"coins":20}
+      ]
+    },
+    {
+      "id": "chapter-06",
+      "title": "The Lost Postman",
+      "completion": "Route complete! Start The Missing Train in the journal.",
+      "unlocks": "chapter-07",
+      "objectives": [
+        {"id":"meet-david","text":"Meet David near the fountain","xp":10,"coins":0},
+        {"id":"read-address","text":"Read David’s sample envelope","xp":10,"coins":0},
+        {"id":"walk-directions","text":"Ask David for directions and walk to the postal sign","xp":10,"coins":0},
+        {"id":"sort-mail","text":"Return to David and sort the mail","xp":10,"coins":0},
+        {"id":"deliver-mail","text":"Deliver the mail to Monica, Joseph and Regina · J shows addresses","xp":15,"coins":0},
+        {"id":"missing-parcel","text":"Read David’s clue, ask Monica, then find Victor at the park lawn","xp":15,"coins":0},
+        {"id":"postal-finale","text":"Return to David for the final postal challenge","xp":20,"coins":20}
+      ]
+    },
+    {
+      "id":"chapter-07","title":"The Missing Train","completion":"Gute Reise! Start Raayan’s Kitchen in the journal.","unlocks":"chapter-08",
+      "objectives":[
+        {"id":"meet-conductor","text":"Meet MSD by the station entrance","xp":10,"coins":0},
+        {"id":"explore-station","text":"Inspect the eight station objects listed in the journal","xp":10,"coins":0},
+        {"id":"read-timetable","text":"Read the timetable with MSD","xp":10,"coins":0},
+        {"id":"buy-tickets","text":"Buy three one-way tickets with MSD","xp":10,"coins":0},
+        {"id":"hear-announcement","text":"Ask MSD about the platform change","xp":10,"coins":0},
+        {"id":"find-train","text":"Ask MSD for directions and find the train in the station hall","xp":15,"coins":0},
+        {"id":"travel-finale","text":"Return to MSD and confirm the journey","xp":20,"coins":20}
+      ]
+    },
+    {
+      "id":"chapter-08","title":"Raayan’s Kitchen","completion":"Guten Appetit! Start Where Is Tiger? in the journal.","unlocks":"chapter-09",
+      "objectives":[
+        {"id":"meet-chef","text":"Visit Raayan inside the restaurant east of the square","xp":10,"coins":0},
+        {"id":"tour-kitchen","text":"Inspect the nine kitchen tools beyond the dining room · J shows the list","xp":10,"coins":0},
+        {"id":"read-recipe","text":"Read Raayan’s soup recipe with him or in your journal","xp":10,"coins":0},
+        {"id":"stock-pot","text":"Gather portions at the pantry counters and show Raayan your basket","xp":10,"coins":0},
+        {"id":"cook-soup","text":"Prepare the soup at the six stations · J opens the recipe","xp":15,"coins":0},
+        {"id":"sort-recipe","text":"Put Raayan’s mixed-up instructions in order with him","xp":15,"coins":0},
+        {"id":"serve-friends","text":"Return to Raayan for the meal","xp":20,"coins":20}
+      ]
+    },
+    {
+      "id":"chapter-09","title":"Where Is Tiger?","completion":"Tiger is home! Start The Town Festival from the journal.","unlocks":"chapter-10",
+      "objectives":[
+        {"id":"missing-tiger","text":"Meet Alex by the town square","xp":10,"coins":0},
+        {"id":"cat-poster","text":"Build Tiger’s missing-cat poster with Alex","xp":10,"coins":0},
+        {"id":"interview-witnesses","text":"Talk to Joseph, Elisa and Raayan around town","xp":15,"coins":0},
+        {"id":"inspect-clues","text":"Inspect Tiger’s bowl, paw prints and toy","xp":10,"coins":0},
+        {"id":"deduce-location","text":"Review the evidence with Alex","xp":15,"coins":0},
+        {"id":"find-tiger","text":"Follow the paw prints into the garden","xp":15,"coins":0},
+        {"id":"tiger-reunion","text":"Return to Alex and report where Tiger was","xp":20,"coins":20}
+      ]
+    },
+    {
+      "id":"chapter-10","title":"The Town Festival","completion":"A1 Storyline Completed · Keep exploring Lindenhof.","unlocks":"chapter-11",
+      "objectives":[
+        {"id":"meet-mayor","text":"Meet Micheal in the town square","xp":10,"coins":0},
+        {"id":"festival-market","text":"Collect market supplies for Joseph","xp":10,"coins":0},
+        {"id":"festival-invitations","text":"Get David’s invitations and visit Monica and Victor","xp":10,"coins":0},
+        {"id":"festival-visitors","text":"Help MSD with festival directions","xp":10,"coins":0},
+        {"id":"festival-meal","text":"Help Raayan in the restaurant kitchen","xp":10,"coins":0},
+        {"id":"festival-activities","text":"Plan an activity with Elisa","xp":10,"coins":0},
+        {"id":"festival-assessment","text":"Complete John’s festival language challenge","xp":25,"coins":0},
+        {"id":"festival-celebration","text":"Celebrate with Micheal in the square","xp":25,"coins":25}
+      ]
+    }
+  ],
+  "planned_chapters": ["chapter-11"]
+}

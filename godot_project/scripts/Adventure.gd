@@ -1,6 +1,6 @@
 extends Node3D
 
-const VERSION = "0.5.0 · Ask John Preview"
+const VERSION = "0.6.1 · Raayan’s Kitchen"
 const State = preload("res://scripts/ChapterState.gd")
 const Player = preload("res://scripts/AdventurePlayer.gd")
 const Village = preload("res://scripts/Village.gd")
@@ -20,6 +20,7 @@ var modal: Control
 var hud: Control
 var money: Label
 var mission: Label
+var chapter_heading: Label
 var prompt: Label
 var prompt_panel: Panel
 var location_label: Label
@@ -52,8 +53,23 @@ var vocabulary_objects: Array[Node3D] = []
 var focused_vocabulary: Node3D
 var vocabulary_vision := false
 var world_learning = WorldLearning.new()
+var bakery_quest = preload("res://scripts/BakeryQuest.gd").new()
+var shopping_quest = preload("res://scripts/ShoppingQuest.gd").new()
+var grammar_quest = preload("res://scripts/GrammarQuest.gd").new()
+var friendship_quest = preload("res://scripts/FriendshipQuest.gd").new()
+var postal_quest = preload("res://scripts/PostalQuest.gd").new()
+var train_quest = preload("res://scripts/TrainQuest.gd").new()
+var cooking_quest = preload("res://scripts/CookingQuest.gd").new()
+var soup_dish: Node3D
+var investigation = preload("res://scripts/InvestigationQuest.gd").new()
+var festival = preload("res://scripts/FestivalQuest.gd").new()
+var departures_display := Label3D.new()
+var displayed_rail_event := "uninitialized"
+var postal_sign: Label3D
+var browser_test_observation := false
 
 func _ready() -> void:
+	browser_test_observation = OS.has_feature("web") and "--observe-browser-test" in OS.get_cmdline_user_args()
 	Engine.max_fps = 0 if OS.has_feature("web") else 60
 	if OS.has_feature("web"):
 		get_viewport().msaa_3d = Viewport.MSAA_DISABLED
@@ -77,8 +93,39 @@ func _ready() -> void:
 		add_child(village)
 		village.build()
 	world_learning.build(self,village)
+	soup_dish = cooking_quest.Kitchen.build(self,village)
 	print("Village ready")
 	spawn_npcs()
+	npc("elisa","Elisa","character-female-d",friendship_quest.ELISA).hide()
+	npc("victor","Victor","character-male-e",friendship_quest.VICTOR).hide()
+	npc("victor_park","Victor","character-male-e",friendship_quest.PARK).hide()
+	npc("david_square","David · Postbote","character-male-e",postal_quest.Route.DAVID).hide()
+	npc("victor_postal","Victor","character-male-e",friendship_quest.PARK).hide()
+	npc("elisa_rail","Elisa","character-female-d",WorldLearning.STATION+Vector3(10,0,3)).hide()
+	npc("victor_rail","Victor","character-male-e",WorldLearning.STATION+Vector3(12,0,3)).hide()
+	npc("elisa_dinner","Elisa","character-female-d",cooking_quest.Kitchen.place("serve")+Vector3(1.7,0,1.3)).hide()
+	investigation.build(self)
+	festival.build(self)
+	departures_display.position = WorldLearning.STATION + Vector3(0,2.4,-9.6)
+	departures_display.font_size = 44
+	departures_display.pixel_size = 0.006
+	departures_display.outline_size = 8
+	add_child(departures_display)
+	departures_display.hide()
+	add_target("rail-board","Abfahrten · timetable",WorldLearning.STATION+Vector3(0,0,-8))
+	add_target("postal-sign","Post · Lindenhof",postal_quest.Route.PRACTICE)
+	postal_sign = Label3D.new()
+	postal_sign.text = "POST · Marktplatz"
+	postal_sign.font_size = 44
+	postal_sign.pixel_size = 0.008
+	postal_sign.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+	postal_sign.position = postal_quest.Route.PRACTICE + Vector3(0,1.3,0)
+	postal_sign.hide()
+	add_child(postal_sign)
+	village.asset("furniture/books",Vector3(-2,0.2,12),Vector3(0.7,0.4,0.6))
+	village.asset("food/cup",Vector3(2,0.2,12),Vector3(0.5,0.55,0.5))
+	add_target("friend_book","das Buch · reading",Vector3(-2,0,12))
+	add_target("friend_cup","die Tasse · café",Vector3(2,0,12))
 	print("Characters ready")
 	player = Player.new()
 	player.game = self
@@ -293,6 +340,7 @@ func spawn_npcs() -> void:
 	village.box(monica,Vector3(-0.65,0.8,0.2),Vector3(0.35,0.5,0.06),Color("a68658"))
 	npc("angel","Angel · Neighbour","character-female-b",Vector3(-9,0.12,-1))
 	var joseph = npc("joseph","Joseph · Baker","character-male-f",Vector3(96,0,-3.3))
+	npc("joseph_workbench","Joseph · Baker","character-male-f",WorldLearning.BAKERY+Vector3(-5,0,6))
 	village.cylinder(joseph,Vector3(0,2.0,0),0.38,0.3,Color("f4ead2"))
 	for x in [-0.2,0,0.2]:
 		village.orb(joseph,Vector3(x,2.2,0),Vector3(0.44,0.36,0.45),Color("fff2dc"))
@@ -300,9 +348,12 @@ func spawn_npcs() -> void:
 	var msd = npc("msd","MSD · Conductor","character-male-e",Vector3(3.2,0.1,19.5))
 	village.cylinder(msd,Vector3(0,1.93,0),0.4,0.15,Color("314e66"))
 	npc("regina","Regina · Shopkeeper","character-female-a",Vector3(-18,0.12,2))
+	npc("regina_checkout","Regina · Shopkeeper","character-female-a",WorldLearning.SUPERMARKET+Vector3(-5,0,9))
 	var john = npc("john","John Durairaj · Teacher","character-male-d",Vector3(7.5,0.12,2.5))
+	var academy_john = npc("john_academy","John Durairaj · Teacher","character-male-d",WorldLearning.TOWN_INTERIORS.school.center+Vector3(-6,0.12,8.5))
+	village.box(academy_john,Vector3(0,0.85,0.34),Vector3(0.46,0.56,0.05),Color("5a7291"))
 	npc("doctor_angel","Doctor Angel · Ärztin","character-female-a",world_learning.interior_center("hospital")+Vector3(-6,0.12,5))
-	npc("raayan","Raayan · Koch","character-male-f",world_learning.interior_center("restaurant")+Vector3(-6,0.12,5))
+	npc("raayan","Raayan · Koch","character-male-f",cooking_quest.Kitchen.CHEF)
 	npc("david","David · Postbote","character-male-e",world_learning.interior_center("post_office")+Vector3(-6,0.12,5))
 	npc("micheal","Micheal · Rathaus","character-male-e",world_learning.interior_center("town_hall")+Vector3(-6,0.12,5))
 	npc("alex","Alex · Polizei","character-female-b",world_learning.interior_center("police_station")+Vector3(-6,0.12,5))
@@ -493,7 +544,7 @@ func build_hud() -> void:
 	location_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	button(hud,"  Menu",Rect2(1110,24,146,46),pause_menu)
 	var objective = panel(hud,Rect2(24,548,370,145))
-	text(objective,"CHAPTER 01  /  A NEW BEGINNING",Rect2(18,13,340,20),12)
+	chapter_heading = text(objective,"CHAPTER 01  /  A NEW BEGINNING",Rect2(18,13,340,20),12)
 	mission = text(objective,"",Rect2(18,40,334,62),19)
 	navigation = text(objective,"",Rect2(18,109,335,23),14)
 	var controls = panel(hud,Rect2(900,592,356,101),Color(0.96,0.94,0.86,0.95))
@@ -517,9 +568,43 @@ func build_hud() -> void:
 	toast_panel.hide()
 
 func update_hud() -> void:
+	var friends_active: bool = state.data.story.chapter_id=="chapter-05"
+	for friend in ["elisa","victor","victor_park"]:
+		actors[friend].root.visible = friend_target_available(friend)
+	actors.david_square.root.visible = friend_target_available("david_square")
+	actors.victor_postal.root.visible = friend_target_available("victor_postal")
+	departures_display.visible = state.data.story.chapter_id == "chapter-07"
+	if departures_display.visible:
+		var event := "bergdorf-delay" if train_quest.step(self)>=4 else ""
+		if displayed_rail_event != event:
+			displayed_rail_event = event
+			var service: Dictionary = train_quest.Rail.service("re-202",event)
+			departures_display.text = "RE 202   Bergdorf   %s   Gleis %d" % [train_quest.Rail.clock(service.departure),service.platform]
+	for id in ["elisa_rail","victor_rail"]:
+		actors[id].root.visible = friend_target_available(id)
+	postal_sign.visible = state.data.story.chapter_id == "chapter-06"
 	money.text = "  %d coins     +  %d XP" % [state.data.coins,state.data.xp]
 	xp_bar.value = state.data.xp
-	mission.text = State.OBJECTIVES[int(state.data.stage)]
+	mission.text = State.story.current_text(state.data.story)
+	chapter_heading.text = "CHAPTER 02  /  THE ANGRY BAKER" if state.data.story.chapter_id == "chapter-02" else "CHAPTER 01  /  A NEW BEGINNING"
+	if state.data.story.chapter_id == "chapter-03":
+		chapter_heading.text = "CHAPTER 03  /  SHOPPING DISASTER"
+	if state.data.story.chapter_id == "chapter-04":
+		chapter_heading.text = "CHAPTER 04  /  THE MASTER"
+	elif friends_active:
+		chapter_heading.text = "CHAPTER 05  /  THE NEW FRIENDS"
+	elif state.data.story.chapter_id == "chapter-06":
+		chapter_heading.text = "CHAPTER 06  /  THE LOST POSTMAN"
+	elif state.data.story.chapter_id == "chapter-07":
+		chapter_heading.text = "CHAPTER 07  /  THE MISSING TRAIN"
+	elif state.data.story.chapter_id == "chapter-08":
+		chapter_heading.text = "CHAPTER 08  /  RAAYAN'S KITCHEN"
+	elif state.data.story.chapter_id == "chapter-09":
+		chapter_heading.text = "CHAPTER 09  /  WHERE IS TIGER?"
+	elif festival.active(self):
+		chapter_heading.text = "CHAPTER 10  /  THE TOWN FESTIVAL"
+	soup_dish.visible = "chapter-08" in state.data.get("completed_chapters",[]) or (state.data.story.chapter_id == "chapter-08" and cooking_quest.stage(self) >= 5)
+	actors.elisa_dinner.root.visible = friend_target_available("elisa_dinner")
 	var location_names = {"town":"Wortopia · Marktplatz","home":"Lindenhof · Leo's apartment","bakery":"Joseph's bakery","apartment_learning":"Leo's apartment · four rooms","bakery_learning":"Joseph's bakery · Backstube","supermarket":"Regina's supermarket","railway_learning":"Wortopia railway station","school":"German school · John Durairaj","hospital":"Hospital · Doctor Angel","restaurant":"Raayan's restaurant","library":"Wortopia library","post_office":"Post office · David","town_hall":"Town hall · Micheal","clothing_shop":"Clothing shop","workplace":"Workplace · Office","police_station":"Police station · Alex","park":"Town park and streets"}
 	location_label.text = location_names.get(room,"Wortopia · "+room.replace("_"," ").capitalize())
 	if room == "town" and player.position.z>14:
@@ -527,8 +612,67 @@ func update_hud() -> void:
 	var goal = objective_position()
 	var delta = goal-player.position
 	navigation.text = "*  Objective  %d m  ·  M opens your town map" % int(Vector2(delta.x,delta.z).length())
+	if bakery_quest.active(self) and bakery_quest.step(self) == 3:
+		navigation.text = "Basket progress · J opens your order"
+	if shopping_quest.active(self) and shopping_quest.step(self) == 3:
+		navigation.text = "Shopping list and basket · J"
+
+func friend_target_available(id: String) -> bool:
+	if id.begins_with("festival-"): return festival.available(self,id)
+	if id == "tiger" or id == "investigation-alex" or id.begins_with("tiger-") or id.begins_with("clue-") or id.begins_with("witness-"):
+		return investigation.available(self,id)
+	if id == "elisa_dinner": return state.data.story.chapter_id == "chapter-08" and cooking_quest.stage(self) >= 5
+	if id.begins_with("cook-") or id.begins_with("pantry-"): return state.data.story.chapter_id == "chapter-08"
+	if id == "rail-board": return state.data.story.chapter_id == "chapter-07"
+	if id in ["elisa_rail","victor_rail"]:
+		return state.data.story.chapter_id == "chapter-07" and train_quest.step(self) >= 6
+	if id.begins_with("rail-platform-"):
+		return state.data.story.chapter_id == "chapter-07" and train_quest.step(self) == 5
+	if id == "elisa" and state.data.story.chapter_id == "chapter-06":
+		return true
+	if id in ["david_square","victor_postal","postal-sign"]:
+		if state.data.story.chapter_id != "chapter-06":
+			return false
+		match id:
+			"victor_postal": return postal_quest.step(self) == 5 and state.data.postal_quest.asked
+			"postal-sign": return postal_quest.step(self) == 2 and state.data.postal_quest.checkpoint == 1
+			_: return true
+	if id not in ["elisa","victor","victor_park"] and not friendship_quest.LEISURE.has(id):
+		return true
+	if state.data.story.chapter_id!="chapter-05":
+		return false
+	var at_park: bool = friendship_quest.step(self)==5 and not state.data.friendship_quest.met_victor
+	return (id!="victor_park" or at_park) and (id!="victor" or not at_park)
 
 func objective_position() -> Vector3:
+	if festival.active(self): return festival.MAYOR if festival.stage(self) != 6 else festival.ACTORS.john[1]
+	if state.data.story.chapter_id == "chapter-09": return investigation.goal(self)
+	if state.data.story.chapter_id == "chapter-08": return cooking_quest.goal(self)
+	if state.data.story.chapter_id == "chapter-07":
+		if train_quest.step(self) in [1,5] and room == "railway_learning":
+			return WorldLearning.STATION + Vector3(12,0,6)
+		return Vector3(0,0,23) if train_quest.step(self) == 1 or (train_quest.step(self) == 5 and state.data.train_quest.directions) else Vector3(3.2,0,19.5)
+	if state.data.story.chapter_id == "chapter-06":
+		return postal_quest.objective_position(self)
+	if state.data.story.chapter_id=="chapter-05":
+		match friendship_quest.step(self):
+			1: return friendship_quest.VICTOR
+			2: return Vector3(-2 if "friend_book" not in state.data.friendship_quest.seen else 2,0,12)
+			5: return friendship_quest.ELISA if state.data.friendship_quest.met_victor else friendship_quest.PARK
+			_: return friendship_quest.ELISA
+	if grammar_quest.active(self):
+		var school: Dictionary = WorldLearning.TOWN_INTERIORS.school
+		if grammar_quest.step(self)==4 and not state.data.grammar_quest.field_complete:
+			return school.center+Vector3(0,0,8) if room=="school" else Vector3(-9,0,-1)
+		return school.center+Vector3(-6,0,8.5) if room=="school" else school.entry
+	if shopping_quest.active(self):
+		return WorldLearning.SUPERMARKET+Vector3(-5,0,9) if room=="supermarket" else Vector3(-23,0,3)
+	if bakery_quest.active(self):
+		if room == "bakery_learning":
+			return WorldLearning.BAKERY + Vector3(-5,0,6)
+		if room == "bakery":
+			return Vector3(96,0,-4)
+		return Vector3(13,0,-4.5)
 	if room == "home":
 		if int(state.data.stage)==2:
 			for target in targets:
@@ -584,13 +728,25 @@ func finish_cinematic() -> void:
 	toast("Monica: Your apartment is Lindenhof 4. Find me by the fountain!")
 
 func _process(delta: float) -> void:
+	if browser_test_observation:
+		var observed := {"x":player.position.x,"z":player.position.z,"screen":screen,"room":room,"nearest":nearest.get("id",""),"title":nearest.get("title","")}
+		JavaScriptBridge.eval("window.wortopiaObservation = " + JSON.stringify(observed))
 	clock += delta
 	if clock>15 and not performance_reported:
 		performance_reported = true
 		print("RENDER_METRICS ",JSON.stringify({"fps":Engine.get_frames_per_second(),"draw_calls":Performance.get_monitor(Performance.RENDER_TOTAL_DRAW_CALLS_IN_FRAME),"primitives":Performance.get_monitor(Performance.RENDER_TOTAL_PRIMITIVES_IN_FRAME),"static_memory_mb":Performance.get_monitor(Performance.MEMORY_STATIC)/1048576.0,"sun_shadows":sun_light.shadow_enabled}))
 	if cat:
+		var searching: bool = state.data.story.chapter_id == "chapter-09" and investigation.stage(self) < 7
+		cat.visible = not searching or investigation.available(self,"tiger-found")
+		if searching: cat.position = investigation.Evidence.GARDEN
+		elif is_equal_approx(cat.position.x,investigation.Evidence.GARDEN.x): cat.position = investigation.Evidence.SQUARE
 		cat.rotation.y = sin(clock*0.7)*0.4
 		cat.position.y = 0.12+maxf(0,sin(clock*2))*0.04
+	actors["investigation-alex"].root.visible = investigation.available(self,"investigation-alex")
+	for id in investigation.Evidence.WITNESSES:
+		actors["witness-"+id].root.visible = investigation.available(self,"witness-"+id)
+	for prop in investigation.props: prop.visible = investigation.available(self,"clue-prints") or investigation.available(self,"tiger-garden")
+	festival.update_world(self)
 	if screen == "menu":
 		scene_camera.position = Vector3(24+sin(clock*0.07)*3,18,30)
 		scene_camera.look_at(Vector3(0,1.5,0))
@@ -631,6 +787,8 @@ func _process(delta: float) -> void:
 	if is_instance_valid(focused_vocabulary): focused_vocabulary.set_focused(false,vocabulary_vision)
 	focused_vocabulary = null
 	for target in targets:
+		if not friend_target_available(target.id):
+			continue
 		var d = player.position.distance_to(target.at)
 		if d<distance:
 			distance = d
@@ -695,6 +853,24 @@ func react(id: String, animation: String) -> void:
 		get_tree().create_timer(2).timeout.connect(func(): if is_instance_valid(anim): anim.play("idle",0.2))
 
 func interact(id: String) -> void:
+	if festival.active(self) and festival.interact(self,id): return
+	if state.data.story.chapter_id == "chapter-09" and investigation.interact(self,id): return
+	if state.data.story.chapter_id == "chapter-08" and cooking_quest.interact(self,id): return
+	if state.data.story.chapter_id == "chapter-07" and train_quest.interact(self,id): return
+	if state.data.story.chapter_id == "chapter-06" and postal_quest.talk(self,id):
+		return
+	if id in ["elisa","victor","victor_park"]:
+		if state.data.story.chapter_id=="chapter-05":
+			friendship_quest.talk(self,id)
+		else:
+			dialogue(id,"Hallo!","Hello!",[["Bis später!",resume_game]])
+		return
+	if friendship_quest.LEISURE.has(id):
+		if state.data.story.chapter_id=="chapter-05":
+			friendship_quest.inspect(self,id)
+		else:
+			toast(friendship_quest.LEISURE[id])
+		return
 	if id.begins_with("vocab:"):
 		for object in vocabulary_objects:
 			if object.object_id == id.trim_prefix("vocab:"):
@@ -717,8 +893,7 @@ func interact(id: String) -> void:
 		"monica":
 			react(id,"interact-right")
 			dialogue(id,"Guten Tag! Ich bin Monica. Hier ist dein Schlüssel. Willkommen zu Hause!","Good day! I'm Monica. Here is your key. Welcome home! And remember: no elephants in the stairwell.",[["Danke, Monica!",func():
-				if state.advance(0):
-					state.data.items.append("Key: Apartment keys")
+				if state.complete_objective("meet-monica"):
 					state.learn("der Schlüssel · the key")
 				checkpoint()
 				resume_game()], ["Practice personal info",func(): open_learning("writing","personal")]])
@@ -726,7 +901,7 @@ func interact(id: String) -> void:
 			if int(state.data.stage)<1:
 				toast("The door is locked. Monica has your keys by the fountain.")
 			else:
-				state.advance(1)
+				state.complete_objective("enter-apartment")
 				teleport(village.apartment_spawn,"home")
 		"exit_home": teleport(Vector3(-13,0,-2.5),"town")
 		"bakery": teleport(village.bakery_spawn,"bakery")
@@ -747,22 +922,40 @@ func interact(id: String) -> void:
 			var words = {"bed":"das Bett · the bed","table":"der Tisch · the table","fridge":"der Kühlschrank · the refrigerator"}
 			state.learn(words[id])
 			if id not in state.data.objects: state.data.objects.append(id)
-			if state.data.objects.size()>=3: state.advance(2)
+			if state.data.objects.size()>=3: state.complete_objective("inspect-household")
 			checkpoint()
 			toast(words[id]+"  —  added to your vocabulary")
 		"angel":
+			if grammar_quest.active(self) and grammar_quest.step(self)==4:
+				grammar_quest.field(self)
+				return
 			react(id,"interact-left")
 			dialogue(id,"Hallo! Ich heiße Angel. Wie heißt du?","Hello! My name is Angel. What's your name? Say: Ich heiße Leo. I have already told the entire street you're here. Twice.",[["Ich heiße Leo. Freut mich!",func():
 				state.learn("Hallo · hello")
 				state.learn("Ich heiße Leo. · My name is Leo.")
-				state.advance(3)
+				state.complete_objective("greet-angel")
 				checkpoint()
 				react("angel","emote-yes")
 				resume_game()], ["Practise greetings",func(): open_learning("vocabulary","greetings")]])
 		"joseph": bakery_lesson()
+		"joseph_workbench":
+			if state.data.story.chapter_id == "chapter-02":
+				bakery_quest.talk(self)
+			else:
+				toast("Joseph is sorting orders. Check your journal after Chapter 1.")
+		"regina_checkout":
+			if state.data.story.chapter_id == "chapter-03":
+				shopping_quest.talk(self)
+			else:
+				toast("Regina is getting the checkout ready.")
 		"msd": dialogue(id,"Guten Tag! Der Bahnhof ist hier. Eins, zwei, drei ... Gleis drei!","Hello! The station is here. One, two, three ... platform three! Don't worry, even the pigeons miss their train.",[["Danke!",resume_game],["Train listening",func(): open_learning("listening","travel")]])
 		"regina": dialogue(id,"Ein Apfel, eine Banane, ein Brot. Der, die, das — alles frisch!","An apple, a banana, a loaf of bread. Everything fresh! Visit Wortopedia to discover German articles.",[["Bis später!",resume_game],["Shopping practice",func(): open_learning("mini_game","shopping")]])
 		"john": dialogue(id,"Hallo, ich bin John. Grammatik ist kein Monster. Höchstens ein sehr kleines Monster mit Tabellen.","Hello, I am John. Ask me about A1 German, or use the reviewed Wortopedia library when offline.",[["Ask John",open_ask_john],["Open grammar library",func(): open_learning("grammar")],["Not now",resume_game]])
+		"john_academy":
+			if state.data.story.chapter_id=="chapter-04":
+				grammar_quest.talk(self)
+			else:
+				dialogue(id,"Willkommen in der Deutschschule!","Welcome to the Academy.",[["Wortopedia",func(): open_learning("grammar")],["Ask John",open_ask_john]])
 		"doctor_angel": dialogue(id,"Guten Tag. Wo tut es weh? Wir üben Körper, Termine und Gesundheit.","Hello. Where does it hurt? Practise body words, appointments, and health with Doctor Angel.",[["Health practice",func(): open_learning("vocabulary","health")],["Danke",resume_game]])
 		"raayan": dialogue(id,"Willkommen! Heute kochen wir mit Gemüse. Schneiden, mischen, probieren!","Welcome! Today we cook with vegetables: cut, mix, and taste.",[["Food practice",func(): open_learning("mini_game","food")],["Später",resume_game]])
 		"david": dialogue(id,"Ein Brief, eine Postkarte oder ein Paket? Die Marke nicht vergessen!","A letter, postcard, or parcel? Do not forget the stamp.",[["Public vocabulary",func(): open_learning("vocabulary","public")],["Danke",resume_game]])
@@ -782,10 +975,12 @@ func add_vocab_object(object_id: String, entry: Dictionary, location_id: String,
 	vocabulary_objects.append(component)
 
 func inspect_vocabulary_object(object: Node3D) -> void:
+	if state.data.story.chapter_id == "chapter-07": train_quest.inspect(self,object)
 	var first = state.discover_object(object.object_id,object.vocabulary_id,object.location_id,object.discovery_reward)
 	var mission_complete = state.complete_world_mission(object.vocabulary_id)
 	clear_overlay(); screen="vocabulary_card"; player.enabled=false; hud.hide()
 	var p = panel(ui,Rect2(250,105,780,510),Color(0.97,0.94,0.85,0.98))
+	modal = p
 	var entry: Dictionary = object.entry
 	text(p,"DISCOVERED IN "+object.location_id.replace("_"," ").to_upper(),Rect2(36,28,700,25),13,Color("607068"))
 	text(p,str(entry.get("display_german","")),Rect2(36,66,700,58),38)
@@ -805,6 +1000,14 @@ func inspect_vocabulary_object(object: Node3D) -> void:
 	button(p,"▶ Pronunciation",Rect2(36,425,210,48),func(): speak(str(entry.get("display_german",""))))
 	button(p,"★ Bookmark",Rect2(264,425,190,48),func(): state.toggle_bookmark(object.vocabulary_id); toast("Bookmark updated"))
 	button(p,"Continue exploring",Rect2(472,425,270,48),resume_game)
+	if state.data.story.chapter_id == "chapter-07" and object.location_id == "railway_station":
+		var rail_word: String = entry.get("display_german","")
+		if train_quest.step(self) == 3 and rail_word == "der Automat":
+			button(p,"Fahrkarte kaufen",Rect2(460,345,280,48),func(): train_quest.tickets(self))
+		elif train_quest.step(self) == 2 and rail_word == "der Fahrplan":
+			button(p,"Fahrplan lesen",Rect2(460,345,280,48),func(): train_quest.interact(self,"rail-board"))
+	bakery_quest.inspect(self,p,str(entry.get("display_german","")),object.location_id)
+	shopping_quest.inspect(self,p,str(entry.get("display_german","")),object.location_id)
 
 func start_world_mission(id: String, title: String, target_display: String, instruction: String, reward: int) -> void:
 	var entry = curriculum.find_vocabulary(target_display)
@@ -868,7 +1071,10 @@ func dialogue(id: String, german: String, english: String, choices: Array) -> vo
 		text(modal,english,Rect2(178,147,725,78),17,Color("647260"))
 	button(modal,"Listen",Rect2(22,207,130,44),func(): speak(german))
 	for i in choices.size():
-		button(modal,choices[i][0],Rect2(178+i*360,248,345,48),choices[i][1])
+		var bounds := Rect2(178+i*360,248,345,48)
+		if choices.size() > 2:
+			bounds = Rect2(178+(i%2)*360,222+floori(i/2.0)*45,345,40)
+		button(modal,choices[i][0],bounds,choices[i][1])
 
 func bakery_lesson() -> void:
 	react("joseph","interact-right")
@@ -878,10 +1084,7 @@ func bread_challenge() -> void:
 	dialogue("joseph","Guten Morgen! Was möchtest du?","Good morning! What would you like? Order one bread roll politely.",[["Ein Brötchen, bitte.",func():
 			state.learn("das Brötchen · bread roll")
 			state.learn("das Brot · bread")
-			if int(state.data.stage)==4:
-				state.advance(4)
-				state.data.items.append("Food: Fresh Brötchen")
-				state.data.coins += 10
+			if state.complete_objective("order-bread"):
 				checkpoint()
 			react("joseph","emote-yes")
 			dialogue("joseph","Sehr gut! Ein Brötchen für dich. Willkommen in Wortopia!","Very good! A bread roll for you. Complete Monica, the apartment and Angel first to finish the chapter. Rewards are granted once.",[["Vielen Dank!",resume_game]])],
@@ -970,10 +1173,116 @@ func inventory() -> void:
 		text(card,state.data.items[i].get_slice(":",1).strip_edges(),Rect2(100,20,550,48),25)
 
 func journal() -> void:
-	var p = overlay("Quest and discovery journal","Chapter 01 plus immersive location vocabulary.")
+	var chapter: Dictionary = State.story.chapters[state.data.story.chapter_id]
+	var p = overlay("Quest and discovery journal",chapter.title)
 	var result = ""
-	for i in range(5):
-		result += ("OK  " if i<int(state.data.stage) else "o  ")+State.OBJECTIVES[i]+"\n"
+	for objective in chapter.objectives:
+		result += ("OK  " if objective.id in state.data.story.completed_objectives else "o  ")+objective.text+"\n"
+	var history := ""
+	for chapter_id in state.data.get("completed_chapters",[]):
+		history += "Chapter %d completed\n" % int(chapter_id.get_slice("-",1))
+	result = history + result
+	var next: String = chapter.get("unlocks","")
+	var can_start_next: bool = State.story.chapters.has(next) and next in state.data.story.unlocked_chapters
+	if can_start_next:
+		button(p,"Start Chapter %d" % int(next.get_slice("-",1)),Rect2(415,496,285,48),func():
+			if state.activate_chapter(next):
+				checkpoint()
+				update_hud()
+				journal())
+	if state.data.story.chapter_id == "chapter-02":
+		if not can_start_next:
+			button(p,"Practice bakery listening",Rect2(395,496,305,48),func(): open_learning("listening","food"))
+		if "chapter-02" in state.data.completed_chapters:
+			result += "\nChapter 3 unlocked. Start whenever you are ready.\n"
+		elif bakery_quest.step(self) >= 3:
+			result += "\n" + bakery_quest.CUSTOMER + "\n" + bakery_quest.summary(state.data.bakery_quest.basket) + "\n"
+		else:
+			result += "\nReach Joseph through the expanded bakery entrance.\n"
+	if state.data.story.chapter_id == "chapter-03":
+		button(p,"Shopping practice",Rect2(220,496,170,48),func(): open_learning("mini_game","shopping"))
+		if not can_start_next:
+			button(p,"Food listening",Rect2(400,496,148,48),func(): open_learning("listening","food"))
+			button(p,"Numbers",Rect2(558,496,142,48),func(): open_learning("vocabulary","numbers"))
+		if shopping_quest.step(self) >= 3:
+			result += "\nEinkaufsliste\n" + shopping_quest.LIST + "\n" + shopping_quest.summary(state.data.shopping_quest.basket) + "\n"
+			button(p,"Listen to list",Rect2(490,90,210,39),func(): speak(shopping_quest.LIST))
+		if "chapter-03" in state.data.completed_chapters:
+			result += "\nChapter 4 unlocked · The Master.\n"
+	if state.data.story.chapter_id=="chapter-04":
+		button(p,"Wortopedia",Rect2(235,496,210,48),func(): open_learning("grammar"))
+		if not can_start_next:
+			button(p,"Ask John",Rect2(490,496,210,48),open_ask_john)
+		if "chapter-04" in state.data.completed_chapters:
+			result += "\nChapter 5 unlocked · The New Friends.\n"
+		elif grammar_quest.step(self)==4 and state.data.grammar_quest.field_complete:
+			result += "\nAngel answered. Return to John.\n"
+	if state.data.story.chapter_id=="chapter-05":
+		button(p,"Leisure practice",Rect2(230,496,220,48),func(): open_learning("vocabulary","hobbies"))
+		if not can_start_next:
+			button(p,"Ask John",Rect2(485,496,215,48),func():
+				open_ask_john()
+				modal.preset("When do I use am and um? What does halb vier mean?"))
+		if not state.data.friendship_quest.meeting.is_empty():
+			result += "\nCafé · %s · 15:30\n" % state.data.friendship_quest.meeting.day
+		if "chapter-05" in state.data.completed_chapters:
+			result += "\nChapter 6 unlocked · The Lost Postman.\n"
+	if state.data.story.chapter_id == "chapter-06":
+		button(p,"Public places",Rect2(230,496,220,48),func(): open_learning("vocabulary","public"))
+		button(p,"Postal notes",Rect2(245,91,136,38),func(): postal_quest.field_notes(self))
+		button(p,"Numbers",Rect2(390,91,136,38),func(): open_learning("vocabulary","numbers"))
+		button(p,"Town listening",Rect2(535,91,165,38),func(): open_learning("listening","public"))
+		if not can_start_next:
+			button(p,"Ask John",Rect2(485,496,215,48),func():
+				open_ask_john()
+				modal.preset("How do I write a German address? What does geradeaus mean?"))
+		if postal_quest.step(self) >= 4:
+			result += "\nPOST · 00006 Lindenhof (fictional)\n"
+			for mail in postal_quest.Route.NORMAL:
+				var status := "Delivered" if mail in state.data.postal_quest.completed else "Pending"
+				result += "%s · %s\n" % [postal_quest.description(mail),status]
+			var postal_step: int = postal_quest.step(self)
+			if postal_step == 5 and state.data.postal_quest.checkpoint == 1:
+				result += "Pending · Das Paket ist für Victor. Er wartet im Park.\n"
+			elif postal_step >= 6:
+				result += "Delivered · das Paket · Victor · Parkweg 2\n"
+		if "chapter-06" in state.data.completed_chapters:
+			result += "\nChapter 7 unlocked · The Missing Train.\n"
+	if state.data.story.chapter_id == "chapter-07":
+		result += "\n"+train_quest.board(self)+"\n"
+		for word in train_quest.WORDS:
+			result += ("✓ " if word in state.data.train_quest.seen else "○ ")+word+"  "
+		if train_quest.step(self) >= 4: result += "\nFahrkarte · 3 Personen · Bergdorf · Samstag · 13,50 €\n"
+		result += "\nREISENOTIZEN\nDer Fahrgast wartet auf dem Bahnsteig. Der Zug steht auf dem Gleis. Der Schaffner kontrolliert die Fahrkarte (das Ticket). Der Fahrkartenautomat verkauft Fahrkarten. Der Bus hält an der Haltestelle.\n"
+		result += "\nWann fährt der Zug ab? Wann kommt er an? Muss ich umsteigen? Hat der Zug Verspätung? Wie viel kostet die Fahrkarte?\n"
+		result += "\n10:15 = Viertel nach zehn · 10:30 = halb elf · 10:45 = Viertel vor elf. 14:30 Uhr ist halb drei am Nachmittag.\n"
+		result += "\nIch möchte eine Fahrkarte nach Bergdorf. Eine einfache Fahrt, bitte. Hin und zurück, bitte. Kann ich bar bezahlen? Mit Karte, bitte.\n"
+		if state.data.translation:
+			result += "\nA platform is where passengers wait. A track is where the train runs. A one-way ticket is for the outward journey. A return ticket covers both directions. In halb elf the named hour is the next one.\n"
+		button(p,"Time",Rect2(340,91,130,38),func(): open_learning("vocabulary","numbers"))
+		button(p,"Grammar",Rect2(480,91,180,38),func(): open_learning("grammar"))
+		button(p,"Train listening",Rect2(220,496,185,48),func(): open_learning("listening","travel"))
+		if not can_start_next:
+			button(p,"Ask John",Rect2(485,496,215,48),func():
+				open_ask_john()
+				modal.preset("Why does abfahren become fährt ab?"))
+	if state.data.story.chapter_id == "chapter-08":
+		result += cooking_quest.journal(self,p,can_start_next)
+	if state.data.story.chapter_id == "chapter-09":
+		result += "\n"+investigation.notes(self)+"\n"
+		button(p,"Wortopedia",Rect2(475,91,180,38),func(): open_learning("grammar"))
+		if not can_start_next:
+			button(p,"Ask John",Rect2(490,496,210,48),func():
+				open_ask_john()
+				modal.preset("How do I describe a cat in German?"))
+	if festival.active(self):
+		result += "\n"+festival.notes(self)+"\n"
+		button(p,"Academy",Rect2(230,496,180,48),func(): open_learning())
+		button(p,"Ask John",Rect2(480,496,215,48),func():
+			open_ask_john()
+			modal.preset("How do I invite someone to a festival?"))
+		if festival.Tasks.campaign_complete(state.data.completed_chapters):
+			result = "A1 Storyline Completed · Chapter 11 is a future update.\n"+result
 	result += "\nLOCATION DISCOVERY\n"
 	var journal_locations = ["apartment_living","apartment_bedroom","apartment_kitchen","apartment_bathroom","bakery","supermarket","railway_station"]
 	journal_locations.append_array(WorldLearning.TOWN_INTERIORS.keys())

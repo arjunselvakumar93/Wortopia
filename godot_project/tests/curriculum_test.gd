@@ -12,17 +12,31 @@ func check(condition: bool, message: String) -> void:
 
 func run() -> void:
 	var State = load("res://scripts/ChapterState.gd")
+	var Story = preload("res://scripts/StoryEngine.gd")
+	var catalog = JSON.parse_string(FileAccess.get_file_as_string(Story.PATH))
+	check(Story.validate_catalog(catalog).is_empty(),"Story catalog is valid")
+	var broken: Dictionary = catalog.duplicate(true)
+	broken.chapters[0].objectives.append(broken.chapters[0].objectives[0])
+	check(not Story.validate_catalog(broken).is_empty(),"Duplicate story objective IDs are rejected")
+	var fresh_state = State.new()
+	check(not fresh_state.complete_objective("order-bread") and fresh_state.data.xp==0,"Out-of-order completion cannot award XP")
 	var legacy = State.fresh()
 	legacy.version = 2; legacy.stage = 3; legacy.coins = 42; legacy.erase("learning"); legacy.erase("bookmarks"); legacy.erase("session_history"); legacy.erase("rewarded_exercises")
 	var file = FileAccess.open(State.SAVE_PATH,FileAccess.WRITE); file.store_string(JSON.stringify(legacy)); file.close()
 	game = load("res://scenes/adventure.tscn").instantiate(); root.add_child(game)
 	await process_frame; await process_frame
-	check(game.state.data.version==4 and game.state.data.stage==3 and game.state.data.coins==42,"Version 2 save migrates to schema 4 without losing story progress")
+	check(game.state.data.version==5 and game.state.data.stage==3 and game.state.data.coins==42,"Version 2 save migrates to schema 5 without losing story progress")
+	check(game.state.data.story.completed_objectives==["meet-monica","enter-apartment","inspect-household"] and not game.state.data.story.unlocked_chapters.has("chapter-02"),"Migration maps legacy stages to stable IDs without unlocking early")
 	var migrated_snapshot: Dictionary = game.state.data.duplicate(true)
 	for prior_version in [3,4]:
 		var prior = State.fresh(); prior.version=prior_version; prior.stage=2; prior.coins=37; prior.items.append("Test: Preserved")
 		file=FileAccess.open(State.SAVE_PATH,FileAccess.WRITE); file.store_string(JSON.stringify(prior)); file.close()
-		check(game.state.load_save() and game.state.data.version==4 and game.state.data.stage==2 and game.state.data.coins==37 and "Test: Preserved" in game.state.data.items,"Version %d save loads without losing progress"%prior_version)
+		check(game.state.load_save() and game.state.data.version==5 and game.state.data.stage==2 and game.state.data.coins==37 and "Test: Preserved" in game.state.data.items,"Version %d save loads without losing progress"%prior_version)
+	var finished = State.fresh()
+	finished.version = 4; finished.stage = 5; finished.xp = 125; finished.coins = 55
+	finished.bookmarks = ["a1-01-001"]; finished.graphics_quality = "Low"
+	file=FileAccess.open(State.SAVE_PATH,FileAccess.WRITE); file.store_string(JSON.stringify(finished)); file.close()
+	check(game.state.load_save() and game.state.data.story.unlocked_chapters.has("chapter-02") and game.state.data.xp==125 and game.state.data.coins==55 and game.state.data.bookmarks==finished.bookmarks and game.state.data.graphics_quality=="Low","Completed legacy saves unlock Chapter 2 without replaying rewards or changing preferences")
 	var valid_before_corruption: Dictionary = game.state.data.duplicate(true)
 	file=FileAccess.open(State.SAVE_PATH,FileAccess.WRITE); file.store_string('{"version":4,"stage":2}'); file.close()
 	check(not game.state.load_save() and game.state.data==valid_before_corruption,"Incomplete save is rejected without erasing in-memory progress")
@@ -82,7 +96,7 @@ func run() -> void:
 	var mission_xp = game.state.data.xp
 	check(game.state.complete_world_mission(world_object.vocabulary_id) and game.state.data.xp==mission_xp+10,"Physical vocabulary mission completes and awards its reward once")
 	check(not game.state.complete_world_mission(world_object.vocabulary_id) and game.state.data.xp==mission_xp+10,"Completed physical mission cannot be farmed")
-	check(game.state.data.location_discovery.has(world_object.location_id),"Location discovery progress persists in schema 4")
+	check(game.state.data.location_discovery.has(world_object.location_id),"Location discovery progress persists in schema 5")
 	check(game.player.camera.near<=0.08 and game.player.camera.far>=180.0 and game.get_tree().get_nodes_in_group("camera_floor").size()>=4,"Camera clipping and broad-floor obstruction safeguards are active")
 	game.state.record_learning(sample.id,false,"writing","wrong",sample.display_german)
 	check(game.state.data.learning[sample.id].state=="needs_revision","Incorrect answers schedule revision")

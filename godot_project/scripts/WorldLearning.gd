@@ -53,12 +53,23 @@ func build(owner: Node3D, world: Node3D) -> void:
 	game.add_target("mission_bakery","Bakery Boss · collect Joseph's order",BAKERY+Vector3(0,0,5))
 
 	build_room_shell(SUPERMARKET,Vector3(39,0.3,25),"REGINAS MARKT · 60 ENTDECKUNGEN")
+	village.box(village,SUPERMARKET+Vector3(-7.3,0.55,9),Vector3(2.4,1.1,1.15),Color("8b6044"),true)
+	village.box(village,SUPERMARKET+Vector3(-7.3,1.14,9),Vector3(2.55,0.14,1.25),Color("f4e3ba"))
+	village.sign_text("KASSE · CHECKOUT",SUPERMARKET+Vector3(-7.3,1.9,9.7),2.6,village)
 	place_grid(SUPERMARKET_WORDS,SUPERMARKET,"supermarket",10,3.1)
 	game.add_target("exit_supermarket","Return to the square",SUPERMARKET+Vector3(0,0,11))
 	game.add_target("mission_supermarket","Regina's shopping list",SUPERMARKET+Vector3(0,0,7))
 
 	build_room_shell(STATION,Vector3(35,0.3,21),"BAHNHOF · GLEIS UND FAHRPLAN")
 	place_grid(STATION_WORDS,STATION,"railway_station",6,3.1)
+	for platform in range(1,4):
+		var at := STATION + Vector3(4*platform,0,6)
+		village.sign_text("Gleis %d" % platform,at+Vector3(0,2.8,0),2.7,village)
+		game.add_target("rail-platform-%d" % platform,"Gleis %d" % platform,at)
+	var train_at := STATION + Vector3(15,0,2)
+	village.box(village,train_at,Vector3(2.8,0.3,12),Color("586872"),true)
+	village.asset("train/train-electric-city-a",train_at+Vector3(0,0.2,0),Vector3(2.6,2.8,8))
+	village.box(village,train_at+Vector3(-1.6,0.4,0),Vector3(0.16,0.8,12),Color("e1b45d"),true)
 	game.add_target("exit_station_learning","Return to Wortopia station",STATION+Vector3(0,0,9))
 	game.add_target("mission_station","Platform challenge · find die Fahrkarte",STATION+Vector3(0,0,6))
 
@@ -182,7 +193,17 @@ func place_object(display: String, at: Vector3, location: String, variant: int) 
 	var models = {
 		"das Kissen":"furniture/pillow","der Fernseher":"furniture/televisionModern","der Teppich":"furniture/rugRectangle","die Lampe":"furniture/lampRoundTable","das Fenster":"furniture/wallWindow","die Tür":"furniture/doorway","der Vorhang":"furniture/wallWindow","das Regal":"furniture/bookcaseClosed","das Bücherregal":"furniture/bookcaseOpen","das Buch":"furniture/books","die Pflanze":"furniture/pottedPlant","das Radio":"furniture/radio","der Spiegel":"furniture/bathroomMirror","der Wecker":"furniture/lampRoundTable","der Nachttisch":"furniture/sideTableDrawers","die Kleidung":"furniture/coatRackStanding","die Jacke":"furniture/coatRackStanding","der Pullover":"furniture/coatRackStanding","der Herd":"furniture/kitchenStove","der Backofen":"furniture/kitchenStove","die Spüle":"furniture/kitchenSink","der Schrank":"furniture/kitchenCabinet","der Teller":"food/plate","die Tasse":"food/cup","das Glas":"food/glass","das Messer":"food/cooking-knife","die Gabel":"food/cooking-fork","der Löffel":"food/cooking-spoon","der Topf":"food/pot","die Pfanne":"food/frying-pan","die Flasche":"food/bottle-oil","die Milch":"food/carton","das Ei":"food/egg","der Käse":"food/cheese","die Banane":"food/banana","die Tomate":"food/tomato","die Zwiebel":"food/onion","die Orange":"food/orange","der Kuchen":"food/cake","der Kaffee":"food/cup-coffee","der Tee":"food/cup-tea","der Korb":"food/bag","die Dusche":"furniture/shower","die Badewanne":"furniture/bathtub","die Toilette":"furniture/toilet","das Waschbecken":"furniture/bathroomSink","die Waschmaschine":"furniture/washer"
 	}
-	if models.has(display): visual=village.asset(models[display],Vector3.ZERO,Vector3(1.0,1.25,1.0),root)
+	if location == "railway_station" and display == "der Zug":
+		visual = village.asset("train/train-electric-city-a",Vector3.ZERO,Vector3(0.9,0.9,1.8),root)
+	elif location == "railway_station" and display == "das Gleis":
+		visual = village.asset("train/railroad-rail-straight",Vector3.ZERO,Vector3(1.0,0.2,1.7),root)
+	elif location == "railway_station" and display == "der Automat":
+		visual = village.box(root,Vector3(0,0.7,0),Vector3(0.85,1.4,0.55),Color("cc785a"))
+		village.box(root,Vector3(0,1.03,0.29),Vector3(0.59,0.38,0.04),Color("304d58"))
+	elif location == "railway_station" and display == "der Koffer":
+		visual = village.box(root,Vector3(0,0.5,0),Vector3(0.83,0.86,0.42),Color("a87645"))
+		village.box(root,Vector3(0,0.98,0),Vector3(0.35,0.11,0.11),Color("4d473c"))
+	elif models.has(display): visual=village.asset(models[display],Vector3.ZERO,Vector3(1.0,1.25,1.0),root)
 	elif "bett" in key: visual=village.asset("furniture/bedDouble",Vector3.ZERO,Vector3(2.2,1.1,2.7),root)
 	elif "sofa" in key: visual=village.asset("furniture/loungeSofa",Vector3.ZERO,Vector3(2.4,1.2,1.2),root)
 	elif "stuhl" in key: visual=village.asset("furniture/chairCushion",Vector3.ZERO,Vector3(0.8,1.2,0.8),root)

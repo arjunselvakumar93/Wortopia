@@ -322,7 +322,7 @@ func station() -> void:
 	asset("train/train-electric-city-a",Vector3(0,0.3,36),Vector3(2.8,3.3,8))
 	asset("train/train-electric-city-b",Vector3(0,0.3,44),Vector3(2.8,3.3,8))
 	collider(self,Vector3(0,1.7,36),Vector3(2.8,3.3,8))
-	sign_text("GLEIS 1  •  09:42  •  Willkommen!",Vector3(0,3.8,22.9),8)
+	sign_text("BAHNHOF",Vector3(-6.8,2.9,26.8),3.2)
 	bench(Vector3(-6,0.5,23))
 	bench(Vector3(6,0.5,23))
 

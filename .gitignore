@@ -9,6 +9,15 @@ tools/browser/*
 !tools/browser/static-server.cjs
 !tools/browser/quality-presets-test.cjs
 !tools/browser/ask-john-test.cjs
+!tools/browser/chapter-02-test.cjs
+!tools/browser/chapter-03-test.cjs
+!tools/browser/chapter-04-test.cjs
+!tools/browser/chapter-05-test.cjs
+!tools/browser/chapter-06-test.cjs
+!tools/browser/chapter-07-test.cjs
+!tools/browser/chapter-08-test.cjs
+!tools/browser/chapter-09-test.cjs
+!tools/browser/chapter-10-test.cjs
 .tools/
 evidence/
 *.import
