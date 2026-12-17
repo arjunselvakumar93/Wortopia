@@ -80,6 +80,22 @@ async function investigate({page,click,walk,interact,persisted,checkpoint,load,c
   assert.equal(restored.xp,final.xp);
   assert.equal(restored.coins,final.coins);
   assert.deepEqual(restored.claimed_story_rewards,final.claimed_story_rewards);
+  await close();
+  for (const [quality,y] of [['Low',285],['High',353],['Medium',319]]) {
+    await page.keyboard.press('Escape');
+    await click(450,410);
+    await click(760,243);
+    await click(760,y);
+    await persisted(saved=>saved.graphics_quality===quality);
+    await close();
+    await page.mouse.move(480,258);
+    await page.mouse.down({button:'right'});
+    await page.mouse.move(505,253,{steps:8});
+    await page.mouse.up({button:'right'});
+    await page.mouse.wheel(0,-100);
+    await page.waitForTimeout(600);
+    await snapshot('square-'+quality.toLowerCase());
+  }
   console.log(JSON.stringify({chapter:restored.story.chapter_id,xp:restored.xp,coins:restored.coins,claims:restored.claimed_story_rewards.length}));
 }
 
