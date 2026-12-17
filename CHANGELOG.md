@@ -4,6 +4,8 @@ Notable Wortopia changes follow [Keep a Changelog](https://keepachangelog.com/en
 
 ## [0.6.1] — Story feature branch
 
+- Added the Where Is Tiger? investigation with a missing-cat poster, witness interviews, physical clues and a garden reunion.
+
 - Added Raayan’s Kitchen after The Missing Train. Players gather measured ingredients, prepare soup at six restaurant stations and rebuild the recipe in German. Cooking checkpoints share the existing schema 5 save.
 
 - Added The Missing Train with station discoveries, a fictional timetable, ticket purchase, platform reassignment and a sentence-building finale.

@@ -97,7 +97,7 @@
       ]
     },
     {
-      "id":"chapter-08","title":"Raayan’s Kitchen","completion":"Guten Appetit! Chapter 9 · Where Is Tiger? is a future update.","unlocks":"chapter-09",
+      "id":"chapter-08","title":"Raayan’s Kitchen","completion":"Guten Appetit! Start Where Is Tiger? in the journal.","unlocks":"chapter-09",
       "objectives":[
         {"id":"meet-chef","text":"Visit Raayan inside the restaurant east of the square","xp":10,"coins":0},
         {"id":"tour-kitchen","text":"Inspect the nine kitchen tools beyond the dining room · J shows the list","xp":10,"coins":0},
@@ -107,7 +107,19 @@
         {"id":"sort-recipe","text":"Put Raayan’s mixed-up instructions in order with him","xp":15,"coins":0},
         {"id":"serve-friends","text":"Return to Raayan for the meal","xp":20,"coins":20}
       ]
+    },
+    {
+      "id":"chapter-09","title":"Where Is Tiger?","completion":"Tiger is home! Chapter 10 · The Town Festival is a future update.","unlocks":"chapter-10",
+      "objectives":[
+        {"id":"missing-tiger","text":"Meet Alex by the town square","xp":10,"coins":0},
+        {"id":"cat-poster","text":"Build Tiger’s missing-cat poster with Alex","xp":10,"coins":0},
+        {"id":"interview-witnesses","text":"Talk to Joseph, Elisa and Raayan around town","xp":15,"coins":0},
+        {"id":"inspect-clues","text":"Inspect Tiger’s bowl, paw prints and toy","xp":10,"coins":0},
+        {"id":"deduce-location","text":"Review the evidence with Alex","xp":15,"coins":0},
+        {"id":"find-tiger","text":"Follow the paw prints into the garden","xp":15,"coins":0},
+        {"id":"tiger-reunion","text":"Return to Alex and report where Tiger was","xp":20,"coins":20}
+      ]
     }
   ],
-  "planned_chapters": ["chapter-09"]
+  "planned_chapters": ["chapter-10"]
 }

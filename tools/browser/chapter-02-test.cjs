@@ -147,6 +147,11 @@ async function run(chapter = 2) {
     await persisted(saved => saved.story.chapter_id === `chapter-0${chapter}`);
     await snapshot('start');
     await click(383, 594);
+    if(chapter===9) {
+      await require('./chapter-09-test.cjs')({page,click,interact,walk,persisted,checkpoint,load,continueGame,snapshot,seed});
+      assert.deepEqual(errors, []);
+      return;
+    }
     if(chapter===8) {
       await require('./chapter-08-test.cjs')({page,click,interact,walk,persisted,checkpoint,load,continueGame,snapshot,seed});
       assert.deepEqual(errors, []);

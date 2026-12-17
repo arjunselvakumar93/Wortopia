@@ -147,14 +147,15 @@ func interact(g, id: String) -> bool:
 		_: return false
 	return true
 
-func journal(g,p) -> String:
+func journal(g,p,can_start_next: bool = false) -> String:
 	var q: Dictionary = g.state.data.cooking_quest
 	g.button(p,"Rezept",Rect2(230,496,135,48),func(): recipe_card(g))
 	g.button(p,"Wortopedia",Rect2(475,91,180,38),func(): g.open_learning("grammar"))
-	g.button(p,"Food practice",Rect2(375,496,165,48),func(): g.open_learning("vocabulary","food"))
-	g.button(p,"Ask John",Rect2(550,496,145,48),func():
-		g.open_ask_john()
-		g.modal.preset("Why is the plural die Kartoffeln? How do I give simple cooking instructions?"))
+	if not can_start_next:
+		g.button(p,"Food practice",Rect2(375,496,165,48),func(): g.open_learning("vocabulary","food"))
+		g.button(p,"Ask John",Rect2(550,496,145,48),func():
+			g.open_ask_john()
+			g.modal.preset("Why is the plural die Kartoffeln? How do I give simple cooking instructions?"))
 	var lines := PackedStringArray(["\nRAAYANS KÜCHE",AMOUNTS])
 	for id in Recipe.TOOLS: lines.append(("✓ " if id in q.seen else "○ ")+Recipe.TOOLS[id][0])
 	for id in q.basket: lines.append("%d × %s" % [q.basket[id],Recipe.INGREDIENTS[id][2]])

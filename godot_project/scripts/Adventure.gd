@@ -61,6 +61,7 @@ var postal_quest = preload("res://scripts/PostalQuest.gd").new()
 var train_quest = preload("res://scripts/TrainQuest.gd").new()
 var cooking_quest = preload("res://scripts/CookingQuest.gd").new()
 var soup_dish: Node3D
+var investigation = preload("res://scripts/InvestigationQuest.gd").new()
 var departures_display := Label3D.new()
 var displayed_rail_event := "uninitialized"
 var postal_sign: Label3D
@@ -102,6 +103,7 @@ func _ready() -> void:
 	npc("elisa_rail","Elisa","character-female-d",WorldLearning.STATION+Vector3(10,0,3)).hide()
 	npc("victor_rail","Victor","character-male-e",WorldLearning.STATION+Vector3(12,0,3)).hide()
 	npc("elisa_dinner","Elisa","character-female-d",cooking_quest.Kitchen.place("serve")+Vector3(1.7,0,1.3)).hide()
+	investigation.build(self)
 	departures_display.position = WorldLearning.STATION + Vector3(0,2.4,-9.6)
 	departures_display.font_size = 44
 	departures_display.pixel_size = 0.006
@@ -595,6 +597,8 @@ func update_hud() -> void:
 		chapter_heading.text = "CHAPTER 07  /  THE MISSING TRAIN"
 	elif state.data.story.chapter_id == "chapter-08":
 		chapter_heading.text = "CHAPTER 08  /  RAAYAN'S KITCHEN"
+	elif state.data.story.chapter_id == "chapter-09":
+		chapter_heading.text = "CHAPTER 09  /  WHERE IS TIGER?"
 	soup_dish.visible = "chapter-08" in state.data.get("completed_chapters",[]) or (state.data.story.chapter_id == "chapter-08" and cooking_quest.stage(self) >= 5)
 	actors.elisa_dinner.root.visible = friend_target_available("elisa_dinner")
 	var location_names = {"town":"Wortopia · Marktplatz","home":"Lindenhof · Leo's apartment","bakery":"Joseph's bakery","apartment_learning":"Leo's apartment · four rooms","bakery_learning":"Joseph's bakery · Backstube","supermarket":"Regina's supermarket","railway_learning":"Wortopia railway station","school":"German school · John Durairaj","hospital":"Hospital · Doctor Angel","restaurant":"Raayan's restaurant","library":"Wortopia library","post_office":"Post office · David","town_hall":"Town hall · Micheal","clothing_shop":"Clothing shop","workplace":"Workplace · Office","police_station":"Police station · Alex","park":"Town park and streets"}
@@ -610,6 +614,8 @@ func update_hud() -> void:
 		navigation.text = "Shopping list and basket · J"
 
 func friend_target_available(id: String) -> bool:
+	if id == "tiger" or id == "investigation-alex" or id.begins_with("tiger-") or id.begins_with("clue-") or id.begins_with("witness-"):
+		return investigation.available(self,id)
 	if id == "elisa_dinner": return state.data.story.chapter_id == "chapter-08" and cooking_quest.stage(self) >= 5
 	if id.begins_with("cook-") or id.begins_with("pantry-"): return state.data.story.chapter_id == "chapter-08"
 	if id == "rail-board": return state.data.story.chapter_id == "chapter-07"
@@ -634,6 +640,7 @@ func friend_target_available(id: String) -> bool:
 	return (id!="victor_park" or at_park) and (id!="victor" or not at_park)
 
 func objective_position() -> Vector3:
+	if state.data.story.chapter_id == "chapter-09": return investigation.goal(self)
 	if state.data.story.chapter_id == "chapter-08": return cooking_quest.goal(self)
 	if state.data.story.chapter_id == "chapter-07":
 		if train_quest.step(self) in [1,5] and room == "railway_learning":
@@ -723,8 +730,16 @@ func _process(delta: float) -> void:
 		performance_reported = true
 		print("RENDER_METRICS ",JSON.stringify({"fps":Engine.get_frames_per_second(),"draw_calls":Performance.get_monitor(Performance.RENDER_TOTAL_DRAW_CALLS_IN_FRAME),"primitives":Performance.get_monitor(Performance.RENDER_TOTAL_PRIMITIVES_IN_FRAME),"static_memory_mb":Performance.get_monitor(Performance.MEMORY_STATIC)/1048576.0,"sun_shadows":sun_light.shadow_enabled}))
 	if cat:
+		var searching: bool = state.data.story.chapter_id == "chapter-09" and investigation.stage(self) < 7
+		cat.visible = not searching or investigation.available(self,"tiger-found")
+		if searching: cat.position = investigation.Evidence.GARDEN
+		elif is_equal_approx(cat.position.x,investigation.Evidence.GARDEN.x): cat.position = investigation.Evidence.SQUARE
 		cat.rotation.y = sin(clock*0.7)*0.4
 		cat.position.y = 0.12+maxf(0,sin(clock*2))*0.04
+	actors["investigation-alex"].root.visible = investigation.available(self,"investigation-alex")
+	for id in investigation.Evidence.WITNESSES:
+		actors["witness-"+id].root.visible = investigation.available(self,"witness-"+id)
+	for prop in investigation.props: prop.visible = investigation.available(self,"clue-prints") or investigation.available(self,"tiger-garden")
 	if screen == "menu":
 		scene_camera.position = Vector3(24+sin(clock*0.07)*3,18,30)
 		scene_camera.look_at(Vector3(0,1.5,0))
@@ -831,6 +846,7 @@ func react(id: String, animation: String) -> void:
 		get_tree().create_timer(2).timeout.connect(func(): if is_instance_valid(anim): anim.play("idle",0.2))
 
 func interact(id: String) -> void:
+	if state.data.story.chapter_id == "chapter-09" and investigation.interact(self,id): return
 	if state.data.story.chapter_id == "chapter-08" and cooking_quest.interact(self,id): return
 	if state.data.story.chapter_id == "chapter-07" and train_quest.interact(self,id): return
 	if state.data.story.chapter_id == "chapter-06" and postal_quest.talk(self,id):
@@ -1243,7 +1259,13 @@ func journal() -> void:
 				open_ask_john()
 				modal.preset("Why does abfahren become fährt ab?"))
 	if state.data.story.chapter_id == "chapter-08":
-		result += cooking_quest.journal(self,p)
+		result += cooking_quest.journal(self,p,can_start_next)
+	if state.data.story.chapter_id == "chapter-09":
+		result += "\n"+investigation.notes(self)+"\n"
+		button(p,"Wortopedia",Rect2(475,91,180,38),func(): open_learning("grammar"))
+		button(p,"Ask John",Rect2(490,496,210,48),func():
+			open_ask_john()
+			modal.preset("How do I describe a cat in German?"))
 	result += "\nLOCATION DISCOVERY\n"
 	var journal_locations = ["apartment_living","apartment_bedroom","apartment_kitchen","apartment_bathroom","bakery","supermarket","railway_station"]
 	journal_locations.append_array(WorldLearning.TOWN_INTERIORS.keys())
