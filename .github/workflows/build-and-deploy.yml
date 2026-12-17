@@ -95,7 +95,11 @@ jobs:
           trap 'kill "$server_pid"' EXIT
           GAME_URL=http://127.0.0.1:8765/ node tools/browser/smoke.cjs
       - name: Play story chapters in Chromium
-        if: startsWith(github.ref, 'refs/heads/feature/v061-chapter-') || startsWith(github.head_ref, 'feature/v061-chapter-')
+        if: >-
+          startsWith(github.ref, 'refs/heads/feature/v061-chapter-') ||
+          startsWith(github.head_ref, 'feature/v061-chapter-') ||
+          github.ref == 'refs/heads/feature/v061-performance-optimization' ||
+          github.head_ref == 'feature/v061-performance-optimization'
         timeout-minutes: 75
         shell: bash
         run: |
