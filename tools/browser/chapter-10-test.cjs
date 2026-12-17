@@ -127,7 +127,7 @@ async function festival({page,click,walk,interact,persisted,checkpoint,load,cont
   await click(850,594);
   await page.waitForFunction(()=>window.wortopiaObservation?.screen==='ask_john');
   await snapshot('ask-john');
-  await page.keyboard.press('Escape');
+  await click(1025,103);
   await page.waitForFunction(()=>window.wortopiaObservation?.screen==='play');
   await click(1180,46);
   await click(810,340);
