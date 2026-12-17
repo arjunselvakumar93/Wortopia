@@ -31,7 +31,9 @@ http.createServer((request, response) => {
       'Content-Type': types[path.extname(file)] || 'application/octet-stream',
       'Cross-Origin-Opener-Policy': 'same-origin',
       'Cross-Origin-Embedder-Policy': 'require-corp',
-      'Cache-Control': 'no-store',
+      'Cache-Control': process.env.WORTOPIA_AUDIT_CACHE === '1' && ['.wasm','.pck'].includes(path.extname(file))
+        ? 'public, max-age=600'
+        : 'no-store',
     });
     response.end(data);
   });

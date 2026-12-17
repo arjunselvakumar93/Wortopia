@@ -15,9 +15,13 @@ Local Playwright Chromium, 960 × 540 and the same loopback server and cache hea
 | Browser JS heap at game-ready signal | 8.68 MB | 8.64 MB | 9.12 MB | 11.36 MB |
 | Browser main-thread task time at game-ready signal | 4.48 s | 3.40 s | 4.76 s | 4.80 s |
 
-This is one instrumented pair. An earlier baseline pair measured 3.70 s cold and 3.17 s on reload, so startup timings vary substantially between runs. Reduced menu rendering demand is the clearest result. An eight-second playable town sample measured 3.38 frame callbacks per second before and 2.92 after. The test establishes no gameplay FPS gain on this software renderer. Callback rate is distinct from rendered GPU frames. JavaScript heap excludes WebAssembly linear memory, graphics allocations and other browser processes. No full-process or dedicated GPU memory measurement was obtained. Firefox’s test process crashed while creating a page, before loading either export.
+This is one instrumented pair. An earlier baseline pair measured 3.70 s cold and 3.17 s on reload, so startup timings vary substantially between runs. Reduced menu rendering demand is the clearest result. An eight-second playable town sample measured 3.38 frame callbacks per second before and 2.92 after. The test establishes no gameplay FPS gain on this software renderer. Callback rate is distinct from rendered GPU frames. JavaScript heap excludes WebAssembly linear memory, graphics allocations and other browser processes. No full-process or dedicated GPU memory measurement was obtained.
+
+Headless Firefox first crashed when launched inside the sandbox. Both exports subsequently ran outside it with no recorded browser errors. During concurrent local regression work, the baseline and optimised builds reached the menu at 41.42 s and 33.24 s cold and at 23.03 s and 23.77 s on reload. Menu frame callbacks rose from 14.32 to 37.05 per second cold and from 17.80 to 46.56 on reload. The startup times include contention and the Firefox run did not expose Long Tasks or Chromium’s process metrics.
 
 Both samples retain the first full town render. The long task trace showed stalls overlapping or following the game-ready signal, and it cannot attribute those stalls to specific driver or Wasm functions. A representative physical GPU and a shipping-browser trace are still needed to separate shader warm-up, rendering, compilation and CPU contention. The combined export was 49,330,323 bytes before and 49,329,668 after. The 39,514,754-byte WebAssembly file is unchanged and accounts for about 80% of the export. The game pack is about 9.49 MB.
+
+An offline compression trial with the final export measured 10.19 MB gzip or 8.30 MB Brotli for WebAssembly, and 6.15 MB gzip or 5.41 MB Brotli for the game pack. Those byte counts indicate a possible transfer saving on a server that negotiates compressed responses. The loopback timings used the uncompressed files. The largest raw assets include the two Noto fonts at 2.05 MB and 1.23 MB and individual character models around 0.24–0.27 MB. Neither model simplification nor font subsetting was applied.
 
 ## Changes and trade-offs
 
@@ -29,9 +33,13 @@ Both samples retain the first full town render. The long task trace showed stall
 
 ## Validation and evidence
 
-Local checks passed 176 native story, 17 railway and 63 curriculum checks, 16 Ask John backend tests and five grounded evaluations. Chromium packaged smoke and fresh Chapter 1 onboarding passed. The local fixture-based Chromium Chapters 2–10 regression is running against the optimised export. Results are in `build/perf-regression`.
+Local checks passed 176 native story, 17 railway and 63 curriculum checks, 16 Ask John backend tests and five grounded evaluations. Chromium packaged smoke, fresh Chapter 1 onboarding and all nine fixture-based Chromium journeys for Chapters 2–10 passed on the optimised export. The Chapter 10 run finished with 995 XP, 230 coins and 65 reward claims, including reload and learning-access checks. Results are in `build/perf-regression`. The branch and its validation are local.
 
 Run `node tools/browser/startup-audit.cjs` with `GAME_URL` pointing to the served export. `AUDIT_OUTPUT` selects the output directory and `AUDIT_BROWSER` selects Chromium or Firefox. The tool writes resource timing, long tasks, frame intervals, Chromium process metrics and renderer information. Keep other browser jobs idle during the timing run.
+
+For a cache experiment, set `WORTOPIA_AUDIT_CACHE=1` for both the loopback server and audit. The server then permits caching the Wasm and pack for ten minutes and the audit revisits from a blank page. `AUDIT_PROFILE` optionally selects an isolated persistent browser profile. Confirm cache hits using the measured resource transfer sizes. The default browser regression server still uses `no-store`.
+
+With separate fresh persistent Chromium profiles and caching enabled, both game payloads transferred zero network bytes on revisit. Game-ready time was 3.54 s cold and 3.28 s warm on the baseline, and 3.00 s cold and 2.85 s warm on the optimised build. The warm longest task fell from 4.24 s to 3.33 s. A temporary browser context still transferred both payloads in the cache-enabled experiment, which is why the verified cache-hit result uses persistent profiles.
 
 - [Loading screen](screenshots/performance-loading.png), captured while the actual Wasm request was held in the local browser to keep the panel visible.
 - [Baseline menu](screenshots/performance-baseline-menu.png) and [optimised menu](screenshots/performance-optimized-menu.png).

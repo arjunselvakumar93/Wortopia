@@ -7,11 +7,15 @@ async function main() {
   const output = process.env.AUDIT_OUTPUT || 'build/perf-audit';
   const engine = process.env.AUDIT_BROWSER || 'chromium';
   fs.mkdirSync(output,{recursive:true});
-  const browser = await (engine==='firefox' ? firefox : chromium).launch();
+  const browserType = engine==='firefox' ? firefox : chromium;
+  const profile = process.env.AUDIT_PROFILE;
+  const viewport = {width:960,height:540};
+  const persistent = profile ? await browserType.launchPersistentContext(profile,{viewport}) : null;
+  const browser = persistent ? persistent.browser() : await browserType.launch();
   try {
-    const system = engine==='chromium' ? await browser.newBrowserCDPSession() : null;
+    const system = engine==='chromium' && browser ? await browser.newBrowserCDPSession() : null;
     const gpu = system ? (await system.send('SystemInfo.getInfo')).gpu : null;
-    const page = await browser.newPage({viewport:{width:960,height:540}});
+    const page = persistent ? await persistent.newPage() : await browser.newPage({viewport});
     await page.addInitScript(()=>{
       window.auditLongTasks = [];
       if (PerformanceObserver.supportedEntryTypes.includes('longtask')) {
@@ -29,11 +33,13 @@ async function main() {
     page.on('requestfailed',request=>errors.push(request.url()));
     const results = [];
     for (const phase of ['cold','warm']) {
+      const revisit = phase==='warm' && process.env.WORTOPIA_AUDIT_CACHE==='1';
+      if(revisit) await page.goto('about:blank');
       messages = []; errors = [];
       const start = Date.now();
       const before = cdp ? await cdp.send('Performance.getMetrics') : null;
       const ready = page.waitForEvent('console',{predicate:m=>m.text().includes('WORTOPIA_READY'),timeout:180000});
-      const navigation = phase==='cold' ? page.goto(url,{waitUntil:'commit'}) : page.reload({waitUntil:'commit'});
+      const navigation = phase==='cold' || revisit ? page.goto(url,{waitUntil:'commit'}) : page.reload({waitUntil:'commit'});
       await Promise.all([navigation,ready]);
       const menuMs = Date.now()-start;
       const after = cdp ? await cdp.send('Performance.getMetrics') : null;
@@ -70,13 +76,16 @@ async function main() {
       }
       results.push({phase,menuMs,before,after,browserData,gameplay,messages,errors});
     }
-    fs.writeFileSync(path.join(output,`${engine}.json`),JSON.stringify({engine,version:browser.version(),url,gpu,results},null,2));
+    fs.writeFileSync(path.join(output,`${engine}.json`),JSON.stringify({engine,version:browser?.version(),url,gpu,results},null,2));
     if(results.some(result=>result.errors.length)) process.exitCode=1;
     console.log(JSON.stringify(results.map(({phase,menuMs,browserData,messages,errors})=>({
       phase,menuMs,longTasks:browserData.longTasks?.length,maxLongTask:Math.max(0,...browserData.longTasks.map(e=>e.ms)),
       rafFps:1000*browserData.frames.length/browserData.frames.reduce((a,b)=>a+b,0),
       render:messages.filter(m=>m.startsWith('RENDER_METRICS')),errors
     }))));
-  } finally { await browser.close(); }
+  } finally {
+    if(persistent) await persistent.close();
+    else await browser.close();
+  }
 }
 main().catch(error=>{console.error(error);process.exitCode=1;});
