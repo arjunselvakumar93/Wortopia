@@ -124,8 +124,22 @@ async function festival({page,click,walk,interact,persisted,checkpoint,load,cont
   await snapshot('reloaded');
   const restored = await checkpoint(page);
   for(const key of ['xp','coins','claimed_story_rewards']) assert.deepEqual(restored[key],final[key]);
-  await close();
+  await click(850,594);
+  await page.waitForFunction(()=>window.wortopiaObservation?.screen==='ask_john');
+  await snapshot('ask-john');
+  await page.keyboard.press('Escape');
+  await page.waitForFunction(()=>window.wortopiaObservation?.screen==='play');
+  await click(1180,46);
+  await click(810,340);
+  await page.waitForFunction(()=>window.wortopiaObservation?.screen==='learning');
+  await snapshot('wortopedia');
+  await page.keyboard.press('Escape');
+  await page.waitForFunction(()=>window.wortopiaObservation?.screen==='play');
   await interact(3,4,/^tiger Tiger/);
+  await page.waitForFunction(()=>window.wortopiaObservation?.screen==='learning');
+  await snapshot('tiger-academy');
+  await page.keyboard.press('Escape');
+  await page.waitForFunction(()=>window.wortopiaObservation?.screen==='play');
   await camera('square');
   console.log(JSON.stringify({chapter:restored.story.chapter_id,xp:restored.xp,coins:restored.coins,claims:restored.claimed_story_rewards.length}));
 }
