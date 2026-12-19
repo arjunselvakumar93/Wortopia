@@ -8,6 +8,8 @@ async function attempt({page,click,walk,interact,persisted}) {
   await interact(64.2,-2.5,/^bed /);
   await interact(66.9,-1.3,/^table /);
   await interact(69,-3,/^fridge /);
+  await walk(69,-1.6);
+  await walk(66,-1.6);
   await walk(66,4);
   await interact(66,4,/^exit_home /);
   await interact(-9,-1,/^angel /i);

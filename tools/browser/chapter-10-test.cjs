@@ -25,8 +25,8 @@ async function festival({page,click,walk,interact,persisted,checkpoint,load,cont
   const mayor = () => interact(1,9,/festival-mayor/);
   if (seed.room === 'restaurant') {
     await interact(416,10.5,/exit_location:restaurant/);
-    await walk(22,12);
-    await walk(1,12);
+    await walk(22,13);
+    await walk(1,13);
   }
   await mayor();
   await snapshot('mayor');
