@@ -133,6 +133,9 @@ jobs:
           if [[ -f tools/browser/study-library-test.cjs ]]; then
             WORTOPIA_CHAPTER_FIXTURE="$XDG_DATA_HOME/Wortopia/completed_chapter_10_fixture.json" node tools/browser/study-library-test.cjs
           fi
+          if [[ -f tools/browser/continuous-campaign-test.cjs ]]; then
+            node tools/browser/continuous-campaign-test.cjs
+          fi
       - name: Preserve browser diagnostics
         if: always()
         uses: actions/upload-artifact@v4

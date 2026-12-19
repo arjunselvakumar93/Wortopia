@@ -17,7 +17,7 @@ async function attempt({page,click,walk,interact,persisted}) {
   await walk(-4,8);
   await walk(13,8);
   await interact(13,-4.5,/^bakery /i);
-  await interact(96,-3.3,/^joseph /i);
+  await interact(96,-0.65,/^joseph /i);
   await click(480,633);
   await click(480,633);
   await click(480,633);
