@@ -11,12 +11,18 @@ const ACTORS := {
 }
 const PRODUCTS := {"bread":["das Brot","food/bread"],"apple":["der Apfel","food/apple"],"cake":["der Kuchen","food/cake"]}
 var decorations: Array[Node3D] = []
+var ordinary_positions: Dictionary = {}
+var ordinary_ids: Dictionary = {}
+var festival_placements := false
 
 func build(g) -> void:
 	for id in ACTORS:
 		if id == "msd": continue
 		var actor: Dictionary = g.actors[ACTORS[id][0]]
-		g.npc("festival-"+id,actor.title,actor.file,ACTORS[id][1]).hide()
+		ordinary_positions[id] = actor.root.position
+		ordinary_ids[ACTORS[id][0]] = true
+		g.actors["festival-"+id] = actor
+		g.add_target("festival-"+id,actor.title,ACTORS[id][1])
 	for id in PRODUCTS:
 		var at := Vector3(8+4*PRODUCTS.keys().find(id),0,13)
 		decorations.append(g.village.asset(PRODUCTS[id][1],at,Vector3(0.65,0.65,0.65)))
@@ -35,16 +41,32 @@ func stage(g) -> int:
 	return g.state.data.story.completed_objectives.size()
 
 func update_world(g) -> void:
-	for id in ACTORS:
-		if id != "msd": g.actors["festival-"+id].root.visible = active(g)
+	var use_festival: bool = active(g) and g.room == "town"
+	if use_festival or festival_placements:
+		for id in ordinary_positions:
+			var actor: Node3D = g.actors["festival-"+id].root
+			if use_festival != festival_placements:
+				actor.position = ACTORS[id][1] if use_festival else ordinary_positions[id]
+			if use_festival:
+				actor.show()
+			elif id in ["david","elisa","victor"]:
+				actor.hide()
+			else:
+				actor.show()
+	festival_placements = use_festival
 	for prop in decorations: prop.visible = active(g)
+
+func replaces_ordinary_target(g,id: String) -> bool:
+	return active(g) and g.room == "town" and ordinary_ids.has(id)
 
 func available(g,id: String) -> bool:
 	if not active(g): return false
-	if id == "festival-mayor" or id == "festival-john": return true
 	var q: Dictionary = g.state.data.festival_quest
+	if id.begins_with("festival-cook-"):
+		return g.room == "restaurant" and stage(g)>0 and "festival-meal" not in q.done
+	if g.room != "town": return false
+	if id == "festival-mayor" or id == "festival-john": return true
 	if id.begins_with("festival-stock-"): return stage(g)>0 and "festival-market" not in q.done
-	if id.begins_with("festival-cook-"): return stage(g)>0 and "festival-meal" not in q.done
 	return stage(g)>0
 
 func complete(g,id: String) -> void:

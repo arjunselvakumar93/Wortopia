@@ -1,6 +1,6 @@
 # Wortopia
 
-The v0.6.1 development branches contain the ten-chapter A1 adventure and schema 5 save support. The quality branch adds a Study Library and reproducible study exports. The live preview below remains the separately published v0.5.0 build. [Development learning resources](docs/learning/a1/README.md) · [Performance audit](docs/V061_PERFORMANCE_AUDIT.md) · [Release readiness](docs/V061_RELEASE_READINESS.md)
+The v0.6.1 development branches contain the ten-chapter A1 adventure and schema 5 save support. The quality branch adds a Study Library and reproducible study exports. The last published preview was v0.5.0; its Pages URL returned HTTP 404 during the 19 December 2026 release check. [Development learning resources](docs/learning/a1/README.md) · [Performance audit](docs/V061_PERFORMANCE_AUDIT.md) · [Release readiness](docs/V061_RELEASE_READINESS.md)
 
 > **Don't just learn German. Live it.**
 
@@ -15,7 +15,7 @@ Wortopia is a cozy, browser-playable 3D German-learning adventure built with God
 
 ![Wortopia town square with Leo, Monica, Angel, Joseph and Tiger](docs/screenshots/v031-web-gameplay.png)
 
-## What is playable
+## Public preview (v0.5.0)
 
 - An opening story chapter: arrive by train, meet Monica, explore Leo's home, introduce yourself to Angel, and order from Joseph.
 - Physical vocabulary discovery across a four-room apartment, bakery, supermarket, railway station, school, hospital, restaurant, library, post office, town hall, clothing shop, workplace, police station, and park.
@@ -27,7 +27,15 @@ Wortopia is a cozy, browser-playable 3D German-learning adventure built with God
 - Schema-4 local saves for story state, inventory, rewards, learning history, graphics preferences, and discoveries.
 - An Ask John preview at the German school and Academy: cited vocabulary/grammar help, supported sentence corrections, contextual exercise suggestions, and an offline Wortopedia fallback.
 
-The current release is an A1 foundation and one complete opening chapter—not full A1/A2 coverage. Ask John is a first constrained vertical slice, not a general chatbot or comprehensive writing assessor. Speaking assessment, cloud accounts, human linguistic sign-off for generated answers, and advanced analytics remain roadmap work.
+The public preview covers an A1 foundation and one complete opening chapter. Ask John provides a constrained reference and correction workflow. Speaking assessment, cloud accounts, independent linguistic sign-off and advanced analytics remain roadmap work.
+
+## v0.6.1 development
+
+The ten completed story chapters span arrival in Lindenhof, bakery and shopping missions, grammar and friendships, postal delivery, train travel, cooking, the search for Tiger and the town festival. The schema 5 save stores chapter history and one-time rewards. The Study Library allows topic and word-type filtering, German and English search, grammar and chapter revision, persistent bookmarks and contextual tutor prompts. Vocabulary CSV and Anki TSV downloads are created on demand from the runtime catalog.
+
+![Study Library navigation](docs/screenshots/v061-study-library.png)
+
+[Browse A1 learning materials](docs/learning/a1/README.md) · [Study architecture](docs/LEARNING_RESOURCES.md) · [A1 coverage matrix](docs/V061_A1_COVERAGE_MATRIX.md) · [Technical interview guide](docs/TECHNICAL_GUIDE.md)
 
 ## See the world
 
@@ -76,10 +84,11 @@ flowchart LR
     Academy -->|minimal context| Tutor[Optional FastAPI Ask John]
     Tutor --> RAG[LangGraph + Chroma retrieval]
     RAG --> Catalog
-    World --> Save[Schema-4 local save]
+    World --> Save[Local save · schema 5 in development]
     Academy --> Save
     Source[960-row source] --> Reconcile[Import + reconciliation]
     Reconcile --> Catalog
+    Catalog --> Library[Study Library and generated notes]
     Actions[GitHub Actions] --> Tests[Godot + browser gates]
     Tests --> Pages[GitHub Pages]
 ```
@@ -157,7 +166,7 @@ The live site publishes the validated static Godot files in `docs/`. A green exp
 ## Current limitations and roadmap
 
 - The v0.4.x town interiors are functional learning spaces built from the current CC0 asset library; bespoke medical, postal, civic, and clothing models remain a visual-art refinement opportunity.
-- Only Chapter 1 currently has a complete playable mission chain; Chapters 2–10 are planned story expansions.
+- The public preview has Chapter 1. The development branch completes the A1 storyline through Chapter 10, with fixture-based regression coverage.
 - Browser speech availability varies by operating system and installed voices; prerecorded audio covers 60 listening prompts.
 - Writing evaluation is deterministic and structured. It is not comprehensive free-form or AI assessment.
 - Speaking practice and assessment are not implemented.

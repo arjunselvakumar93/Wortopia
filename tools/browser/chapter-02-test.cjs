@@ -128,6 +128,7 @@ async function run(chapter = 2, libraryJourney = null) {
       await click(480,633);
       const saved = await persisted(s=>s.story.chapter_id==='chapter-01' && s.story.completed_objectives.length===1);
       assert.equal(saved.items.filter(item=>item==='Key: Apartment keys').length,1);
+      if(libraryJourney) await libraryJourney({page,click,interact,walk,persisted,checkpoint,load,continueGame,seed:saved});
       assert.deepEqual(errors,[]);
       console.log(JSON.stringify({chapter:saved.story.chapter_id,objectives:saved.story.completed_objectives,errors}));
       return;

@@ -667,6 +667,14 @@ func festival_chapter() -> void:
 	var coins: int = game.state.data.coins
 	check(not game.State.new().activate_chapter("chapter-10"),"Only a completed investigation unlocks the festival")
 	check(game.state.activate_chapter("chapter-10"),"Activate The Town Festival")
+	check(game.actors["festival-raayan"].root == game.actors.raayan.root and game.actors["festival-john"].root == game.actors.john.root,"Festival roles reuse ordinary NPC instances")
+	var prior_room: String = game.room
+	game.room = "town"
+	quest.update_world(game)
+	check(quest.replaces_ordinary_target(game,"raayan") and game.actors.raayan.root.position == quest.ACTORS.raayan[1],"Festival placement replaces the ordinary interaction point")
+	game.room = prior_room
+	quest.update_world(game)
+	check(not quest.replaces_ordinary_target(game,"raayan") and game.actors.raayan.root.position == quest.ordinary_positions.raayan,"Interior entry restores the ordinary actor placement")
 	game.interact("festival-mayor")
 	choose("Ich helfe")
 	game.interact("festival-elisa")

@@ -648,9 +648,11 @@ func update_hud() -> void:
 		navigation.text = "Basket progress · J opens your order"
 	if shopping_quest.active(self) and shopping_quest.step(self) == 3:
 		navigation.text = "Shopping list and basket · J"
+	festival.update_world(self)
 
 func friend_target_available(id: String) -> bool:
 	if id.begins_with("festival-"): return festival.available(self,id)
+	if festival.replaces_ordinary_target(self,id): return false
 	if id == "tiger" or id == "investigation-alex" or id.begins_with("tiger-") or id.begins_with("clue-") or id.begins_with("witness-"):
 		return investigation.available(self,id)
 	if id == "elisa_dinner": return state.data.story.chapter_id == "chapter-08" and cooking_quest.stage(self) >= 5
