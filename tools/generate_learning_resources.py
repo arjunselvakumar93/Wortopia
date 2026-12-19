@@ -10,6 +10,7 @@ CATALOG = ROOT / "godot_project/curriculum/a1/catalog.json"
 STORY = ROOT / "godot_project/story/catalog.json"
 OUT = ROOT / "docs/learning/a1"
 CHAPTER_TOPICS = ROOT / "godot_project/curriculum/a1/study_chapters.json"
+GRAMMAR_GUIDANCE = ROOT / "godot_project/curriculum/a1/study_grammar.json"
 
 
 def load(path):
@@ -56,10 +57,15 @@ def generate():
                 lines.append(f"\n- {word['display_german']} ({word['id']}): " + ", ".join(f"{key} {value}" for key, value in word["conjugations"].items()) + "\n")
         files[filename] = "".join(lines)
     grammar_notes = ["# A1 grammar\n\n", disclaimer]
+    guidance = load(GRAMMAR_GUIDANCE)
+    if set(guidance) != {row["id"] for row in grammar}:
+        raise ValueError("Grammar guidance must reference all existing grammar IDs")
     for row in grammar:
         if not set(row["related_topics"]) <= topic_ids:
             raise ValueError(f"Invalid grammar topic {row['id']}")
         grammar_notes.append(f"## {row['title']} ({row['id']})\n\n{row['explanation']}\n\n- German: {row['example_de']}\n- English: {row['example_en']}\n- Common mistake: {row['common_mistake']}\n- Topics: {', '.join(row['related_topics'])}\n\n")
+        rule, example, translation, question, answer = guidance[row["id"]]
+        grammar_notes.append(f"**Study explanation (authored, review pending):** {rule}\n\n- {example}\n- {translation}\n\nPractice: {question}\n\nAnswer: {answer}\n\n")
         exercise = next((e for e in catalog["reading"] if e["topic"] in row["related_topics"]), None)
         if exercise:
             grammar_notes.append(f"Topic revision ({exercise['id']}): {exercise['text']} {exercise['question']}\n\nAnswer: {exercise['answer']}\n\n")
@@ -92,6 +98,37 @@ def generate():
         combined.append(files[filename])
     files["downloads/wortopia-a1-chapter-revision.md"] = "\n".join(combined)
     files["downloads/wortopia-a1-grammar-notes.md"] = files["grammar/README.md"]
+    def word_list(title, rows):
+        return f"# {title}\n\n"+disclaimer+"\n".join(
+            f"- **{row['display_german']}** — {row['english']} ({row['id']})"
+            for row in rows
+        )+"\n"
+    files["revision/essential-verbs.md"] = word_list("Verbs for A1 revision", [w for w in words if w["part_of_speech"] == "verb"])
+    files["revision/essential-nouns.md"] = word_list("Nouns for A1 revision", [w for w in words if w["part_of_speech"] == "noun"])
+    files["revision/useful-sentences.md"] = word_list("Useful expressions and sentences", [w for w in words if w["part_of_speech"] == "expression" or w["topic"] == "sentences"])
+    files["revision/articles-and-plurals.md"] = "# Articles and plurals\n\n"+disclaimer+"\n".join(
+        f"- {w['display_german']} — {w['plural'] or 'Plural pending verification'} ({w['id']})"
+        for w in words if w["part_of_speech"] == "noun"
+    )
+    files["revision/common-mistakes.md"] = "# Common mistakes\n\n"+disclaimer+"\n".join(
+        f"- {g['title']} ({g['id']}): {g['common_mistake']}" for g in grammar
+    )
+    files["revision/everyday-conversations.md"] = "# Everyday conversations\n\n"+disclaimer+(
+        "## Introductions\n\nA: Wie heißt du? — What's your name?\n\nB: Ich heiße Leo. — My name is Leo.\n\n"
+        "## Shopping\n\nA: Was möchten Sie? — What would you like?\n\nB: Drei Brote, bitte. — Three loaves, please.\n\n"
+        "## Invitations\n\nA: Möchtest du mit uns feiern? — Would you like to celebrate with us?\n\nB: Ja, sehr gern! — Yes, gladly!\n\n"
+        "These are authored revision dialogues. Related topics: personal, food, shopping, hobbies, greetings. Independent review is pending.\n"
+    )
+    files["revision/self-assessment.md"] = "# A1 self-assessment\n\n"+disclaimer+"\n".join(
+        f"- {e['id']}: {e['text']} {e['question']}\n  - Answer: {e['answer']}\n"
+        for e in catalog["reading"][:12]
+    )
+    files["revision/a1-revision-guide.md"] = "# Printable A1 revision guide\n\n"+disclaimer+(
+        "Work through the chapters, practise difficult vocabulary and review grammar. Use written prompts and recordings where available.\n\n"
+        "1. Introductions and greetings\n2. Shopping and quantities\n3. Questions and sentence order\n4. Friends and invitations\n5. Directions and transport\n6. Cooking and descriptions\n7. Festival revision\n\n"
+        "Review your mistakes in Academy and choose further practice in family, health, employment and education.\n"
+    )
+    files["downloads/wortopia-a1-vocabulary.md"] = "\n".join(files[name] for name in sorted(files) if name.startswith("vocabulary/"))
     for name, delimiter, fields in [
         ("wortopia-a1-vocabulary.csv", ",", columns),
         ("wortopia-a1-flashcards.tsv", "\t", ["display_german", "english", "id"]),
@@ -101,7 +138,7 @@ def generate():
         if delimiter == ",": writer.writerow(fields)
         writer.writerows([row.get(field, "") for field in fields] for row in words)
         files[f"downloads/{name}"] = buffer.getvalue()
-    files["README.md"] = "# A1 Study Library\n\n" + disclaimer + f"{len(words)} entries · {len(topics)} topics · {len(grammar)} grammar lessons · {len(chapters)} chapter notes\n\n## Vocabulary\n\n" + "\n".join(links) + "\n\n## Grammar\n\n[Grammar lessons](grammar/README.md)\n\n## Chapter revision\n\n" + "\n".join(chapter_links) + "\n\n## Downloads\n\n" + "\n".join(f"- [{Path(name).name}]({name})" for name in sorted(files) if name.startswith("downloads/")) + "\n"
+    files["README.md"] = "# A1 Study Library\n\n" + disclaimer + f"{len(words)} entries · {len(topics)} topics · {len(grammar)} grammar lessons · {len(chapters)} chapter notes\n\n## Vocabulary\n\n" + "\n".join(links) + "\n\n## Grammar\n\n[Grammar lessons](grammar/README.md)\n\n## Chapter revision\n\n" + "\n".join(chapter_links) + "\n\n## Revision guides\n\n" + "\n".join(f"- [{Path(name).stem.replace('-', ' ').title()}]({name})" for name in sorted(files) if name.startswith("revision/")) + "\n\n## Downloads\n\n" + "\n".join(f"- [{Path(name).name}]({name})" for name in sorted(files) if name.startswith("downloads/")) + "\n"
     return {name: content.rstrip()+"\n" if name.endswith(".md") else content for name, content in files.items()}
 
 

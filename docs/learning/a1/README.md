@@ -50,9 +50,21 @@ Source: Wortopia's canonical curriculum and authored story. Independent linguist
 - [Where Is Tiger?](chapters/chapter-09-notes.md)
 - [The Town Festival](chapters/chapter-10-notes.md)
 
+## Revision guides
+
+- [A1 Revision Guide](revision/a1-revision-guide.md)
+- [Articles And Plurals](revision/articles-and-plurals.md)
+- [Common Mistakes](revision/common-mistakes.md)
+- [Essential Nouns](revision/essential-nouns.md)
+- [Essential Verbs](revision/essential-verbs.md)
+- [Everyday Conversations](revision/everyday-conversations.md)
+- [Self Assessment](revision/self-assessment.md)
+- [Useful Sentences](revision/useful-sentences.md)
+
 ## Downloads
 
 - [wortopia-a1-chapter-revision.md](downloads/wortopia-a1-chapter-revision.md)
 - [wortopia-a1-flashcards.tsv](downloads/wortopia-a1-flashcards.tsv)
 - [wortopia-a1-grammar-notes.md](downloads/wortopia-a1-grammar-notes.md)
 - [wortopia-a1-vocabulary.csv](downloads/wortopia-a1-vocabulary.csv)
+- [wortopia-a1-vocabulary.md](downloads/wortopia-a1-vocabulary.md)

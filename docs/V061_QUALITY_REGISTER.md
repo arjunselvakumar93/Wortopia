@@ -15,6 +15,6 @@ The Study Library uses the existing catalog and save bookmarks. Reading or expor
 
 ## Status
 
-The latest local suites passed 179 story checks, 17 railway checks, 63 curriculum checks, 16 backend tests and five grounded evaluations. Resource generation produced 42 files and passed the deterministic freshness check. Browser coverage and comparable new performance measurements are in progress. The hosted optimisation baseline passed all ten Chromium chapter checks. The new branch requires its own full validation.
+The latest local suites passed 179 story checks, 17 railway checks, 63 curriculum checks, 16 backend tests and five grounded evaluations. Resource generation now produces 51 files and passed the deterministic freshness check and three generator tests. Browser coverage and comparable new performance measurements are in progress. The hosted optimisation baseline passed all ten Chromium chapter checks. The new branch requires its own full validation.
 
 The first local quality export measured 49,338,860 bytes (9,192 bytes above the performance export). The documentation and pre-generated downloads live outside the PCK. A concurrent no-store Chromium audit reached the ready signal at 3.27 s cold and 7.44 s on reload, with about 25 and 24 frame callbacks per second on the menu. The concurrent workload and variance prevent claiming an improvement or regression in startup. The existing performance audit remains the stronger paired comparison. Hardware GPU, full browser memory and real hosting response headers remain unverified in this checkpoint.

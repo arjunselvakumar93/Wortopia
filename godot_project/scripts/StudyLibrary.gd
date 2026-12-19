@@ -12,11 +12,14 @@ var summary: Label
 var previous: Button
 var next: Button
 var chapter_topics: Dictionary = {}
+var grammar_guidance: Dictionary = {}
 
 func setup(owner: Control) -> void:
 	academy = owner
 	var parsed = JSON.parse_string(FileAccess.get_file_as_string("res://curriculum/a1/study_chapters.json"))
 	if parsed is Dictionary: chapter_topics = parsed
+	parsed = JSON.parse_string(FileAccess.get_file_as_string("res://curriculum/a1/study_grammar.json"))
+	if parsed is Dictionary: grammar_guidance = parsed
 
 func home() -> void:
 	academy.clear_content()
@@ -131,7 +134,10 @@ func show_word(item: Dictionary) -> void:
 	var list := scroll_list()
 	list.add_child(academy.label("Article: "+str(item.article)+" · Plural: "+str(item.plural if not item.plural.is_empty() else "pending verification"),20))
 	list.add_child(academy.label(item.example_de,26))
-	list.add_child(academy.label(item.example_en,20))
+	var translation = academy.label(item.example_en,20)
+	translation.visible = bool(academy.game.state.data.translation)
+	list.add_child(translation)
+	list.add_child(academy.action("Show / hide English example",func(): translation.visible = not translation.visible,false))
 	list.add_child(academy.label(str(item.get("validation","Review pending")),15))
 	var row := HBoxContainer.new()
 	academy.content.add_child(row)
@@ -155,6 +161,17 @@ func grammar_detail(item: Dictionary) -> void:
 	var list := scroll_list()
 	for value in [item.explanation,item.example_de,item.example_en,item.common_mistake]:
 		list.add_child(academy.label(value,22))
+	var notes: Array = grammar_guidance.get(item.id,[])
+	if notes.size() == 5:
+		list.add_child(academy.label("Study explanation · review pending",16))
+		list.add_child(academy.label(notes[0],20))
+		list.add_child(academy.label(notes[1],23))
+		list.add_child(academy.label(notes[2],20))
+		list.add_child(academy.label(notes[3],20))
+		var answer = academy.label(notes[4],20)
+		answer.hide()
+		list.add_child(academy.action("Reveal answer",func(): answer.visible = not answer.visible,false))
+		list.add_child(answer)
 	var row := HBoxContainer.new()
 	academy.content.add_child(row)
 	row.add_child(academy.action("‹ Grammar",show_grammar,false))
