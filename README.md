@@ -1,5 +1,7 @@
 # Wortopia
 
+The v0.6.1 development branches contain the ten-chapter A1 adventure and schema 5 save support. The quality branch adds a Study Library and reproducible study exports. The live preview below remains the separately published v0.5.0 build. [Development learning resources](docs/learning/a1/README.md) · [Performance audit](docs/V061_PERFORMANCE_AUDIT.md) · [Release readiness](docs/V061_RELEASE_READINESS.md)
+
 > **Don't just learn German. Live it.**
 
 [![Play Wortopia](https://img.shields.io/badge/PLAY-WORTOPIA-2e6254?style=for-the-badge)](https://arjunselvakumar93.github.io/Wortopia/)

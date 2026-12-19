@@ -7,6 +7,9 @@ on:
       - 'godot_project/**'
       - 'backend/ask_john/**'
       - 'tools/browser/**'
+      - 'tools/generate_learning_resources.py'
+      - 'tools/test_generate_learning_resources.py'
+      - 'docs/learning/**'
       - '.github/workflows/**'
       - 'docs/index.*'
       - 'docs/build.json'
@@ -59,6 +62,10 @@ jobs:
           python3 -m pip install -e './backend/ask_john[test]'
           python3 -m pytest backend/ask_john/tests
           (cd backend/ask_john && python3 evaluate.py)
+      - name: Check generated study resources
+        run: |
+          python3 tools/test_generate_learning_resources.py
+          python3 tools/generate_learning_resources.py --check
       - name: Play chapter and test checkpoint persistence
         shell: bash
         run: |
@@ -99,7 +106,9 @@ jobs:
           startsWith(github.ref, 'refs/heads/feature/v061-chapter-') ||
           startsWith(github.head_ref, 'feature/v061-chapter-') ||
           github.ref == 'refs/heads/feature/v061-performance-optimization' ||
-          github.head_ref == 'feature/v061-performance-optimization'
+          github.head_ref == 'feature/v061-performance-optimization' ||
+          github.ref == 'refs/heads/feature/v061-quality-and-learning-resources' ||
+          github.head_ref == 'feature/v061-quality-and-learning-resources'
         timeout-minutes: 75
         shell: bash
         run: |
@@ -121,6 +130,9 @@ jobs:
           WORTOPIA_CHAPTER_FIXTURE="$XDG_DATA_HOME/Wortopia/completed_chapter_07_fixture.json" node tools/browser/chapter-08-test.cjs
           WORTOPIA_CHAPTER_FIXTURE="$XDG_DATA_HOME/Wortopia/completed_chapter_08_fixture.json" node tools/browser/chapter-09-test.cjs
           WORTOPIA_CHAPTER_FIXTURE="$XDG_DATA_HOME/Wortopia/completed_chapter_09_fixture.json" node tools/browser/chapter-10-test.cjs
+          if [[ -f tools/browser/study-library-test.cjs ]]; then
+            WORTOPIA_CHAPTER_FIXTURE="$XDG_DATA_HOME/Wortopia/completed_chapter_10_fixture.json" node tools/browser/study-library-test.cjs
+          fi
       - name: Preserve browser diagnostics
         if: always()
         uses: actions/upload-artifact@v4

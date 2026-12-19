@@ -1,5 +1,7 @@
 # Godot
 tools/*
+!tools/generate_learning_resources.py
+!tools/test_generate_learning_resources.py
 !tools/browser/
 tools/browser/*
 !tools/browser/package.json
@@ -19,6 +21,7 @@ tools/browser/*
 !tools/browser/chapter-09-test.cjs
 !tools/browser/chapter-10-test.cjs
 !tools/browser/startup-audit.cjs
+!tools/browser/study-library-test.cjs
 .tools/
 evidence/
 *.import

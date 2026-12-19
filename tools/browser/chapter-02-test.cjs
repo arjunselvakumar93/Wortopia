@@ -37,7 +37,7 @@ async function checkpoint(page, replacement) {
   }, replacement);
 }
 
-async function run(chapter = 2) {
+async function run(chapter = 2, libraryJourney = null) {
   const fixture = chapter === 1 ? null : fs.readFileSync(process.env.WORTOPIA_CHAPTER_FIXTURE, 'utf8');
   const browser = await chromium.launch();
   const errors = [];
@@ -154,6 +154,11 @@ async function run(chapter = 2) {
     await load(true);
     await persisted(matchesFixture);
     await continueGame();
+    if(libraryJourney) {
+      await libraryJourney({page,click,interact,walk,persisted,checkpoint,load,continueGame,seed});
+      assert.deepEqual(errors,[]);
+      return;
+    }
     await page.keyboard.press('j');
     await page.waitForTimeout(900);
     await click(815, 594);

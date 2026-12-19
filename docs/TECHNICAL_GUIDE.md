@@ -1,0 +1,15 @@
+# Technical interview guide
+
+| Concept | How Wortopia uses it | Trade-off and interview explanation |
+|---|---|---|
+| Finite-state progression | `godot_project/scripts/StoryEngine.gd` validates ordered chapter objectives defined in `godot_project/story/catalog.json`. Festival tasks track parallel completion before advancing ordered objectives. | Explain the permitted transition and why a repeated completion cannot award rewards twice. |
+| Data-driven learning | `LearningEngine.gd` validates and indexes the JSON catalog. `LearningScreen.gd` presents activities. `StudyLibrary.gd` reads the same records. | A stable ID joins vocabulary, bookmarks and history. The data still requires linguistic review. |
+| Schema migration | `ChapterState.gd` restores the previous save versions into schema 5 and sanitises quest payloads. | Derive chapter history and reward claims from validated objective progress and retain saved balances. |
+| Idempotency | Story completion advances only the current objective. Discovery rewards are keyed by existing vocabulary IDs. | Reload and duplicate interaction tests demonstrate the reward invariant. |
+| Event-driven UI | Buttons connect callbacks in Academy and the Study Library, where search and filters rebuild a bounded page. | React to user input and avoid rendering thousands of cards at startup. |
+| Resource caching | `Adventure.gd` caches imported packed scenes and model bounds, and indexes vocabulary into spatial cells. Web room construction yields between batches. | Reduce repeated CPU work. Eager world construction is still present, so describe cooperative loading accurately. |
+| WebAssembly and WebGL | Godot uses the pinned single-threaded web template, a shared 3D viewport and saved graphics presets. | Downloading, compiling, constructing and rendering contribute different delays. The menu now reuses a rendered image. |
+| HTTP caching | `tools/browser/startup-audit.cjs` measures resource timings and verifies transfer sizes with persistent profiles. | Browser and delivery server settings affect warm startup. Compression was tested offline. |
+| REST and grounded retrieval | `backend/ask_john/app/main.py` exposes the optional FastAPI gateway, `app/tutor.py` uses LangGraph and `app/knowledge.py` uses LangChain embeddings and an ephemeral Chroma collection. | The default provider is deterministic, uses local sources and returns cited reference answers. Static hosting uses the offline reference interface. |
+| Regression testing | Godot SceneTree checks validate state and curriculum. Playwright exercises actual exported keyboard and mouse controls. Python tests check the gateway and generated study resources. | Independent chapter fixtures provide repeatable coverage; a separate uninterrupted campaign has yet to be verified. |
+| CI | `.github/workflows/build-and-deploy.yml` imports the project, validates native and backend logic, exports once and runs browser journeys. | Pin the engine and preserve test evidence. Feature branch validation is separate from public release integration. |

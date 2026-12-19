@@ -4,6 +4,9 @@ Notable Wortopia changes follow [Keep a Changelog](https://keepachangelog.com/en
 
 ## [0.6.1] — Story feature branch
 
+- Added the Study Library with catalog search, topic and word-type filters, vocabulary bookmarks, grammar and chapter revision, contextual Ask John prompts and on-demand UTF-8 vocabulary downloads.
+- Added reproducible study documents and CSV/TSV exports generated from the existing curriculum and chapter catalog.
+
 - Added The Town Festival with five parallel preparations, John’s cumulative challenge and an A1 storyline completion summary.
 
 - Added the Where Is Tiger? investigation with a missing-cat poster, witness interviews, physical clues and a garden reunion.

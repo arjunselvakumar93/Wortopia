@@ -1,0 +1,1017 @@
+der Name	Name	a1-01-001
+der Vorname	First name	src-01-002
+der Familienname	Family name	src-01-003
+der Nachname	Surname	src-01-004
+das Alter	Age	src-01-005
+die Adresse	Address	a1-01-002
+die Straße	Street	src-01-007
+die Hausnummer	House number	src-01-008
+die Postleitzahl	Postal code	src-01-009
+der Wohnort	Place of residence	src-01-010
+das Land	Country	src-01-011
+die Stadt	City	src-01-012
+die Heimat	Homeland	src-01-013
+die Nationalität	Nationality	src-01-014
+die Sprache	Language	src-01-015
+die Muttersprache	Mother tongue	src-01-016
+der Geburtstag	Birthday	src-01-017
+der Geburtsort	Place of birth	src-01-018
+das Geburtsdatum	Date of birth	src-01-019
+die Telefonnummer	Telephone number	src-01-020
+die E-Mail-Adresse	Email address	src-01-021
+der Beruf	Profession	src-01-022
+männlich	Male	src-01-023
+weiblich	Female	src-01-024
+ledig	Single	src-01-025
+verheiratet	Married	src-01-026
+geschieden	Divorced	src-01-027
+geboren	Born	src-01-028
+persönlich	Personal	src-01-029
+die Familie	Family	a1-02-001
+die Eltern	Parents	src-02-002
+der Vater	Father	a1-02-003
+die Mutter	Mother	a1-02-002
+der Bruder	Brother	a1-02-005
+die Schwester	Sister	a1-02-004
+die Geschwister	Siblings	src-02-007
+der Sohn	Son	src-02-008
+die Tochter	Daughter	src-02-009
+das Kind	Child	src-02-010
+die Kinder	Children	src-02-011
+das Baby	Baby	src-02-012
+die Großeltern	Grandparents	src-02-013
+der Großvater	Grandfather	src-02-014
+die Großmutter	Grandmother	src-02-015
+der Opa	Grandpa	src-02-016
+die Oma	Grandma	src-02-017
+der Onkel	Uncle	src-02-018
+die Tante	Aunt	src-02-019
+der Mann	Man / husband	src-02-020
+die Frau	Woman / wife	src-02-021
+der Freund	Friend / boyfriend	src-02-022
+die Freundin	Friend / girlfriend	src-02-023
+der Nachbar	Male neighbour	src-02-024
+die Nachbarin	Female neighbour	src-02-025
+der Junge	Boy	src-02-026
+das Mädchen	Girl	src-02-027
+die Leute	People	src-02-028
+der Mensch	Human / person	src-02-029
+die Person	Person	src-02-030
+der Herr	Gentleman / Mr.	src-02-031
+der Gast	Guest	src-02-032
+der Kollege	Male colleague	src-02-033
+die Kollegin	Female colleague	src-02-034
+der Partner	Partner	src-02-035
+Hallo	Hello	a1-03-001
+Guten Morgen	Good morning	a1-03-002
+Guten Tag	Good day	a1-03-003
+Guten Abend	Good evening	src-03-004
+Gute Nacht	Good night	src-03-005
+Auf Wiedersehen	Goodbye	a1-03-004
+Auf Wiederhören	Goodbye on the phone	src-03-007
+Tschüss	Bye	src-03-008
+Bis bald	See you soon	src-03-009
+Bis später	See you later	src-03-010
+Willkommen	Welcome	src-03-011
+Danke	Thank you	a1-03-005
+Vielen Dank	Many thanks	src-03-013
+Bitte	Please / you're welcome	src-03-014
+Entschuldigung	Excuse me / sorry	src-03-015
+Es tut mir leid	I am sorry	src-03-016
+Kein Problem	No problem	src-03-017
+Natürlich	Of course	src-03-018
+Genau	Exactly	src-03-019
+Gerne	Gladly	src-03-020
+Herzlichen Glückwunsch	Congratulations	src-03-021
+Alles Gute	All the best	src-03-022
+Viel Glück	Good luck	src-03-023
+Gute Besserung	Get well soon	src-03-024
+Prost	Cheers	src-03-025
+Guten Appetit	Enjoy your meal	src-03-026
+Achtung	Attention / caution	src-03-027
+ich	I	a1-04-001
+du	You (informal singular)	a1-04-002
+er	He	a1-04-003
+sie	She / they	a1-04-004
+es	It	src-04-005
+wir	We	src-04-006
+ihr	You (informal plural)	src-04-007
+Sie	You (formal)	src-04-008
+mich	Me	src-04-009
+dich	You	src-04-010
+ihn	Him	src-04-011
+uns	Us	src-04-012
+euch	You (plural)	src-04-013
+mir	To me	src-04-014
+dir	To you	src-04-015
+ihm	To him	src-04-016
+ihnen	To them	src-04-017
+mein	My	src-04-018
+dein	Your	src-04-019
+sein	His / its	src-04-020
+ihr	Her / their	src-04-021
+unser	Our	src-04-022
+euer	Your (plural)	src-04-023
+Ihr	Your (formal)	src-04-024
+man	One / people in general	src-04-025
+jemand	Someone	src-04-026
+niemand	Nobody	src-04-027
+etwas	Something	src-04-028
+nichts	Nothing	src-04-029
+alles	Everything	src-04-030
+jeder	Everyone / each	src-04-031
+dieser	This	src-04-032
+wer	Who	a1-05-001
+was	What	a1-05-002
+wo	Where	a1-05-003
+wohin	Where to	src-05-004
+woher	Where from	src-05-005
+wann	When	a1-05-004
+warum	Why	a1-05-005
+wie	How	src-05-008
+wie viel	How much	src-05-009
+wie viele	How many	src-05-010
+wie lange	How long	src-05-011
+wie oft	How often	src-05-012
+wie spät	What time	src-05-013
+welcher	Which	src-05-014
+welche	Which	src-05-015
+welches	Which	src-05-016
+null	0	src-06-001
+eins	1	a1-06-001
+zwei	2	a1-06-002
+drei	3	a1-06-003
+vier	4	src-06-005
+fünf	5	src-06-006
+sechs	6	src-06-007
+sieben	7	src-06-008
+acht	8	src-06-009
+neun	9	src-06-010
+zehn	10	a1-06-004
+elf	11	src-06-012
+zwölf	12	src-06-013
+dreizehn	13	src-06-014
+vierzehn	14	src-06-015
+fünfzehn	15	src-06-016
+sechzehn	16	src-06-017
+siebzehn	17	src-06-018
+achtzehn	18	src-06-019
+neunzehn	19	src-06-020
+zwanzig	20	src-06-021
+einundzwanzig	21	src-06-022
+dreißig	30	src-06-023
+vierzig	40	src-06-024
+fünfzig	50	src-06-025
+sechzig	60	src-06-026
+siebzig	70	src-06-027
+achtzig	80	src-06-028
+neunzig	90	src-06-029
+hundert	100	a1-06-005
+tausend	1,000	src-06-031
+eine Million	1,000,000	src-06-032
+die Zeit	Time	src-07-001
+die Uhr	Clock / o'clock	a1-07-001
+die Stunde	Hour	a1-07-002
+die Minute	Minute	src-07-004
+die Sekunde	Second	src-07-005
+der Tag	Day	src-07-006
+die Woche	Week	src-07-007
+der Monat	Month	src-07-008
+das Jahr	Year	src-07-009
+das Datum	Date	a1-07-005
+der Kalender	Calendar	src-07-011
+der Morgen	Morning	src-07-012
+der Vormittag	Before noon	src-07-013
+der Mittag	Noon	src-07-014
+der Nachmittag	Afternoon	src-07-015
+der Abend	Evening	src-07-016
+die Nacht	Night	src-07-017
+heute	Today	a1-07-003
+gestern	Yesterday	src-07-019
+morgen	Tomorrow	a1-07-004
+übermorgen	Day after tomorrow	src-07-021
+vorgestern	Day before yesterday	src-07-022
+jetzt	Now	src-07-023
+sofort	Immediately	src-07-024
+gleich	Shortly / right away	src-07-025
+später	Later	src-07-026
+früh	Early	src-07-027
+spät	Late	src-07-028
+bald	Soon	src-07-029
+immer	Always	src-07-030
+oft	Often	src-07-031
+manchmal	Sometimes	src-07-032
+selten	Rarely	src-07-033
+nie	Never	src-07-034
+täglich	Daily	src-07-035
+schon	Already	src-07-036
+noch	Still / yet	src-07-037
+wieder	Again	src-07-038
+zuerst	First	src-07-039
+dann	Then	src-07-040
+danach	After that	src-07-041
+vorher	Beforehand	src-07-042
+das Wochenende	Weekend	src-07-043
+der Feiertag	Public holiday	src-07-044
+der Termin	Appointment	src-07-045
+pünktlich	On time	src-07-046
+halb	Half	src-07-047
+das Viertel	Quarter	src-07-048
+Montag	Monday	src-08-001
+Dienstag	Tuesday	src-08-002
+Mittwoch	Wednesday	src-08-003
+Donnerstag	Thursday	src-08-004
+Freitag	Friday	src-08-005
+Samstag	Saturday	src-08-006
+Sonntag	Sunday	src-08-007
+der Frühling	Spring	src-08-008
+der Sommer	Summer	src-08-009
+der Herbst	Autumn	src-08-010
+der Winter	Winter	src-08-011
+Januar	January	src-08-012
+Februar	February	src-08-013
+März	March	src-08-014
+April	April	src-08-015
+Mai	May	src-08-016
+Juni	June	src-08-017
+Juli	July	src-08-018
+August	August	src-08-019
+September	September	src-08-020
+Oktober	October	src-08-021
+November	November	src-08-022
+Dezember	December	src-08-023
+sein	To be	a1-09-001
+haben	To have	a1-09-002
+werden	To become	src-09-003
+machen	To do / make	a1-09-004
+gehen	To go	a1-09-003
+kommen	To come	src-09-006
+wohnen	To live / reside	src-09-007
+leben	To live	src-09-008
+heißen	To be called	src-09-009
+sprechen	To speak	src-09-010
+sagen	To say	src-09-011
+fragen	To ask	src-09-012
+antworten	To answer	src-09-013
+hören	To hear / listen	src-09-014
+sehen	To see	src-09-015
+lesen	To read	src-09-016
+schreiben	To write	src-09-017
+lernen	To learn	src-09-018
+studieren	To study at university	src-09-019
+arbeiten	To work	src-09-020
+verstehen	To understand	src-09-021
+wissen	To know a fact	src-09-022
+kennen	To know / be familiar with	src-09-023
+denken	To think	src-09-024
+glauben	To believe	src-09-025
+finden	To find	src-09-026
+suchen	To search	src-09-027
+brauchen	To need	a1-09-005
+nehmen	To take	src-09-029
+geben	To give	src-09-030
+bringen	To bring	src-09-031
+holen	To fetch	src-09-032
+bekommen	To receive	src-09-033
+kaufen	To buy	src-09-034
+verkaufen	To sell	src-09-035
+bezahlen	To pay	src-09-036
+kosten	To cost	src-09-037
+bestellen	To order	src-09-038
+essen	To eat	src-09-039
+trinken	To drink	src-09-040
+kochen	To cook	src-09-041
+backen	To bake	src-09-042
+schlafen	To sleep	src-09-043
+aufstehen	To get up	src-09-044
+aufwachen	To wake up	src-09-045
+duschen	To shower	src-09-046
+baden	To bathe	src-09-047
+waschen	To wash	src-09-048
+putzen	To clean	src-09-049
+anziehen	To put on clothes	src-09-050
+tragen	To wear / carry	src-09-051
+fahren	To drive / travel	src-09-052
+fliegen	To fly	src-09-053
+laufen	To walk / run	src-09-054
+reisen	To travel	src-09-055
+bleiben	To stay	src-09-056
+warten	To wait	src-09-057
+besuchen	To visit	src-09-058
+treffen	To meet	src-09-059
+helfen	To help	src-09-060
+zeigen	To show	src-09-061
+erklären	To explain	src-09-062
+erzählen	To tell	src-09-063
+spielen	To play	src-09-064
+tanzen	To dance	src-09-065
+singen	To sing	src-09-066
+schwimmen	To swim	src-09-067
+feiern	To celebrate	src-09-068
+lieben	To love	src-09-069
+mögen	To like	src-09-070
+gefallen	To be pleasing	src-09-071
+lachen	To laugh	src-09-072
+öffnen	To open	src-09-073
+schließen	To close	src-09-074
+anfangen	To begin	src-09-075
+beginnen	To begin	src-09-076
+aufhören	To stop	src-09-077
+enden	To end	src-09-078
+sitzen	To sit	src-09-079
+stehen	To stand	src-09-080
+liegen	To lie / be located	src-09-081
+stellen	To place upright	src-09-082
+legen	To lay / place horizontally	src-09-083
+setzen	To seat / place	src-09-084
+vergessen	To forget	src-09-085
+verlieren	To lose	src-09-086
+gewinnen	To win	src-09-087
+wechseln	To change / exchange	src-09-088
+passieren	To happen	src-09-089
+fehlen	To be missing	src-09-090
+dauern	To last	src-09-091
+gehören	To belong	src-09-092
+passen	To fit	src-09-093
+schmecken	To taste	src-09-094
+wehtun	To hurt	src-09-095
+mieten	To rent	src-09-096
+buchen	To book	src-09-097
+reservieren	To reserve	src-09-098
+schicken	To send	src-09-099
+senden	To send	src-09-100
+unterschreiben	To sign	src-09-101
+buchstabieren	To spell	src-09-102
+wiederholen	To repeat	src-09-103
+üben	To practise	src-09-104
+zählen	To count	src-09-105
+rauchen	To smoke	src-09-106
+regnen	To rain	src-09-107
+schneien	To snow	src-09-108
+gratulieren	To congratulate	src-09-109
+wünschen	To wish	src-09-110
+hoffen	To hope	src-09-111
+anmelden	To register	src-09-112
+abholen	To pick up	src-09-113
+abfahren	To depart	src-09-114
+ankommen	To arrive	src-09-115
+einsteigen	To get in / board	src-09-116
+aussteigen	To get out	src-09-117
+umsteigen	To change trains/buses	src-09-118
+einkaufen	To shop	src-09-119
+einladen	To invite	src-09-120
+anrufen	To call	src-09-121
+fernsehen	To watch television	src-09-122
+mitkommen	To come along	src-09-123
+mitbringen	To bring along	src-09-124
+mitnehmen	To take along	src-09-125
+aufmachen	To open	src-09-126
+zumachen	To close	src-09-127
+aufräumen	To tidy up	src-09-128
+aussehen	To look / appear	src-09-129
+zurückkommen	To come back	src-09-130
+einschlafen	To fall asleep	src-09-131
+kennenlernen	To get to know	src-09-132
+können	Can / be able to	a1-10-001
+müssen	Must / have to	a1-10-002
+dürfen	May / be allowed to	a1-10-004
+sollen	Should / be supposed to	src-10-004
+wollen	To want	a1-10-003
+mögen	To like	src-10-006
+möchten	Would like	a1-10-005
+das Essen	Food	src-11-001
+das Getränk	Drink	src-11-002
+das Frühstück	Breakfast	src-11-003
+das Mittagessen	Lunch	src-11-004
+das Abendessen	Dinner	src-11-005
+das Brot	Bread	a1-11-001
+das Brötchen	Bread roll	a1-11-002
+die Butter	Butter	src-11-008
+der Käse	Cheese	src-11-009
+die Milch	Milk	src-11-010
+das Ei	Egg	src-11-011
+der Joghurt	Yoghurt	src-11-012
+das Fleisch	Meat	src-11-013
+das Hähnchen	Chicken	src-11-014
+der Fisch	Fish	src-11-015
+die Wurst	Sausage	src-11-016
+der Schinken	Ham	src-11-017
+der Reis	Rice	src-11-018
+die Nudeln	Pasta	src-11-019
+die Kartoffel	Potato	src-11-020
+das Gemüse	Vegetables	src-11-021
+das Obst	Fruit	src-11-022
+der Apfel	Apple	a1-11-003
+die Banane	Banana	src-11-024
+die Orange	Orange	src-11-025
+die Birne	Pear	src-11-026
+die Tomate	Tomato	src-11-027
+die Gurke	Cucumber	src-11-028
+die Zwiebel	Onion	src-11-029
+der Salat	Salad	src-11-030
+die Suppe	Soup	src-11-031
+der Kuchen	Cake	src-11-032
+die Schokolade	Chocolate	src-11-033
+das Eis	Ice cream / ice	src-11-034
+der Zucker	Sugar	src-11-035
+das Salz	Salt	src-11-036
+der Pfeffer	Pepper	src-11-037
+das Öl	Oil	src-11-038
+das Wasser	Water	a1-11-004
+der Kaffee	Coffee	a1-11-005
+der Tee	Tea	src-11-041
+der Saft	Juice	src-11-042
+das Bier	Beer	src-11-043
+der Wein	Wine	src-11-044
+die Flasche	Bottle	src-11-045
+das Glas	Glass	src-11-046
+die Tasse	Cup	src-11-047
+der Teller	Plate	src-11-048
+das Messer	Knife	src-11-049
+die Gabel	Fork	src-11-050
+der Löffel	Spoon	src-11-051
+der Hunger	Hunger	src-11-052
+der Durst	Thirst	src-11-053
+die Speisekarte	Menu	src-11-054
+die Rechnung	Bill / invoice	src-11-055
+das Restaurant	Restaurant	src-11-056
+das Café	Café	src-11-057
+die Bäckerei	Bakery	src-11-058
+lecker	Delicious	src-11-059
+süß	Sweet	src-11-060
+sauer	Sour	src-11-061
+frisch	Fresh	src-11-062
+satt	Full (after eating)	src-11-063
+hungrig	Hungry	src-11-064
+durstig	Thirsty	src-11-065
+das Haus	House	a1-12-001
+die Wohnung	Apartment	a1-12-002
+das Zimmer	Room	src-12-003
+das Wohnzimmer	Living room	src-12-004
+das Schlafzimmer	Bedroom	src-12-005
+das Kinderzimmer	Children's room	src-12-006
+die Küche	Kitchen	src-12-007
+das Bad	Bathroom	src-12-008
+die Toilette	Toilet	src-12-009
+der Balkon	Balcony	src-12-010
+der Garten	Garden	src-12-011
+die Garage	Garage	src-12-012
+der Keller	Basement	src-12-013
+der Flur	Hallway	src-12-014
+die Tür	Door	src-12-015
+das Fenster	Window	src-12-016
+die Wand	Wall	src-12-017
+der Boden	Floor / ground	src-12-018
+das Dach	Roof	src-12-019
+die Treppe	Stairs	src-12-020
+der Aufzug	Lift	src-12-021
+das Stockwerk	Floor / storey	src-12-022
+der Tisch	Table	a1-12-003
+der Stuhl	Chair	src-12-024
+das Bett	Bed	a1-12-004
+der Schrank	Cupboard / wardrobe	src-12-026
+das Sofa	Sofa	src-12-027
+die Lampe	Lamp	src-12-028
+das Licht	Light	src-12-029
+der Schlüssel	Key	src-12-030
+der Kühlschrank	Refrigerator	a1-12-005
+der Herd	Stove	src-12-032
+die Waschmaschine	Washing machine	src-12-033
+der Fernseher	Television	src-12-034
+die Dusche	Shower	src-12-035
+die Heizung	Heating	src-12-036
+die Möbel	Furniture	src-12-037
+die Miete	Rent	src-12-038
+der Vermieter	Landlord	src-12-039
+der Mieter	Tenant	src-12-040
+der Eingang	Entrance	src-12-041
+der Ausgang	Exit	src-12-042
+zu Hause	At home	src-12-043
+nach Hause	Towards home	src-12-044
+das Geschäft	Shop / business	src-13-001
+der Laden	Shop	src-13-002
+der Supermarkt	Supermarket	src-13-003
+der Markt	Market	src-13-004
+das Kaufhaus	Department store	src-13-005
+die Kasse	Checkout	src-13-006
+der Kunde	Customer	src-13-007
+der Verkäufer	Salesperson	src-13-008
+das Geld	Money	src-13-009
+der Euro	Euro	a1-13-001
+der Cent	Cent	src-13-011
+der Preis	Price	a1-13-002
+das Angebot	Offer	src-13-013
+die Kreditkarte	Credit card	src-13-014
+die Bank	Bank	src-13-015
+das Konto	Bank account	src-13-016
+der Geldautomat	ATM	src-13-017
+die Tasche	Bag	src-13-018
+die Tüte	Carrier bag	src-13-019
+das Stück	Piece	src-13-020
+das Kilo	Kilogram	src-13-021
+das Gramm	Gram	src-13-022
+der Liter	Litre	src-13-023
+teuer	Expensive	src-13-024
+billig	Cheap	a1-13-005
+günstig	Affordable	src-13-026
+kostenlos	Free of charge	src-13-027
+offen	Open	src-13-028
+geschlossen	Closed	src-13-029
+bar	In cash	src-13-030
+zusammen	Together	src-13-031
+getrennt	Separately	src-13-032
+die Öffnungszeiten	Opening hours	src-13-033
+die Kleidung	Clothing	src-14-001
+die Hose	Trousers	a1-14-002
+das Hemd	Shirt	a1-14-003
+das T-Shirt	T-shirt	src-14-004
+die Jacke	Jacket	a1-14-001
+der Mantel	Coat	src-14-006
+der Pullover	Sweater	src-14-007
+das Kleid	Dress	src-14-008
+der Rock	Skirt	src-14-009
+der Schuh	Shoe	src-14-010
+die Socke	Sock	src-14-011
+der Hut	Hat	src-14-012
+die Mütze	Cap	src-14-013
+der Schal	Scarf	src-14-014
+die Brille	Glasses	src-14-015
+die Größe	Size	src-14-016
+die Farbe	Colour	src-14-017
+rot	Red	a1-14-004
+blau	Blue	a1-14-005
+grün	Green	src-14-020
+gelb	Yellow	src-14-021
+schwarz	Black	src-14-022
+weiß	White	src-14-023
+grau	Grey	src-14-024
+braun	Brown	src-14-025
+orange	Orange	src-14-026
+rosa	Pink	src-14-027
+lila	Purple	src-14-028
+bunt	Colourful	src-14-029
+hell	Light / bright	src-14-030
+dunkel	Dark	src-14-031
+die Reise	Journey	src-15-001
+der Urlaub	Holiday	src-15-002
+die Ferien	Holidays	src-15-003
+der Bahnhof	Railway station	a1-15-002
+der Flughafen	Airport	src-15-005
+die Haltestelle	Bus/tram stop	src-15-006
+der Zug	Train	a1-15-001
+der Bus	Bus	a1-15-003
+die Straßenbahn	Tram	src-15-009
+die U-Bahn	Underground train	src-15-010
+die S-Bahn	Suburban train	src-15-011
+das Auto	Car	src-15-012
+das Taxi	Taxi	src-15-013
+das Fahrrad	Bicycle	src-15-014
+das Flugzeug	Aeroplane	src-15-015
+das Schiff	Ship	src-15-016
+das Motorrad	Motorcycle	src-15-017
+die Fahrkarte	Transport ticket	a1-15-004
+das Ticket	Ticket	src-15-019
+der Fahrplan	Timetable	src-15-020
+das Gleis	Railway track / platform number	src-15-021
+die Abfahrt	Departure	src-15-022
+die Ankunft	Arrival	src-15-023
+die Verspätung	Delay	src-15-024
+der Verkehr	Traffic	src-15-025
+der Führerschein	Driving licence	src-15-026
+der Parkplatz	Parking space	src-15-027
+die Tankstelle	Petrol station	src-15-028
+die Ampel	Traffic light	src-15-029
+der Weg	Way / path	src-15-030
+die Kreuzung	Intersection	src-15-031
+die Ecke	Corner	src-15-032
+die Richtung	Direction	src-15-033
+der Stadtplan	City map	src-15-034
+die Information	Information	src-15-035
+das Hotel	Hotel	src-15-036
+die Rezeption	Reception	src-15-037
+der Pass	Passport	src-15-038
+der Ausweis	ID card	src-15-039
+der Koffer	Suitcase	src-15-040
+das Gepäck	Luggage	src-15-041
+der Rucksack	Backpack	src-15-042
+links	Left	src-15-043
+rechts	Right	src-15-044
+geradeaus	Straight ahead	src-15-045
+zurück	Back	src-15-046
+zu Fuß	On foot	src-15-047
+unterwegs	On the way	src-15-048
+nah	Near	src-15-049
+weit	Far	src-15-050
+einfach	One-way / simple	src-15-051
+hin und zurück	Round trip	src-15-052
+die Schule	School	a1-16-001
+der Kindergarten	Kindergarten	src-16-002
+die Universität	University	src-16-003
+die Hochschule	Higher education institution	src-16-004
+der Kurs	Course	src-16-005
+der Deutschkurs	German course	src-16-006
+der Unterricht	Lesson / instruction	src-16-007
+die Klasse	Class	src-16-008
+der Lehrer	Male teacher	a1-16-002
+die Lehrerin	Female teacher	a1-16-003
+der Schüler	School student	src-16-011
+der Student	University student	src-16-012
+die Prüfung	Examination	src-16-013
+die Aufgabe	Task	a1-16-005
+die Hausaufgabe	Homework	src-16-015
+die Übung	Exercise	src-16-016
+die Frage	Question	src-16-017
+die Antwort	Answer	src-16-018
+das Beispiel	Example	src-16-019
+das Buch	Book	src-16-020
+das Heft	Notebook	src-16-021
+das Papier	Paper	src-16-022
+der Stift	Pen	src-16-023
+der Bleistift	Pencil	src-16-024
+das Wort	Word	src-16-025
+der Satz	Sentence	src-16-026
+der Text	Text	src-16-027
+der Buchstabe	Letter of the alphabet	src-16-028
+die Nummer	Number	src-16-029
+die Seite	Page	src-16-030
+die Pause	Break	src-16-031
+die Gruppe	Group	src-16-032
+der Fehler	Mistake	src-16-033
+richtig	Correct	src-16-034
+falsch	Wrong	src-16-035
+die Arbeit	Work	a1-17-001
+der Arbeitsplatz	Workplace	src-17-002
+die Firma	Company	src-17-003
+das Büro	Office	src-17-004
+der Chef	Boss	src-17-005
+die Chefin	Female boss	src-17-006
+der Job	Job	src-17-007
+der Mitarbeiter	Employee	src-17-008
+der Arbeiter	Worker	src-17-009
+der Arzt	Doctor	a1-17-003
+die Ärztin	Female doctor	src-17-011
+der Ingenieur	Engineer	src-17-012
+der Fahrer	Driver	src-17-013
+der Koch	Cook	src-17-014
+der Bäcker	Baker	src-17-015
+der Kellner	Waiter	src-17-016
+der Polizist	Police officer	src-17-017
+der Mechaniker	Mechanic	src-17-018
+der Krankenpfleger	Nurse	src-17-019
+der Rentner	Pensioner	src-17-020
+der Feierabend	End of working day	src-17-021
+arbeitslos	Unemployed	src-17-022
+berufstätig	Employed	src-17-023
+frei	Free / off work	src-17-024
+fertig	Finished / ready	src-17-025
+der Körper	Body	src-18-001
+der Kopf	Head	a1-18-001
+das Gesicht	Face	src-18-003
+das Haar	Hair	src-18-004
+das Auge	Eye	src-18-005
+das Ohr	Ear	src-18-006
+die Nase	Nose	src-18-007
+der Mund	Mouth	src-18-008
+der Zahn	Tooth	src-18-009
+der Hals	Neck / throat	src-18-010
+die Schulter	Shoulder	src-18-011
+der Arm	Arm	src-18-012
+die Hand	Hand	a1-18-002
+der Finger	Finger	src-18-014
+der Bauch	Stomach / belly	a1-18-003
+der Rücken	Back	src-18-016
+das Bein	Leg	src-18-017
+das Knie	Knee	src-18-018
+der Fuß	Foot	src-18-019
+das Herz	Heart	src-18-020
+die Gesundheit	Health	src-18-021
+die Krankheit	Illness	src-18-022
+das Krankenhaus	Hospital	src-18-023
+die Praxis	Medical practice	src-18-024
+die Apotheke	Pharmacy	src-18-025
+das Medikament	Medicine	src-18-026
+die Tablette	Tablet	src-18-027
+das Rezept	Prescription / recipe	src-18-028
+das Fieber	Fever	src-18-029
+der Husten	Cough	src-18-030
+der Schnupfen	Runny nose	src-18-031
+der Schmerz	Pain	src-18-032
+die Hilfe	Help	src-18-033
+der Unfall	Accident	src-18-034
+der Notfall	Emergency	src-18-035
+gesund	Healthy	a1-18-005
+krank	Sick	a1-18-004
+müde	Tired	src-18-038
+besser	Better	src-18-039
+schlimm	Bad / serious	src-18-040
+das Wetter	Weather	a1-19-001
+die Sonne	Sun	a1-19-002
+der Regen	Rain	a1-19-003
+der Schnee	Snow	src-19-004
+der Wind	Wind	src-19-005
+die Wolke	Cloud	src-19-006
+der Himmel	Sky	src-19-007
+die Luft	Air	src-19-008
+die Temperatur	Temperature	src-19-009
+das Grad	Degree	src-19-010
+der Baum	Tree	src-19-011
+die Blume	Flower	src-19-012
+der Wald	Forest	src-19-013
+der Berg	Mountain	src-19-014
+der See	Lake	src-19-015
+die See	Sea	src-19-016
+das Meer	Sea	src-19-017
+der Fluss	River	src-19-018
+der Strand	Beach	src-19-019
+das Tier	Animal	src-19-020
+der Hund	Dog	src-19-021
+die Katze	Cat	src-19-022
+der Vogel	Bird	src-19-023
+warm	Warm	a1-19-005
+kalt	Cold	a1-19-004
+heiß	Hot	src-19-026
+kühl	Cool	src-19-027
+sonnig	Sunny	src-19-028
+windig	Windy	src-19-029
+nass	Wet	src-19-030
+trocken	Dry	src-19-031
+die Freizeit	Free time	src-20-001
+das Hobby	Hobby	a1-20-001
+der Sport	Sport	src-20-003
+der Fußball	Football	src-20-004
+das Tennis	Tennis	src-20-005
+das Spiel	Game	src-20-006
+die Musik	Music	src-20-007
+das Lied	Song	src-20-008
+der Film	Film	src-20-009
+das Kino	Cinema	src-20-010
+das Theater	Theatre	src-20-011
+das Museum	Museum	src-20-012
+das Konzert	Concert	src-20-013
+das Schwimmbad	Swimming pool	src-20-014
+der Park	Park	src-20-015
+das Foto	Photo	src-20-016
+die Kamera	Camera	src-20-017
+das Fest	Festival / celebration	src-20-018
+die Party	Party	src-20-019
+die Einladung	Invitation	src-20-020
+das Geschenk	Gift	src-20-021
+der Spaß	Fun	src-20-022
+der Ausflug	Excursion	src-20-023
+der Spaziergang	Walk	src-20-024
+spazieren gehen	To go for a walk	src-20-025
+fotografieren	To take photographs	src-20-026
+wandern	To hike	src-20-027
+das Telefon	Telephone	src-21-001
+das Handy	Mobile phone	a1-21-001
+der Computer	Computer	src-21-003
+das Internet	Internet	a1-21-005
+die E-Mail	Email	a1-21-002
+die Nachricht	Message	src-21-006
+der Brief	Letter	src-21-007
+die Post	Post office / mail	src-21-008
+die Briefmarke	Postage stamp	src-21-009
+die Postkarte	Postcard	src-21-010
+das Paket	Parcel	src-21-011
+das Radio	Radio	src-21-012
+die Zeitung	Newspaper	src-21-013
+die Zeitschrift	Magazine	src-21-014
+das Formular	Form	src-21-015
+die Anmeldung	Registration	src-21-016
+die Unterschrift	Signature	src-21-017
+der Anruf	Phone call	src-21-018
+die Webseite	Website	src-21-019
+gut	Good	a1-22-001
+schlecht	Bad	a1-22-002
+groß	Big / tall	a1-22-003
+klein	Small	a1-22-004
+lang	Long	src-22-005
+kurz	Short	src-22-006
+alt	Old	src-22-007
+jung	Young	src-22-008
+neu	New	a1-22-005
+schön	Beautiful	src-22-010
+hässlich	Ugly	src-22-011
+schnell	Fast	src-22-012
+langsam	Slow	src-22-013
+leicht	Easy / light	src-22-014
+schwer	Difficult / heavy	src-22-015
+schwierig	Difficult	src-22-016
+einfach	Easy / simple	src-22-017
+wichtig	Important	src-22-018
+interessant	Interesting	src-22-019
+langweilig	Boring	src-22-020
+freundlich	Friendly	src-22-021
+nett	Nice	src-22-022
+glücklich	Happy	src-22-023
+traurig	Sad	src-22-024
+zufrieden	Satisfied	src-22-025
+lustig	Funny	src-22-026
+ruhig	Quiet	src-22-027
+laut	Loud	src-22-028
+sauber	Clean	src-22-029
+schmutzig	Dirty	src-22-030
+voll	Full	src-22-031
+leer	Empty	src-22-032
+stark	Strong	src-22-033
+schwach	Weak	src-22-034
+dick	Thick / fat	src-22-035
+dünn	Thin	src-22-036
+hoch	High	src-22-037
+niedrig	Low	src-22-038
+breit	Wide	src-22-039
+eng	Narrow / tight	src-22-040
+bequem	Comfortable	src-22-041
+kaputt	Broken	src-22-042
+möglich	Possible	src-22-043
+unmöglich	Impossible	src-22-044
+richtig	Correct	src-22-045
+falsch	Incorrect	src-22-046
+gleich	Same	src-22-047
+anders	Different	src-22-048
+allein	Alone	src-22-049
+gemeinsam	Together	src-22-050
+normal	Normal	src-22-051
+besonders	Special / especially	src-22-052
+international	International	src-22-053
+bekannt	Known / famous	src-22-054
+fremd	Foreign / unfamiliar	src-22-055
+privat	Private	src-22-056
+öffentlich	Public	src-22-057
+verboten	Forbidden	src-22-058
+erlaubt	Allowed	src-22-059
+geschlossen	Closed	src-22-060
+sicher	Safe / certain	src-22-061
+gefährlich	Dangerous	src-22-062
+in	In / into	a1-23-001
+an	At / on	src-23-002
+auf	On / onto	a1-23-002
+unter	Under	a1-23-003
+über	Above / over / about	src-23-005
+neben	Next to	a1-23-004
+zwischen	Between	src-23-007
+vor	In front of / before	src-23-008
+hinter	Behind	src-23-009
+mit	With	a1-23-005
+ohne	Without	src-23-011
+für	For	src-23-012
+gegen	Against / around	src-23-013
+durch	Through	src-23-014
+um	Around / at (time)	src-23-015
+aus	From / out of	src-23-016
+bei	At / with	src-23-017
+nach	After / towards	src-23-018
+von	From / of	src-23-019
+zu	To	src-23-020
+seit	Since / for	src-23-021
+bis	Until	src-23-022
+ab	Starting from	src-23-023
+und	And	a1-24-001
+oder	Or	a1-24-003
+aber	But	a1-24-002
+denn	Because	src-24-004
+sondern	But rather	src-24-005
+weil	Because	src-24-006
+dass	That	src-24-007
+wenn	If / when	src-24-008
+auch	Also	a1-24-004
+nur	Only	src-24-010
+sehr	Very	src-24-011
+so	So / like this	src-24-012
+zu	Too	src-24-013
+genug	Enough	src-24-014
+mehr	More	src-24-015
+weniger	Less	src-24-016
+viel	Much / a lot	src-24-017
+wenig	Little	src-24-018
+viele	Many	src-24-019
+vielleicht	Maybe	src-24-020
+wirklich	Really	src-24-021
+leider	Unfortunately	src-24-022
+deshalb	Therefore	src-24-023
+hier	Here	src-24-024
+da	There	src-24-025
+dort	Over there	src-24-026
+oben	Above / upstairs	src-24-027
+unten	Below / downstairs	src-24-028
+draußen	Outside	src-24-029
+drinnen	Inside	src-24-030
+überall	Everywhere	src-24-031
+irgendwo	Somewhere	src-24-032
+nicht	Not	a1-24-005
+kein	No / not a	src-24-034
+ja	Yes	src-24-035
+nein	No	src-24-036
+doch	Yes (contradicting a negative)	src-24-037
+lieber	Preferably	src-24-038
+am liebsten	Most preferably	src-24-039
+circa	Approximately	src-24-040
+etwa	About / approximately	src-24-041
+die Polizei	Police	src-25-001
+das Rathaus	Town hall	a1-25-004
+das Amt	Government office	src-25-003
+die Bibliothek	Library	src-25-004
+die Kirche	Church	src-25-005
+die Stadtmitte	City centre	src-25-006
+das Zentrum	Centre	src-25-007
+der Platz	Square / place / seat	src-25-008
+das Dorf	Village	src-25-009
+die Brücke	Bridge	src-25-010
+die Grenze	Border	src-25-011
+die Hauptstadt	Capital city	src-25-012
+die Welt	World	src-25-013
+der Automat	Vending machine	src-25-014
+die Werkstatt	Workshop	src-25-015
+die Reparatur	Repair	src-25-016
+der Friseur	Hairdresser	src-25-017
+die Reiseagentur	Travel agency	src-25-018
+die Auskunft	Information	src-25-019
+das Schild	Sign	src-25-020
+der Verein	Club / association	src-25-021
+Wie heißen Sie?	What is your name?	src-26-001
+Ich heiße …	My name is …	src-26-002
+Woher kommen Sie?	Where are you from?	src-26-003
+Ich komme aus Indien.	I come from India.	src-26-004
+Wo wohnen Sie?	Where do you live?	src-26-005
+Ich wohne in Deutschland.	I live in Germany.	src-26-006
+Wie geht es Ihnen?	How are you?	a1-26-001
+Mir geht es gut.	I am fine.	src-26-008
+Was machen Sie beruflich?	What do you do for work?	src-26-009
+Ich spreche ein bisschen Deutsch.	I speak a little German.	src-26-010
+Ich verstehe das nicht.	I don't understand that.	src-26-011
+Können Sie das bitte wiederholen?	Can you please repeat that?	src-26-012
+Können Sie langsamer sprechen?	Can you speak more slowly?	src-26-013
+Was bedeutet das?	What does that mean?	src-26-014
+Wie schreibt man das?	How do you spell that?	src-26-015
+Wie viel kostet das?	How much does that cost?	a1-26-004
+Ich hätte gern einen Kaffee.	I would like a coffee.	src-26-017
+Ich möchte bezahlen.	I would like to pay.	src-26-018
+Wo ist der Bahnhof?	Where is the railway station?	a1-26-005
+Wann fährt der Zug?	When does the train leave?	src-26-020
+Wie spät ist es?	What time is it?	src-26-021
+Können Sie mir helfen?	Can you help me?	src-26-022
+Ich brauche Hilfe.	I need help.	src-26-023
+Ich habe einen Termin.	I have an appointment.	src-26-024
+Ich habe keine Zeit.	I don't have time.	src-26-025
+Das weiß ich nicht.	I don't know that.	src-26-026
+Das macht nichts.	That doesn't matter.	src-26-027
+Was machst du heute?	What are you doing today?	src-26-028
+Hast du morgen Zeit?	Do you have time tomorrow?	src-26-029
+Ich freue mich.	I am happy / looking forward to it.	src-26-030
+wohnen	to live	a1-01-003
+heißen	to be called	a1-01-004
+kommen	to come	a1-01-005
+der Montag	Monday	a1-08-001
+der Freitag	Friday	a1-08-002
+der Januar	January	a1-08-003
+der Mai	May	a1-08-004
+der Dezember	December	a1-08-005
+kaufen	to buy	a1-13-003
+bezahlen	to pay	a1-13-004
+fahren	to travel / drive	a1-15-005
+lernen	to learn	a1-16-004
+der Beruf	profession	a1-17-002
+die Verkäuferin	female salesperson	a1-17-004
+arbeiten	to work	a1-17-005
+lesen	to read	a1-20-002
+schwimmen	to swim	a1-20-003
+Musik hören	to listen to music	a1-20-004
+Fußball spielen	to play football	a1-20-005
+anrufen	to call	a1-21-003
+schreiben	to write	a1-21-004
+die Post	post office	a1-25-001
+die Bank	bank	a1-25-002
+die Apotheke	pharmacy	a1-25-003
+der Supermarkt	supermarket	a1-25-005
+Ich verstehe nicht.	I do not understand.	a1-26-002
+Bitte sprechen Sie langsam.	Please speak slowly.	a1-26-003
+der Teppich	carpet	world-supp-001
+der Vorhang	curtain	world-supp-002
+das Regal	shelf	world-supp-003
+das Bücherregal	bookcase	world-supp-004
+das Bild	picture	world-supp-005
+die Pflanze	plant	world-supp-006
+das Kissen	pillow	world-supp-007
+die Decke	blanket	world-supp-008
+die Matratze	mattress	world-supp-009
+der Spiegel	mirror	world-supp-010
+der Wecker	alarm clock	world-supp-011
+der Nachttisch	bedside table	world-supp-012
+die Schuhe	shoes	world-supp-013
+der Backofen	oven	world-supp-014
+die Spüle	sink	world-supp-015
+der Topf	pot	world-supp-016
+die Pfanne	frying pan	world-supp-017
+die Badewanne	bathtub	world-supp-018
+das Waschbecken	washbasin	world-supp-019
+das Handtuch	towel	world-supp-020
+die Seife	soap	world-supp-021
+die Zahnbürste	toothbrush	world-supp-022
+die Zahnpasta	toothpaste	world-supp-023
+das Shampoo	shampoo	world-supp-024
+die Brezel	pretzel	world-supp-025
+das Croissant	croissant	world-supp-026
+das Mehl	flour	world-supp-027
+der Korb	basket	world-supp-028
+der Ofen	oven	world-supp-029
+der Einkaufswagen	shopping cart	world-supp-030

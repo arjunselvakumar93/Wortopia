@@ -711,3 +711,17 @@ func festival_chapter() -> void:
 	game.interact("festival-mayor")
 	check("chapter-11" in game.state.data.unlocked_story_chapters and not game.state.activate_chapter("chapter-11"),"Chapter eleven is a future reservation")
 	check(game.state.data.coins==coins+25 and not game.state.complete_objective("festival-celebration"),"Celebration rewards are awarded once")
+	var library = preload("res://scripts/StudyLibrary.gd").new()
+	library.query = "Apfel"
+	var matches: Array = library.matching_words(game.curriculum.vocabulary(),game.state.data.bookmarks)
+	check(matches.any(func(item): return item.id == "a1-11-003"),"Study search finds the existing apple entry")
+	library.query = "apple"
+	library.topic = "food"
+	check(library.matching_words(game.curriculum.vocabulary(),[]).any(func(item): return item.id == "a1-11-003"),"English search accepts the food topic")
+	var xp: int = game.state.data.xp
+	game.state.toggle_bookmark("a1-11-003")
+	check(game.state.load_save() and "a1-11-003" in game.state.data.bookmarks and game.state.data.xp==xp,"Study bookmarks persist without XP changes")
+	if "--browser-fixture" in OS.get_cmdline_user_args():
+		var fixture = FileAccess.open("user://completed_chapter_10_fixture.json",FileAccess.WRITE)
+		fixture.store_string(JSON.stringify(game.state.data))
+		fixture.close()
