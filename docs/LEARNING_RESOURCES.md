@@ -23,4 +23,4 @@ The local Study Library journey started from the native completed Chapter 10 fix
 - [Downloads](screenshots/v061-study-downloads.png)
 - [Academy practice](screenshots/v061-study-practice.png)
 
-The final export totals 49,345,264 bytes. The browser test checked actual downloaded bytes. The project still needs independent language review, hardware/device performance testing, and a continuous full-campaign playthrough. Some festival NPCs retain separate ordinary placements. The graphics presets and prior performance changes are preserved.
+The final export totals 49,346,080 bytes. The browser test checked actual downloaded bytes. The project still needs independent language review, hardware/device performance testing, and a continuous full-campaign playthrough. The festival reuses eight ordinary NPC instances and restores their room placements. The graphics presets and prior performance changes are preserved.
