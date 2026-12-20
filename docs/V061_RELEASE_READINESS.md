@@ -5,3 +5,19 @@ Phase 10 is tracked on `feature/v061-chapter-10`. The local native, backend and 
 Release integration still needs a publication package review and approval, independent German-language review, and a broader device performance check. Browser coverage consists of separate chapter journeys using fixture saves after Chapter 1 onboarding. Chapter 11 is reserved as The Apartment Upgrade.
 
 The quality branch adds the [Study Library and study exports](LEARNING_RESOURCES.md). On 19 December 2026 the public Pages root, `index.wasm` and `index.pck` returned HTTP 404. The authenticated Pages configuration endpoint also returned 404. The error page's gzip response does not establish compression for the actual game payload. Public hosting availability, compression and cache headers require rechecking during approved release integration.
+
+## Pages diagnosis and integration
+
+The authenticated repository API on 20 December reported private visibility, `has_pages: false`, and administrator and push permissions for the repository owner. The Pages site endpoint returned 404 and the repository's `github-pages` environment still exists with branch policies for `main` and `gh-pages`. The current authenticated account plan was not returned by the user endpoint.
+
+The latest recorded Pages deployment (ID 8341874562) on `main` at commit `f8143e346e7ec49f871dd2b8905193eeac4d56eb` succeeded on 7 December 2026 at 08:00 UTC. Its historical environment URL matches the currently unavailable preview. The remote main tree retains `docs/index.html`, `docs/index.wasm`, `docs/index.pck`, `docs/.nojekyll` and a build manifest for v0.5.0. The HTML references the two payloads. Thus the current evidence indicates an unavailable Pages configuration rather than missing files in Git. The reason Pages became unavailable and the account's plan eligibility could not be established. [Previous deployment](https://github.com/arjunselvakumar93/Wortopia/actions/runs/47776336432)
+
+GitHub permits Pages on public repositories with Free accounts and on private repositories with an eligible paid or enterprise plan. A visibility change to private can unpublish Pages on Free. [Pages eligibility](https://docs.github.com/en/pages/getting-started-with-github-pages) · [Visibility changes](https://docs.github.com/en/repositories/creating-and-managing-repositories/managing-repository-settings/setting-repository-visibility)
+
+For approved release integration:
+
+1. Review the repository privacy and account eligibility with the owner. Enabling public access or changing repository visibility requires a separate decision and a review of repository history and private information.
+2. Select the publishing source in Pages settings. The existing checked-in package layout supports `main` and its `/docs` folder. The previously saved deployment environment permits main.
+3. Use the validated v0.6.1 web artifact from CI for the approved release source. Copy its game files, build manifest and `.nojekyll` into the release publication directory. Preserve the existing learning resources and licenses.
+4. The quality branch prepares the release metadata gate for v0.6.1. The main validation still checks the manifest, pinned WebAssembly and source revision. Integrate and publish only after approval.
+5. Verify the root and payloads return HTTP 200, check the manifest against the release commit, inspect actual compression and caching headers, then test a fresh browser session and an existing save.

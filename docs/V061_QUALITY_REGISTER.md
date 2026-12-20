@@ -26,3 +26,16 @@ The festival now aliases eight existing actors in place of eight additional inst
 The fresh-save continuous browser attempt reached Monica, entered the apartment and inspected the bed, table and refrigerator. Corrected approach points avoid the solid table and bakery counter while remaining within interaction range. The final replay completed Chapter 1 at the original 125 XP and 55 coins and activated Chapter 2 from the journal without injecting a fixture. Chapters 2–10 remain unverified as a single uninterrupted campaign.
 
 The latest placement export is 49,346,080 bytes. The local Chapter 10 replay initially reached the town but stopped on the path from the restaurant at x=3.58, z=12.13. The approach now uses z=13. The revised full festival journey passed with 995 XP, 230 coins and 65 claims. [Festival mayor and reused actors](screenshots/v061-quality-mayor.png) · [Free exploration at High](screenshots/v061-quality-festival.png) · [Restored campaign](screenshots/v061-quality-campaign.png).
+
+## Matching cached-profile comparison
+
+| Chromium SwiftShader metric | Chapter 10 freeze | Performance branch | Quality branch |
+|---|---:|---:|---:|
+| Cold game-ready time | 3.54 s | 3.00 s | 3.03 s |
+| Warm cached revisit | 3.28 s | 2.85 s | 3.06 s |
+| Longest warm task | 4.24 s | 3.33 s | 4.08 s |
+| Cold menu callbacks per second | 5.03 | 37.14 | 36.55 |
+| Warm menu callbacks per second | 4.93 | 37.35 | 36.35 |
+| Export size | 49,330,323 B | 49,329,668 B | 49,346,080 B |
+
+These are individual local samples using the same audit and 960×540 viewport, with verified zero payload transfer bytes on each cached revisit. The quality sample's playable town callback rate was 4.64 per second and cold JavaScript heap was 10.97 MB (excluding Wasm linear memory and GPU allocations). Warm-ready time and longest task were slightly higher than the earlier optimised sample. Timing variation prevents a universal performance claim. The menu gains are retained and the added transfer package is about 16 KB larger than the performance revision. Study Library opening/search timing was exercised functionally; its precise response latency was not instrumented.

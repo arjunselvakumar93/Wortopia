@@ -24,8 +24,9 @@ async function kitchenJourney({page, click, interact, walk, persisted, checkpoin
   }
   const action = () => click(790,491);
   const tile = i => click(i%2 ? 808 : 460,i<2 ? 345 : 408);
-  await walk(0,10);
-  await walk(21,10);
+  await walk(0,12);
+  await walk(21,12);
+  await walk(25,12);
   await interact(25,10,/enter_location:restaurant/);
   await chef();
   await snapshot('raayan');

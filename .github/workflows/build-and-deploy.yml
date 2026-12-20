@@ -26,6 +26,7 @@ concurrency:
 
 env:
   GODOT_VERSION: 4.7.2
+  WORTOPIA_RELEASE: "0.6.1"
 
 jobs:
   validate:
@@ -87,7 +88,7 @@ jobs:
           test -s build/web/index.html
           test -s build/web/index.wasm
           test -s build/web/index.pck
-          printf '{"version":"0.5.0-ask-john-preview","commit":"%s","run":"%s"}\n' "$GITHUB_SHA" "$GITHUB_RUN_ID" > build/web/build.json
+          printf '{"version":"%s","commit":"%s","run":"%s"}\n' "$WORTOPIA_RELEASE" "$GITHUB_SHA" "$GITHUB_RUN_ID" > build/web/build.json
           touch build/web/.nojekyll
       - name: Browser smoke test the packaged game
         shell: bash
@@ -157,8 +158,8 @@ jobs:
           test -s docs/index.html
           test -s docs/index.pck
           test -s docs/index.wasm
-          grep -q '0.5.0-ask-john-preview' docs/index.html
-          jq -e '.version == "0.5.0-ask-john-preview"' docs/build.json > /dev/null
+          grep -Fq "content=\"$WORTOPIA_RELEASE\"" docs/index.html
+          jq -e --arg version "$WORTOPIA_RELEASE" '.version == $version' docs/build.json > /dev/null
           cmp docs/index.wasm build/web/index.wasm
           source_commit=$(jq -r '.commit' docs/build.json)
           git diff --exit-code "$source_commit" HEAD -- godot_project

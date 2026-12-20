@@ -567,4 +567,4 @@ This document outlines the development milestones, timeline, and major deliverab
 
 ---
 
-**Next Document:** See [CURRICULUM.md](CURRICULUM.md) for learning objectives and vocabulary database structure.
+**Next document:** [Curriculum reconciliation](CURRICULUM_RECONCILIATION.md) and [learning resources](LEARNING_RESOURCES.md).

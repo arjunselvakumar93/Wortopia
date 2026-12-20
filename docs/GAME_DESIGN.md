@@ -301,4 +301,4 @@ Each mode leads to varied content matching that skill, automatically selected ba
 
 ---
 
-**Next Document:** See [CURRICULUM.md](CURRICULUM.md) for learning objectives and vocabulary lists.
+**Next document:** [Curriculum reconciliation](CURRICULUM_RECONCILIATION.md) and [vocabulary notes](learning/a1/README.md).
