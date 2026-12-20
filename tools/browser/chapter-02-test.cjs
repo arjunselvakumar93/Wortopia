@@ -506,6 +506,8 @@ async function run(chapter = 2, libraryJourney = null) {
       await interact(232,11,/exit_supermarket/);
       await walk(-18,0);
       await walk(-18,6);
+      await walk(-10,6);
+      await walk(-5,6);
       await walk(0,6);
       await walk(13,2);
       await interact(13,-4.5,/\bbakery\b/i);

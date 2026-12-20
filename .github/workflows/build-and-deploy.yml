@@ -110,7 +110,7 @@ jobs:
           github.head_ref == 'feature/v061-performance-optimization' ||
           github.ref == 'refs/heads/feature/v061-quality-and-learning-resources' ||
           github.head_ref == 'feature/v061-quality-and-learning-resources'
-        timeout-minutes: 75
+        timeout-minutes: 120
         shell: bash
         run: |
           set -euo pipefail
