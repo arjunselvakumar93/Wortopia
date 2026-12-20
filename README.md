@@ -11,11 +11,11 @@ The v0.6.1 development branches contain the ten-chapter A1 adventure and schema 
 
 Wortopia is a cozy, browser-playable 3D German-learning adventure built with Godot. Walk through Lindenhof, meet its residents, inspect objects in context, and turn vocabulary practice into physical missions. Core play needs no account or backend; progress stays on the player's device. The v0.5.0 preview adds an optional, privacy-minimizing Ask John tutor gateway while retaining a reviewed offline reference.
 
-**[Play in your browser](https://arjunselvakumar93.github.io/Wortopia/)** · [Release evidence](docs/RELEASE_0_4_2.md) · [Curriculum reconciliation](docs/CURRICULUM_RECONCILIATION.md) · [Asset licenses](docs/ASSET_LICENSES.md)
+**[Preview URL (currently unavailable)](https://arjunselvakumar93.github.io/Wortopia/)** · [Release evidence](docs/RELEASE_0_4_2.md) · [Curriculum reconciliation](docs/CURRICULUM_RECONCILIATION.md) · [Asset licenses](docs/ASSET_LICENSES.md)
 
 ![Wortopia town square with Leo, Monica, Angel, Joseph and Tiger](docs/screenshots/v031-web-gameplay.png)
 
-## Public preview (v0.5.0)
+## Last published preview (v0.5.0)
 
 - An opening story chapter: arrive by train, meet Monica, explore Leo's home, introduce yourself to Angel, and order from Joseph.
 - Physical vocabulary discovery across a four-room apartment, bakery, supermarket, railway station, school, hospital, restaurant, library, post office, town hall, clothing shop, workplace, police station, and park.
@@ -31,7 +31,7 @@ The public preview covers an A1 foundation and one complete opening chapter. Ask
 
 ## v0.6.1 development
 
-The ten completed story chapters span arrival in Lindenhof, bakery and shopping missions, grammar and friendships, postal delivery, train travel, cooking, the search for Tiger and the town festival. The schema 5 save stores chapter history and one-time rewards. The Study Library allows topic and word-type filtering, German and English search, grammar and chapter revision, persistent bookmarks and contextual tutor prompts. Vocabulary CSV and Anki TSV downloads are created on demand from the runtime catalog.
+The ten completed story chapters span arrival in Lindenhof, bakery and shopping missions, grammar and friendships, postal delivery, train travel, cooking, the search for Tiger and the town festival. The schema 5 save stores chapter history and one-time rewards. The Study Library allows topic and word-type filtering, German and English search, grammar and chapter revision, persistent bookmarks and contextual tutor prompts. Vocabulary CSV and Anki TSV downloads are created on demand from the runtime catalog. The final development regression suite passed all ten Chromium chapter journeys and the Study Library. [Validation](https://github.com/arjunselvakumar93/Wortopia/actions/runs/50627915570) · [Release readiness](docs/V061_RELEASE_READINESS.md).
 
 ![Study Library navigation](docs/screenshots/v061-study-library.png)
 

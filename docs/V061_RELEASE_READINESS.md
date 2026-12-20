@@ -21,3 +21,7 @@ For approved release integration:
 3. Use the validated v0.6.1 web artifact from CI for the approved release source. Copy its game files, build manifest and `.nojekyll` into the release publication directory. Preserve the existing learning resources and licenses.
 4. The quality branch prepares the release metadata gate for v0.6.1. The main validation still checks the manifest, pinned WebAssembly and source revision. Integrate and publish only after approval.
 5. Verify the root and payloads return HTTP 200, check the manifest against the release commit, inspect actual compression and caching headers, then test a fresh browser session and an existing save.
+
+## Final development gate
+
+The quality branch passed the complete hosted regression workflow on source commit `9d25d6ddc98824d5a47771aef90dc5a3a1986bb5`. The verified v0.6.1 export artifact has a matching build manifest and pinned WASM. The repository has all study resources and the recorded browser evidence. [Validation and artifact](https://github.com/arjunselvakumar93/Wortopia/actions/runs/50627915570) · [Test counts and performance comparison](V061_QUALITY_REGISTER.md). The branch is ready for release integration review. Publication remains pending the approval and Pages configuration steps above.
