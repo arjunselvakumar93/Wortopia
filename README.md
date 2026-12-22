@@ -1,6 +1,6 @@
 # Wortopia
 
-The v0.6.1 development branches contain the ten-chapter A1 adventure and schema 5 save support. The quality branch adds a Study Library and reproducible study exports. The last published preview was v0.5.0; its Pages URL returned HTTP 404 during the 19 December 2026 release check. [Development learning resources](docs/learning/a1/README.md) · [Performance audit](docs/V061_PERFORMANCE_AUDIT.md) · [Release readiness](docs/V061_RELEASE_READINESS.md)
+The v0.6.1 development branches contain the ten-chapter A1 adventure and schema 5 save support. The quality branch adds a Study Library and reproducible study exports. GitHub Pages was restored on 20 December 2026 with the existing v0.5.0 preview. [Development learning resources](docs/learning/a1/README.md) · [Performance audit](docs/V061_PERFORMANCE_AUDIT.md) · [Release readiness](docs/V061_RELEASE_READINESS.md)
 
 > **Don't just learn German. Live it.**
 
@@ -11,7 +11,7 @@ The v0.6.1 development branches contain the ten-chapter A1 adventure and schema 
 
 Wortopia is a cozy, browser-playable 3D German-learning adventure built with Godot. Walk through Lindenhof, meet its residents, inspect objects in context, and turn vocabulary practice into physical missions. Core play needs no account or backend; progress stays on the player's device. The v0.5.0 preview adds an optional, privacy-minimizing Ask John tutor gateway while retaining a reviewed offline reference.
 
-**[Preview URL (currently unavailable)](https://arjunselvakumar93.github.io/Wortopia/)** · [Release evidence](docs/RELEASE_0_4_2.md) · [Curriculum reconciliation](docs/CURRICULUM_RECONCILIATION.md) · [Asset licenses](docs/ASSET_LICENSES.md)
+**[Play the public v0.5.0 preview](https://arjunselvakumar93.github.io/Wortopia/)** · [Release evidence](docs/RELEASE_0_4_2.md) · [Curriculum reconciliation](docs/CURRICULUM_RECONCILIATION.md) · [Asset licenses](docs/ASSET_LICENSES.md)
 
 ![Wortopia town square with Leo, Monica, Angel, Joseph and Tiger](docs/screenshots/v031-web-gameplay.png)
 
@@ -36,6 +36,8 @@ The ten completed story chapters span arrival in Lindenhof, bakery and shopping 
 ![Study Library navigation](docs/screenshots/v061-study-library.png)
 
 [Browse A1 learning materials](docs/learning/a1/README.md) · [Study architecture](docs/LEARNING_RESOURCES.md) · [A1 coverage matrix](docs/V061_A1_COVERAGE_MATRIX.md) · [Technical interview guide](docs/TECHNICAL_GUIDE.md)
+
+The world polish branch is improving the existing interiors while preserving lazy web loading and the ten chapters. [World audit and visual checkpoints](docs/V061_WORLD_DESIGN_POLISH.md).
 
 ## See the world
 

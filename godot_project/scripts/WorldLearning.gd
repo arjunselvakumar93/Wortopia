@@ -1,5 +1,7 @@
 extends RefCounted
 
+const ShopProps = preload("res://scripts/ShopProps.gd")
+
 var game: Node3D
 var village: Node3D
 var serial := 0
@@ -107,6 +109,7 @@ func build_apartment() -> void:
 
 func build_bakery() -> void:
 	build_room_shell(BAKERY,Vector3(31,0.3,19),"JOSEPHS BACKSTUBE · BAKERY BOSS")
+	ShopProps.furnish(village,BAKERY,false)
 	await place_grid(BAKERY_WORDS,BAKERY,"bakery",6,3.0)
 	if OS.has_feature("web"): await game.get_tree().process_frame
 	game.add_target("exit_bakery_learning","Return to the square",BAKERY+Vector3(0,0,8))
@@ -114,6 +117,7 @@ func build_bakery() -> void:
 
 func build_supermarket() -> void:
 	build_room_shell(SUPERMARKET,Vector3(39,0.3,25),"REGINAS MARKT · 60 ENTDECKUNGEN")
+	ShopProps.furnish(village,SUPERMARKET,true)
 	village.box(village,SUPERMARKET+Vector3(-7.3,0.55,9),Vector3(2.4,1.1,1.15),Color("8b6044"),true)
 	village.box(village,SUPERMARKET+Vector3(-7.3,1.14,9),Vector3(2.55,0.14,1.25),Color("f4e3ba"))
 	village.sign_text("KASSE · CHECKOUT",SUPERMARKET+Vector3(-7.3,1.9,9.7),2.6,village)
@@ -250,6 +254,11 @@ func place_object(display: String, at: Vector3, location: String, variant: int) 
 	serial += 1
 	var root = Node3D.new(); village.add_child(root); root.position = at
 	var visual: Node3D
+	if location in ["bakery","supermarket"]:
+		visual = ShopProps.display(village,root,display)
+		if is_instance_valid(visual):
+			game.add_vocab_object("world-%04d"%serial,entry,location,root,visual)
+			return
 	var key = display.to_lower()
 	var models = {
 		"das Kissen":"furniture/pillow","der Fernseher":"furniture/televisionModern","der Teppich":"furniture/rugRectangle","die Lampe":"furniture/lampRoundTable","das Fenster":"furniture/wallWindow","die Tür":"furniture/doorway","der Vorhang":"furniture/wallWindow","das Regal":"furniture/bookcaseClosed","das Bücherregal":"furniture/bookcaseOpen","das Buch":"furniture/books","die Pflanze":"furniture/pottedPlant","das Radio":"furniture/radio","der Spiegel":"furniture/bathroomMirror","der Wecker":"furniture/lampRoundTable","der Nachttisch":"furniture/sideTableDrawers","die Kleidung":"furniture/coatRackStanding","die Jacke":"furniture/coatRackStanding","der Pullover":"furniture/coatRackStanding","der Herd":"furniture/kitchenStove","der Backofen":"furniture/kitchenStove","die Spüle":"furniture/kitchenSink","der Schrank":"furniture/kitchenCabinet","der Teller":"food/plate","die Tasse":"food/cup","das Glas":"food/glass","das Messer":"food/cooking-knife","die Gabel":"food/cooking-fork","der Löffel":"food/cooking-spoon","der Topf":"food/pot","die Pfanne":"food/frying-pan","die Flasche":"food/bottle-oil","die Milch":"food/carton","das Ei":"food/egg","der Käse":"food/cheese","die Banane":"food/banana","die Tomate":"food/tomato","die Zwiebel":"food/onion","die Orange":"food/orange","der Kuchen":"food/cake","der Kaffee":"food/cup-coffee","der Tee":"food/cup-tea","der Korb":"food/bag","die Dusche":"furniture/shower","die Badewanne":"furniture/bathtub","die Toilette":"furniture/toilet","das Waschbecken":"furniture/bathroomSink","die Waschmaschine":"furniture/washer"

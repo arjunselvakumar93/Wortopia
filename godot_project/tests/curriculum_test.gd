@@ -76,6 +76,12 @@ func run() -> void:
 	var expanded_targets = {"school":35,"hospital":35,"restaurant":40,"library":25,"post_office":25,"town_hall":25,"clothing_shop":40,"workplace":35,"police_station":20,"park":40}
 	check(expanded_targets.keys().all(func(location): return location_counts.get(location,0)==expanded_targets[location]),"Ten expanded town locations meet their physical vocabulary targets")
 	check(game.vocabulary_objects.size()==535,"All 535 physical vocabulary objects are registered")
+	var discovery_ids: Dictionary = {}
+	for object in game.vocabulary_objects:
+		discovery_ids[object.object_id] = true
+	check(discovery_ids.size()==535 and discovery_ids.has("world-0001") and discovery_ids.has("world-0535"),"All original discovery IDs remain unique")
+	check(game.world_learning.location_counts.keys().all(func(location): return game.world_learning.location_counts[location]>0),"Every planned location retains a discovery total")
+	check(game.vocabulary_objects.all(func(object): return is_instance_valid(object.visual)),"Every vocabulary object has an inspectable visual")
 	check(expanded_targets.keys().all(func(location): return game.targets.any(func(target): return target.id=="enter_location:"+location) and game.targets.any(func(target): return target.id=="exit_location:"+location) and game.targets.any(func(target): return target.id=="mission_location:"+location)),"Every expanded location has a town entrance, return route and physical mission")
 	game.interact("enter_location:school")
 	check(game.room=="school" and game.player.position.distance_to(game.world_learning.interior_center("school"))<10.0,"School entrance physically moves the player into its interior")

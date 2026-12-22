@@ -111,7 +111,9 @@ jobs:
           github.ref == 'refs/heads/feature/v061-quality-and-learning-resources' ||
           github.head_ref == 'feature/v061-quality-and-learning-resources' ||
           github.ref == 'refs/heads/fix/v061-web-responsiveness' ||
-          github.head_ref == 'fix/v061-web-responsiveness'
+          github.head_ref == 'fix/v061-web-responsiveness' ||
+          github.ref == 'refs/heads/feature/v061-world-design-polish' ||
+          github.head_ref == 'feature/v061-world-design-polish'
         timeout-minutes: 120
         shell: bash
         run: |

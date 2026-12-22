@@ -4,6 +4,8 @@ Notable Wortopia changes follow [Keep a Changelog](https://keepachangelog.com/en
 
 ## [0.6.1] — Story feature branch
 
+- Began environment polish with a complete discovery mapping audit, genuine interior baselines and meaningful bakery and supermarket props. Preserved original discovery IDs, quest interaction coordinates and lazy room construction.
+
 - Added the Study Library with catalog search, topic and word-type filters, vocabulary bookmarks, grammar and chapter revision, contextual Ask John prompts and on-demand UTF-8 vocabulary downloads.
 - Added reproducible study documents and CSV/TSV exports generated from the existing curriculum and chapter catalog.
 

@@ -60,7 +60,7 @@ let activeBrowser;
   fs.writeFileSync('test-results/smoke.json', JSON.stringify(report, null, 2));
   await browser.close();
   activeBrowser = undefined;
-  if (!report.ready || !consoleMessages.some(message => message.text().includes('WORTOPIA_WORLD_READY')) || errors.length || failedRequests.length || runtimeErrors.length) process.exitCode = 1;
+  if (!report.ready || !consoleMessages.some(message => message.text.includes('WORTOPIA_WORLD_READY')) || errors.length || failedRequests.length || runtimeErrors.length) process.exitCode = 1;
 })().catch(error => {
   fs.mkdirSync('test-results', { recursive: true });
   fs.writeFileSync('test-results/fatal.txt', String(error && error.stack || error));
