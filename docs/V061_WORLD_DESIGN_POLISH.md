@@ -115,3 +115,22 @@ The cold/warm measurements are individual paired samples, with the earlier Phase
 ### Regression and preservation
 
 The 51 generated documents passed the freshness check and all three generator tests. The existing Ask John dependency environment passed 16 backend tests and 5/5 grounded evaluations. Native story, curriculum and railway suites repeatedly passed 182, 66 and 17 checks. The final source-level native and hosted tests are recorded separately. No curriculum files, quest requirements, save schema, character identities, source rows or mandatory asset notices were removed. The public website remains the restored v0.5.0 preview pending approved integration.
+
+### Actual Intel Iris Xe comparison on the final source
+
+The final source revision `dae29eee72fdb8e84d8ba7bccd3e0bce3b084037` was exported with a 9,747,892-byte PCK and the unchanged 39,514,754-byte WASM. A separate local Chromium audit used the `chromium` channel with `--use-angle=d3d11 --ignore-gpu-blocklist`. Chromium confirmed `ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x00009A49) Direct3D11 vs_5_0 ps_5_0, D3D11-30.0.101.3111)` for both profiles. No GPU utilization counters were measured.
+
+| Hardware-backed callback / startup metric | Responsive baseline | Final world build |
+|---|---:|---:|
+| Cold menu ready | 10.909 s | 11.243 s |
+| Cached menu ready | 1.935 s | 1.795 s |
+| Longest cold menu task | 10.260 s | 9.949 s |
+| Longest cached menu task | 1.587 s | 1.454 s |
+| Cold menu callbacks/sec | 30.00 | 30.00 |
+| Town callbacks/sec | 54.91 | 60.01 |
+| Browser process CPU time, menu sample | 9.46 s | 9.53 s |
+| JS heap at cold menu ready | 9.17 MB | 9.53 MB |
+| Cold resource transfer | 49,507,415 B | 49,547,295 B |
+| Cached resource transfer | 284,049 B | 284,049 B |
+
+The final local Chromium smoke passed with 2.536 s menu-ready time in the separate default browser launch and no runtime or request errors. The hardware pair confirms playable callback rates in a short town sample, but browser callbacks are not a direct measurement of rendered GPU frames. A multi-second cold startup stall persists before menu readiness for this D3D11 configuration. The corresponding responsive baseline already exhibits that stall, while the lightweight menu and deferred interior loading remain operational. The single hardware pair cannot isolate the engine/driver cause or establish a universal performance improvement. Further cold-boot optimization and representative interior hardware profiling remain release-readiness work.
