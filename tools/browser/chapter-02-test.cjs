@@ -212,6 +212,7 @@ async function run(chapter = 2, libraryJourney = null) {
     await walk(101,4);
     await walk(101,-4.6);
     await interact(96,-4.6,/bakery_learning/);
+    await snapshot('interior');
     await interact(183,6.8,/joseph_workbench/);
     await page.screenshot({path:'test-results/v061-chapter-02-joseph.png'});
     await click(480, 633);
@@ -359,6 +360,7 @@ async function run(chapter = 2, libraryJourney = null) {
       await snapshot('msd');
       await first();
       await enter();
+      await snapshot('interior');
       for (const [index,word] of [[0,'Bahnhof'],[1,'Zug'],[2,'Gleis'],[4,'Fahrplan'],[5,'Uhr'],[6,'Koffer'],[8,'Automat'],[12,'Information']]) {
         const x = 276 + ((index%6)-2.5)*3.1;
         const z = (Math.floor(index/6)-2)*3.1;
@@ -576,6 +578,7 @@ async function run(chapter = 2, libraryJourney = null) {
       };
       const school = () => interact(20,-9,/enter_location:school/);
       await school();
+      await snapshot('interior');
       await john();
       await snapshot('john');
       await click(480,633);
@@ -674,6 +677,7 @@ async function run(chapter = 2, libraryJourney = null) {
       }
       await walk(-23,0);
       await interact(-23,1.2,/supermarket_learning/);
+      await snapshot('interior');
       await regina();
       await snapshot('regina');
       await click(480,633);

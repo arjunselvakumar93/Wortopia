@@ -28,6 +28,7 @@ async function kitchenJourney({page, click, interact, walk, persisted, checkpoin
   await walk(21,12);
   await walk(25,12);
   await interact(25,10,/enter_location:restaurant/);
+  await snapshot('interior');
   await chef();
   await snapshot('raayan');
   await click(480,633);

@@ -25,3 +25,7 @@ For approved release integration:
 ## Final development gate
 
 The quality branch passed the complete hosted regression workflow on source commit `9d25d6ddc98824d5a47771aef90dc5a3a1986bb5`. The verified v0.6.1 export artifact has a matching build manifest and pinned WASM. The repository has all study resources and the recorded browser evidence. [Validation and artifact](https://github.com/arjunselvakumar93/Wortopia/actions/runs/50627915570) · [Test counts and performance comparison](V061_QUALITY_REGISTER.md). The branch is ready for release integration review. Publication remains pending the approval and Pages configuration steps above.
+
+## Public preview restoration, 20 December 2026
+
+GitHub Pages was restored after the repository returned to public visibility. The branch-based `main` / `docs` deployment succeeded at `f8143e346e7ec49f871dd2b8905193eeac4d56eb` and served the existing v0.5.0 Ask John preview. Public HTML, WASM, PCK and JavaScript returned HTTP 200. A Chromium journey verified the menu, New Game, Monica interaction and saved Continue. [Restored public deployment](https://github.com/arjunselvakumar93/Wortopia/actions/runs/50664690530). The world polish branch remains a development checkpoint subject to approval and its own validation. [World polish report](V061_WORLD_DESIGN_POLISH.md).

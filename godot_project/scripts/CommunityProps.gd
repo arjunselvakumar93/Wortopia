@@ -169,6 +169,10 @@ static func furnish(village, center: Vector3, location: String, width: float, de
 			var at := center+Vector3((i-1.5)*5.5,0,back)
 			var root := Node3D.new(); village.add_child(root); root.position=at
 			garment(village,root,["das Kleid","das Hemd","die Hose","die Jacke"][i],[Color("c9504f"),CREAM,BLUE,Color("76a954")][i])
+		var checkout := center+Vector3(width/2-1.6,0,4.0)
+		village.asset("furniture/kitchenCabinet",checkout,Vector3(1.7,1.0,1.1))
+		var register_root := Node3D.new(); village.add_child(register_root); register_root.position=checkout+Vector3(0,1.0,0)
+		Shops.display(village,register_root,"die Kasse")
 		Shops.label(village,village,"KLEIDUNG · KASSE",center+Vector3(0,3.0,back),0.009)
 	elif location in ["workplace","town_hall"]:
 		for x in [-7.0,0.0,7.0]:

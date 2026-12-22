@@ -5,6 +5,7 @@ Notable Wortopia changes follow [Keep a Changelog](https://keepachangelog.com/en
 ## [0.6.1] — Story feature branch
 
 - Began environment polish with a complete discovery mapping audit, genuine interior baselines and meaningful bakery and supermarket props. Preserved original discovery IDs, quest interaction coordinates and lazy room construction.
+- Extended contextual environmental learning to civic and medical areas, Academy, station, restaurant, library, apartment, clothing, workplace, town hall and park. Corrected the inaccessible library entrance and added explicit exit markers. All 535 original discovery-to-curriculum mappings remain intact.
 
 - Added the Study Library with catalog search, topic and word-type filters, vocabulary bookmarks, grammar and chapter revision, contextual Ask John prompts and on-demand UTF-8 vocabulary downloads.
 - Added reproducible study documents and CSV/TSV exports generated from the existing curriculum and chapter catalog.

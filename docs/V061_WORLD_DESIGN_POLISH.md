@@ -80,3 +80,38 @@ The local normal-control Chromium test passed library, town hall, clothing shop,
 ## Next checkpoint
 
 Phase 6 covers the final consistent visual and performance evidence, followed by full regression validation and the release review. The gallery demonstrates recognizable representations and improved room identities, while the original fixed discovery grid remains visible. Several areas would benefit from further natural shelf-level placement, lighting and workspace refinement before an exhaustive professional-art acceptance review.
+
+## Phase 6 — consistency and validation
+
+The final decorative pass adds a layered Torte, apple cake, Berliner, cinnamon roll, sandwich and jam jar to the bakery's display, complementing the existing bread, rolls, pretzels, croissant, cake, biscuit, baguette, flour, butter, coffee, tea and milk representations. These extra product labels are decorative and have no canonical curriculum IDs or story order effects. The supermarket adds supplementary packaged and produce stock. Civic workspaces gain telephone, clock, post scale and medical supplies; the Academy gains a schematic world-map display, while the railway and restaurant gain additional signage and display food. No external packs were introduced. The food shapes, anatomy diagrams and contextual displays are original procedural geometry or small generated textures; existing Kenney CC0 notices remain intact.
+
+Fresh-save Chromium progression completed Chapter 1 at 125 XP and 55 coins and activated Chapter 2 without a fixture. The complete festival and Study Library replays both preserved 995 XP, 230 coins and 65 reward claims. [Original home](screenshots/world-polish/after/original-home.png), [original bakery](screenshots/world-polish/after/original-bakery.png), [town square](screenshots/world-polish/after/town-square.png), [festival](screenshots/world-polish/after/festival.png), [completed campaign](screenshots/world-polish/browser/completed-campaign.png) and [Study Library](screenshots/world-polish/browser/study-library.png) show the actual local browser gameplay against the Phase 5 export. The final decorative pass does not alter their story interactions; it requires its own hosted validation.
+
+### Final measured environment comparison (Phase 5 export)
+
+The responsive baseline and Phase 5 export were sampled under matching loopback Chromium SwiftShader conditions. The Windows host reports an Intel Core i5-1135G7 (4 cores/8 logical processors) and Intel Iris Xe, but the browser's renderer reported SwiftShader. These figures are software-rendered measurements.
+
+| Metric | Responsive baseline | Phase 5 world build |
+|---|---:|---:|
+| Cold menu ready | 2.300 s | 2.237 s |
+| Cached menu ready | 2.019 s | 2.003 s |
+| Longest cold menu task | 1.680 s | 1.769 s |
+| Longest cached menu task | 1.551 s | 1.511 s |
+| Menu callbacks/sec | 30.19 | 30.19 |
+| Town callbacks/sec | 4.70 | 4.75 |
+| JS heap at cold menu ready | 9.00 MB | 9.54 MB |
+| Browser process CPU time, menu sample | 44.68 s | 45.25 s |
+| Browser process CPU time, town sample | 53.79 s | 54.60 s |
+| Low-mode railway entry | 359 ms | 360 ms |
+| Low-mode railway callbacks/sec | 20.51 | 18.60 |
+| Low-mode railway JS heap sample | 33.10 MB | 35.10 MB |
+| Uncompressed WASM | 39,514,754 B | 39,514,754 B |
+| PCK | 9,708,012 B | 9,743,268 B |
+| Cold resource transfer | 49,503,481 B | 49,538,737 B |
+| Cached resource transfer | 280,115 B | 280,115 B |
+
+The cold/warm measurements are individual paired samples, with the earlier Phase 2 comparison showing similar variance. The cache-enabled loopback server delivered zero WASM/PCK transfer on warm revisit. CDP process CPU time sums browser processes across threads and can exceed wall time. GPU utilization and total browser memory were unavailable. The trace's longest complete animation-frame callback was approximately 2.12 seconds before and 2.24 seconds after, while the measured HTML parse/evaluation events were about 126 and 116 ms. The trace does not isolate a particular driver or compiled Wasm routine. Low-mode station callbacks decreased in the single sample, so stable hardware 30 FPS remains an outstanding target. Firefox smoke passed with zero runtime errors and zero failed requests, reaching the menu in 7.805 seconds.
+
+### Regression and preservation
+
+The 51 generated documents passed the freshness check and all three generator tests. The existing Ask John dependency environment passed 16 backend tests and 5/5 grounded evaluations. Native story, curriculum and railway suites repeatedly passed 182, 66 and 17 checks. The final source-level native and hosted tests are recorded separately. No curriculum files, quest requirements, save schema, character identities, source rows or mandatory asset notices were removed. The public website remains the restored v0.5.0 preview pending approved integration.

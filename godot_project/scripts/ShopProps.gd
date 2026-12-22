@@ -108,6 +108,35 @@ static func display(village, root: Node3D, word: String) -> Node3D:
 			return null
 	return visual
 
+static func pastry(village, parent: Node3D, product: String, at: Vector3) -> void:
+	var root := Node3D.new(); parent.add_child(root); root.position=at
+	match product:
+		"Torte":
+			for i in 3: village.cylinder(root,Vector3(0,0.07+i*0.14,0),0.29,0.14,Color("e9bc85") if i==1 else Color("f5e1c4"))
+			for x in [-0.16,0,0.16]: village.orb(root,Vector3(x,0.46,0),Vector3(0.13,0.12,0.13),Color("c9504f"))
+		"Apfelkuchen":
+			village.cylinder(root,Vector3(0,0.11,0),0.32,0.22,Color("ba8250"))
+			for i in 5:
+				var angle := TAU*i/5.0
+				village.orb(root,Vector3(cos(angle)*0.17,0.24,sin(angle)*0.17),Vector3(0.21,0.08,0.12),Color("e4b85d"))
+		"Berliner":
+			village.orb(root,Vector3(0,0.20,0),Vector3(0.63,0.40,0.60),Color("be844c"))
+			for x in [-0.12,0,0.12]: village.orb(root,Vector3(x,0.39,0),Vector3(0.07,0.025,0.06),CREAM)
+			village.orb(root,Vector3(0,0.21,0.29),Vector3(0.10,0.10,0.035),Color("b94b51"))
+		"Zimtschnecke":
+			village.cylinder(root,Vector3(0,0.13,0),0.28,0.25,Color("cf9b58"))
+			for radius in [0.09,0.19]:
+				var ring := MeshInstance3D.new(); var mesh := TorusMesh.new()
+				mesh.inner_radius=radius-0.025; mesh.outer_radius=radius+0.025; mesh.rings=12; mesh.ring_segments=6
+				ring.mesh=mesh; ring.material_override=village.material(Color("8d582e")); root.add_child(ring); ring.position=Vector3(0,0.265,0)
+		"Sandwich":
+			for i in 4:
+				village.box(root,Vector3(0,0.07+i*0.09,0),Vector3(0.57,0.09,0.45),[Color("deb781"),Color("78aa53"),Color("f2ce75"),Color("deb781")][i])
+		"Marmelade":
+			village.cylinder(root,Vector3(0,0.19,0),0.18,0.38,Color("b94b51"))
+			village.cylinder(root,Vector3(0,0.40,0),0.19,0.06,CREAM)
+			label(village,root,"Marmelade",Vector3(0,0.2,0.19),0.0035)
+
 static func furnish(village, center: Vector3, market: bool) -> void:
 	var back := -11.2 if market else -8.5
 	var labels := ["OBST","GEMÜSE","MILCH","GETRÄNKE","BROT"] if market else ["BROT & BRÖTCHEN","GEBÄCK","KAFFEE"]
@@ -134,3 +163,26 @@ static func furnish(village, center: Vector3, market: bool) -> void:
 		village.asset("food/cake",counter+Vector3(0,1.0,-1.4),Vector3(0.9,0.55,0.9))
 		village.asset("food/loaf",counter+Vector3(0,1.0,1.3),Vector3(0.5,0.4,1.4))
 		for i in 3: village.cylinder(village,counter+Vector3((i-1)*0.35,1.05,0),0.16,0.1,Color("bf8950"))
+		var pastry_counter := center+Vector3(-13.5,0,-3)
+		village.asset("furniture/kitchenCabinet",pastry_counter,Vector3(2,1.0,5.0))
+		var products := ["Torte","Apfelkuchen","Berliner","Zimtschnecke","Sandwich","Marmelade"]
+		for i in products.size():
+			var at := pastry_counter+Vector3((i%2-0.5)*0.8,1.0,(floori(float(i)/2)-1)*1.25)
+			pastry(village,village,products[i],at)
+			label(village,village,products[i],at+Vector3(0,0.65,0.35),0.0045)
+	else:
+		var shelf := center+Vector3(14,0,back)
+		village.asset("furniture/bookcaseOpen",shelf,Vector3(2.4,2.4,1.0))
+		label(village,village,"VORRAT",shelf+Vector3(0,2.6,0.55),0.008)
+		for i in 3:
+			var at := shelf+Vector3((i-1)*0.65,0.7,0.3)
+			village.box(village,at+Vector3(0,0.23,0),Vector3(0.42,0.46,0.33),CREAM)
+			label(village,village,["REIS","NUDELN","JOGHURT"][i],at+Vector3(0,0.23,0.18),0.0035)
+		var produce := center+Vector3(-11,1.52,back+0.3)
+		for i in 3:
+			var at := produce+Vector3((i-1)*0.45,0.16,0)
+			village.orb(village,at,Vector3(0.34,0.36,0.34),Color("c9504f"))
+			village.box(village,at+Vector3(0,0.18,0),Vector3(0.16,0.05,0.16),Color("5b9b55"))
+		var cucumber := center+Vector3(-5.5,1.66,back+0.3)
+		village.cylinder(village,cucumber,0.13,0.7,Color("5b984d")).rotation.z=PI/2
+		for i in 2: village.asset("food/bottle-oil",shelf+Vector3(-0.4+i*0.8,1.52,0.3),Vector3(0.4,0.6,0.4))
