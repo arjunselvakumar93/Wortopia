@@ -1,6 +1,7 @@
 extends RefCounted
 
 const ShopProps = preload("res://scripts/ShopProps.gd")
+const PublicServiceProps = preload("res://scripts/PublicServiceProps.gd")
 
 var game: Node3D
 var village: Node3D
@@ -151,6 +152,8 @@ func build_town_interior(location_id: String) -> void:
 	var depth = maxf(18.0,rows*3.1+5.0)
 	build_room_shell(center,Vector3(width,0.3,depth),config.title+" · %d ENTDECKUNGEN"%words.size())
 	furnish_location(location_id,center,width,depth)
+	if location_id in ["police_station","post_office","hospital"]:
+		PublicServiceProps.furnish(village,center,location_id,width,depth)
 	await place_grid(words,center,location_id,columns,3.1)
 	game.add_target("exit_location:"+location_id,"Return to the town",center+Vector3(0,0,depth/2.0-2.0))
 	game.add_target("mission_location:"+location_id,"Start a physical "+location_id.replace("_"," ")+" mission",center+Vector3(0,0,depth/2.0-5.0))
@@ -213,6 +216,9 @@ func furnish_location(location_id: String, center: Vector3, width: float, depth:
 		"park":
 			for x in [-10.0,-5.0,5.0,10.0]: village.asset("town/tree",center+Vector3(x,0,back+1),Vector3(2.2,4.5,2.2))
 			village.bench(center+Vector3(-6,0.5,3)); village.bench(center+Vector3(6,0.5,3))
+		"police_station", "post_office":
+			# Dedicated service counters are built by PublicServiceProps.
+			pass
 		_:
 			# Post office, town hall, workplace and police station share a
 			# recognizable public-service counter and waiting layout.
@@ -259,6 +265,10 @@ func place_object(display: String, at: Vector3, location: String, variant: int) 
 		if is_instance_valid(visual):
 			game.add_vocab_object("world-%04d"%serial,entry,location,root,visual)
 			return
+	if location in ["police_station","post_office","hospital"]:
+		visual = PublicServiceProps.display(village,root,display,location)
+		game.add_vocab_object("world-%04d"%serial,entry,location,root,visual)
+		return
 	var key = display.to_lower()
 	var models = {
 		"das Kissen":"furniture/pillow","der Fernseher":"furniture/televisionModern","der Teppich":"furniture/rugRectangle","die Lampe":"furniture/lampRoundTable","das Fenster":"furniture/wallWindow","die Tür":"furniture/doorway","der Vorhang":"furniture/wallWindow","das Regal":"furniture/bookcaseClosed","das Bücherregal":"furniture/bookcaseOpen","das Buch":"furniture/books","die Pflanze":"furniture/pottedPlant","das Radio":"furniture/radio","der Spiegel":"furniture/bathroomMirror","der Wecker":"furniture/lampRoundTable","der Nachttisch":"furniture/sideTableDrawers","die Kleidung":"furniture/coatRackStanding","die Jacke":"furniture/coatRackStanding","der Pullover":"furniture/coatRackStanding","der Herd":"furniture/kitchenStove","der Backofen":"furniture/kitchenStove","die Spüle":"furniture/kitchenSink","der Schrank":"furniture/kitchenCabinet","der Teller":"food/plate","die Tasse":"food/cup","das Glas":"food/glass","das Messer":"food/cooking-knife","die Gabel":"food/cooking-fork","der Löffel":"food/cooking-spoon","der Topf":"food/pot","die Pfanne":"food/frying-pan","die Flasche":"food/bottle-oil","die Milch":"food/carton","das Ei":"food/egg","der Käse":"food/cheese","die Banane":"food/banana","die Tomate":"food/tomato","die Zwiebel":"food/onion","die Orange":"food/orange","der Kuchen":"food/cake","der Kaffee":"food/cup-coffee","der Tee":"food/cup-tea","der Korb":"food/bag","die Dusche":"furniture/shower","die Badewanne":"furniture/bathtub","die Toilette":"furniture/toilet","das Waschbecken":"furniture/bathroomSink","die Waschmaschine":"furniture/washer"

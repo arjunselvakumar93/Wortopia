@@ -35,6 +35,34 @@ The original grid positions and all 90 shop discovery IDs are preserved so the o
 
 Local native story checks passed 182/182. Curriculum checks passed 66/66, including three additional stable-ID, planned-location and visual-reference checks. The complete real Chromium Chapter 2 and Chapter 3 journeys passed on the shop candidate with no reported errors. Chapter 3 ended at 281 XP and 85 coins. The final swatch and counting refinements passed the repeated native curriculum and visual capture checks; the full hosted browser regression remains pending. The separate responsiveness workflow failed only in the smoke report's `message.text()` call on a stored string, after successful engine startup and gameplay capture. This checkpoint corrects the test harness and retains the full browser suite.
 
+### Matching browser samples
+
+The before build is the responsive checkpoint, and the after build is the final shop candidate. Both used Chromium SwiftShader, the same 960×540 viewport, the same loopback caching policy, and isolated persistent profiles. Each pair is a single cold/warm sample. Local trace files were captured in ignored `build/world-polish-before-audit` and `build/world-polish-after-audit` directories.
+
+| Metric | Responsive baseline | Shop candidate |
+|---|---:|---:|
+| Cold menu ready | 1.724 s | 1.673 s |
+| Cached menu ready | 1.240 s | 1.304 s |
+| Longest cold menu task | 1.268 s | 1.328 s |
+| Longest warm menu task | 0.900 s | 0.880 s |
+| Cold menu frame callbacks/sec | 30.19 | 30.25 |
+| Town frame callbacks/sec | 5.43 | 5.02 |
+| JS heap at cold menu ready | 9.00 MB | 9.03 MB |
+| Browser process CPU time, cold menu sample | 45.56 s | 45.48 s |
+| Browser process CPU time, town sample | 60.94 s | 57.86 s |
+| Uncompressed WASM | 39,514,754 B | 39,514,754 B |
+| PCK | 9,708,012 B | 9,715,600 B |
+| Cold resource transfer | 49,503,481 B | 49,511,069 B |
+| Cached resource transfer | 280,115 B | 280,115 B |
+
+The measurements establish similar menu timings and a 7.6 KB larger pack. The frame-callback and aggregate process-CPU samples vary and do not establish gameplay performance improvements. JS heap excludes Wasm and graphics memory. GPU utilization, physical laptop performance, and per-interior load costs still require dedicated measurements. The final local smoke passed with zero runtime errors and zero failed requests.
+
+## Phase 3 — police station, medical practice and post office
+
+All 80 baseline procedural discoveries in these three rooms now use contextual learning representations. Public terms retain their original location and IDs; miniature civic buildings, a bridge, city plan, post box, bank coins, globe and ticket machine make the place-based words recognizable. General place names use a labelled directory display. Medical body vocabulary uses small original anatomical diagrams with the relevant area highlighted. Medication, tablet and prescription displays teach vocabulary without giving treatment advice.
+
+The three workspace layouts now feature reception desks, monitors, seating and dedicated parcel sorting, lost-and-found or medical supply pieces. The current room grid still limits the architectural realism. The original actor coordinates and story logic are retained. The final native story and curriculum checks passed 182/182 and 66/66, with no script errors in the subsequent corrected native validation. The targeted Chromium fixture-start journey passed all three normal-control entrances, NPC dialogues, vocabulary inspections and exits, including the hospital's actual exit at z=8.25. It verified that exactly one area and its expected object count were loaded per restored town entrance. Browser evidence: [hospital](screenshots/world-polish/browser/hospital-entered.png), [post office](screenshots/world-polish/browser/post_office-entered.png), [police station](screenshots/world-polish/browser/police_station-entered.png). Full-story Chapters 6 and 9 are still subject to the hosted regression gate.
+
 ## Next checkpoint
 
-Phase 3 covers the police station, medical practice and post office. The initial QA gallery and mapping audit are baseline evidence; no building is marked visually complete. Original small home and bakery, town exterior, and the kitchen extension still require detailed before-and-after review. The branch must undergo normal browser gameplay, save and full regression validation before release integration.
+Phase 4 covers the Academy, railway station and restaurant. The initial QA gallery and mapping audit are baseline evidence; no building is marked visually complete. Original small home and bakery, town exterior, and the kitchen extension still require detailed before-and-after review. The branch must undergo normal browser gameplay, save and full regression validation before release integration.
