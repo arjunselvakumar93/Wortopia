@@ -3,6 +3,7 @@ extends RefCounted
 const ShopProps = preload("res://scripts/ShopProps.gd")
 const PublicServiceProps = preload("res://scripts/PublicServiceProps.gd")
 const LearningVenueProps = preload("res://scripts/LearningVenueProps.gd")
+const CommunityProps = preload("res://scripts/CommunityProps.gd")
 
 var game: Node3D
 var village: Node3D
@@ -17,7 +18,7 @@ const TOWN_INTERIORS = {
 	"school":{"title":"DEUTSCHSCHULE · JOHN DURAIRAJ","center":Vector3(324,0,0),"entry":Vector3(20,0,-10),"count":35,"topics":["education"]},
 	"hospital":{"title":"KRANKENHAUS · DOKTOR ANGEL","center":Vector3(370,0,0),"entry":Vector3(-20,0,-10),"count":35,"topics":["health"]},
 	"restaurant":{"title":"RAAYANS RESTAURANT","center":Vector3(416,0,0),"entry":Vector3(25,0,8),"count":40,"topics":["food"]},
-	"library":{"title":"BIBLIOTHEK · LESEN UND LEIHEN","center":Vector3(462,0,0),"entry":Vector3(-25,0,8),"count":25,"topics":["education","technology"]},
+	"library":{"title":"BIBLIOTHEK · LESEN UND LEIHEN","center":Vector3(462,0,0),"entry":Vector3(-30,0,8),"count":25,"topics":["education","technology"]},
 	"post_office":{"title":"POST · DAVID","center":Vector3(508,0,0),"entry":Vector3(28,0,-2),"count":25,"topics":["public","connectors"]},
 	"town_hall":{"title":"RATHAUS · MICHEAL","center":Vector3(554,0,0),"entry":Vector3(-28,0,-2),"count":25,"topics":["public","personal"]},
 	"clothing_shop":{"title":"KLEIDUNG · GRÖSSEN UND FARBEN","center":Vector3(600,0,0),"entry":Vector3(22,0,14),"count":40,"topics":["clothes","adjectives"]},
@@ -43,6 +44,7 @@ var area_offsets: Dictionary = {}
 var area_words: Dictionary = {}
 var built_areas: Dictionary = {}
 var location_counts: Dictionary = {}
+var decorated_legacy_areas: Dictionary = {}
 
 func build(owner: Node3D, world: Node3D) -> void:
 	game = owner
@@ -85,6 +87,18 @@ func build(owner: Node3D, world: Node3D) -> void:
 func needs_area(area: String) -> bool:
 	return area_words.has(area) and not built_areas.has(area)
 
+func decorate_legacy_area(area: String) -> void:
+	if area not in ["home","bakery"] or decorated_legacy_areas.has(area): return
+	decorated_legacy_areas[area] = true
+	if area == "home":
+		village.asset("food/cup",Vector3(68.55,1.1,0.28),Vector3(0.23,0.26,0.23))
+		village.asset("food/plate",Vector3(67.5,1.1,0.25),Vector3(0.45,0.09,0.45))
+	else:
+		var at := Vector3(100.6,0,0.4)
+		village.asset("furniture/kitchenCabinet",at,Vector3(1.3,1.0,1.2))
+		village.asset("food/cake",at+Vector3(0,1.0,0),Vector3(0.65,0.45,0.65))
+		ShopProps.label(village,village,"KUCHEN",at+Vector3(0,1.7,0.6),0.006)
+
 func ensure_area(area: String) -> void:
 	if not needs_area(area): return
 	serial = area_offsets[area]
@@ -107,6 +121,7 @@ func build_apartment() -> void:
 		if OS.has_feature("web"): await game.get_tree().process_frame
 		group_index += 1
 	game.add_target("exit_apartment_learning","Return to Lindenhof",APARTMENT+Vector3(0,0,11))
+	exit_marker(APARTMENT,11)
 	game.add_target("mission_apartment","John's object hunt · Wo ist die Lampe?",APARTMENT+Vector3(0,0,6))
 
 func build_bakery() -> void:
@@ -115,6 +130,7 @@ func build_bakery() -> void:
 	await place_grid(BAKERY_WORDS,BAKERY,"bakery",6,3.0)
 	if OS.has_feature("web"): await game.get_tree().process_frame
 	game.add_target("exit_bakery_learning","Return to the square",BAKERY+Vector3(0,0,8))
+	exit_marker(BAKERY,8)
 	game.add_target("mission_bakery","Bakery Boss · collect Joseph's order",BAKERY+Vector3(0,0,5))
 
 func build_supermarket() -> void:
@@ -126,6 +142,7 @@ func build_supermarket() -> void:
 	await place_grid(SUPERMARKET_WORDS,SUPERMARKET,"supermarket",10,3.1)
 	if OS.has_feature("web"): await game.get_tree().process_frame
 	game.add_target("exit_supermarket","Return to the square",SUPERMARKET+Vector3(0,0,11))
+	exit_marker(SUPERMARKET,11)
 	game.add_target("mission_supermarket","Regina's shopping list",SUPERMARKET+Vector3(0,0,7))
 
 func build_railway() -> void:
@@ -141,6 +158,7 @@ func build_railway() -> void:
 	village.asset("train/train-electric-city-a",train_at+Vector3(0,0.2,0),Vector3(2.6,2.8,8))
 	village.box(village,train_at+Vector3(-1.6,0.4,0),Vector3(0.16,0.8,12),Color("e1b45d"),true)
 	game.add_target("exit_station_learning","Return to Wortopia station",STATION+Vector3(0,0,9))
+	exit_marker(STATION,9)
 	game.add_target("mission_station","Platform challenge · find die Fahrkarte",STATION+Vector3(0,0,6))
 
 func build_town_interior(location_id: String) -> void:
@@ -152,14 +170,17 @@ func build_town_interior(location_id: String) -> void:
 	var rows = ceili(float(words.size())/columns)
 	var width = maxf(24.0,columns*3.1+4.0)
 	var depth = maxf(18.0,rows*3.1+5.0)
-	build_room_shell(center,Vector3(width,0.3,depth),config.title+" · %d ENTDECKUNGEN"%words.size())
+	build_room_shell(center,Vector3(width,0.3,depth),config.title+" · %d ENTDECKUNGEN"%words.size(),location_id)
 	furnish_location(location_id,center,width,depth)
 	if location_id in ["school","library","restaurant"]:
 		LearningVenueProps.furnish(village,center,location_id,width,depth)
 	if location_id in ["police_station","post_office","hospital"]:
 		PublicServiceProps.furnish(village,center,location_id,width,depth)
+	if location_id in ["clothing_shop","workplace","town_hall","park"]:
+		CommunityProps.furnish(village,center,location_id,width,depth)
 	await place_grid(words,center,location_id,columns,3.1)
 	game.add_target("exit_location:"+location_id,"Return to the town",center+Vector3(0,0,depth/2.0-2.0))
+	exit_marker(center,depth/2.0-2.0)
 	game.add_target("mission_location:"+location_id,"Start a physical "+location_id.replace("_"," ")+" mission",center+Vector3(0,0,depth/2.0-5.0))
 
 func topic_words(topics: Array, count: int) -> Array:
@@ -176,6 +197,13 @@ func topic_words(topics: Array, count: int) -> Array:
 		if not display.is_empty() and display not in result: result.append(display)
 		if result.size()>=count: break
 	return result
+
+func exit_marker(center: Vector3, z: float) -> void:
+	var marker := Node3D.new()
+	village.add_child(marker)
+	marker.position = center+Vector3(2.5,0,z+0.8)
+	marker.rotation.y = PI
+	ShopProps.card(village,marker,"AUSGANG ←")
 
 func interior_center(location_id: String) -> Vector3:
 	return TOWN_INTERIORS.get(location_id,{}).get("center",Vector3.ZERO)
@@ -232,10 +260,12 @@ func furnish_location(location_id: String, center: Vector3, width: float, depth:
 			for x in [-6.0,-2.0,2.0,6.0]: prop("chairCushion",center+Vector3(x,0,3.5),Vector3(0.85,1.0,0.85),PI)
 			prop("bookcaseClosed",center+Vector3(width/2.0-1.5,0,back),Vector3(1.6,2.5,0.8))
 
-func build_room_shell(center: Vector3, size: Vector3, title: String) -> void:
-	village.box(village,center+Vector3(0,-0.15,0),size,Color("ba9470"),true)
-	village.box(village,center+Vector3(0,2,-size.z/2),Vector3(size.x,4,0.25),Color("ead9b9"),true)
-	for side in [-1,1]: village.box(village,center+Vector3(side*size.x/2,2,0),Vector3(0.25,4,size.z),Color("dfc8a1"),true)
+func build_room_shell(center: Vector3, size: Vector3, title: String, location: String = "") -> void:
+	var floor_color: Color = {"park":Color("8ca96b"),"hospital":Color("b8c5bd"),"police_station":Color("a4b8bb"),"restaurant":Color("b38468"),"clothing_shop":Color("c1a8b2"),"school":Color("c3a881")}.get(location,Color("ba9470"))
+	var wall_color: Color = {"park":Color("76945e"),"hospital":Color("d4e5e1"),"police_station":Color("c6d9df"),"restaurant":Color("edd2ae"),"clothing_shop":Color("ecdadf")}.get(location,Color("ead9b9"))
+	village.box(village,center+Vector3(0,-0.15,0),size,floor_color,true)
+	village.box(village,center+Vector3(0,2,-size.z/2),Vector3(size.x,4,0.25),wall_color,true)
+	for side in [-1,1]: village.box(village,center+Vector3(side*size.x/2,2,0),Vector3(0.25,4,size.z),wall_color.darkened(0.07),true)
 	village.sign_text(title,center+Vector3(0,3.4,-size.z/2+0.2),minf(size.x-2,18),village)
 
 func place_grid(words: Array, center: Vector3, location: String, columns: int, spacing: float) -> void:
@@ -267,10 +297,12 @@ func place_object(display: String, at: Vector3, location: String, variant: int) 
 	if location in ["bakery","supermarket"]:
 		visual = ShopProps.display(village,root,display)
 		if is_instance_valid(visual):
+			visual.set_meta("representation","Shop display / contextual reference")
 			game.add_vocab_object("world-%04d"%serial,entry,location,root,visual)
 			return
 	if location in ["police_station","post_office","hospital"]:
 		visual = PublicServiceProps.display(village,root,display,location)
+		visual.set_meta("representation","Public-service miniature / contextual reference")
 		game.add_vocab_object("world-%04d"%serial,entry,location,root,visual)
 		return
 	if location in ["school","library"]:
@@ -279,7 +311,18 @@ func place_object(display: String, at: Vector3, location: String, variant: int) 
 		visual = LearningVenueProps.railway(village,root,display)
 	elif location == "restaurant":
 		visual = LearningVenueProps.restaurant(village,root,display)
+	elif location == "town_hall":
+		visual = PublicServiceProps.display(village,root,display,location)
+	elif location == "clothing_shop":
+		visual = CommunityProps.clothing(village,root,display)
+	elif location == "workplace":
+		visual = CommunityProps.office(village,root,display)
+	elif location == "park":
+		visual = CommunityProps.park(village,root,display)
+	elif location.begins_with("apartment_"):
+		visual = CommunityProps.home(village,root,display)
 	if is_instance_valid(visual):
+		visual.set_meta("representation",location.replace("_"," ").capitalize()+" display / contextual reference")
 		game.add_vocab_object("world-%04d"%serial,entry,location,root,visual)
 		return
 	var key = display.to_lower()

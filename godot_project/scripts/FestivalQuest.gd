@@ -33,6 +33,9 @@ func build(g) -> void:
 	for i in 7:
 		var flag = g.village.box(g.village,Vector3(-8+2.5*i,3.8,11),Vector3(0.9,0.4,0.08),Color(["ce765b","e7bb55","63958e"][i%3]))
 		decorations.append(flag)
+	decorations.append(g.village.asset("town/stall-green",Vector3(20,0,18),Vector3(3.0,3.0,2.0)))
+	decorations.append(g.village.asset("food/cake",Vector3(20,1.15,18.3),Vector3(0.65,0.45,0.65)))
+	decorations.append(g.village.asset("food/bread",Vector3(19.2,1.15,18.3),Vector3(0.65,0.35,0.5)))
 
 func active(g) -> bool:
 	return g.state.data.story.chapter_id == "chapter-10"

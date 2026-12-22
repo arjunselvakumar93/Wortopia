@@ -76,10 +76,27 @@ async function main() {
     try { await page.waitForFunction(() => window.wortopiaObservation?.z >= 20.5, null, {timeout:45000}); }
     finally { await page.keyboard.up('s'); }
     await page.waitForFunction(() => window.wortopiaObservation?.nearest === 'station_learning');
+    const areaStart = Date.now();
     await page.keyboard.press('e');
     await page.waitForFunction(() => window.wortopiaObservation?.screen === 'play' && window.wortopiaObservation?.room === 'railway_learning', null, {timeout:120000});
     assert.equal((await observation()).loadedAreas, 1);
     assert.equal((await observation()).vocabularyObjects, 30);
+    const areaMs = Date.now() - areaStart;
+    const interiorSample = await page.evaluate(async () => {
+      const start = performance.now();
+      const frames = [];
+      let previous = start;
+      await new Promise(resolve => {
+        function frame(now) {
+          frames.push(now - previous);
+          previous = now;
+          if (now-start < 5000) requestAnimationFrame(frame);
+          else resolve();
+        }
+        requestAnimationFrame(frame);
+      });
+      return {callbacksPerSecond:1000*frames.length/(previous-start),jsHeapBytes:performance.memory?.usedJSHeapSize ?? null};
+    });
     await screenshot('first-interior');
     await page.waitForTimeout(2500);
     await page.reload();
@@ -94,7 +111,7 @@ async function main() {
     assert.equal((await observation()).vocabularyObjects, 30);
     await screenshot('restored-interior');
     assert.deepEqual(errors, []);
-    const result = {menuMs,worldMs,menuHeartbeatMaxMs:Math.max(...heartbeat),restored:await observation(),errors};
+    const result = {menuMs,worldMs,areaMs,interiorSample,menuHeartbeatMaxMs:Math.max(...heartbeat),restored:await observation(),errors};
     fs.writeFileSync('test-results/responsiveness.json', JSON.stringify(result,null,2));
     console.log(JSON.stringify(result));
   } catch (error) {

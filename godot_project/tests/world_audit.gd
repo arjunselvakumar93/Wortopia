@@ -16,7 +16,9 @@ func run() -> void:
 	root.add_child(game)
 	await process_frame
 	await process_frame
-	var output := FileAccess.open("res://../docs/world-vocabulary-audit.csv",FileAccess.WRITE)
+	var final_mapping := "--polished" in OS.get_cmdline_user_args()
+	var output_path := "res://../docs/world-vocabulary-mapping.csv" if final_mapping else "res://../docs/world-vocabulary-audit.csv"
+	var output := FileAccess.open(output_path,FileAccess.WRITE)
 	if output == null:
 		push_error("Unable to write world vocabulary audit")
 		quit(1)
@@ -28,7 +30,8 @@ func run() -> void:
 		if path.is_empty():
 			path = "Procedural geometry"
 			proposal = "Recognizable prop or contextual learning sign"
-		output.store_csv_line(PackedStringArray([object.object_id,object.vocabulary_id,object.entry.display_german,object.entry.english,object.location_id,path,proposal,"Inspect / discovery","Needs visual review"]))
+		if final_mapping: proposal = str(object.visual.get_meta("representation","Existing recognizable representation; review semantic match"))
+		output.store_csv_line(PackedStringArray([object.object_id,object.vocabulary_id,object.entry.display_german,object.entry.english,object.location_id,path,proposal,"Inspect / discovery","Native object registered; individual linguistic review pending" if final_mapping else "Needs visual review"]))
 	output.close()
 	print("WORLD_AUDIT objects=",game.vocabulary_objects.size())
 	quit(0)

@@ -23,6 +23,7 @@ tools/browser/*
 !tools/browser/startup-audit.cjs
 !tools/browser/startup-responsiveness-test.cjs
 !tools/browser/public-service-test.cjs
+!tools/browser/community-location-test.cjs
 !tools/browser/study-library-test.cjs
 !tools/browser/continuous-campaign-test.cjs
 .tools/

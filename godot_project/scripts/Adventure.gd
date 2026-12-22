@@ -245,6 +245,7 @@ func ensure_world() -> void:
 	print("WORTOPIA_WORLD_READY objects=",vocabulary_objects.size())
 
 func ensure_current_area(area: String) -> void:
+	world_learning.decorate_legacy_area(area)
 	if not world_learning.needs_area(area): return
 	begin_loading("Loading "+area.replace("_"," ")+"…")
 	if OS.has_feature("web"): await get_tree().process_frame
