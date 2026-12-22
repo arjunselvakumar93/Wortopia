@@ -2,6 +2,7 @@ extends RefCounted
 
 const ShopProps = preload("res://scripts/ShopProps.gd")
 const PublicServiceProps = preload("res://scripts/PublicServiceProps.gd")
+const LearningVenueProps = preload("res://scripts/LearningVenueProps.gd")
 
 var game: Node3D
 var village: Node3D
@@ -129,6 +130,7 @@ func build_supermarket() -> void:
 
 func build_railway() -> void:
 	build_room_shell(STATION,Vector3(35,0.3,21),"BAHNHOF · GLEIS UND FAHRPLAN")
+	LearningVenueProps.furnish(village,STATION,"railway_station",35,21)
 	await place_grid(STATION_WORDS,STATION,"railway_station",6,3.1)
 	for platform in range(1,4):
 		var at := STATION + Vector3(4*platform,0,6)
@@ -152,6 +154,8 @@ func build_town_interior(location_id: String) -> void:
 	var depth = maxf(18.0,rows*3.1+5.0)
 	build_room_shell(center,Vector3(width,0.3,depth),config.title+" · %d ENTDECKUNGEN"%words.size())
 	furnish_location(location_id,center,width,depth)
+	if location_id in ["school","library","restaurant"]:
+		LearningVenueProps.furnish(village,center,location_id,width,depth)
 	if location_id in ["police_station","post_office","hospital"]:
 		PublicServiceProps.furnish(village,center,location_id,width,depth)
 	await place_grid(words,center,location_id,columns,3.1)
@@ -267,6 +271,15 @@ func place_object(display: String, at: Vector3, location: String, variant: int) 
 			return
 	if location in ["police_station","post_office","hospital"]:
 		visual = PublicServiceProps.display(village,root,display,location)
+		game.add_vocab_object("world-%04d"%serial,entry,location,root,visual)
+		return
+	if location in ["school","library"]:
+		visual = LearningVenueProps.education(village,root,display)
+	elif location == "railway_station":
+		visual = LearningVenueProps.railway(village,root,display)
+	elif location == "restaurant":
+		visual = LearningVenueProps.restaurant(village,root,display)
+	if is_instance_valid(visual):
 		game.add_vocab_object("world-%04d"%serial,entry,location,root,visual)
 		return
 	var key = display.to_lower()
