@@ -73,22 +73,99 @@ var vocabulary_cells: Dictionary = {}
 var visible_vocabulary: Array = []
 const VOCABULARY_CELL_SIZE := 16.0
 
+var world_ready := false
+var catalog_ready := false
+var menu_backdrop: Control
+var world_backdrop: TextureRect
+var hud_update_time := 0.0
+
 func _ready() -> void:
 	set_process(false)
 	browser_test_observation = OS.has_feature("web") and "--observe-browser-test" in OS.get_cmdline_user_args()
-	Engine.max_fps = 0 if OS.has_feature("web") else 60
-	if OS.has_feature("web"):
-		get_viewport().msaa_3d = Viewport.MSAA_DISABLED
-	print("Wortopia "+VERSION+": loading village")
-	if OS.has_feature("web"):
-		JavaScriptBridge.eval("window.dispatchEvent(new CustomEvent('wortopia-loading',{detail:'Loading your save and learning catalog…'}))")
-		await get_tree().process_frame
+	Engine.max_fps = 60
 	state.load_save()
 	vocabulary_vision = bool(state.data.get("vocabulary_vision",false))
+	if OS.has_feature("web"):
+		get_viewport().disable_3d = true
+		loading_phase("Preparing the main menu…")
+		await get_tree().process_frame
+	var canvas = CanvasLayer.new()
+	add_child(canvas)
+	ui = Control.new()
+	ui.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	ui.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	canvas.add_child(ui)
+	build_theme()
+	build_hud()
+	if OS.has_feature("web"):
+		build_menu_backdrop()
+	else:
+		await ensure_world()
+	main_menu()
+	set_process(true)
+	end_loading()
+	print("WORTOPIA_READY "+VERSION)
+	if "--qa" in OS.get_cmdline_user_args():
+		qa_suite.call_deferred()
+	if "--qa-learning" in OS.get_cmdline_user_args():
+		qa_learning_suite.call_deferred()
+	if "--qa-v031" in OS.get_cmdline_user_args():
+		qa_v031_suite.call_deferred()
+	if "--qa-v040" in OS.get_cmdline_user_args():
+		qa_v040_suite.call_deferred()
+
+func build_menu_backdrop() -> void:
+	var background := ColorRect.new()
+	background.color = Color("315749")
+	background.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	background.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	ui.add_child(background)
+	ui.move_child(background,0)
+	menu_backdrop = background
+	var town := TextureRect.new()
+	background.add_child(town)
+	town.texture = load("res://assets/menu-town.png")
+	town.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	town.stretch_mode = TextureRect.STRETCH_SCALE
+	town.anchor_left = 0.3583333
+	town.anchor_right = 1.0
+	town.anchor_bottom = 1.0
+	town.mouse_filter = Control.MOUSE_FILTER_IGNORE
+
+func loading_phase(message: String) -> void:
+	if OS.has_feature("web"):
+		JavaScriptBridge.eval("window.dispatchEvent(new CustomEvent('wortopia-loading',{detail:"+JSON.stringify(message)+"}))")
+	print("LOADING_PHASE ",message)
+
+func end_loading() -> void:
+	if OS.has_feature("web"):
+		JavaScriptBridge.eval("window.dispatchEvent(new Event('wortopia-ready'))")
+
+func begin_loading(message: String) -> void:
+	clear_overlay()
+	screen = "loading"
+	hud.hide()
+	if is_instance_valid(browser_view): browser_view.render_target_update_mode = SubViewport.UPDATE_DISABLED
+	loading_phase(message)
+
+func ensure_catalog() -> void:
+	if catalog_ready: return
+	begin_loading("Preparing the learning catalog…")
+	if OS.has_feature("web"): await get_tree().process_frame
+	var phase_started := Time.get_ticks_usec()
 	if not curriculum.load_catalog():
 		push_error("A1 curriculum failed validation: "+str(curriculum.validate().errors))
 	else:
 		print("CURRICULUM_READY ",JSON.stringify(curriculum.validate()))
+	print("LOADING_BATCH catalog_ms=",(Time.get_ticks_usec()-phase_started)/1000.0)
+	catalog_ready = true
+
+func ensure_world() -> void:
+	if world_ready: return
+	await ensure_catalog()
+	begin_loading("Loading Lindenhof…")
+	if OS.has_feature("web"): await get_tree().process_frame
+	var phase_started := Time.get_ticks_usec()
 	lighting()
 	if ResourceLoader.exists("res://scenes/village_baked.scn") and "--bake-village" not in OS.get_cmdline_user_args():
 		village = Village.new()
@@ -101,21 +178,33 @@ func _ready() -> void:
 		village.game = self
 		add_child(village)
 		village.build()
+	print("LOADING_BATCH town_ms=",(Time.get_ticks_usec()-phase_started)/1000.0)
 	if OS.has_feature("web"):
-		JavaScriptBridge.eval("window.dispatchEvent(new CustomEvent('wortopia-loading',{detail:'Preparing Lindenhof and its learning locations…'}))")
+		await get_tree().process_frame
 	await world_learning.build(self,village)
-	soup_dish = cooking_quest.Kitchen.build(self,village)
+	if not OS.has_feature("web"):
+		soup_dish = cooking_quest.Kitchen.build(self,village)
 	print("Village ready")
-	spawn_npcs()
+	loading_phase("Preparing the townspeople…")
+	await spawn_npcs()
 	npc("elisa","Elisa","character-female-d",friendship_quest.ELISA).hide()
+	if OS.has_feature("web"): await get_tree().process_frame
 	npc("victor","Victor","character-male-e",friendship_quest.VICTOR).hide()
+	if OS.has_feature("web"): await get_tree().process_frame
 	npc("victor_park","Victor","character-male-e",friendship_quest.PARK).hide()
+	if OS.has_feature("web"): await get_tree().process_frame
 	npc("david_square","David · Postbote","character-male-e",postal_quest.Route.DAVID).hide()
+	if OS.has_feature("web"): await get_tree().process_frame
 	npc("victor_postal","Victor","character-male-e",friendship_quest.PARK).hide()
+	if OS.has_feature("web"): await get_tree().process_frame
 	npc("elisa_rail","Elisa","character-female-d",WorldLearning.STATION+Vector3(10,0,3)).hide()
+	if OS.has_feature("web"): await get_tree().process_frame
 	npc("victor_rail","Victor","character-male-e",WorldLearning.STATION+Vector3(12,0,3)).hide()
+	if OS.has_feature("web"): await get_tree().process_frame
 	npc("elisa_dinner","Elisa","character-female-d",cooking_quest.Kitchen.place("serve")+Vector3(1.7,0,1.3)).hide()
+	if OS.has_feature("web"): await get_tree().process_frame
 	investigation.build(self)
+	if OS.has_feature("web"): await get_tree().process_frame
 	festival.build(self)
 	departures_display.position = WorldLearning.STATION + Vector3(0,2.4,-9.6)
 	departures_display.font_size = 44
@@ -138,6 +227,8 @@ func _ready() -> void:
 	add_target("friend_book","das Buch · reading",Vector3(-2,0,12))
 	add_target("friend_cup","die Tasse · café",Vector3(2,0,12))
 	print("Characters ready")
+	loading_phase("Preparing Leo…")
+	if OS.has_feature("web"): await get_tree().process_frame
 	player = Player.new()
 	player.game = self
 	add_child(player)
@@ -148,29 +239,22 @@ func _ready() -> void:
 	scene_camera.position = Vector3(24,18,30)
 	scene_camera.look_at(Vector3(0,1.5,0))
 	scene_camera.current = true
-	var canvas = CanvasLayer.new()
-	add_child(canvas)
-	ui = Control.new()
-	ui.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	ui.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	canvas.add_child(ui)
 	if OS.has_feature("web"):
 		setup_browser_viewport()
-	build_theme()
-	build_hud()
-	main_menu()
-	set_process(true)
-	if OS.has_feature("web"):
-		JavaScriptBridge.eval("window.dispatchEvent(new Event('wortopia-ready'))")
-	print("WORTOPIA_READY "+VERSION)
-	if "--qa" in OS.get_cmdline_user_args():
-		qa_suite.call_deferred()
-	if "--qa-learning" in OS.get_cmdline_user_args():
-		qa_learning_suite.call_deferred()
-	if "--qa-v031" in OS.get_cmdline_user_args():
-		qa_v031_suite.call_deferred()
-	if "--qa-v040" in OS.get_cmdline_user_args():
-		qa_v040_suite.call_deferred()
+	world_ready = true
+	print("WORTOPIA_WORLD_READY objects=",vocabulary_objects.size())
+
+func ensure_current_area(area: String) -> void:
+	if not world_learning.needs_area(area): return
+	begin_loading("Loading "+area.replace("_"," ")+"…")
+	if OS.has_feature("web"): await get_tree().process_frame
+	await world_learning.ensure_area(area)
+	if area == "restaurant" and not is_instance_valid(soup_dish):
+		if OS.has_feature("web"): await get_tree().process_frame
+		soup_dish = cooking_quest.Kitchen.build(self,village)
+	# The player camera must exclude the floor of a newly built area.
+	for floor_body in get_tree().get_nodes_in_group("camera_floor"):
+		if floor_body is CollisionObject3D: player.arm.add_excluded_object(floor_body.get_rid())
 
 func setup_browser_viewport() -> void:
 	# Compatibility does not support scaling_3d_scale. Render the shared
@@ -181,13 +265,16 @@ func setup_browser_viewport() -> void:
 	add_child(view)
 	view.world_3d = get_world_3d()
 	view.size = Vector2i(960,540)
-	view.render_target_update_mode = SubViewport.UPDATE_ALWAYS
+	view.render_target_update_mode = SubViewport.UPDATE_DISABLED
 	view.msaa_3d = Viewport.MSAA_DISABLED
 	scene_camera.reparent(view)
 	player.pivot.reparent(view)
 	get_viewport().disable_3d = true
 	var background = TextureRect.new()
 	ui.add_child(background)
+	ui.move_child(background,0)
+	world_backdrop = background
+	background.hide()
 	background.texture = view.get_texture()
 	background.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	background.stretch_mode = TextureRect.STRETCH_SCALE
@@ -195,7 +282,7 @@ func setup_browser_viewport() -> void:
 	background.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	background.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	get_viewport().size_changed.connect(_refresh_browser_quality)
-	apply_graphics_quality(str(state.data.get("graphics_quality","Medium")),false)
+	apply_graphics_quality(str(state.data.get("graphics_quality","Medium")),false,true)
 
 func browser_render_size(quality: String) -> Vector2i:
 	var window_size = Vector2(DisplayServer.window_get_size())
@@ -210,8 +297,8 @@ func browser_render_size(quality: String) -> Vector2i:
 		content_size.x = window_size.y*design_aspect
 	else:
 		content_size.y = window_size.x/design_aspect
-	var scale = {"Low":0.625,"Medium":0.75,"High":0.875}[quality]
-	var cap = {"Low":Vector2(960,540),"Medium":Vector2(1280,720),"High":Vector2(1600,900)}[quality]
+	var scale = {"Low":0.5,"Medium":0.75,"High":0.875}[quality]
+	var cap = {"Low":Vector2(800,450),"Medium":Vector2(1280,720),"High":Vector2(1600,900)}[quality]
 	var target = content_size*scale
 	var cap_scale = minf(1.0,minf(cap.x/target.x,cap.y/target.y))
 	target *= cap_scale
@@ -219,24 +306,27 @@ func browser_render_size(quality: String) -> Vector2i:
 
 func _refresh_browser_quality() -> void:
 	if OS.has_feature("web") and is_instance_valid(browser_view):
-		apply_graphics_quality(str(state.data.get("graphics_quality","Medium")),false)
+		apply_graphics_quality(str(state.data.get("graphics_quality","Medium")),false,true)
 
-func apply_graphics_quality(value: String, persist: bool = true) -> void:
+func apply_graphics_quality(value: String, persist: bool = true, preserve_shadows: bool = false) -> void:
 	var quality = value if value in ["Low","Medium","High"] else ("Medium" if OS.has_feature("web") else "High")
+	if OS.has_feature("web"):
+		Engine.max_fps = 30 if quality == "Low" or screen not in ["play","cinema"] else 60
 	if OS.has_feature("web") and is_instance_valid(browser_view):
 		browser_view.size = browser_render_size(quality)
 		browser_view.msaa_3d = {"Low":Viewport.MSAA_DISABLED,"Medium":Viewport.MSAA_DISABLED,"High":Viewport.MSAA_2X}[quality]
-		if browser_view.render_target_update_mode == SubViewport.UPDATE_DISABLED:
+		if world_backdrop.visible and browser_view.render_target_update_mode == SubViewport.UPDATE_DISABLED:
 			browser_view.render_target_update_mode = SubViewport.UPDATE_ONCE
 	else:
 		get_viewport().msaa_3d = {"Low":Viewport.MSAA_DISABLED,"Medium":Viewport.MSAA_2X,"High":Viewport.MSAA_4X}[quality]
-	sun_light.shadow_enabled = quality == "High"
+	var shadows_enabled = bool(state.data.sun_shadows) if preserve_shadows else quality == "High"
+	if is_instance_valid(sun_light): sun_light.shadow_enabled = shadows_enabled
 	state.data.graphics_quality = quality
-	state.data.sun_shadows = sun_light.shadow_enabled
+	state.data.sun_shadows = shadows_enabled
 	if persist:
 		state.save()
 	var aa = {"Low":"off","Medium":"off","High":"MSAA 2x"}[quality] if OS.has_feature("web") else {"Low":"off","Medium":"MSAA 2x","High":"MSAA 4x"}[quality]
-	print("GRAPHICS_QUALITY %s resolution=%s shadows=%s aa=%s post_processing=off" % [quality,str(browser_view.size) if is_instance_valid(browser_view) else "window",sun_light.shadow_enabled,aa])
+	print("GRAPHICS_QUALITY %s resolution=%s shadows=%s aa=%s post_processing=off" % [quality,str(browser_view.size) if is_instance_valid(browser_view) else "window",shadows_enabled,aa])
 
 func lighting() -> void:
 	var environment = WorldEnvironment.new()
@@ -324,7 +414,7 @@ func npc(id: String, title: String, file: String, at: Vector3) -> Node3D:
 	root.position = at
 	var visual = make_character(file,root,Vector3.ZERO,1.9)
 	village.contact_shadow(root,Vector3(0,0.02,0),0.53)
-	actors[id] = {"root":root,"visual":visual,"file":file,"title":title}
+	actors[id] = {"root":root,"visual":visual,"file":file,"title":title,"animator":find_animator(visual)}
 	add_target(id,title,at)
 	var label = Label3D.new()
 	label.text = title
@@ -359,32 +449,57 @@ func npc(id: String, title: String, file: String, at: Vector3) -> Node3D:
 	root.add_child(plate)
 	return root
 
+func update_npc_processing() -> void:
+	if not OS.has_feature("web"): return
+	var seen: Dictionary = {}
+	for actor in actors.values():
+		var root: Node3D = actor.root
+		if seen.has(root): continue
+		seen[root] = true
+		var animator: AnimationPlayer = actor.animator
+		if animator:
+			animator.active = screen in ["play","cinema"] and root.is_visible_in_tree() and player.position.distance_squared_to(root.position)<900.0
+
 func spawn_npcs() -> void:
 	var monica = npc("monica","Monica · Landlord","character-female-d",Vector3(-3.8,0.12,2.4))
+	if OS.has_feature("web"): await get_tree().process_frame
 	var glasses = load("res://assets/kenney/characters/aid-glasses.glb").instantiate()
 	monica.add_child(glasses)
 	glasses.position = Vector3(0,1.4,0.22)
 	glasses.scale = Vector3.ONE*1.7
 	village.box(monica,Vector3(-0.65,0.8,0.2),Vector3(0.35,0.5,0.06),Color("a68658"))
 	npc("angel","Angel · Neighbour","character-female-b",Vector3(-9,0.12,-1))
+	if OS.has_feature("web"): await get_tree().process_frame
 	var joseph = npc("joseph","Joseph · Baker","character-male-f",Vector3(96,0,-3.3))
+	if OS.has_feature("web"): await get_tree().process_frame
 	npc("joseph_workbench","Joseph · Baker","character-male-f",WorldLearning.BAKERY+Vector3(-5,0,6))
+	if OS.has_feature("web"): await get_tree().process_frame
 	village.cylinder(joseph,Vector3(0,2.0,0),0.38,0.3,Color("f4ead2"))
 	for x in [-0.2,0,0.2]:
 		village.orb(joseph,Vector3(x,2.2,0),Vector3(0.44,0.36,0.45),Color("fff2dc"))
 	village.box(joseph,Vector3(0,0.78,0.38),Vector3(0.55,0.7,0.08),Color("f3e7d0"))
 	var msd = npc("msd","MSD · Conductor","character-male-e",Vector3(3.2,0.1,19.5))
+	if OS.has_feature("web"): await get_tree().process_frame
 	village.cylinder(msd,Vector3(0,1.93,0),0.4,0.15,Color("314e66"))
 	npc("regina","Regina · Shopkeeper","character-female-a",Vector3(-18,0.12,2))
+	if OS.has_feature("web"): await get_tree().process_frame
 	npc("regina_checkout","Regina · Shopkeeper","character-female-a",WorldLearning.SUPERMARKET+Vector3(-5,0,9))
+	if OS.has_feature("web"): await get_tree().process_frame
 	var john = npc("john","John Durairaj · Teacher","character-male-d",Vector3(7.5,0.12,2.5))
+	if OS.has_feature("web"): await get_tree().process_frame
 	var academy_john = npc("john_academy","John Durairaj · Teacher","character-male-d",WorldLearning.TOWN_INTERIORS.school.center+Vector3(-6,0.12,8.5))
+	if OS.has_feature("web"): await get_tree().process_frame
 	village.box(academy_john,Vector3(0,0.85,0.34),Vector3(0.46,0.56,0.05),Color("5a7291"))
 	npc("doctor_angel","Doctor Angel · Ärztin","character-female-a",world_learning.interior_center("hospital")+Vector3(-6,0.12,5))
+	if OS.has_feature("web"): await get_tree().process_frame
 	npc("raayan","Raayan · Koch","character-male-f",cooking_quest.Kitchen.CHEF)
+	if OS.has_feature("web"): await get_tree().process_frame
 	npc("david","David · Postbote","character-male-e",world_learning.interior_center("post_office")+Vector3(-6,0.12,5))
+	if OS.has_feature("web"): await get_tree().process_frame
 	npc("micheal","Micheal · Rathaus","character-male-e",world_learning.interior_center("town_hall")+Vector3(-6,0.12,5))
+	if OS.has_feature("web"): await get_tree().process_frame
 	npc("alex","Alex · Polizei","character-female-b",world_learning.interior_center("police_station")+Vector3(-6,0.12,5))
+	if OS.has_feature("web"): await get_tree().process_frame
 	village.box(john,Vector3(0,0.85,0.34),Vector3(0.46,0.56,0.05),Color("5a7291"))
 	cat = Node3D.new()
 	add_child(cat)
@@ -472,17 +587,24 @@ func clear_overlay() -> void:
 		modal.queue_free()
 		modal = null
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
-	player.enabled = false
+	if is_instance_valid(player):
+		player.enabled = false
+		player.set_physics_process(false)
+	if world_ready and OS.has_feature("web"):
+		if is_instance_valid(browser_view): browser_view.render_target_update_mode = SubViewport.UPDATE_DISABLED
+		for actor in actors.values():
+			if actor.animator: actor.animator.active = false
 
 func main_menu() -> void:
 	clear_overlay()
 	screen = "menu"
+	if OS.has_feature("web"): Engine.max_fps = 30
 	hud.hide()
-	scene_camera.current = true
-	if is_instance_valid(browser_view):
-		scene_camera.position = Vector3(24,18,30)
-		scene_camera.look_at(Vector3(0,1.5,0))
-		browser_view.render_target_update_mode = SubViewport.UPDATE_ONCE
+	if is_instance_valid(menu_backdrop): menu_backdrop.show()
+	if is_instance_valid(world_backdrop): world_backdrop.hide()
+	if is_instance_valid(scene_camera): scene_camera.current = true
+	if is_instance_valid(browser_view): browser_view.render_target_update_mode = SubViewport.UPDATE_DISABLED
+	update_npc_processing()
 	menu = panel(ui,Rect2(48,44,410,632),Color(0.97,0.94,0.85,0.97))
 	text(menu,"A LITTLE TOWN. A NEW LANGUAGE.",Rect2(30,26,350,28),13)
 	text(menu,"Wortopia",Rect2(26,60,360,80),59)
@@ -496,7 +618,6 @@ func main_menu() -> void:
 	button(menu,"Settings",Rect2(208,455,172,42),settings)
 	button(menu,"Credits",Rect2(30,507,350,40),credits)
 	text(menu,"A1–A2  •  No account needed\nv"+VERSION,Rect2(30,561,350,48),13)
-	text(ui,"",Rect2(0,0,1,1))
 
 func mood_screen() -> void:
 	clear_overlay()
@@ -525,22 +646,30 @@ func mood_screen() -> void:
 func choose_mode(mode: String) -> void:
 	if session_kind in ["continue","learn"]:
 		state.load_save()
-		restore_position()
+		room = state.data.room
 	if mode == "surprise":
 		mode = ["listening","reading","writing"][randi()%3]
 	if mode == "story":
+		await ensure_world()
 		if session_kind == "new":
+			var preferences := {}
+			for key in ["graphics_quality","sun_shadows","sensitivity","translation","text_scale","world_labels"]:
+				preferences[key] = state.data[key]
 			state.reset()
+			state.data.merge(preferences,true)
+			state.save()
 			start_cinematic()
 		else:
-			if session_kind == "continue":
-				state.load_save()
-				restore_position()
+			if session_kind in ["continue","learn"]:
+				await restore_position()
 			resume_game()
 	else:
+		if world_ready and session_kind in ["continue","learn"]: await restore_position()
 		open_learning(mode)
 
 func open_learning(initial_mode: String = "", initial_topic: String = "") -> void:
+	await ensure_catalog()
+	end_loading()
 	clear_overlay()
 	screen = "learning"
 	hud.hide()
@@ -552,7 +681,7 @@ func open_learning(initial_mode: String = "", initial_topic: String = "") -> voi
 func open_ask_john() -> void:
 	clear_overlay()
 	screen = "ask_john"
-	player.enabled = false
+	if is_instance_valid(player): player.enabled = false
 	hud.hide()
 	var tutor = AskJohn.new()
 	ui.add_child(tutor)
@@ -600,6 +729,10 @@ func build_hud() -> void:
 	toast_panel.hide()
 
 func update_hud() -> void:
+	actors["investigation-alex"].root.visible = investigation.available(self,"investigation-alex")
+	for id in investigation.Evidence.WITNESSES:
+		actors["witness-"+id].root.visible = investigation.available(self,"witness-"+id)
+	for prop in investigation.props: prop.visible = investigation.available(self,"clue-prints") or investigation.available(self,"tiger-garden")
 	var friends_active: bool = state.data.story.chapter_id=="chapter-05"
 	for friend in ["elisa","victor","victor_park"]:
 		actors[friend].root.visible = friend_target_available(friend)
@@ -635,7 +768,8 @@ func update_hud() -> void:
 		chapter_heading.text = "CHAPTER 09  /  WHERE IS TIGER?"
 	elif festival.active(self):
 		chapter_heading.text = "CHAPTER 10  /  THE TOWN FESTIVAL"
-	soup_dish.visible = "chapter-08" in state.data.get("completed_chapters",[]) or (state.data.story.chapter_id == "chapter-08" and cooking_quest.stage(self) >= 5)
+	if is_instance_valid(soup_dish):
+		soup_dish.visible = "chapter-08" in state.data.get("completed_chapters",[]) or (state.data.story.chapter_id == "chapter-08" and cooking_quest.stage(self) >= 5)
 	actors.elisa_dinner.root.visible = friend_target_available("elisa_dinner")
 	var location_names = {"town":"Wortopia · Marktplatz","home":"Lindenhof · Leo's apartment","bakery":"Joseph's bakery","apartment_learning":"Leo's apartment · four rooms","bakery_learning":"Joseph's bakery · Backstube","supermarket":"Regina's supermarket","railway_learning":"Wortopia railway station","school":"German school · John Durairaj","hospital":"Hospital · Doctor Angel","restaurant":"Raayan's restaurant","library":"Wortopia library","post_office":"Post office · David","town_hall":"Town hall · Micheal","clothing_shop":"Clothing shop","workplace":"Workplace · Office","police_station":"Police station · Alex","park":"Town park and streets"}
 	location_label.text = location_names.get(room,"Wortopia · "+room.replace("_"," ").capitalize())
@@ -718,15 +852,24 @@ func objective_position() -> Vector3:
 	return [Vector3(-3.8,0,2.4),Vector3(-13,0,-4.5),Vector3(66,0,-1),Vector3(-9,0,-1),Vector3(13,0,-4.5),Vector3(3,0,4)][int(state.data.stage)]
 
 func resume_game() -> void:
+	if not world_ready:
+		main_menu()
+		return
+	end_loading()
+	if OS.has_feature("web"): Engine.max_fps = 30 if state.data.graphics_quality == "Low" else 60
+	if is_instance_valid(menu_backdrop): menu_backdrop.hide()
+	if is_instance_valid(world_backdrop): world_backdrop.show()
 	clear_overlay()
 	if is_instance_valid(browser_view):
 		browser_view.render_target_update_mode = SubViewport.UPDATE_ALWAYS
 	screen = "play"
 	hud.show()
 	player.enabled = true
+	player.set_physics_process(true)
 	player.sensitivity = state.data.sensitivity
 	player.camera.current = true
 	update_hud()
+	update_npc_processing()
 
 func checkpoint() -> void:
 	state.data.position = [player.position.x,player.position.y,player.position.z]
@@ -738,10 +881,15 @@ func restore_position() -> void:
 	var valid_rooms = ["town","home","bakery","apartment_learning","bakery_learning","supermarket","railway_learning"]
 	valid_rooms.append_array(WorldLearning.TOWN_INTERIORS.keys())
 	room = state.data.room if state.data.room in valid_rooms else "town"
+	await ensure_current_area(room)
 	player.position = Vector3(float(p[0]),maxf(0.2,float(p[1])),float(p[2]))
 	player.set_camera_now()
 
 func start_cinematic() -> void:
+	end_loading()
+	if OS.has_feature("web"): Engine.max_fps = 30 if state.data.graphics_quality == "Low" else 60
+	if is_instance_valid(menu_backdrop): menu_backdrop.hide()
+	if is_instance_valid(world_backdrop): world_backdrop.show()
 	clear_overlay()
 	if is_instance_valid(browser_view):
 		browser_view.render_target_update_mode = SubViewport.UPDATE_ALWAYS
@@ -753,6 +901,7 @@ func start_cinematic() -> void:
 	player.position = Vector3(0,0.2,18)
 	player.visual.rotation.y = PI
 	scene_camera.current = true
+	update_npc_processing()
 	menu = panel(ui,Rect2(145,546,990,132),Color(0.97,0.94,0.85,0.97))
 	cinema_label = text(menu,"",Rect2(25,15,940,80),22)
 	button(menu,"Skip arrival  >",Rect2(770,80,195,40),finish_cinematic)
@@ -767,9 +916,11 @@ func finish_cinematic() -> void:
 
 func _process(delta: float) -> void:
 	if browser_test_observation:
-		var observed := {"x":player.position.x,"z":player.position.z,"screen":screen,"room":room,"nearest":nearest.get("id",""),"title":nearest.get("title","")}
+		var observed := {"x":player.position.x if is_instance_valid(player) else 0.0,"z":player.position.z if is_instance_valid(player) else 17.0,"screen":screen,"room":room,"nearest":nearest.get("id",""),"title":nearest.get("title",""),"worldReady":world_ready,"loadedAreas":world_learning.built_areas.size(),"vocabularyObjects":vocabulary_objects.size(),"quality":state.data.graphics_quality}
 		JavaScriptBridge.eval("window.wortopiaObservation = " + JSON.stringify(observed))
+	if not world_ready or screen == "loading": return
 	clock += delta
+	if OS.has_feature("web") and screen not in ["play","cinema"]: return
 	if clock>15 and not performance_reported:
 		performance_reported = true
 		print("RENDER_METRICS ",JSON.stringify({"fps":Engine.get_frames_per_second(),"draw_calls":Performance.get_monitor(Performance.RENDER_TOTAL_DRAW_CALLS_IN_FRAME),"primitives":Performance.get_monitor(Performance.RENDER_TOTAL_PRIMITIVES_IN_FRAME),"static_memory_mb":Performance.get_monitor(Performance.MEMORY_STATIC)/1048576.0,"sun_shadows":sun_light.shadow_enabled}))
@@ -780,11 +931,6 @@ func _process(delta: float) -> void:
 		elif is_equal_approx(cat.position.x,investigation.Evidence.GARDEN.x): cat.position = investigation.Evidence.SQUARE
 		cat.rotation.y = sin(clock*0.7)*0.4
 		cat.position.y = 0.12+maxf(0,sin(clock*2))*0.04
-	actors["investigation-alex"].root.visible = investigation.available(self,"investigation-alex")
-	for id in investigation.Evidence.WITNESSES:
-		actors["witness-"+id].root.visible = investigation.available(self,"witness-"+id)
-	for prop in investigation.props: prop.visible = investigation.available(self,"clue-prints") or investigation.available(self,"tiger-garden")
-	festival.update_world(self)
 	if screen == "menu" and not OS.has_feature("web"):
 		scene_camera.position = Vector3(24+sin(clock*0.07)*3,18,30)
 		scene_camera.look_at(Vector3(0,1.5,0))
@@ -854,7 +1000,11 @@ func _process(delta: float) -> void:
 	visible_vocabulary = nearby
 	prompt.text = nearest.title if not nearest.is_empty() else ""
 	prompt_panel.visible = not nearest.is_empty()
-	update_hud()
+	hud_update_time += delta
+	if not OS.has_feature("web") or hud_update_time >= 0.1:
+		update_hud()
+		update_npc_processing()
+		hud_update_time = 0.0
 	autosave_time += delta
 	if autosave_time>10:
 		checkpoint()
@@ -866,7 +1016,7 @@ func _unhandled_key_input(event: InputEvent) -> void:
 	if event.keycode == KEY_ESCAPE:
 		if screen == "cinema": finish_cinematic()
 		elif screen == "play": pause_menu()
-		elif screen != "menu": resume_game()
+		elif screen != "menu" and screen != "loading": resume_game()
 	elif screen == "play":
 		match event.keycode:
 			KEY_E: if not nearest.is_empty(): interact(nearest.id)
@@ -889,6 +1039,7 @@ func toast(message: String) -> void:
 			toast_panel.hide())
 
 func teleport(at: Vector3, next_room: String) -> void:
+	await ensure_current_area(next_room)
 	player.position = at+Vector3(0,0.2,0)
 	room = next_room
 	player.yaw = 0
@@ -1345,10 +1496,7 @@ func journal() -> void:
 	journal_locations.append_array(WorldLearning.TOWN_INTERIORS.keys())
 	for location in journal_locations:
 		var found = state.data.location_discovery.get(location,[]).size()
-		var ids: Array = []
-		for object in vocabulary_objects:
-			if object.location_id==location and object.vocabulary_id not in ids: ids.append(object.vocabulary_id)
-		result += "%s  %d / %d\n" % [location.replace("_"," ").capitalize(),found,ids.size()]
+		result += "%s  %d / %d\n" % [location.replace("_"," ").capitalize(),found,world_learning.location_counts.get(location,0)]
 	var active: Dictionary = state.data.get("current_world_mission",{})
 	if not active.is_empty(): result += "\nACTIVE: "+str(active.get("instruction",""))
 	var scroll = ScrollContainer.new()
@@ -1384,11 +1532,11 @@ func settings() -> void:
 	p.add_child(quality)
 	quality.position = Vector2(300,145)
 	quality.size = Vector2(380,46)
-	for value in ["Low · 62.5% · AA off","Medium · 75% · AA off","High · 87.5% · 2× MSAA + shadows"]:
+	for value in ["Low · 50% · AA off · 30 FPS","Medium · 75% · AA off","High · 87.5% · 2× MSAA + shadows"]:
 		quality.add_item(value)
 	quality.select(["Low","Medium","High"].find(str(state.data.get("graphics_quality","Medium"))))
 	quality.item_selected.connect(func(index): apply_graphics_quality(["Low","Medium","High"][index]))
-	text(p,"Web caps: 960×540 / 1280×720 / 1600×900. UI stays full resolution; TAA, FSR, motion blur and depth of field are off.",Rect2(30,194,660,44),14)
+	text(p,"Web caps: 800×450 / 1280×720 / 1600×900. UI stays full resolution; TAA, FSR, motion blur and depth of field are off.",Rect2(30,194,660,44),14)
 	text(p,"Mouse sensitivity",Rect2(30,238,660,36),22)
 	var slider = HSlider.new()
 	p.add_child(slider)
@@ -1409,8 +1557,11 @@ func settings() -> void:
 	p.add_child(shadows)
 	shadows.position = Vector2(30,382)
 	shadows.text = "Detailed sun shadows (custom override)"
-	shadows.button_pressed = sun_light.shadow_enabled
-	shadows.toggled.connect(func(value): sun_light.shadow_enabled=value; state.data.sun_shadows=value; state.save())
+	shadows.button_pressed = bool(state.data.sun_shadows)
+	shadows.toggled.connect(func(value):
+		if is_instance_valid(sun_light): sun_light.shadow_enabled=value
+		state.data.sun_shadows=value
+		state.save())
 	text(p,"Learning text size",Rect2(30,427,220,34),20)
 	var text_size = HSlider.new()
 	p.add_child(text_size)
@@ -1430,7 +1581,7 @@ func pause_menu() -> void:
 	checkpoint()
 	var p = overlay("A moment to breathe","Progress autosaves every ten seconds and at each story checkpoint.")
 	button(p,"Save checkpoint",Rect2(30,170,320,50),func(): checkpoint(); toast("Checkpoint saved."))
-	button(p,"Load checkpoint",Rect2(380,170,320,50),func(): if state.load_save(): restore_position(); resume_game())
+	button(p,"Load checkpoint",Rect2(380,170,320,50),func(): if state.load_save(): await restore_position(); resume_game())
 	button(p,"Learning modes",Rect2(30,240,320,50),func(): session_kind="switch"; mood_screen())
 	button(p,"Wortopedia",Rect2(380,240,320,50),func(): open_learning("grammar"))
 	button(p,"Settings",Rect2(30,310,320,50),settings)

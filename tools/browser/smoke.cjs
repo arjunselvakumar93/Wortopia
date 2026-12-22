@@ -28,7 +28,13 @@ let activeBrowser;
 
   await page.mouse.click(230, 352); // New game.
   await page.waitForTimeout(500);
+  const worldReady = page.waitForEvent('console', {
+    predicate: message => message.text().includes('WORTOPIA_WORLD_READY'),
+    timeout: 120000,
+  });
   await page.mouse.click(630, 427); // Adventure mood card.
+  await worldReady;
+  await page.waitForFunction(() => document.getElementById('loading')?.hidden, null, {timeout: 120000});
   await page.waitForTimeout(500);
   await page.keyboard.press('Escape');
   await page.waitForTimeout(500);
@@ -54,7 +60,7 @@ let activeBrowser;
   fs.writeFileSync('test-results/smoke.json', JSON.stringify(report, null, 2));
   await browser.close();
   activeBrowser = undefined;
-  if (!report.ready || errors.length || failedRequests.length || runtimeErrors.length) process.exitCode = 1;
+  if (!report.ready || !consoleMessages.some(message => message.text().includes('WORTOPIA_WORLD_READY')) || errors.length || failedRequests.length || runtimeErrors.length) process.exitCode = 1;
 })().catch(error => {
   fs.mkdirSync('test-results', { recursive: true });
   fs.writeFileSync('test-results/fatal.txt', String(error && error.stack || error));

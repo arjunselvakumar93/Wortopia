@@ -67,10 +67,12 @@ async function run(chapter = 2, libraryJourney = null) {
     async function click(x, y) {
       await page.mouse.click(x * 0.75, y * 0.75);
       await page.waitForTimeout(700);
+      await page.waitForFunction(() => window.wortopiaObservation?.screen !== 'loading', null, {timeout: 120000});
     }
     async function continueGame() {
       await click(220, 414);
       await click(640, 430);
+      await page.waitForFunction(() => window.wortopiaObservation?.screen === 'play', null, {timeout: 120000});
     }
     async function walk(x,z) {
       for (let attempt=0; attempt<12; attempt++) {
@@ -103,6 +105,7 @@ async function run(chapter = 2, libraryJourney = null) {
       assert.match(at.nearest+' '+at.title,expected);
       await page.keyboard.press('e');
       await page.waitForTimeout(550);
+      await page.waitForFunction(() => window.wortopiaObservation?.screen !== 'loading', null, {timeout: 120000});
       console.log('Interacted with',at.title);
     }
     async function persisted(predicate) {

@@ -21,6 +21,7 @@ tools/browser/*
 !tools/browser/chapter-09-test.cjs
 !tools/browser/chapter-10-test.cjs
 !tools/browser/startup-audit.cjs
+!tools/browser/startup-responsiveness-test.cjs
 !tools/browser/study-library-test.cjs
 !tools/browser/continuous-campaign-test.cjs
 .tools/

@@ -44,3 +44,9 @@ With separate fresh persistent Chromium profiles and caching enabled, both game 
 - [Loading screen](screenshots/performance-loading.png), captured while the actual Wasm request was held in the local browser to keep the panel visible.
 - [Baseline menu](screenshots/performance-baseline-menu.png) and [optimised menu](screenshots/performance-optimized-menu.png).
 - [Optimised town gameplay](screenshots/performance-optimized-town.png).
+
+## Responsiveness checkpoint
+
+The fix branch separates the web menu and optional learning catalog from 3D world preparation. Expanded interiors materialize on first entry or save restoration, with planned stable discovery IDs and original location totals. The web loading overlay displays the active stages; vocabulary creation yields after a bounded batch. Off-screen NPC animation pauses and HUD refresh is limited on web. Low uses 50% render resolution and a 30 FPS engine cap. The menu reuses a crop of an existing genuine town capture.
+
+The dedicated local Chromium startup regression passed with menu 2,120 ms, selected world startup 3,879 ms, maximum menu heartbeat gap 135 ms, no errors and successful Low-quality railway save restoration (one loaded area, 30 objects). Earlier local native checks passed 182 story, 63 curriculum and 17 railway checks before the final startup changes. Full hosted regression and matched performance samples are pending. Baseline audit recorded public preview cold/warm 5.665/5.079 s and longest tasks 6.221/6.191 s; development export 16.435/3.578 s, longest tasks 5.287/4.321 s. Timing variance and software rendering limit comparisons.

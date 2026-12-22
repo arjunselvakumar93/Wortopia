@@ -35,36 +35,96 @@ const BAKERY_WORDS = ["das Brot","das Brötchen","die Brezel","der Kuchen","das 
 const SUPERMARKET_WORDS = ["der Supermarkt","der Einkaufswagen","der Korb","die Kasse","der Preis","das Geld","der Euro","der Cent","die Rechnung","das Angebot","billig","teuer","kaufen","bezahlen","das Brot","das Brötchen","der Apfel","die Banane","die Orange","die Kartoffel","die Tomate","die Zwiebel","der Salat","das Gemüse","das Obst","das Wasser","die Milch","der Saft","der Kaffee","der Tee","der Käse","die Butter","das Ei","das Fleisch","der Fisch","das Salz","der Zucker","das Mehl","die Flasche","die Tasse","der Teller","das Messer","die Gabel","der Löffel","rot","blau","grün","gelb","weiß","schwarz","eins","zwei","drei","vier","fünf","der Liter","das Kilo","die Tür","das Fenster","die Uhr"]
 const STATION_WORDS = ["der Bahnhof","der Zug","das Gleis","die Fahrkarte","der Fahrplan","die Uhr","der Koffer","der Rucksack","der Automat","die Abfahrt","die Ankunft","die Verspätung","die Information","der Eingang","der Ausgang","die Reise","fahren","ankommen","abfahren","warten","die Minute","die Stunde","heute","morgen","eins","zwei","drei","der Bus","das Taxi","die Straße"]
 
+var area_offsets: Dictionary = {}
+var area_words: Dictionary = {}
+var built_areas: Dictionary = {}
+var location_counts: Dictionary = {}
+
 func build(owner: Node3D, world: Node3D) -> void:
-	game = owner; village = world
+	game = owner
+	village = world
+	# Calculate stable object IDs in the original construction order, even when
+	# a player visits the rooms in a different order. No game mesh is loaded here.
+	var offset := 0
+	area_words["apartment_learning"] = APARTMENT_GROUPS
+	area_words["bakery_learning"] = {"bakery":BAKERY_WORDS}
+	area_words["supermarket"] = {"supermarket":SUPERMARKET_WORDS}
+	area_words["railway_learning"] = {"railway_station":STATION_WORDS}
+	for location_id in TOWN_INTERIORS:
+		var config: Dictionary = TOWN_INTERIORS[location_id]
+		town_words[location_id] = topic_words(config.topics,int(config.count))
+		area_words[location_id] = {location_id:town_words[location_id]}
+	for area in area_words:
+		area_offsets[area] = offset
+		for location in area_words[area]:
+			var ids: Dictionary = {}
+			for word in area_words[area][location]:
+				var entry = game.curriculum.find_vocabulary(str(word))
+				if not entry.is_empty():
+					offset += 1
+					ids[entry.id] = true
+			location_counts[location] = ids.size()
+	game.add_target("apartment_learning","Explore all four apartment rooms",Vector3(66,0,-4.0))
+	game.add_target("bakery_learning","Enter the expanded bakery",Vector3(96,0,-4.0))
+	game.add_target("supermarket_learning","Enter Regina's supermarket",Vector3(-23,0,3.0))
+	game.add_target("station_learning","Explore the railway station",Vector3(0,0,23.0))
+	for location_id in TOWN_INTERIORS:
+		var config: Dictionary = TOWN_INTERIORS[location_id]
+		var entry: Vector3 = config.entry
+		village.sign_text(str(config.title).get_slice(" · ",0),entry+Vector3(0,3.2,0),8.0)
+		village.box(village,entry+Vector3(0,0.08,0),Vector3(4.5,0.16,3.0),Color("d8c29d"))
+		game.add_target("enter_location:"+location_id,"Enter "+location_id.replace("_"," ").capitalize(),entry)
+	if not OS.has_feature("web"):
+		for area in area_words:
+			await ensure_area(area)
+
+func needs_area(area: String) -> bool:
+	return area_words.has(area) and not built_areas.has(area)
+
+func ensure_area(area: String) -> void:
+	if not needs_area(area): return
+	serial = area_offsets[area]
+	match area:
+		"apartment_learning": await build_apartment()
+		"bakery_learning": await build_bakery()
+		"supermarket": await build_supermarket()
+		"railway_learning": await build_railway()
+		_: await build_town_interior(area)
+	built_areas[area] = true
+	print("AREA_READY ",area," objects=",game.vocabulary_objects.size())
+
+func build_apartment() -> void:
 	build_room_shell(APARTMENT,Vector3(39,0.3,25),"LEOS WOHNUNG · 95 ENTDECKUNGEN")
 	var group_index = 0
 	for location in APARTMENT_GROUPS:
 		var center = APARTMENT + [Vector3(-10,0,-6),Vector3(10,0,-6),Vector3(-10,0,6),Vector3(10,0,6)][group_index]
 		village.sign_text(location.replace("apartment_","").to_upper(),center+Vector3(0,3,-4.8),8)
-		place_grid(APARTMENT_GROUPS[location],center,location,5,2.9)
+		await place_grid(APARTMENT_GROUPS[location],center,location,5,2.9)
 		if OS.has_feature("web"): await game.get_tree().process_frame
 		group_index += 1
 	game.add_target("exit_apartment_learning","Return to Lindenhof",APARTMENT+Vector3(0,0,11))
 	game.add_target("mission_apartment","John's object hunt · Wo ist die Lampe?",APARTMENT+Vector3(0,0,6))
 
+func build_bakery() -> void:
 	build_room_shell(BAKERY,Vector3(31,0.3,19),"JOSEPHS BACKSTUBE · BAKERY BOSS")
-	place_grid(BAKERY_WORDS,BAKERY,"bakery",6,3.0)
+	await place_grid(BAKERY_WORDS,BAKERY,"bakery",6,3.0)
 	if OS.has_feature("web"): await game.get_tree().process_frame
 	game.add_target("exit_bakery_learning","Return to the square",BAKERY+Vector3(0,0,8))
 	game.add_target("mission_bakery","Bakery Boss · collect Joseph's order",BAKERY+Vector3(0,0,5))
 
+func build_supermarket() -> void:
 	build_room_shell(SUPERMARKET,Vector3(39,0.3,25),"REGINAS MARKT · 60 ENTDECKUNGEN")
 	village.box(village,SUPERMARKET+Vector3(-7.3,0.55,9),Vector3(2.4,1.1,1.15),Color("8b6044"),true)
 	village.box(village,SUPERMARKET+Vector3(-7.3,1.14,9),Vector3(2.55,0.14,1.25),Color("f4e3ba"))
 	village.sign_text("KASSE · CHECKOUT",SUPERMARKET+Vector3(-7.3,1.9,9.7),2.6,village)
-	place_grid(SUPERMARKET_WORDS,SUPERMARKET,"supermarket",10,3.1)
+	await place_grid(SUPERMARKET_WORDS,SUPERMARKET,"supermarket",10,3.1)
 	if OS.has_feature("web"): await game.get_tree().process_frame
 	game.add_target("exit_supermarket","Return to the square",SUPERMARKET+Vector3(0,0,11))
 	game.add_target("mission_supermarket","Regina's shopping list",SUPERMARKET+Vector3(0,0,7))
 
+func build_railway() -> void:
 	build_room_shell(STATION,Vector3(35,0.3,21),"BAHNHOF · GLEIS UND FAHRPLAN")
-	place_grid(STATION_WORDS,STATION,"railway_station",6,3.1)
+	await place_grid(STATION_WORDS,STATION,"railway_station",6,3.1)
 	for platform in range(1,4):
 		var at := STATION + Vector3(4*platform,0,6)
 		village.sign_text("Gleis %d" % platform,at+Vector3(0,2.8,0),2.7,village)
@@ -76,32 +136,20 @@ func build(owner: Node3D, world: Node3D) -> void:
 	game.add_target("exit_station_learning","Return to Wortopia station",STATION+Vector3(0,0,9))
 	game.add_target("mission_station","Platform challenge · find die Fahrkarte",STATION+Vector3(0,0,6))
 
-	game.add_target("apartment_learning","Explore all four apartment rooms",Vector3(66,0,-4.0))
-	game.add_target("bakery_learning","Enter the expanded bakery",Vector3(96,0,-4.0))
-	game.add_target("supermarket_learning","Enter Regina's supermarket",Vector3(-23,0,3.0))
-	game.add_target("station_learning","Explore the railway station",Vector3(0,0,23.0))
-	await build_town_interiors()
+func build_town_interior(location_id: String) -> void:
+	var config: Dictionary = TOWN_INTERIORS[location_id]
+	var words: Array = town_words[location_id]
 
-func build_town_interiors() -> void:
-	for location_id in TOWN_INTERIORS:
-		var config: Dictionary = TOWN_INTERIORS[location_id]
-		var words = topic_words(config.topics,int(config.count))
-		town_words[location_id] = words
-		var center: Vector3 = config.center
-		var columns = 5 if int(config.count)<=25 else 7
-		var rows = ceili(float(words.size())/columns)
-		var width = maxf(24.0,columns*3.1+4.0)
-		var depth = maxf(18.0,rows*3.1+5.0)
-		build_room_shell(center,Vector3(width,0.3,depth),config.title+" · %d ENTDECKUNGEN"%words.size())
-		furnish_location(location_id,center,width,depth)
-		place_grid(words,center,location_id,columns,3.1)
-		game.add_target("exit_location:"+location_id,"Return to the town",center+Vector3(0,0,depth/2.0-2.0))
-		game.add_target("mission_location:"+location_id,"Start a physical "+location_id.replace("_"," ")+" mission",center+Vector3(0,0,depth/2.0-5.0))
-		var entry: Vector3 = config.entry
-		village.sign_text(str(config.title).get_slice(" · ",0),entry+Vector3(0,3.2,0),8.0)
-		village.box(village,entry+Vector3(0,0.08,0),Vector3(4.5,0.16,3.0),Color("d8c29d"))
-		game.add_target("enter_location:"+location_id,"Enter "+location_id.replace("_"," ").capitalize(),entry)
-		if OS.has_feature("web"): await game.get_tree().process_frame
+	var center: Vector3 = config.center
+	var columns = 5 if int(config.count)<=25 else 7
+	var rows = ceili(float(words.size())/columns)
+	var width = maxf(24.0,columns*3.1+4.0)
+	var depth = maxf(18.0,rows*3.1+5.0)
+	build_room_shell(center,Vector3(width,0.3,depth),config.title+" · %d ENTDECKUNGEN"%words.size())
+	furnish_location(location_id,center,width,depth)
+	await place_grid(words,center,location_id,columns,3.1)
+	game.add_target("exit_location:"+location_id,"Return to the town",center+Vector3(0,0,depth/2.0-2.0))
+	game.add_target("mission_location:"+location_id,"Start a physical "+location_id.replace("_"," ")+" mission",center+Vector3(0,0,depth/2.0-5.0))
 
 func topic_words(topics: Array, count: int) -> Array:
 	var result: Array = []
@@ -178,10 +226,19 @@ func build_room_shell(center: Vector3, size: Vector3, title: String) -> void:
 
 func place_grid(words: Array, center: Vector3, location: String, columns: int, spacing: float) -> void:
 	var rows = ceili(float(words.size())/columns)
+	var batch_started := Time.get_ticks_usec()
+	var longest_batch := 0
 	for i in words.size():
 		var x = (i%columns-(columns-1)/2.0)*spacing
 		var z = (i/columns-(rows-1)/2.0)*spacing
 		place_object(str(words[i]),center+Vector3(x,0,z),location,i)
+		if OS.has_feature("web") and (Time.get_ticks_usec()-batch_started>=20000 or (i+1)%6==0):
+			longest_batch = maxi(longest_batch,Time.get_ticks_usec()-batch_started)
+			await game.get_tree().process_frame
+			batch_started = Time.get_ticks_usec()
+	if OS.has_feature("web"):
+		longest_batch = maxi(longest_batch,Time.get_ticks_usec()-batch_started)
+		print("LOADING_BATCH ",location," max_ms=",longest_batch/1000.0)
 
 func place_object(display: String, at: Vector3, location: String, variant: int) -> void:
 	var entry = game.curriculum.find_vocabulary(display)

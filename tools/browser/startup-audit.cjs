@@ -18,12 +18,21 @@ async function main() {
     const page = persistent ? await persistent.newPage() : await browser.newPage({viewport});
     await page.addInitScript(()=>{
       window.auditLongTasks = [];
+      window.auditHeartbeat = [];
+      let previous = performance.now();
+      setInterval(() => {
+        const now = performance.now();
+        window.auditHeartbeat.push({start:previous,ms:now-previous});
+        previous = now;
+      },100);
       if (PerformanceObserver.supportedEntryTypes.includes('longtask')) {
         new PerformanceObserver(list=>window.auditLongTasks.push(...list.getEntries().map(e=>({start:e.startTime,ms:e.duration})))).observe({type:'longtask',buffered:true});
       }
     });
     const cdp = engine==='chromium' ? await page.context().newCDPSession(page) : null;
     if(cdp) await cdp.send('Performance.enable');
+    const tracing = cdp && process.env.AUDIT_TRACE==='1';
+    if(tracing) await cdp.send('Tracing.start',{categories:'devtools.timeline,v8,blink.user_timing,disabled-by-default-v8.compile',transferMode:'ReturnAsStream'});
     let messages = [], errors = [];
     page.on('console',message=>{
       messages.push(message.text());
@@ -43,7 +52,10 @@ async function main() {
       await Promise.all([navigation,ready]);
       const menuMs = Date.now()-start;
       const after = cdp ? await cdp.send('Performance.getMetrics') : null;
-      const sampleFrames = () => page.evaluate(async duration=>{
+      const sampleFrames = async () => {
+        const metricsBefore = cdp ? await cdp.send('Performance.getMetrics') : null;
+        const processBefore = system ? await system.send('SystemInfo.getProcessInfo') : null;
+        const result = await page.evaluate(async duration=>{
         const frames=[];
         const started=performance.now();
         await new Promise(resolve=>{
@@ -59,22 +71,41 @@ async function main() {
         const resources = performance.getEntriesByType('resource').map(e=>({
           name:e.name.split('/').pop(),start:e.startTime,end:e.responseEnd,transfer:e.transferSize,encoded:e.encodedBodySize
         }));
-        return {resources,longTasks:window.auditLongTasks,frames};
-      },8000);
+        return {resources,longTasks:window.auditLongTasks,heartbeat:window.auditHeartbeat,frames,marks:performance.getEntriesByType('mark').map(e=>({name:e.name,start:e.startTime}))};
+        },8000);
+        const metricsAfter = cdp ? await cdp.send('Performance.getMetrics') : null;
+        const processAfter = system ? await system.send('SystemInfo.getProcessInfo') : null;
+        return {...result,metricsBefore,metricsAfter,processBefore,processAfter};
+      };
       const browserData = await sampleFrames();
       await page.screenshot({path:path.join(output,`${engine}-${phase}-menu.png`)});
       let gameplay;
       if(phase==='cold') {
         await page.mouse.click(165,263);
         await page.waitForTimeout(800);
+        const worldStart=Date.now();
         await page.mouse.click(480,323);
         await page.waitForTimeout(1200);
+        await page.waitForFunction(()=>!document.getElementById('loading') || document.getElementById('loading').hidden,null,{timeout:180000});
         await page.keyboard.press('Escape');
         await page.waitForTimeout(1000);
-        gameplay = await sampleFrames();
+        gameplay = {...await sampleFrames(),worldStartToSampleMs:Date.now()-worldStart};
         await page.screenshot({path:path.join(output,`${engine}-town.png`)});
       }
       results.push({phase,menuMs,before,after,browserData,gameplay,messages,errors});
+    }
+    if(tracing) {
+      const complete = new Promise(resolve=>cdp.once('Tracing.tracingComplete',resolve));
+      await cdp.send('Tracing.end');
+      const {stream} = await complete;
+      const tracePath = path.join(output,'chromium-trace.json');
+      fs.writeFileSync(tracePath,'');
+      for (;;) {
+        const chunk = await cdp.send('IO.read',{handle:stream});
+        fs.appendFileSync(tracePath,chunk.base64Encoded?Buffer.from(chunk.data,'base64'):chunk.data);
+        if(chunk.eof) break;
+      }
+      await cdp.send('IO.close',{handle:stream});
     }
     fs.writeFileSync(path.join(output,`${engine}.json`),JSON.stringify({engine,version:browser?.version(),url,gpu,results},null,2));
     if(results.some(result=>result.errors.length)) process.exitCode=1;

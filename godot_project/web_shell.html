@@ -36,12 +36,17 @@
     const phase = document.getElementById('phase');
     const progress = document.getElementById('progress');
     function loadingPhase(message) {
+      overlay.hidden = false;
+      performance.mark('wortopia:' + message);
       phase.textContent = message;
       progress.removeAttribute('value');
       progress.setAttribute('aria-label','Preparing Wortopia');
     }
     window.addEventListener('wortopia-loading', event => loadingPhase(event.detail));
-    window.addEventListener('wortopia-ready', () => { overlay.hidden = true; }, { once:true });
+    window.addEventListener('wortopia-ready', () => {
+      performance.mark('wortopia:ready');
+      overlay.hidden = true;
+    });
     const missing = Engine.getMissingFeatures({threads:$GODOT_THREADS_ENABLED});
     if (missing.length) {
       phase.textContent = 'This browser cannot start Wortopia. ' + missing.join(' ');
