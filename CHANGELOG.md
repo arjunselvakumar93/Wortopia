@@ -4,6 +4,9 @@ Notable Wortopia changes follow [Keep a Changelog](https://keepachangelog.com/en
 
 ## [0.6.1] — Story feature branch
 
+- Kept Tiger's delayed mini-game from replacing an open journal or menu. Added a Chapter 9 regression alongside the Chapter 10 mini-game journey.
+- Moved five off-floor discovery targets back into reach by fitting the 35 kitchen items into five rows. Added a collision and interaction check for all 535 discoveries.
+- Added opt-in D3D11 diagnostics and an engine startup trace. Shader link waits still block first use on the tested Intel laptop.
 - Began environment polish with a complete discovery mapping audit, genuine interior baselines and meaningful bakery and supermarket props. Preserved original discovery IDs, quest interaction coordinates and lazy room construction.
 - Extended contextual environmental learning to civic and medical areas, Academy, station, restaurant, library, apartment, clothing, workplace, town hall and park. Corrected the inaccessible library entrance and added explicit exit markers. All 535 original discovery-to-curriculum mappings remain intact.
 

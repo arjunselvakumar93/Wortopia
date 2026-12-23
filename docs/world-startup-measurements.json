@@ -1,0 +1,526 @@
+{
+  "source": "66a116830f5afa079b52709ac8bd98c239647412",
+  "samples": [
+    {
+      "version": "159.0.8154.6",
+      "renderer": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x00009A49) Direct3D11 vs_5_0 ps_5_0, D3D11-30.0.101.3111)",
+      "menu": [
+        {
+          "phase": "cold",
+          "readyMs": 5017,
+          "longestTaskMs": 4541,
+          "heartbeatGapMs": 4576,
+          "callbacksPerSecond": 30,
+          "sampleCpuSeconds": 9.15,
+          "jsHeapBytes": 9178708,
+          "payloadTransfers": [
+            [
+              "index.wasm",
+              39515054
+            ],
+            [
+              "index.pck",
+              9748528
+            ]
+          ],
+          "errors": []
+        },
+        {
+          "phase": "warm",
+          "readyMs": 1828,
+          "longestTaskMs": 1534,
+          "heartbeatGapMs": 1563,
+          "callbacksPerSecond": 30,
+          "sampleCpuSeconds": 9.31,
+          "jsHeapBytes": 9741944,
+          "payloadTransfers": [
+            [
+              "index.wasm",
+              0
+            ],
+            [
+              "index.pck",
+              0
+            ]
+          ],
+          "errors": []
+        }
+      ],
+      "throughTown": {
+        "longestTaskMs": 33532,
+        "heartbeatGapMs": 33587,
+        "callbacksPerSecond": 59.88,
+        "sampleCpuSeconds": 5.29,
+        "jsHeapBytes": 13291012,
+        "payloadTransfers": [
+          [
+            "index.wasm",
+            39515054
+          ],
+          [
+            "index.pck",
+            9748528
+          ]
+        ]
+      },
+      "low": {
+        "menuMs": 6229,
+        "worldMs": 42031,
+        "areaMs": 324,
+        "interiorSample": {
+          "callbacksPerSecond": 30.281810095198445,
+          "jsHeapBytes": 33290546
+        },
+        "menuHeartbeatMaxMs": 165.55999994277954,
+        "restored": {
+          "loadedAreas": 1,
+          "nearest": "mission_station",
+          "quality": "Low",
+          "room": "railway_learning",
+          "screen": "play",
+          "title": "Platform challenge · find die Fahrkarte",
+          "vocabularyObjects": 30,
+          "worldReady": true,
+          "x": 276,
+          "z": 7
+        },
+        "errors": []
+      }
+    },
+    {
+      "version": "159.0.8154.6",
+      "renderer": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x00009A49) Direct3D11 vs_5_0 ps_5_0, D3D11-30.0.101.3111)",
+      "menu": [
+        {
+          "phase": "cold",
+          "readyMs": 4803,
+          "longestTaskMs": 4306,
+          "heartbeatGapMs": 4337,
+          "callbacksPerSecond": 30,
+          "sampleCpuSeconds": 9.27,
+          "jsHeapBytes": 8984944,
+          "payloadTransfers": [
+            [
+              "index.wasm",
+              39515054
+            ],
+            [
+              "index.pck",
+              9748528
+            ]
+          ],
+          "errors": []
+        },
+        {
+          "phase": "warm",
+          "readyMs": 1530,
+          "longestTaskMs": 1226,
+          "heartbeatGapMs": 1246,
+          "callbacksPerSecond": 60.01,
+          "sampleCpuSeconds": 2.72,
+          "jsHeapBytes": 9914724,
+          "payloadTransfers": [
+            [
+              "index.wasm",
+              0
+            ],
+            [
+              "index.pck",
+              0
+            ]
+          ],
+          "errors": []
+        }
+      ],
+      "throughTown": {
+        "longestTaskMs": 40454,
+        "heartbeatGapMs": 40491,
+        "callbacksPerSecond": 59.14,
+        "sampleCpuSeconds": 7.63,
+        "jsHeapBytes": 13660216,
+        "payloadTransfers": [
+          [
+            "index.wasm",
+            39515054
+          ],
+          [
+            "index.pck",
+            9748528
+          ]
+        ]
+      },
+      "low": {
+        "menuMs": 5728,
+        "worldMs": 42140,
+        "areaMs": 300,
+        "interiorSample": {
+          "callbacksPerSecond": 30.248635826296358,
+          "jsHeapBytes": 31469375
+        },
+        "menuHeartbeatMaxMs": 133.29999995231628,
+        "restored": {
+          "loadedAreas": 1,
+          "nearest": "mission_station",
+          "quality": "Low",
+          "room": "railway_learning",
+          "screen": "play",
+          "title": "Platform challenge · find die Fahrkarte",
+          "vocabularyObjects": 30,
+          "worldReady": true,
+          "x": 276,
+          "z": 7
+        },
+        "errors": []
+      }
+    },
+    {
+      "version": "159.0.8154.6",
+      "renderer": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x00009A49) Direct3D11 vs_5_0 ps_5_0, D3D11-30.0.101.3111)",
+      "menu": [
+        {
+          "phase": "cold",
+          "readyMs": 5154,
+          "longestTaskMs": 4685,
+          "heartbeatGapMs": 4715,
+          "callbacksPerSecond": 30,
+          "sampleCpuSeconds": 9.33,
+          "jsHeapBytes": 9240552,
+          "payloadTransfers": [
+            [
+              "index.wasm",
+              39515054
+            ],
+            [
+              "index.pck",
+              9748528
+            ]
+          ],
+          "errors": []
+        },
+        {
+          "phase": "warm",
+          "readyMs": 1524,
+          "longestTaskMs": 1096,
+          "heartbeatGapMs": 1146,
+          "callbacksPerSecond": 60.01,
+          "sampleCpuSeconds": 2.87,
+          "jsHeapBytes": 9900168,
+          "payloadTransfers": [
+            [
+              "index.wasm",
+              0
+            ],
+            [
+              "index.pck",
+              0
+            ]
+          ],
+          "errors": []
+        }
+      ],
+      "throughTown": {
+        "longestTaskMs": 40106,
+        "heartbeatGapMs": 40144,
+        "callbacksPerSecond": 58.89,
+        "sampleCpuSeconds": 7.73,
+        "jsHeapBytes": 12969508,
+        "payloadTransfers": [
+          [
+            "index.wasm",
+            39515054
+          ],
+          [
+            "index.pck",
+            9748528
+          ]
+        ]
+      },
+      "low": {
+        "menuMs": 5379,
+        "worldMs": 39837,
+        "areaMs": 312,
+        "interiorSample": {
+          "callbacksPerSecond": 30.205926919341564,
+          "jsHeapBytes": 25550447
+        },
+        "menuHeartbeatMaxMs": 133.41500008106232,
+        "restored": {
+          "loadedAreas": 1,
+          "nearest": "mission_station",
+          "quality": "Low",
+          "room": "railway_learning",
+          "screen": "play",
+          "title": "Platform challenge · find die Fahrkarte",
+          "vocabularyObjects": 30,
+          "worldReady": true,
+          "x": 276,
+          "z": 7
+        },
+        "errors": []
+      }
+    }
+  ],
+  "trace": {
+    "events": [
+      [
+        "index.wasm",
+        149.02500009536743,
+        315.3249999284744
+      ],
+      [
+        "index.pck",
+        149.38500010967255,
+        71.1949999332428
+      ],
+      [
+        "instantiateStreaming start",
+        223.37999999523163,
+        0
+      ],
+      [
+        "instantiateStreaming end",
+        498.8050000667572,
+        0
+      ],
+      [
+        "wortopia:Starting the game engine…",
+        502.4300000667572,
+        0
+      ],
+      [
+        "wortopia:Preparing the main menu…",
+        4587.22000002861,
+        0
+      ],
+      [
+        "wortopia:ready",
+        4752.140000104904,
+        0
+      ],
+      [
+        "wortopia:Preparing the learning catalog…",
+        6642.525000095367,
+        0
+      ],
+      [
+        "wortopia:Loading Lindenhof…",
+        6702.435000061989,
+        0
+      ],
+      [
+        "wortopia:Preparing the townspeople…",
+        6859.710000038147,
+        0
+      ],
+      [
+        "wortopia:Preparing Leo…",
+        7624.490000009537,
+        0
+      ],
+      [
+        "wortopia:ready",
+        7667.955000042915,
+        0
+      ],
+      [
+        "wortopia:ready",
+        49584.47000002861,
+        0
+      ]
+    ],
+    "api": {
+      "getContext": {
+        "first": 121.00499999523163,
+        "calls": 3,
+        "total": 39.47000002861023,
+        "max": 26.850000023841858
+      },
+      "getExtension": {
+        "first": 679.1200000047684,
+        "calls": 32,
+        "total": 11.960000157356262,
+        "max": 1.4749999046325684
+      },
+      "getParameter": {
+        "first": 690.8600000143051,
+        "calls": 499,
+        "total": 2297.6099985837936,
+        "max": 42.800000071525574
+      },
+      "texImage2D": {
+        "first": 690.8850001096725,
+        "calls": 1937,
+        "total": 41.6799978017807,
+        "max": 1.1299999952316284
+      },
+      "bufferData": {
+        "first": 690.9650000333786,
+        "calls": 2401,
+        "total": 12.419999480247498,
+        "max": 2.1200000047683716
+      },
+      "compileShader": {
+        "first": 691.1350001096725,
+        "calls": 184,
+        "total": 0.49500012397766113,
+        "max": 0.029999971389770508
+      },
+      "linkProgram": {
+        "first": 691.1750000715256,
+        "calls": 92,
+        "total": 1.1200003623962402,
+        "max": 0.10000002384185791
+      },
+      "getUniformLocation": {
+        "first": 694.5350000858307,
+        "calls": 794,
+        "total": 2.9500006437301636,
+        "max": 0.04999995231628418
+      },
+      "getShaderParameter": {
+        "first": 730.7200000286102,
+        "calls": 182,
+        "total": 1087.7100005149841,
+        "max": 22.899999976158142
+      },
+      "getProgramParameter": {
+        "first": 732.8900001049042,
+        "calls": 182,
+        "total": 42566.44500041008,
+        "max": 2539.2050000429153
+      },
+      "texStorage2D": {
+        "first": 6823.600000023842,
+        "calls": 2,
+        "total": 0,
+        "max": 0
+      }
+    },
+    "linkStatusOver500ms": [
+      [
+        866.6150000095367,
+        1488.0500000715256
+      ],
+      [
+        2373.0500000715256,
+        1541.2450000047684
+      ],
+      [
+        7802.645000100136,
+        2523.4950000047684
+      ],
+      [
+        10361.41000008583,
+        2445.4249999523163
+      ],
+      [
+        13023.385000109673,
+        2361.8099999427795
+      ],
+      [
+        15409.175000071526,
+        2302.4199999570847
+      ],
+      [
+        17868.350000023842,
+        2142.225000023842
+      ],
+      [
+        20043.925000071526,
+        1960.3199999332428
+      ],
+      [
+        22336.450000047684,
+        2387.485000014305
+      ],
+      [
+        24757.240000009537,
+        2464.110000014305
+      ],
+      [
+        27396.99500000477,
+        2539.2050000429153
+      ],
+      [
+        29965.040000081062,
+        2330.274999976158
+      ],
+      [
+        32470.945000052452,
+        2354.360000014305
+      ],
+      [
+        34862.27500009537,
+        2482.1549999713898
+      ],
+      [
+        37506.63500010967,
+        2416.8799999952316
+      ],
+      [
+        39967.58500003815,
+        1975.2649999856949
+      ],
+      [
+        42143.56000006199,
+        2035.5049999952316
+      ],
+      [
+        44210.87000000477,
+        2068.0950000286102
+      ]
+    ],
+    "topEventsNameMicrosecondsThread": [
+      [
+        "ThreadControllerImpl::RunTask",
+        40914327,
+        6640
+      ],
+      [
+        "FireAnimationFrame",
+        40913549,
+        6640
+      ],
+      [
+        "ThreadControllerImpl::RunTask",
+        4336408,
+        6640
+      ],
+      [
+        "GLES2Implementation::GetProgramiv",
+        2539173,
+        6640
+      ],
+      [
+        "CommandBufferProxyImpl::WaitForGetOffset",
+        2536796,
+        6640
+      ],
+      [
+        "ThreadControllerImpl::RunTask",
+        2536392,
+        18368
+      ],
+      [
+        "GLES2Implementation::GetProgramiv",
+        2523470,
+        6640
+      ],
+      [
+        "CommandBufferProxyImpl::WaitForGetOffset",
+        2521779,
+        6640
+      ],
+      [
+        "ThreadControllerImpl::RunTask",
+        2521476,
+        18368
+      ],
+      [
+        "ANGLEPlatformImpl::RunWorkerTask",
+        2514159,
+        33052
+      ]
+    ]
+  }
+}

@@ -49,4 +49,86 @@ With separate fresh persistent Chromium profiles and caching enabled, both game 
 
 The fix branch separates the web menu and optional learning catalog from 3D world preparation. Expanded interiors materialize on first entry or save restoration, with planned stable discovery IDs and original location totals. The web loading overlay displays the active stages; vocabulary creation yields after a bounded batch. Off-screen NPC animation pauses and HUD refresh is limited on web. Low uses 50% render resolution and a 30 FPS engine cap. The menu reuses a crop of an existing genuine town capture.
 
-The dedicated local Chromium startup regression passed with menu 2,120 ms, selected world startup 3,879 ms, maximum menu heartbeat gap 135 ms, no errors and successful Low-quality railway save restoration (one loaded area, 30 objects). Earlier local native checks passed 182 story, 63 curriculum and 17 railway checks before the final startup changes. Full hosted regression and matched performance samples are pending. Baseline audit recorded public preview cold/warm 5.665/5.079 s and longest tasks 6.221/6.191 s; development export 16.435/3.578 s, longest tasks 5.287/4.321 s. Timing variance and software rendering limit comparisons.
+The dedicated local Chromium startup regression passed with menu 2,120 ms, selected world startup 3,879 ms, maximum menu heartbeat gap 135 ms, no errors and successful Low-quality railway save restoration (one loaded area, 30 objects). Earlier local native checks passed 182 story, 63 curriculum and 17 railway checks before the final startup changes. See the hardware investigation and world report below for subsequent results. Baseline audit recorded public preview cold/warm 5.665/5.079 s and longest tasks 6.221/6.191 s; development export 16.435/3.578 s, longest tasks 5.287/4.321 s. Timing variance and software rendering limit comparisons.
+
+## Hardware startup investigation
+
+The earlier matched hardware pair on Intel Iris Xe contained two distinct stalls. Re-reading the raw `gameplay.longTasks` and heartbeat records uncovered a much longer first town render than the menu-only table showed. All measurements here use local single-threaded Godot 4.7.2 exports. Network delivery to a public website is outside the measurement.
+
+| Revision | Cold / cached menu (s) | Cold menu task / heartbeat gap (s) | Longest task through town / gap (s) |
+|---|---:|---:|---:|
+| Responsive baseline 931e21b | 10.909 / 1.935 | 10.260 / 10.307 | 78.033 / 78.115 |
+| Decorative pass dae29ee | 11.243 / 1.795 | 9.949 / 9.992 | 69.327 / 69.377 |
+| Kitchen fix 2ec982d, run 1 | 4.857 / 1.274 | 4.519 / 4.624 | 40.199 / 40.273 |
+| Run 2 | 4.315 / 1.223 | 3.975 / 4.075 | 39.325 / 39.378 |
+| Run 3 | 4.669 / 1.506 | 4.218 / 4.239 | 39.952 / 40.001 |
+
+These are separate sessions using the same browser build, viewport, driver, launch flags and cache policy. The fixed shader configuration is unchanged. Variation between days cannot be attributed to an application speedup. Cold means a new browser profile. Driver and OS caches were not purged. The exact historical 10-second tasks were not GPU-traced.
+
+### Where the thread blocks
+
+The 2ec982d CDP timeline records streaming WebAssembly instantiation from 213 to 454 ms including compilation. The PCK response finished at 209 ms and WASM at 420 ms. Streaming compilation and instantiation overlap, so separate exclusive costs cannot be assigned. The engine start mark is at 459 ms, the first application menu-preparation mark at 4,468 ms and ready at 4,620 ms. Two synchronous WebGL LINK_STATUS (35714) queries account for 2,959 ms of a 4,257 ms task before the first menu mark. These are base-pass and instanced programs. The mark follows save loading, so it is an upper bound on the beginning of application code.
+
+The catalog starts at 6,519 ms and town construction at 6,569 ms. The world-ready mark is at 7,520 ms. The first draw then holds the main thread in a 41,359 ms animation callback. Sixteen LINK_STATUS queries over half a second account for 37,463 ms. One 2,826 ms GetProgramiv call coincides with 2,825 ms in WaitForGetOffset and 2,812 ms of ANGLE worker activity. These are overlapping intervals. The final ready event after skipping the introduction arrives at 49,896 ms. In the complete trace, context creation took 34 ms across three calls and 1,943 texImage2D calls took 42 ms of synchronous submission time. GPU completion, driver startup, pack processing and texture transfer costs are not individually isolated. The evidence identifies blocking program link checks in the graphics path. It cannot divide translation, compiler and driver costs more precisely.
+
+Two isolated exports reduced OpenGL light limits. Two forward lights and four total light slots still yielded 21.2 seconds between world-ready and the post-intro mark. One and two slots yielded 55.6 and 56.2 seconds around a 43.3-second unchanged control. All retained 18 long program checks. These experiments used the earlier 10bb1c6 build, and the unchanged project settings were retained. Splitting more scene construction across frames does not yield inside a synchronous renderer call. The single-threaded shell cannot repaint or animate real progress during that call. Faking link completion risks invalid programs. A renderer with asynchronous link handling or worker isolation would require separate compatibility and deployment work. No engine fork or hosting change was made.
+
+### Responsiveness and resource use
+
+Chromium 159.0.8154.6 reported ANGLE D3D11 on Iris Xe, driver 30.0.101.3111. The three 2ec982d cold menu samples recorded 30 callbacks/s. Town samples after the stall recorded 59.51, 59.63 and 59.38 callbacks/s. Warm menu samples recorded 60.01, 30.00 and 60.01 callbacks/s with longest tasks of 1,034, 959 and 1,197 ms and heartbeat gaps of 1,091, 1,046 and 1,213 ms. Callback rates are browser scheduling measurements. Rendered FPS is unknown. Cold menu browser process CPU time summed to 9.16–9.27 CPU seconds per eight-second sample, town 7.13–7.75. JS heap snapshots were 8.97–9.24 MB and 12.82–13.74 MB respectively. Total memory and GPU utilization were not measured.
+
+The readiness signal is earlier than a confirmed response to input. A separate observer-enabled keyboard and mouse journey opened the mood chooser at 5.961 s cold and 3.234 / 2.310 s on two returns. New Game confirmation to control took 31.632 s cold. Continue took 2.800 / 2.208 s cached. Movement registered within 226 ms of control in each case. Both return visits transferred zero WASM and PCK bytes.
+
+Three isolated Low journeys took 42.039, 39.879 and 41.483 s from confirmation to control. Railway entry took 300, 299 and 306 ms, versus the older 359–360 ms software-rendered samples on a different renderer. All three restored Low and all 30 station objects after reload. Post-menu heartbeat gaps were under 134 ms and station samples recorded about 30 callbacks/s. Firefox smoke passed in 44.382 s including movement, with a 6.543 s ready signal, WebGL lazy-initialization warnings and no failed requests or runtime errors.
+
+In a separate visible Chrome 159.0.8154.109 session with Playwright's hang-monitor disable flag removed, keyboard and mouse input was sent during loading. The main tasks reached 4.194 and 26.641 s. Windows accessibility polling scoped to this test browser found no Wait or Exit page controls in 83 samples. The [town appeared](screenshots/world-polish/browser/chrome-town.png). A warning was not reproduced in that sample. Other machines, input patterns or inaccessible browser UI can give different results.
+
+### Reproduce locally
+
+Install the locked Playwright dependencies in tools/browser and the matching Chromium and Firefox binaries. Use a fresh directory per run. In a first PowerShell terminal from the repository root run the following.
+
+```powershell
+New-Item -ItemType Directory -Force build/measurement
+godot --headless --path godot_project --export-release Web ../build/measurement/index.html
+$env:PORT='8802'
+$env:WORTOPIA_AUDIT_CACHE='1'
+node tools/browser/static-server.cjs build/measurement
+```
+
+In a second terminal run the following. Inspect the GPU renderer in chromium.json to confirm actual hardware. The trace collects shader metadata and adds overhead. Keep profile directories and raw traces local.
+
+```powershell
+$env:GAME_URL='http://127.0.0.1:8802/'
+$env:WORTOPIA_AUDIT_CACHE='1'
+$env:AUDIT_D3D11='1'
+$env:AUDIT_OUTPUT='build/audit-run-1'
+$env:AUDIT_PROFILE='build/profile-run-1'
+node tools/browser/startup-audit.cjs
+node tools/browser/startup-responsiveness-test.cjs
+$env:TRACE_TOWN='1'
+node tools/browser/trace-startup.cjs build/trace-run-1
+$env:BROWSER='firefox'
+node tools/browser/smoke.cjs
+```
+
+Compare browserData and gameplay in chromium.json, test-results/responsiveness.json, and the trace directory's summary.json and trace.json. Inspect the renderer main thread, GPU service and ANGLE workers together. The standard automated headless tests alone do not verify native browser warnings.
+### Final gameplay revision 66a1168
+
+The following three fresh-profile repetitions include the pastry board. The local PCK was 9,748,228 bytes and WASM 39,514,754 bytes. [Measurements and reduced trace](world-startup-measurements.json) contain the startup, process CPU, JS heap, callback, Low restore and long program-query evidence. The earlier Chrome warning and timed Continue experiments above used 2ec982d.
+
+| Metric | Run 1 | Run 2 | Run 3 |
+|---|---:|---:|---:|
+| Cold menu ready (ms) | 5017 | 4803 | 5154 |
+| Cold task / max heartbeat gap (ms) | 4541 / 4576 | 4306 / 4337 | 4685 / 4715 |
+| Cached menu ready (ms) | 1828 | 1530 | 1524 |
+| Cached task / max heartbeat gap (ms) | 1534 / 1563 | 1226 / 1246 | 1096 / 1146 |
+| First town task / max heartbeat gap (ms) | 33532 / 33587 | 40454 / 40491 | 40106 / 40144 |
+| Cold menu / town callbacks per second | 30 / 59.88 | 30 / 59.14 | 30 / 58.89 |
+| Menu / town CPU seconds in 8 s samples | 9.15 / 5.29 | 9.27 / 7.63 | 9.33 / 7.73 |
+| Menu / town JS heap (MB) | 9.18 / 13.29 | 8.98 / 13.66 | 9.24 / 12.97 |
+| Low New Game confirmation to control (ms) | 42031 | 42140 | 39837 |
+| Low railway entry (ms) | 324 | 300 | 312 |
+
+All three Low journeys restored the preset, one active area and 30 station objects. Post-menu heartbeat gaps stayed under 166 ms. The [Firefox smoke journey](screenshots/world-polish/browser/firefox-town.png) reached ready at 7.795 s and finished in 46.017 s without runtime errors or failed requests.
+
+An additional traced cold run finished PCK transfer at 221 ms and streaming WASM instantiation at 499 ms. The two large program checks took 3.029 s before the menu-preparation mark at 4.587 s. The startup task was 4.336 s. Menu ready followed at 4.752 s. Application world loading started at 6.643 s and signalled ready at 7.668 s. The first draw then blocked for 40.914 s including 36.789 s in sixteen long shader program checks. This confirms the same two bottlenecks in the final build. It remains unsafe to promise a responsive cold launch on this driver.

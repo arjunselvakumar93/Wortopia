@@ -29,3 +29,7 @@ The quality branch passed the complete hosted regression workflow on source comm
 ## Public preview restoration, 20 December 2026
 
 GitHub Pages was restored after the repository returned to public visibility. The branch-based `main` / `docs` deployment succeeded at `f8143e346e7ec49f871dd2b8905193eeac4d56eb` and served the existing v0.5.0 Ask John preview. Public HTML, WASM, PCK and JavaScript returned HTTP 200. A Chromium journey verified the menu, New Game, Monica interaction and saved Continue. [Restored public deployment](https://github.com/arjunselvakumar93/Wortopia/actions/runs/50664690530). The world polish branch remains a development checkpoint subject to approval and its own validation. [World polish report](V061_WORLD_DESIGN_POLISH.md).
+
+## World polish decision
+
+Hold public release. The world branch retains the ten chapters and 535 discovery mappings. The [world review](V061_WORLD_DESIGN_POLISH.md#final-validation) documents the kitchen, journal and bakery fixes. The [final hardware samples](V061_PERFORMANCE_AUDIT.md#final-gameplay-revision-66a1168) show a first-town main-thread task of 33.5–40.5 seconds on Intel Iris Xe. Cached menus and steady-state callbacks do not resolve this blocker. Further work needs representative device testing, investigation of renderer-level asynchronous shader linking or worker support and compatibility with the actual hosting headers. Independent German and final art reviews remain open. No publication or merge is part of this verification.
