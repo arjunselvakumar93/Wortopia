@@ -135,7 +135,6 @@ static func pastry(village, parent: Node3D, product: String, at: Vector3) -> voi
 		"Marmelade":
 			village.cylinder(root,Vector3(0,0.19,0),0.18,0.38,Color("b94b51"))
 			village.cylinder(root,Vector3(0,0.40,0),0.19,0.06,CREAM)
-			label(village,root,"Marmelade",Vector3(0,0.2,0.19),0.0035)
 
 static func furnish(village, center: Vector3, market: bool) -> void:
 	var back := -11.2 if market else -8.5
@@ -169,7 +168,15 @@ static func furnish(village, center: Vector3, market: bool) -> void:
 		for i in products.size():
 			var at := pastry_counter+Vector3((i%2-0.5)*0.8,1.0,(floori(float(i)/2)-1)*1.25)
 			pastry(village,village,products[i],at)
-			label(village,village,products[i],at+Vector3(0,0.65,0.35),0.0045)
+		# One menu faces the aisle. Its two lines mirror the back and front rows.
+		var menu := Node3D.new()
+		village.add_child(menu)
+		menu.position = pastry_counter + Vector3(-0.94,1.83,0)
+		menu.rotation.y = PI / 2.0
+		village.box(menu,Vector3.ZERO,Vector3(4.85,0.83,0.08),Color("315749"))
+		for row in 2:
+			var names = [products[4+row],products[2+row],products[row]]
+			label(village,menu,"  ·  ".join(names),Vector3(0,0.17-row*0.34,0.055),0.0042)
 	else:
 		var shelf := center+Vector3(14,0,back)
 		village.asset("furniture/bookcaseOpen",shelf,Vector3(2.4,2.4,1.0))

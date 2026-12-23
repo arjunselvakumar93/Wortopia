@@ -16,8 +16,20 @@ async function visitRooms({page,click,walk,interact,checkpoint,persisted,load,co
     const startRoom = area.startRoom || 'town';
     const position = area.position || [area.entry[0],0,area.entry[1]+2];
     const fixture = {...seed,room:startRoom,position};
-    await checkpoint(page,JSON.stringify(fixture));
+    // The menu can still be flushing the previous room to IndexedDB.
+    const matches = saved => saved?.room === startRoom &&
+      saved.position?.every((value,i)=>value===position[i]) && saved.xp===seed.xp;
+    let seeded = false;
+    for(let attempt=0;attempt<10 && !seeded;attempt++) {
+      await page.waitForTimeout(700);
+      if(await checkpoint(page,JSON.stringify(fixture))) {
+        await page.waitForTimeout(500);
+        seeded = matches(await checkpoint(page));
+      }
+    }
+    assert.ok(seeded,'Retained entry fixture for '+area.id);
     await load(true);
+    await persisted(matches);
     await continueGame();
     await interact(position[0],position[2],new RegExp(area.entryId || 'enter_location:'+area.id));
     await persisted(s=>s.room===area.id);
