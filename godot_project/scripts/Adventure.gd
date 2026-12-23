@@ -1169,7 +1169,10 @@ func interact(id: String) -> void:
 			var tween = create_tween()
 			tween.tween_property(cat,"position",Vector3(6,0.12,6),0.7)
 			tween.tween_property(cat,"position",Vector3(3,0.12,4),2)
-			get_tree().create_timer(2.1).timeout.connect(func(): open_learning("mini_game","home"))
+			get_tree().create_timer(2.1).timeout.connect(func():
+				# Tiger's delayed invitation must never replace a newly opened screen.
+				if screen == "play" and room == "town":
+					open_learning("mini_game","home"))
 
 func add_vocab_object(object_id: String, entry: Dictionary, location_id: String, root: Node3D, visual: Node3D) -> void:
 	var component = VocabularyObject.new()

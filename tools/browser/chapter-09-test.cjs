@@ -76,6 +76,9 @@ async function investigate({page,click,walk,interact,persisted,checkpoint,load,c
   await interact(3,4,/^tiger Tiger/);
   await page.keyboard.press('j');
   await page.waitForFunction(()=>window.wortopiaObservation?.screen==='overlay');
+  // Keep the journal open past Tiger's 2.1 s invitation. Chapter 10 covers accepting it.
+  await page.waitForTimeout(2600);
+  assert.equal(await page.evaluate(()=>window.wortopiaObservation.screen),'overlay');
   await snapshot('reloaded');
   const restored = await checkpoint(page);
   assert.equal(restored.xp,final.xp);
