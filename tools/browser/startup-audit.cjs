@@ -10,8 +10,10 @@ async function main() {
   const browserType = engine==='firefox' ? firefox : chromium;
   const profile = process.env.AUDIT_PROFILE;
   const viewport = {width:960,height:540};
-  const persistent = profile ? await browserType.launchPersistentContext(profile,{viewport}) : null;
-  const browser = persistent ? persistent.browser() : await browserType.launch();
+  const hardware = engine==='chromium' && process.env.AUDIT_D3D11==='1'
+    ? {channel:'chromium',args:['--use-angle=d3d11','--ignore-gpu-blocklist']} : {};
+  const persistent = profile ? await browserType.launchPersistentContext(profile,{viewport,...hardware}) : null;
+  const browser = persistent ? persistent.browser() : await browserType.launch(hardware);
   try {
     const system = engine==='chromium' && browser ? await browser.newBrowserCDPSession() : null;
     const gpu = system ? (await system.send('SystemInfo.getInfo')).gpu : null;

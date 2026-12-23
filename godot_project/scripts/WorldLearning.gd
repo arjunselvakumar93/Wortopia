@@ -117,7 +117,11 @@ func build_apartment() -> void:
 	for location in APARTMENT_GROUPS:
 		var center = APARTMENT + [Vector3(-10,0,-6),Vector3(10,0,-6),Vector3(-10,0,6),Vector3(10,0,6)][group_index]
 		village.sign_text(location.replace("apartment_","").to_upper(),center+Vector3(0,3,-4.8),8)
-		await place_grid(APARTMENT_GROUPS[location],center,location,5,2.9)
+		# Seven rows extended beyond the kitchen floor. Keep discovery order intact.
+		if location == "apartment_kitchen":
+			await place_grid(APARTMENT_GROUPS[location],center,location,7,2.5)
+		else:
+			await place_grid(APARTMENT_GROUPS[location],center,location,5,2.9)
 		if OS.has_feature("web"): await game.get_tree().process_frame
 		group_index += 1
 	game.add_target("exit_apartment_learning","Return to Lindenhof",APARTMENT+Vector3(0,0,11))

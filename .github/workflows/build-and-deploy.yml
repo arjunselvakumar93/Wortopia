@@ -79,6 +79,8 @@ jobs:
           set -euo pipefail
           godot --headless --path godot_project --script tests/curriculum_test.gd 2>&1 | tee /tmp/curriculum-tests.log
           grep -E 'RESULT: [0-9]+ curriculum checks; 0 failures' /tmp/curriculum-tests.log
+          godot --headless --path godot_project --script tests/world_access.gd 2>&1 | tee /tmp/access.log
+          grep -F 'ACCESS unique=535 total=535 missing=[]' /tmp/access.log
       - name: Export single-threaded WebGL game
         shell: bash
         run: |

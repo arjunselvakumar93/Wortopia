@@ -3,7 +3,8 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 
 async function main() {
-  const browser = await chromium.launch();
+  const browser = await chromium.launch(process.env.AUDIT_D3D11==='1'
+    ? {channel:'chromium',args:['--use-angle=d3d11','--ignore-gpu-blocklist']} : {});
   const page = await browser.newPage({ viewport: { width: 960, height: 540 } });
   const errors = [];
   fs.mkdirSync('test-results', { recursive: true });

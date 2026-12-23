@@ -26,6 +26,7 @@ tools/browser/*
 !tools/browser/community-location-test.cjs
 !tools/browser/study-library-test.cjs
 !tools/browser/continuous-campaign-test.cjs
+!tools/browser/trace-startup.cjs
 .tools/
 evidence/
 *.import
