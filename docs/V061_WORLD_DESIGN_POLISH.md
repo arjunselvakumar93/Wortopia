@@ -166,3 +166,21 @@ godot --headless --path godot_project --script tests/world_audit.gd -- --polishe
 git diff --exit-code -- docs/world-vocabulary-mapping.csv
 Compare-Object (Import-Csv docs/world-vocabulary-audit.csv) (Import-Csv docs/world-vocabulary-mapping.csv) -Property object_id,vocabulary_id,location,german,english
 ```
+
+### Hosted result
+
+[Run 51254064308](https://github.com/arjunselvakumar93/Wortopia/actions/runs/51254064308) passed on gameplay source `66a116830f5afa079b52709ac8bd98c239647412`. Subsequent changes are evidence and documentation only. [Browser diagnostics](https://github.com/arjunselvakumar93/Wortopia/actions/runs/51254064308/artifacts/17633121972) · [Web artifact](https://github.com/arjunselvakumar93/Wortopia/actions/runs/51254064308/artifacts/17632407916)
+
+| Scope | Recorded result |
+|---|---|
+| Native story and save migration, curriculum, railway | 182, 66 and 17 checks respectively, zero failures |
+| Discovery focus and navigation | 535 of 535 native targets. All nine service and community journeys passed. Chapters 2–9 cover the other five expanded areas including exits and inspections. |
+| Learning resources | 51 verified, three generator tests passed |
+| Ask John | 16 tests passed with eight warnings, grounded evaluation 5/5 |
+| Hosted Chromium | Smoke ready in 1.156 s, no runtime or request failures. Separate Low check reached control in 3.907 s, railway in 385 ms and restored after reload. |
+| Campaign | Fresh Chapter 1 to 2 transition at 125 XP and 55 coins. Chapter-specific save fixtures passed through Chapter 10, including the Tiger interruption and normal invitation. Chapter 10 and Study Library both recorded 995 XP, 230 coins and 65 claims. Reload and revisits preserved earned rewards. New discoveries can legitimately raise XP. |
+| Local Firefox | Final gameplay smoke including movement completed in 46.017 s. Menu ready at 7.795 s, no runtime or request failures. |
+
+The full campaign coverage combines separate chapter journeys with a fresh-save opening. It is not a continuous ten-chapter run. The after gallery, original home, original bakery, town, festival, completion and Study Library images come from the hosted artifact. Other supplemental browser screenshots include earlier phase evidence and local tests. The baseline uses the original native captures. The two overview sheets were assembled from those files with matching location order.
+
+The hosted manifest identifies version 0.6.1 and the source SHA above. The hosted and local WebAssembly files match byte for byte. The hosted PCK is 9,307,120 bytes versus 9,748,228 locally. Directory comparison found one generic imported food colormap texture in the hosted package versus local ETC2 and S3TC variants. The hosted import references its packaged texture. All 12 packaged JSON files matched after line-ending normalization. Hardware timing applies to the local export. The published-site check was skipped on this branch and no deployment was performed.
