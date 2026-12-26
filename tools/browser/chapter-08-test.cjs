@@ -45,6 +45,7 @@ async function kitchenJourney({page, click, interact, walk, persisted, checkpoin
   }
   await snapshot('kitchen');
   await page.keyboard.press('j');
+  await page.waitForFunction(()=>window.wortopiaObservation?.screen==='overlay');
   await click(570,594);
   await snapshot('recipe');
   await click(835,594);

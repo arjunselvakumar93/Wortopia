@@ -41,6 +41,7 @@ async function investigate({page,click,walk,interact,persisted,checkpoint,load,c
     } else await close();
   }
   await page.keyboard.press('j');
+  await page.waitForFunction(()=>window.wortopiaObservation?.screen==='overlay');
   await snapshot('journal');
   await close();
   await alex();

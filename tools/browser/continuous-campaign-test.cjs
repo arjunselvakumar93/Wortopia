@@ -28,6 +28,7 @@ async function attempt({page,click,walk,interact,persisted}) {
   assert.equal(completed.xp,125);
   assert.equal(completed.coins,55);
   await page.keyboard.press('j');
+  await page.waitForFunction(()=>window.wortopiaObservation?.screen==='overlay');
   await click(815,594);
   await persisted(s=>s.story.chapter_id==='chapter-02');
   console.log('Continuous fresh-save Chapter 1 to 2 transition verified');
