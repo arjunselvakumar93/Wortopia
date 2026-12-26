@@ -2,7 +2,7 @@ name: Validate and export Wortopia
 
 on:
   push:
-    branches: [main, 'feature/**']
+    branches: [main, 'feature/**', 'fix/v061-shader-startup']
     paths:
       - 'godot_project/**'
       - 'backend/ask_john/**'
@@ -114,6 +114,8 @@ jobs:
           github.head_ref == 'feature/v061-quality-and-learning-resources' ||
           github.ref == 'refs/heads/fix/v061-web-responsiveness' ||
           github.head_ref == 'fix/v061-web-responsiveness' ||
+            github.ref == 'refs/heads/fix/v061-shader-startup' ||
+            github.head_ref == 'fix/v061-shader-startup' ||
           github.ref == 'refs/heads/feature/v061-world-design-polish' ||
           github.head_ref == 'feature/v061-world-design-polish'
         timeout-minutes: 120

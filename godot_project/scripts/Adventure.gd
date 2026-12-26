@@ -241,6 +241,7 @@ func ensure_world() -> void:
 	scene_camera.current = true
 	if OS.has_feature("web"):
 		setup_browser_viewport()
+		await prepare_town_materials()
 	world_ready = true
 	print("WORTOPIA_WORLD_READY objects=",vocabulary_objects.size())
 
@@ -284,6 +285,33 @@ func setup_browser_viewport() -> void:
 	background.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	get_viewport().size_changed.connect(_refresh_browser_quality)
 	apply_graphics_quality(str(state.data.get("graphics_quality","Medium")),false,true)
+
+func prepare_town_materials() -> void:
+	# Compatibility links each new shader synchronously. Draw the existing
+	# scene a material family at a time behind the loading screen, yielding
+	# to the browser between draws. Keep node visibility and collision intact.
+	var groups := {}
+	for item in find_children("*","GeometryInstance3D",true,false):
+		if not item.is_visible_in_tree() or not item.layers: continue
+		var key = item.get_class()
+		if item is MeshInstance3D and item.mesh and item.mesh.get_surface_count():
+			var mat = item.get_active_material(0)
+			if mat is ShaderMaterial:
+				key = mat.shader
+			elif mat is BaseMaterial3D:
+				key = str([mat.shading_mode,mat.transparency,mat.vertex_color_use_as_albedo,mat.albedo_texture != null])
+		if not groups.has(key): groups[key] = {}
+		groups[key][item] = item.layers
+		item.layers = 0
+	var index := 0
+	for group in groups.values():
+		index += 1
+		loading_phase("Preparing town materials %d / %d" % [index,groups.size()])
+		for item in group:
+			item.layers = group[item]
+		browser_view.render_target_update_mode = SubViewport.UPDATE_ONCE
+		await RenderingServer.frame_post_draw
+		await get_tree().process_frame
 
 func browser_render_size(quality: String) -> Vector2i:
 	var window_size = Vector2(DisplayServer.window_get_size())

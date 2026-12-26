@@ -7,8 +7,14 @@ if (fs.existsSync(project)) throw Error('Use a clean lab directory to avoid mixi
 fs.cpSync('godot_project',project,{recursive:true});
 const script = path.join(project,'scripts/Adventure.gd');
 const config = path.join(project,'project.godot');
-const original = fs.readFileSync(config,'utf8');
-const source = fs.readFileSync(script,'utf8');
+const baseline = '6d6dbdc412e4490fb11d1d3dbf8401ab6ed2d48d';
+function readBase(file) {
+  const result=spawnSync('git',['show',baseline+':godot_project/'+file],{encoding:'utf8'});
+  if(result.status!==0) throw Error('Fetch the world-design baseline before measuring');
+  return result.stdout;
+}
+const original = readBase('project.godot');
+const source = readBase('scripts/Adventure.gd');
 if (!source.includes('setup_browser_viewport()')) throw Error('Viewport entry point changed');
 const hook = source.replace('\t\tsetup_browser_viewport()', '\t\tsetup_browser_viewport()\n\t\tprobe_materials()');
 fs.writeFileSync(script,hook+'\n'+fs.readFileSync(path.join(__dirname,'probe.gd'),'utf8'));

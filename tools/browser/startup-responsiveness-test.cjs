@@ -69,6 +69,12 @@ async function main() {
     if ((await observation()).screen === 'cinema') await page.keyboard.press('Escape');
     await screen('play');
     const worldMs = Date.now() - worldStart;
+    const materialFrames = await page.evaluate(() => performance.getEntriesByType('mark')
+      .filter(e=>e.name.startsWith('wortopia:Preparing town materials '))
+      .map(e=>({label:e.name,ms:e.startTime})));
+    assert.ok(materialFrames.length > 1, 'Town materials must load in separate batches');
+    assert.ok(materialFrames.every((entry,i)=>entry.label.endsWith(' '+(i+1)+' / '+materialFrames.length)),
+      'Every material batch must finish before play');
     assert.ok((await observation()).worldReady);
     assert.equal((await observation()).loadedAreas, 0);
     assert.equal((await observation()).quality, 'Low');
@@ -112,7 +118,7 @@ async function main() {
     assert.equal((await observation()).vocabularyObjects, 30);
     await screenshot('restored-interior');
     assert.deepEqual(errors, []);
-    const result = {menuMs,worldMs,areaMs,interiorSample,menuHeartbeatMaxMs:Math.max(...heartbeat),restored:await observation(),errors};
+    const result = {menuMs,worldMs,materialFrames,areaMs,interiorSample,menuHeartbeatMaxMs:Math.max(...heartbeat),restored:await observation(),errors};
     fs.writeFileSync('test-results/responsiveness.json', JSON.stringify(result,null,2));
     console.log(JSON.stringify(result));
   } catch (error) {
