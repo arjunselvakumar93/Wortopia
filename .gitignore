@@ -1,5 +1,6 @@
 # Godot
 tools/*
+!tools/shader-lab/
 !tools/generate_learning_resources.py
 !tools/test_generate_learning_resources.py
 !tools/browser/
