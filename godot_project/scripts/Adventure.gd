@@ -299,7 +299,8 @@ func prepare_town_materials() -> void:
 			if mat is ShaderMaterial:
 				key = mat.shader
 			elif mat is BaseMaterial3D:
-				key = str([mat.shading_mode,mat.transparency,mat.vertex_color_use_as_albedo,mat.albedo_texture != null])
+				key = str([mat.shading_mode,mat.transparency,mat.vertex_color_use_as_albedo,
+					mat.albedo_texture != null,mat.texture_filter,mat.cull_mode,mat.specular_mode,mat.diffuse_mode])
 		if not groups.has(key): groups[key] = {}
 		groups[key][item] = item.layers
 		item.layers = 0
@@ -311,6 +312,9 @@ func prepare_town_materials() -> void:
 			item.layers = group[item]
 		browser_view.render_target_update_mode = SubViewport.UPDATE_ONCE
 		await RenderingServer.frame_post_draw
+		# A draw on consecutive animation frames can starve browser timers.
+		# Leave one idle viewport frame between batches.
+		await get_tree().process_frame
 		await get_tree().process_frame
 
 func browser_render_size(quality: String) -> Vector2i:

@@ -6,7 +6,13 @@ function record(){
   const gl=WebGL2RenderingContext.prototype;
   const source=gl.shaderSource,attach=gl.attachShader,query=gl.getProgramParameter;
   const shaders=new WeakMap(),programs=new WeakMap();
-  const data=window.lab={links:[],tasks:[],polls:0};
+  const data=window.lab={links:[],tasks:[],polls:0,beats:[]};
+  let prev=performance.now();
+  setInterval(()=>{
+    const now=performance.now();
+    data.beats.push([prev,now-prev]);
+    prev=now;
+  },100);
   new PerformanceObserver(list=>data.tasks.push(...list.getEntries().map(e=>[e.startTime,e.duration]))).observe({type:'longtask',buffered:true});
   gl.shaderSource=function(shader,code){
     shaders.set(shader,{length:code.length,instanced:code.includes('#define USE_INSTANCING'),vertex:code.includes('#define USE_VERTEX_LIGHTING'),lambert:code.includes('#define DIFFUSE_LAMBERT')});
@@ -55,6 +61,14 @@ async function trial(name){
     await page.goto(url,{waitUntil:'commit'});
     await screen('menu');
     const menu=Date.now()-start;
+    if(name.includes('-high')){
+      for(const [x,y] of [[340,520],[760,243],[760,353],[860,594]]){
+        await page.mouse.click(x*0.75,y*0.75);
+        await page.waitForTimeout(500);
+      }
+      await screen('menu');
+      assert.equal(await page.evaluate(()=>window.wortopiaObservation.quality),'High');
+    }
     await page.mouse.click(165,263);
     await screen('mood');
     const world=Date.now();
@@ -81,9 +95,10 @@ async function trial(name){
     const town=data.links.filter(l=>l.start>=split);
     const peak=after=>Math.max(0,...data.tasks.filter(([t])=>(t>=split)===after).map(r=>r[1]));
     const metrics={name,menu,menuTask:peak(false),control,task:peak(true),movement,callbacks:+callbacks.toFixed(2),links:town.length,slow:town.filter(l=>l.ms>500).length,wait:Math.round(town.reduce((a,l)=>a+l.ms,0)),khr:data.khr,polls:data.polls};
+    metrics.maxTownGap=Math.round(Math.max(...data.beats.filter(([t,d])=>t+d>split).map(b=>b[1])));
     console.log(JSON.stringify(metrics),errors.slice(0,2));
     fs.writeFileSync('build/shader-lab/'+name+'.json',JSON.stringify({metrics,renderer,version:browser.version(),split,inventory,errors,data},null,2));
-    if(build!=='candidate')assert.ok(inventory);
+    if(['control','vertex','lambert'].includes(build))assert.ok(inventory);
     assert.deepEqual(errors,[]);
     assert.ok(data.links.every(l=>l.ok));
   }finally{await browser.close()}
