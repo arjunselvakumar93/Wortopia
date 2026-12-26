@@ -94,3 +94,25 @@ For the independent audit, use the [existing instructions](V061_PERFORMANCE_AUDI
 Local isolated native checks passed 182 story, 66 curriculum and 17 railway assertions. The collision and focus sweep found all 535 targets. The regenerated mapping had no Git diff against the verified base. Scenes, assets, study resources, story data, save schema and reward logic are unchanged. Only the web rendering override and the first viewport preparation path change game behavior.
 
 The first installed-Chrome Chapter 1 test reached 125 XP and 55 coins but clicked Start Chapter 2 before the journal was ready. The saved failure image showed the journal open with the correct rewards. The harness now waits for the overlay in Chapters 1, 8 and 9. The fresh Chapter 1 to 2 journey passed on replay with all assertions retained.
+
+### Hardware chapter journeys
+
+The targeted runs used the final candidate on installed Chrome with the renderer checked through CDP. The native fixtures came from an isolated profile. All five requested journeys passed, including the corrected fresh-save test. These are separate chapter journeys. The branch does not add story content.
+
+| Chapter | Result | Screenshot |
+|---|---|---|
+| 1 | Started Chapter 2 from a fresh save, 125 XP and 55 coins | [Town](screenshots/shader-startup/world-town-square.png) |
+| 7 | 661 XP and 165 coins | [Station](screenshots/shader-startup/v061-chapter-07-station-high.png) |
+| 8 | 790 XP, 185 coins and 50 claims | [Kitchen](screenshots/shader-startup/v061-chapter-08-kitchen-high.png) |
+| 9 | 885 XP, 205 coins and 57 claims | [Square](screenshots/shader-startup/v061-chapter-09-square-medium.png) |
+| 10 | 995 XP, 230 coins and 65 claims | [Completion](screenshots/shader-startup/v061-chapter-10-campaign.png) |
+
+High retains directional shadows. The station and kitchen captures show bright surfaces and distant labels remain small. The comparison covers sampled viewpoints, not every light and camera position. Final game files are unchanged between 99c7617 and the hosted test revision 97b2a02.
+
+### Hosted verification
+
+[GitHub Actions 51974027274](https://github.com/arjunselvakumar93/Wortopia/actions/runs/51974027274) passed on [97b2a022aa040075a397500ffd270ec143359120](https://github.com/arjunselvakumar93/Wortopia/commit/97b2a022aa040075a397500ffd270ec143359120). This includes the journal test synchronization. Later commits only add documentation and evidence.
+
+The job passed 182 story, 66 curriculum and 17 railway checks, 535 reachable discoveries, 16 backend tests with eight warnings, grounded evaluation 5/5, three generator tests and consistency verification of 51 learning resources. Chromium passed startup, the nine additional room routes, Chapters 1–10, the continuous fresh opening and Study Library. Chapter 10 and Study Library both reported 995 XP, 230 coins and 65 claims.
+
+The downloaded [web build](https://github.com/arjunselvakumar93/Wortopia/actions/runs/51974027274/artifacts/17924816585) manifest matches the hosted revision and version 0.6.1. The 39,514,754-byte WASM matched the local template. The hosted PCK was 9,307,936 bytes versus 9,749,028 locally. These are separate platform exports. Hardware measurements apply to the Windows export. [Browser diagnostics](https://github.com/arjunselvakumar93/Wortopia/actions/runs/51974027274/artifacts/17924498933) were uploaded. GitHub reported a Node action-runtime deprecation warning. The published-site check was skipped by design.
