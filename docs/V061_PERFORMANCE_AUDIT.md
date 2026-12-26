@@ -132,3 +132,7 @@ The following three fresh-profile repetitions include the pastry board. The loca
 All three Low journeys restored the preset, one active area and 30 station objects. Post-menu heartbeat gaps stayed under 166 ms. The [Firefox smoke journey](screenshots/world-polish/browser/firefox-town.png) reached ready at 7.795 s and finished in 46.017 s without runtime errors or failed requests.
 
 An additional traced cold run finished PCK transfer at 221 ms and streaming WASM instantiation at 499 ms. The two large program checks took 3.029 s before the menu-preparation mark at 4.587 s. The startup task was 4.336 s. Menu ready followed at 4.752 s. Application world loading started at 6.643 s and signalled ready at 7.668 s. The first draw then blocked for 40.914 s including 36.789 s in sixteen long shader program checks. This confirms the same two bottlenecks in the final build. It remains unsafe to promise a responsive cold launch on this driver.
+
+## Shader investigation follow-up
+
+The [December 26 shader investigation](V061_SHADER_STARTUP.md) supersedes the world branch's first-draw measurements for the shader investigation branch. On the tested Intel Iris Xe, web-only vertex lighting and staged drawing reduced the median longest Medium town task to 1.108 s in installed Chrome. See the [per-run samples](V061_SHADER_SAMPLES.json) for the controls, timer gaps, Low restoration and High variability.

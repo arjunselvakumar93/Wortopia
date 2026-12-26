@@ -35,3 +35,7 @@ GitHub Pages was restored after the repository returned to public visibility. Th
 Hold public release. The world branch retains the ten chapters and 535 discovery mappings. The [world review](V061_WORLD_DESIGN_POLISH.md#final-validation) documents the kitchen, journal and bakery fixes. The [final hardware samples](V061_PERFORMANCE_AUDIT.md#final-gameplay-revision-66a1168) show a first-town main-thread task of 33.5–40.5 seconds on Intel Iris Xe. Cached menus and steady-state callbacks do not resolve this blocker. Further work needs representative device testing, investigation of renderer-level asynchronous shader linking or worker support and compatibility with the actual hosting headers. Independent German and final art reviews remain open. No publication or merge is part of this verification.
 
 [Hosted source 66a1168 passed](https://github.com/arjunselvakumar93/Wortopia/actions/runs/51254064308) including the ten chapter journeys, Study Library, all 535 native discovery targets and web artifact upload. The remaining release hold concerns first-use responsiveness and review, not a failing automated suite.
+
+## Shader branch decision
+
+The [shader investigation](V061_SHADER_STARTUP.md) mitigated the 33–40 s single town stall on the measured Iris Xe. Medium reached control in 6.38–7.55 s across three fresh Chrome sessions. The High preset took up to 11.44 s with a 2.16 s blocking task. Retain the release hold for broader hardware and first-use input checks. This branch is separate from the published preview.
