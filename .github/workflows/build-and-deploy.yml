@@ -7,6 +7,9 @@ on:
       - 'godot_project/**'
       - 'backend/ask_john/**'
       - 'tools/browser/**'
+      - 'tools/verify-pages.cjs'
+      - 'tools/pages-package.json'
+      - 'docs/ASSET_LICENSES.md'
       - 'tools/generate_learning_resources.py'
       - 'tools/test_generate_learning_resources.py'
       - 'docs/learning/**'
@@ -92,6 +95,13 @@ jobs:
           test -s build/web/index.pck
           printf '{"version":"%s","commit":"%s","run":"%s"}\n' "$WORTOPIA_RELEASE" "$GITHUB_SHA" "$GITHUB_RUN_ID" > build/web/build.json
           touch build/web/.nojekyll
+      - name: Verify the exact Pages package before integration
+        if: github.ref == 'refs/heads/main' || github.ref == 'refs/heads/fix/v061-shader-startup' || github.head_ref == 'fix/v061-shader-startup'
+        run: |
+          node tools/verify-pages.cjs
+          cmp docs/index.wasm build/web/index.wasm
+          mkdir -p build/pages
+          ln -s "$GITHUB_WORKSPACE/docs" build/pages/Wortopia
       - name: Browser smoke test the packaged game
         shell: bash
         run: |
@@ -124,10 +134,15 @@ jobs:
           set -euo pipefail
           export XDG_DATA_HOME="$RUNNER_TEMP/wortopia-story"
           godot --headless --path godot_project --script tests/chapter_test.gd -- --browser-fixture
-          PORT=8766 node tools/browser/static-server.cjs build/web >/tmp/wortopia-story-http.log 2>&1 &
+          if [[ -d build/pages/Wortopia ]]; then
+            export GAME_URL=http://127.0.0.1:8766/Wortopia/
+            python3 -m http.server 8766 --bind 127.0.0.1 --directory build/pages >/tmp/wortopia-story-http.log 2>&1 &
+          else
+            export GAME_URL=http://127.0.0.1:8766/
+            PORT=8766 node tools/browser/static-server.cjs build/web >/tmp/wortopia-story-http.log 2>&1 &
+          fi
           server_pid=$!
           trap 'kill "$server_pid"' EXIT
-          export GAME_URL=http://127.0.0.1:8766/
           node tools/browser/startup-responsiveness-test.cjs
           if [[ -f tools/browser/public-service-test.cjs ]]; then
             node tools/browser/public-service-test.cjs
@@ -165,16 +180,3 @@ jobs:
           name: wortopia-web
           path: build/web
           include-hidden-files: true
-      - name: Verify the published static export
-        if: github.ref == 'refs/heads/main'
-        shell: bash
-        run: |
-          set -euo pipefail
-          test -s docs/index.html
-          test -s docs/index.pck
-          test -s docs/index.wasm
-          grep -Fq "content=\"$WORTOPIA_RELEASE\"" docs/index.html
-          jq -e --arg version "$WORTOPIA_RELEASE" '.version == $version' docs/build.json > /dev/null
-          cmp docs/index.wasm build/web/index.wasm
-          source_commit=$(jq -r '.commit' docs/build.json)
-          git diff --exit-code "$source_commit" HEAD -- godot_project

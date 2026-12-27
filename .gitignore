@@ -1,5 +1,7 @@
 # Godot
 tools/*
+!tools/verify-pages.cjs
+!tools/pages-package.json
 !tools/shader-lab/
 !tools/generate_learning_resources.py
 !tools/test_generate_learning_resources.py

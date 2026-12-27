@@ -1,0 +1,3 @@
+# Keep the Pages artifact byte-identical across checkouts.
+/docs/index.* -text
+/docs/build.json -text

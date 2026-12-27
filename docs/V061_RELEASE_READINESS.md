@@ -1,30 +1,31 @@
 # v0.6.1 release readiness
 
-Phase 10 is tracked on `feature/v061-chapter-10`. The local native, backend and Chromium festival checks passed, and the chapter report records the export size and save totals. [Chapter report](V061_CHAPTER_10.md)
+## Package for PR #2
 
-Release integration still needs a publication package review and approval, independent German-language review, and a broader device performance check. Browser coverage consists of separate chapter journeys using fixture saves after Chapter 1 onboarding. Chapter 11 is reserved as The Apartment Upgrade.
+The last public version observed during preparation was the v0.5.0 Ask John preview. Pages reads `main` at `/docs`. The validation workflow exported to `build/web` and uploaded an artifact, leaving the previous checked-in package intact. PR #2 stages the new package on `fix/v061-shader-startup`. No Pages settings change is required.
 
-The quality branch adds the [Study Library and study exports](LEARNING_RESOURCES.md). On 19 December 2026 the public Pages root, `index.wasm` and `index.pck` returned HTTP 404. The authenticated Pages configuration endpoint also returned 404. The error page's gzip response does not establish compression for the actual game payload. Public hosting availability, compression and cache headers require rechecking during approved release integration.
+The **source commit** is `579e62f9252db90ce74d03fa4f7c53dd4421fd1c`. [Branch run 52153772536](https://github.com/arjunselvakumar93/Wortopia/actions/runs/52153772536) exported the single-threaded Web preset with Godot 4.7.2 and passed the campaign. The later **package commit** adds those exact files, documentation and verification. Find it with `git log -1 -- docs/build.json`. Its own hash never goes into the manifest. Preserve the source commit in main history with a regular merge commit. Squashing or rebasing could break the ancestry check.
 
-## Pages diagnosis and integration
+## Reproduce the checks
 
-The authenticated repository API on 20 December reported private visibility, `has_pages: false`, and administrator and push permissions for the repository owner. The Pages site endpoint returned 404 and the repository's `github-pages` environment still exists with branch policies for `main` and `gh-pages`. The current authenticated account plan was not returned by the user endpoint.
+From a full checkout, run the following while the artifact is retained.
 
-The latest recorded Pages deployment (ID 8341874562) on `main` at commit `f8143e346e7ec49f871dd2b8905193eeac4d56eb` succeeded on 7 December 2026 at 08:00 UTC. Its historical environment URL matches the currently unavailable preview. The remote main tree retains `docs/index.html`, `docs/index.wasm`, `docs/index.pck`, `docs/.nojekyll` and a build manifest for v0.5.0. The HTML references the two payloads. Thus the current evidence indicates an unavailable Pages configuration rather than missing files in Git. The reason Pages became unavailable and the account's plan eligibility could not be established. [Previous deployment](https://github.com/arjunselvakumar93/Wortopia/actions/runs/47776336432)
+```sh
+gh run download 52153772536 -n wortopia-web -D build/source-579e62f
+node tools/verify-pages.cjs build/source-579e62f
+node tools/verify-pages.cjs
+```
 
-GitHub permits Pages on public repositories with Free accounts and on private repositories with an eligible paid or enterprise plan. A visibility change to private can unpublish Pages on Free. [Pages eligibility](https://docs.github.com/en/pages/getting-started-with-github-pages) · [Visibility changes](https://docs.github.com/en/repositories/creating-and-managing-repositories/managing-repository-settings/setting-repository-visibility)
+Both directories must match the SHA-256 inventory in `tools/pages-package.json`, including the manifest and empty `.nojekyll`. The verifier checks the HTML version, PCK and WASM sizes, source ancestry and unchanged game tree. The committed files and inventory remain available after artifact expiry. Independent exports can differ in PCK bytes. CI compares the pinned WASM with a fresh export and smoke-tests that export separately. The integration journeys run against the checked-in package at `/Wortopia/`, including Chapters 1–10 and the Study Library. Chapter fixtures are supplemented by a continuous Chapter 1 to 2 journey.
 
-For approved release integration:
+Keep [downloads](learning/a1/README.md) and [asset licenses](ASSET_LICENSES.md) alongside the game. For a future source change, validate the new source first, then promote its matching branch artifact and review refreshed hashes in a separate package commit.
 
-1. Review the repository privacy and account eligibility with the owner. Enabling public access or changing repository visibility requires a separate decision and a review of repository history and private information.
-2. Select the publishing source in Pages settings. The existing checked-in package layout supports `main` and its `/docs` folder. The previously saved deployment environment permits main.
-3. Use the validated v0.6.1 web artifact from CI for the approved release source. Copy its game files, build manifest and `.nojekyll` into the release publication directory. Preserve the existing learning resources and licenses.
-4. The quality branch prepares the release metadata gate for v0.6.1. The main validation still checks the manifest, pinned WebAssembly and source revision. Integrate and publish only after approval.
-5. Verify the root and payloads return HTTP 200, check the manifest against the release commit, inspect actual compression and caching headers, then test a fresh browser session and an existing save.
+## Merge decision
 
-## Final development gate
+Require explicit approval before merging. Pages can publish the entire docs directory on a main update, independently of the validation job. A failed main check cannot prevent or roll back that publication. After authorized deployment, compare the [live manifest](https://arjunselvakumar93.github.io/Wortopia/build.json) with the source above, check all payloads and study downloads, then exercise New Game and Continue from an existing save. Pages hosts the static offline reference. It does not host the Ask John API.
 
-The quality branch passed the complete hosted regression workflow on source commit `9d25d6ddc98824d5a47771aef90dc5a3a1986bb5`. The verified v0.6.1 export artifact has a matching build manifest and pinned WASM. The repository has all study resources and the recorded browser evidence. [Validation and artifact](https://github.com/arjunselvakumar93/Wortopia/actions/runs/50627915570) · [Test counts and performance comparison](V061_QUALITY_REGISTER.md). The branch is ready for release integration review. Publication remains pending the approval and Pages configuration steps above.
+Independent German and final art reviews remain open. The ten-chapter campaign does not establish full A1 proficiency coverage. Broader hardware and first-use input checks are still recommended. See the [chapter report](V061_CHAPTER_10.md) and [quality register](V061_QUALITY_REGISTER.md).
+
 
 ## Public preview restoration, 20 December 2026
 
