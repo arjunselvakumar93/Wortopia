@@ -82,6 +82,22 @@ async function festival({page,click,walk,interact,persisted,checkpoint,load,cont
   await continueGame();
   assert.equal((await checkpoint(page)).festival_quest.done.length,5);
   await camera('kitchen');
+  // WASD follows camera yaw, but walk() targets world axes. Pointer lock can
+  // deliver different amounts of the drag on different Chromium runners.
+  // Continue from the same kitchen checkpoint to restore the default heading.
+  const kitchen = await checkpoint(page);
+  assert.equal(kitchen.room,'restaurant');
+  assert.equal(kitchen.graphics_quality,'Medium');
+  await load(true);
+  await continueGame();
+  const resumed = await checkpoint(page);
+  for (const key of ['room','position','graphics_quality','festival_quest','claimed_story_rewards','xp','coins']) {
+    assert.deepEqual(resumed[key],kitchen[key],key+' after camera reload');
+  }
+  const view = await page.evaluate(()=>window.wortopiaObservation);
+  assert.equal(view.room,'restaurant');
+  assert.equal(view.quality,'Medium');
+  assert.ok(Math.hypot(view.x-kitchen.position[0],view.z-kitchen.position[2])<0.85);
   await walk(410,12);
   await interact(416,10.5,/exit_location:restaurant/);
   await walk(22,12);
