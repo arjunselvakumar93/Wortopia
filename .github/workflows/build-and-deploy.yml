@@ -2,11 +2,17 @@ name: Validate and export Wortopia
 
 on:
   push:
-    branches: [main, 'feature/**']
+    branches: [main, 'feature/**', 'fix/v061-shader-startup']
     paths:
       - 'godot_project/**'
       - 'backend/ask_john/**'
       - 'tools/browser/**'
+      - 'tools/verify-pages.cjs'
+      - 'tools/pages-package.json'
+      - 'docs/ASSET_LICENSES.md'
+      - 'tools/generate_learning_resources.py'
+      - 'tools/test_generate_learning_resources.py'
+      - 'docs/learning/**'
       - '.github/workflows/**'
       - 'docs/index.*'
       - 'docs/build.json'
@@ -23,6 +29,7 @@ concurrency:
 
 env:
   GODOT_VERSION: 4.7.2
+  WORTOPIA_RELEASE: "0.6.1"
 
 jobs:
   validate:
@@ -59,6 +66,10 @@ jobs:
           python3 -m pip install -e './backend/ask_john[test]'
           python3 -m pytest backend/ask_john/tests
           (cd backend/ask_john && python3 evaluate.py)
+      - name: Check generated study resources
+        run: |
+          python3 tools/test_generate_learning_resources.py
+          python3 tools/generate_learning_resources.py --check
       - name: Play chapter and test checkpoint persistence
         shell: bash
         run: |
@@ -71,6 +82,8 @@ jobs:
           set -euo pipefail
           godot --headless --path godot_project --script tests/curriculum_test.gd 2>&1 | tee /tmp/curriculum-tests.log
           grep -E 'RESULT: [0-9]+ curriculum checks; 0 failures' /tmp/curriculum-tests.log
+          godot --headless --path godot_project --script tests/world_access.gd 2>&1 | tee /tmp/access.log
+          grep -F 'ACCESS unique=535 total=535 missing=[]' /tmp/access.log
       - name: Export single-threaded WebGL game
         shell: bash
         run: |
@@ -80,8 +93,15 @@ jobs:
           test -s build/web/index.html
           test -s build/web/index.wasm
           test -s build/web/index.pck
-          printf '{"version":"0.5.0-ask-john-preview","commit":"%s","run":"%s"}\n' "$GITHUB_SHA" "$GITHUB_RUN_ID" > build/web/build.json
+          printf '{"version":"%s","commit":"%s","run":"%s"}\n' "$WORTOPIA_RELEASE" "$GITHUB_SHA" "$GITHUB_RUN_ID" > build/web/build.json
           touch build/web/.nojekyll
+      - name: Verify the exact Pages package before integration
+        if: github.ref == 'refs/heads/main' || github.ref == 'refs/heads/fix/v061-shader-startup' || github.head_ref == 'fix/v061-shader-startup'
+        run: |
+          node tools/verify-pages.cjs
+          cmp docs/index.wasm build/web/index.wasm
+          mkdir -p build/pages
+          ln -s "$GITHUB_WORKSPACE/docs" build/pages/Wortopia
       - name: Browser smoke test the packaged game
         shell: bash
         run: |
@@ -94,6 +114,59 @@ jobs:
           server_pid=$!
           trap 'kill "$server_pid"' EXIT
           GAME_URL=http://127.0.0.1:8765/ node tools/browser/smoke.cjs
+      - name: Play story chapters in Chromium
+        if: >-
+          startsWith(github.ref, 'refs/heads/feature/v061-chapter-') ||
+          startsWith(github.head_ref, 'feature/v061-chapter-') ||
+          github.ref == 'refs/heads/feature/v061-performance-optimization' ||
+          github.head_ref == 'feature/v061-performance-optimization' ||
+          github.ref == 'refs/heads/feature/v061-quality-and-learning-resources' ||
+          github.head_ref == 'feature/v061-quality-and-learning-resources' ||
+          github.ref == 'refs/heads/fix/v061-web-responsiveness' ||
+          github.head_ref == 'fix/v061-web-responsiveness' ||
+            github.ref == 'refs/heads/fix/v061-shader-startup' ||
+            github.head_ref == 'fix/v061-shader-startup' ||
+          github.ref == 'refs/heads/feature/v061-world-design-polish' ||
+          github.head_ref == 'feature/v061-world-design-polish'
+        timeout-minutes: 120
+        shell: bash
+        run: |
+          set -euo pipefail
+          export XDG_DATA_HOME="$RUNNER_TEMP/wortopia-story"
+          godot --headless --path godot_project --script tests/chapter_test.gd -- --browser-fixture
+          if [[ -d build/pages/Wortopia ]]; then
+            export GAME_URL=http://127.0.0.1:8766/Wortopia/
+            python3 -m http.server 8766 --bind 127.0.0.1 --directory build/pages >/tmp/wortopia-story-http.log 2>&1 &
+          else
+            export GAME_URL=http://127.0.0.1:8766/
+            PORT=8766 node tools/browser/static-server.cjs build/web >/tmp/wortopia-story-http.log 2>&1 &
+          fi
+          server_pid=$!
+          trap 'kill "$server_pid"' EXIT
+          node tools/browser/startup-responsiveness-test.cjs
+          if [[ -f tools/browser/public-service-test.cjs ]]; then
+            node tools/browser/public-service-test.cjs
+          fi
+          if [[ -f tools/browser/community-location-test.cjs ]]; then
+            node tools/browser/community-location-test.cjs
+          fi
+          node -e "require('./tools/browser/chapter-02-test.cjs')(1).catch(error => { console.error(error); process.exitCode = 1; })"
+          WORTOPIA_CHAPTER_FIXTURE="$XDG_DATA_HOME/Wortopia/completed_chapter_01_fixture.json" node tools/browser/chapter-02-test.cjs
+          WORTOPIA_CHAPTER_FIXTURE="$XDG_DATA_HOME/Wortopia/completed_chapter_02_fixture.json" node tools/browser/chapter-03-test.cjs
+          WORTOPIA_CHAPTER_FIXTURE="$XDG_DATA_HOME/Wortopia/completed_chapter_03_fixture.json" node tools/browser/chapter-04-test.cjs
+          WORTOPIA_CHAPTER_FIXTURE="$XDG_DATA_HOME/Wortopia/completed_chapter_04_fixture.json" node tools/browser/chapter-05-test.cjs
+          WORTOPIA_CHAPTER_FIXTURE="$XDG_DATA_HOME/Wortopia/completed_chapter_05_fixture.json" node tools/browser/chapter-06-test.cjs
+          godot --headless --path godot_project --script tests/rail_test.gd
+          WORTOPIA_CHAPTER_FIXTURE="$XDG_DATA_HOME/Wortopia/completed_chapter_06_fixture.json" node tools/browser/chapter-07-test.cjs
+          WORTOPIA_CHAPTER_FIXTURE="$XDG_DATA_HOME/Wortopia/completed_chapter_07_fixture.json" node tools/browser/chapter-08-test.cjs
+          WORTOPIA_CHAPTER_FIXTURE="$XDG_DATA_HOME/Wortopia/completed_chapter_08_fixture.json" node tools/browser/chapter-09-test.cjs
+          WORTOPIA_CHAPTER_FIXTURE="$XDG_DATA_HOME/Wortopia/completed_chapter_09_fixture.json" node tools/browser/chapter-10-test.cjs
+          if [[ -f tools/browser/study-library-test.cjs ]]; then
+            WORTOPIA_CHAPTER_FIXTURE="$XDG_DATA_HOME/Wortopia/completed_chapter_10_fixture.json" node tools/browser/study-library-test.cjs
+          fi
+          if [[ -f tools/browser/continuous-campaign-test.cjs ]]; then
+            node tools/browser/continuous-campaign-test.cjs
+          fi
       - name: Preserve browser diagnostics
         if: always()
         uses: actions/upload-artifact@v4
@@ -107,16 +180,3 @@ jobs:
           name: wortopia-web
           path: build/web
           include-hidden-files: true
-      - name: Verify the published static export
-        if: github.ref == 'refs/heads/main'
-        shell: bash
-        run: |
-          set -euo pipefail
-          test -s docs/index.html
-          test -s docs/index.pck
-          test -s docs/index.wasm
-          grep -q '0.5.0-ask-john-preview' docs/index.html
-          jq -e '.version == "0.5.0-ask-john-preview"' docs/build.json > /dev/null
-          cmp docs/index.wasm build/web/index.wasm
-          source_commit=$(jq -r '.commit' docs/build.json)
-          git diff --exit-code "$source_commit" HEAD -- godot_project

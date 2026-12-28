@@ -16,6 +16,7 @@ var feedback: Label
 var answer_input: LineEdit
 var audio_player: AudioStreamPlayer
 var scale_factor = 1.0
+var study_library = preload("res://scripts/StudyLibrary.gd").new()
 
 const MODES = ["vocabulary","listening","reading","writing","grammar","mini_game"]
 const MODE_TITLES = ["Vocabulary discovery","Hören · Listening","Lesen · Reading","Schreiben · Writing","Grammar library","Mini-games"]
@@ -43,6 +44,7 @@ func setup(owner_game: Node3D, learning_engine: RefCounted, initial_mode: String
 	margin.add_child(content)
 	audio_player = AudioStreamPlayer.new()
 	add_child(audio_player)
+	study_library.setup(self)
 	show_home()
 
 func clear_content() -> void:
@@ -123,6 +125,7 @@ func show_home() -> void:
 	buttons.add_child(action("Ask John",game.open_ask_john,false))
 	buttons.add_child(action("Grammar reference",show_grammar_index,false))
 	buttons.add_child(action("Mein Fehlerbuch",show_mistakes,false))
+	buttons.add_child(action("Study Library",study_library.home,false))
 	var info = section(Color("eadcc6"))
 	info.add_child(label("1,017 catalog entries · 960 supplied rows · 150 listening · 150 reading · 100 writing · 20 grammar lessons · 4 mini-game types",20))
 	info.add_child(label("All 26 supplied topic tables are integrated with row-level provenance. 102 existing IDs were preserved; formal Goethe checklist validation remains separate.",15,Color("665f52")))

@@ -1,0 +1,1018 @@
+id,display_german,english,topic,part_of_speech,article,plural,example_de,example_en,validation
+a1-01-001,der Name,Name,personal,noun,der,,Das Wort heute ist: der Name.,Today's word is: Name.,source-imported; linguistic details pending
+src-01-002,der Vorname,First name,personal,noun,der,,Das Wort heute ist: der Vorname.,Today's word is: First name.,source-imported; linguistic details pending
+src-01-003,der Familienname,Family name,personal,noun,der,,Das Wort heute ist: der Familienname.,Today's word is: Family name.,source-imported; linguistic details pending
+src-01-004,der Nachname,Surname,personal,noun,der,,Das Wort heute ist: der Nachname.,Today's word is: Surname.,source-imported; linguistic details pending
+src-01-005,das Alter,Age,personal,noun,das,,Das Wort heute ist: das Alter.,Today's word is: Age.,source-imported; linguistic details pending
+a1-01-002,die Adresse,Address,personal,noun,die,,Das Wort heute ist: die Adresse.,Today's word is: Address.,source-imported; linguistic details pending
+src-01-007,die Straße,Street,personal,noun,die,,Das Wort heute ist: die Straße.,Today's word is: Street.,source-imported; linguistic details pending
+src-01-008,die Hausnummer,House number,personal,noun,die,,Das Wort heute ist: die Hausnummer.,Today's word is: House number.,source-imported; linguistic details pending
+src-01-009,die Postleitzahl,Postal code,personal,noun,die,,Das Wort heute ist: die Postleitzahl.,Today's word is: Postal code.,source-imported; linguistic details pending
+src-01-010,der Wohnort,Place of residence,personal,noun,der,,Das Wort heute ist: der Wohnort.,Today's word is: Place of residence.,source-imported; linguistic details pending
+src-01-011,das Land,Country,personal,noun,das,,Das Wort heute ist: das Land.,Today's word is: Country.,source-imported; linguistic details pending
+src-01-012,die Stadt,City,personal,noun,die,,Das Wort heute ist: die Stadt.,Today's word is: City.,source-imported; linguistic details pending
+src-01-013,die Heimat,Homeland,personal,noun,die,,Das Wort heute ist: die Heimat.,Today's word is: Homeland.,source-imported; linguistic details pending
+src-01-014,die Nationalität,Nationality,personal,noun,die,,Das Wort heute ist: die Nationalität.,Today's word is: Nationality.,source-imported; linguistic details pending
+src-01-015,die Sprache,Language,personal,noun,die,,Das Wort heute ist: die Sprache.,Today's word is: Language.,source-imported; linguistic details pending
+src-01-016,die Muttersprache,Mother tongue,personal,noun,die,,Das Wort heute ist: die Muttersprache.,Today's word is: Mother tongue.,source-imported; linguistic details pending
+src-01-017,der Geburtstag,Birthday,personal,noun,der,,Das Wort heute ist: der Geburtstag.,Today's word is: Birthday.,source-imported; linguistic details pending
+src-01-018,der Geburtsort,Place of birth,personal,noun,der,,Das Wort heute ist: der Geburtsort.,Today's word is: Place of birth.,source-imported; linguistic details pending
+src-01-019,das Geburtsdatum,Date of birth,personal,noun,das,,Das Wort heute ist: das Geburtsdatum.,Today's word is: Date of birth.,source-imported; linguistic details pending
+src-01-020,die Telefonnummer,Telephone number,personal,noun,die,,Das Wort heute ist: die Telefonnummer.,Today's word is: Telephone number.,source-imported; linguistic details pending
+src-01-021,die E-Mail-Adresse,Email address,personal,noun,die,,Das Wort heute ist: die E-Mail-Adresse.,Today's word is: Email address.,source-imported; linguistic details pending
+src-01-022,der Beruf,Profession,personal,noun,der,,Das Wort heute ist: der Beruf.,Today's word is: Profession.,source-imported; linguistic details pending
+src-01-023,männlich,Male,personal,pending linguistic review,,,Heute lernen wir: männlich.,Today we learn: Male.,source-imported; linguistic details pending
+src-01-024,weiblich,Female,personal,pending linguistic review,,,Heute lernen wir: weiblich.,Today we learn: Female.,source-imported; linguistic details pending
+src-01-025,ledig,Single,personal,pending linguistic review,,,Heute lernen wir: ledig.,Today we learn: Single.,source-imported; linguistic details pending
+src-01-026,verheiratet,Married,personal,pending linguistic review,,,Heute lernen wir: verheiratet.,Today we learn: Married.,source-imported; linguistic details pending
+src-01-027,geschieden,Divorced,personal,pending linguistic review,,,Heute lernen wir: geschieden.,Today we learn: Divorced.,source-imported; linguistic details pending
+src-01-028,geboren,Born,personal,pending linguistic review,,,Heute lernen wir: geboren.,Today we learn: Born.,source-imported; linguistic details pending
+src-01-029,persönlich,Personal,personal,pending linguistic review,,,Heute lernen wir: persönlich.,Today we learn: Personal.,source-imported; linguistic details pending
+a1-02-001,die Familie,Family,family,noun,die,,Das Wort heute ist: die Familie.,Today's word is: Family.,source-imported; linguistic details pending
+src-02-002,die Eltern,Parents,family,noun,die,,Das Wort heute ist: die Eltern.,Today's word is: Parents.,source-imported; linguistic details pending
+a1-02-003,der Vater,Father,family,noun,der,,Das Wort heute ist: der Vater.,Today's word is: Father.,source-imported; linguistic details pending
+a1-02-002,die Mutter,Mother,family,noun,die,,Das Wort heute ist: die Mutter.,Today's word is: Mother.,source-imported; linguistic details pending
+a1-02-005,der Bruder,Brother,family,noun,der,,Das Wort heute ist: der Bruder.,Today's word is: Brother.,source-imported; linguistic details pending
+a1-02-004,die Schwester,Sister,family,noun,die,,Das Wort heute ist: die Schwester.,Today's word is: Sister.,source-imported; linguistic details pending
+src-02-007,die Geschwister,Siblings,family,noun,die,,Das Wort heute ist: die Geschwister.,Today's word is: Siblings.,source-imported; linguistic details pending
+src-02-008,der Sohn,Son,family,noun,der,,Das Wort heute ist: der Sohn.,Today's word is: Son.,source-imported; linguistic details pending
+src-02-009,die Tochter,Daughter,family,noun,die,,Das Wort heute ist: die Tochter.,Today's word is: Daughter.,source-imported; linguistic details pending
+src-02-010,das Kind,Child,family,noun,das,,Das Wort heute ist: das Kind.,Today's word is: Child.,source-imported; linguistic details pending
+src-02-011,die Kinder,Children,family,noun,die,,Das Wort heute ist: die Kinder.,Today's word is: Children.,source-imported; linguistic details pending
+src-02-012,das Baby,Baby,family,noun,das,,Das Wort heute ist: das Baby.,Today's word is: Baby.,source-imported; linguistic details pending
+src-02-013,die Großeltern,Grandparents,family,noun,die,,Das Wort heute ist: die Großeltern.,Today's word is: Grandparents.,source-imported; linguistic details pending
+src-02-014,der Großvater,Grandfather,family,noun,der,,Das Wort heute ist: der Großvater.,Today's word is: Grandfather.,source-imported; linguistic details pending
+src-02-015,die Großmutter,Grandmother,family,noun,die,,Das Wort heute ist: die Großmutter.,Today's word is: Grandmother.,source-imported; linguistic details pending
+src-02-016,der Opa,Grandpa,family,noun,der,,Das Wort heute ist: der Opa.,Today's word is: Grandpa.,source-imported; linguistic details pending
+src-02-017,die Oma,Grandma,family,noun,die,,Das Wort heute ist: die Oma.,Today's word is: Grandma.,source-imported; linguistic details pending
+src-02-018,der Onkel,Uncle,family,noun,der,,Das Wort heute ist: der Onkel.,Today's word is: Uncle.,source-imported; linguistic details pending
+src-02-019,die Tante,Aunt,family,noun,die,,Das Wort heute ist: die Tante.,Today's word is: Aunt.,source-imported; linguistic details pending
+src-02-020,der Mann,Man / husband,family,noun,der,,Das Wort heute ist: der Mann.,Today's word is: Man / husband.,source-imported; linguistic details pending
+src-02-021,die Frau,Woman / wife,family,noun,die,,Das Wort heute ist: die Frau.,Today's word is: Woman / wife.,source-imported; linguistic details pending
+src-02-022,der Freund,Friend / boyfriend,family,noun,der,,Das Wort heute ist: der Freund.,Today's word is: Friend / boyfriend.,source-imported; linguistic details pending
+src-02-023,die Freundin,Friend / girlfriend,family,noun,die,,Das Wort heute ist: die Freundin.,Today's word is: Friend / girlfriend.,source-imported; linguistic details pending
+src-02-024,der Nachbar,Male neighbour,family,noun,der,,Das Wort heute ist: der Nachbar.,Today's word is: Male neighbour.,source-imported; linguistic details pending
+src-02-025,die Nachbarin,Female neighbour,family,noun,die,,Das Wort heute ist: die Nachbarin.,Today's word is: Female neighbour.,source-imported; linguistic details pending
+src-02-026,der Junge,Boy,family,noun,der,,Das Wort heute ist: der Junge.,Today's word is: Boy.,source-imported; linguistic details pending
+src-02-027,das Mädchen,Girl,family,noun,das,,Das Wort heute ist: das Mädchen.,Today's word is: Girl.,source-imported; linguistic details pending
+src-02-028,die Leute,People,family,noun,die,,Das Wort heute ist: die Leute.,Today's word is: People.,source-imported; linguistic details pending
+src-02-029,der Mensch,Human / person,family,noun,der,,Das Wort heute ist: der Mensch.,Today's word is: Human / person.,source-imported; linguistic details pending
+src-02-030,die Person,Person,family,noun,die,,Das Wort heute ist: die Person.,Today's word is: Person.,source-imported; linguistic details pending
+src-02-031,der Herr,Gentleman / Mr.,family,noun,der,,Das Wort heute ist: der Herr.,Today's word is: Gentleman / Mr..,source-imported; linguistic details pending
+src-02-032,der Gast,Guest,family,noun,der,,Das Wort heute ist: der Gast.,Today's word is: Guest.,source-imported; linguistic details pending
+src-02-033,der Kollege,Male colleague,family,noun,der,,Das Wort heute ist: der Kollege.,Today's word is: Male colleague.,source-imported; linguistic details pending
+src-02-034,die Kollegin,Female colleague,family,noun,die,,Das Wort heute ist: die Kollegin.,Today's word is: Female colleague.,source-imported; linguistic details pending
+src-02-035,der Partner,Partner,family,noun,der,,Das Wort heute ist: der Partner.,Today's word is: Partner.,source-imported; linguistic details pending
+a1-03-001,Hallo,Hello,greetings,expression,,,Heute lernen wir: Hallo.,Today we learn: Hello.,source-imported; linguistic details pending
+a1-03-002,Guten Morgen,Good morning,greetings,expression,,,Heute lernen wir: Guten Morgen.,Today we learn: Good morning.,source-imported; linguistic details pending
+a1-03-003,Guten Tag,Good day,greetings,expression,,,Heute lernen wir: Guten Tag.,Today we learn: Good day.,source-imported; linguistic details pending
+src-03-004,Guten Abend,Good evening,greetings,expression,,,Heute lernen wir: Guten Abend.,Today we learn: Good evening.,source-imported; linguistic details pending
+src-03-005,Gute Nacht,Good night,greetings,expression,,,Heute lernen wir: Gute Nacht.,Today we learn: Good night.,source-imported; linguistic details pending
+a1-03-004,Auf Wiedersehen,Goodbye,greetings,expression,,,Heute lernen wir: Auf Wiedersehen.,Today we learn: Goodbye.,source-imported; linguistic details pending
+src-03-007,Auf Wiederhören,Goodbye on the phone,greetings,expression,,,Heute lernen wir: Auf Wiederhören.,Today we learn: Goodbye on the phone.,source-imported; linguistic details pending
+src-03-008,Tschüss,Bye,greetings,expression,,,Heute lernen wir: Tschüss.,Today we learn: Bye.,source-imported; linguistic details pending
+src-03-009,Bis bald,See you soon,greetings,expression,,,Heute lernen wir: Bis bald.,Today we learn: See you soon.,source-imported; linguistic details pending
+src-03-010,Bis später,See you later,greetings,expression,,,Heute lernen wir: Bis später.,Today we learn: See you later.,source-imported; linguistic details pending
+src-03-011,Willkommen,Welcome,greetings,expression,,,Heute lernen wir: Willkommen.,Today we learn: Welcome.,source-imported; linguistic details pending
+a1-03-005,Danke,Thank you,greetings,expression,,,Heute lernen wir: Danke.,Today we learn: Thank you.,source-imported; linguistic details pending
+src-03-013,Vielen Dank,Many thanks,greetings,expression,,,Heute lernen wir: Vielen Dank.,Today we learn: Many thanks.,source-imported; linguistic details pending
+src-03-014,Bitte,Please / you're welcome,greetings,expression,,,Heute lernen wir: Bitte.,Today we learn: Please / you're welcome.,source-imported; linguistic details pending
+src-03-015,Entschuldigung,Excuse me / sorry,greetings,expression,,,Heute lernen wir: Entschuldigung.,Today we learn: Excuse me / sorry.,source-imported; linguistic details pending
+src-03-016,Es tut mir leid,I am sorry,greetings,expression,,,Heute lernen wir: Es tut mir leid.,Today we learn: I am sorry.,source-imported; linguistic details pending
+src-03-017,Kein Problem,No problem,greetings,expression,,,Heute lernen wir: Kein Problem.,Today we learn: No problem.,source-imported; linguistic details pending
+src-03-018,Natürlich,Of course,greetings,expression,,,Heute lernen wir: Natürlich.,Today we learn: Of course.,source-imported; linguistic details pending
+src-03-019,Genau,Exactly,greetings,expression,,,Heute lernen wir: Genau.,Today we learn: Exactly.,source-imported; linguistic details pending
+src-03-020,Gerne,Gladly,greetings,expression,,,Heute lernen wir: Gerne.,Today we learn: Gladly.,source-imported; linguistic details pending
+src-03-021,Herzlichen Glückwunsch,Congratulations,greetings,expression,,,Heute lernen wir: Herzlichen Glückwunsch.,Today we learn: Congratulations.,source-imported; linguistic details pending
+src-03-022,Alles Gute,All the best,greetings,expression,,,Heute lernen wir: Alles Gute.,Today we learn: All the best.,source-imported; linguistic details pending
+src-03-023,Viel Glück,Good luck,greetings,expression,,,Heute lernen wir: Viel Glück.,Today we learn: Good luck.,source-imported; linguistic details pending
+src-03-024,Gute Besserung,Get well soon,greetings,expression,,,Heute lernen wir: Gute Besserung.,Today we learn: Get well soon.,source-imported; linguistic details pending
+src-03-025,Prost,Cheers,greetings,expression,,,Heute lernen wir: Prost.,Today we learn: Cheers.,source-imported; linguistic details pending
+src-03-026,Guten Appetit,Enjoy your meal,greetings,expression,,,Heute lernen wir: Guten Appetit.,Today we learn: Enjoy your meal.,source-imported; linguistic details pending
+src-03-027,Achtung,Attention / caution,greetings,expression,,,Heute lernen wir: Achtung.,Today we learn: Attention / caution.,source-imported; linguistic details pending
+a1-04-001,ich,I,pronouns,pronoun,,,Heute lernen wir: ich.,Today we learn: I.,source-imported; linguistic details pending
+a1-04-002,du,You (informal singular),pronouns,pronoun,,,Heute lernen wir: du.,Today we learn: You (informal singular).,source-imported; linguistic details pending
+a1-04-003,er,He,pronouns,pronoun,,,Heute lernen wir: er.,Today we learn: He.,source-imported; linguistic details pending
+a1-04-004,sie,She / they,pronouns,pronoun,,,Heute lernen wir: sie.,Today we learn: She / they.,source-imported; linguistic details pending
+src-04-005,es,It,pronouns,pronoun,,,Heute lernen wir: es.,Today we learn: It.,source-imported; linguistic details pending
+src-04-006,wir,We,pronouns,pronoun,,,Heute lernen wir: wir.,Today we learn: We.,source-imported; linguistic details pending
+src-04-007,ihr,You (informal plural),pronouns,pronoun,,,Heute lernen wir: ihr.,Today we learn: You (informal plural).,source-imported; linguistic details pending
+src-04-008,Sie,You (formal),pronouns,pronoun,,,Heute lernen wir: Sie.,Today we learn: You (formal).,source-imported; linguistic details pending
+src-04-009,mich,Me,pronouns,pronoun,,,Heute lernen wir: mich.,Today we learn: Me.,source-imported; linguistic details pending
+src-04-010,dich,You,pronouns,pronoun,,,Heute lernen wir: dich.,Today we learn: You.,source-imported; linguistic details pending
+src-04-011,ihn,Him,pronouns,pronoun,,,Heute lernen wir: ihn.,Today we learn: Him.,source-imported; linguistic details pending
+src-04-012,uns,Us,pronouns,pronoun,,,Heute lernen wir: uns.,Today we learn: Us.,source-imported; linguistic details pending
+src-04-013,euch,You (plural),pronouns,pronoun,,,Heute lernen wir: euch.,Today we learn: You (plural).,source-imported; linguistic details pending
+src-04-014,mir,To me,pronouns,verb,,,Heute lernen wir: mir.,Today we learn: To me.,source-imported; linguistic details pending
+src-04-015,dir,To you,pronouns,verb,,,Heute lernen wir: dir.,Today we learn: To you.,source-imported; linguistic details pending
+src-04-016,ihm,To him,pronouns,verb,,,Heute lernen wir: ihm.,Today we learn: To him.,source-imported; linguistic details pending
+src-04-017,ihnen,To them,pronouns,verb,,,Heute lernen wir: ihnen.,Today we learn: To them.,source-imported; linguistic details pending
+src-04-018,mein,My,pronouns,pronoun,,,Heute lernen wir: mein.,Today we learn: My.,source-imported; linguistic details pending
+src-04-019,dein,Your,pronouns,pronoun,,,Heute lernen wir: dein.,Today we learn: Your.,source-imported; linguistic details pending
+src-04-020,sein,His / its,pronouns,pronoun,,,Heute lernen wir: sein.,Today we learn: His / its.,source-imported; linguistic details pending
+src-04-021,ihr,Her / their,pronouns,pronoun,,,Heute lernen wir: ihr.,Today we learn: Her / their.,source-imported; linguistic details pending
+src-04-022,unser,Our,pronouns,pronoun,,,Heute lernen wir: unser.,Today we learn: Our.,source-imported; linguistic details pending
+src-04-023,euer,Your (plural),pronouns,pronoun,,,Heute lernen wir: euer.,Today we learn: Your (plural).,source-imported; linguistic details pending
+src-04-024,Ihr,Your (formal),pronouns,pronoun,,,Heute lernen wir: Ihr.,Today we learn: Your (formal).,source-imported; linguistic details pending
+src-04-025,man,One / people in general,pronouns,pronoun,,,Heute lernen wir: man.,Today we learn: One / people in general.,source-imported; linguistic details pending
+src-04-026,jemand,Someone,pronouns,pronoun,,,Heute lernen wir: jemand.,Today we learn: Someone.,source-imported; linguistic details pending
+src-04-027,niemand,Nobody,pronouns,pronoun,,,Heute lernen wir: niemand.,Today we learn: Nobody.,source-imported; linguistic details pending
+src-04-028,etwas,Something,pronouns,pronoun,,,Heute lernen wir: etwas.,Today we learn: Something.,source-imported; linguistic details pending
+src-04-029,nichts,Nothing,pronouns,pronoun,,,Heute lernen wir: nichts.,Today we learn: Nothing.,source-imported; linguistic details pending
+src-04-030,alles,Everything,pronouns,pronoun,,,Heute lernen wir: alles.,Today we learn: Everything.,source-imported; linguistic details pending
+src-04-031,jeder,Everyone / each,pronouns,pronoun,,,Heute lernen wir: jeder.,Today we learn: Everyone / each.,source-imported; linguistic details pending
+src-04-032,dieser,This,pronouns,pronoun,,,Heute lernen wir: dieser.,Today we learn: This.,source-imported; linguistic details pending
+a1-05-001,wer,Who,questions,question word,,,Heute lernen wir: wer.,Today we learn: Who.,source-imported; linguistic details pending
+a1-05-002,was,What,questions,question word,,,Heute lernen wir: was.,Today we learn: What.,source-imported; linguistic details pending
+a1-05-003,wo,Where,questions,question word,,,Heute lernen wir: wo.,Today we learn: Where.,source-imported; linguistic details pending
+src-05-004,wohin,Where to,questions,question word,,,Heute lernen wir: wohin.,Today we learn: Where to.,source-imported; linguistic details pending
+src-05-005,woher,Where from,questions,question word,,,Heute lernen wir: woher.,Today we learn: Where from.,source-imported; linguistic details pending
+a1-05-004,wann,When,questions,question word,,,Heute lernen wir: wann.,Today we learn: When.,source-imported; linguistic details pending
+a1-05-005,warum,Why,questions,question word,,,Heute lernen wir: warum.,Today we learn: Why.,source-imported; linguistic details pending
+src-05-008,wie,How,questions,question word,,,Heute lernen wir: wie.,Today we learn: How.,source-imported; linguistic details pending
+src-05-009,wie viel,How much,questions,question word,,,Heute lernen wir: wie viel.,Today we learn: How much.,source-imported; linguistic details pending
+src-05-010,wie viele,How many,questions,question word,,,Heute lernen wir: wie viele.,Today we learn: How many.,source-imported; linguistic details pending
+src-05-011,wie lange,How long,questions,question word,,,Heute lernen wir: wie lange.,Today we learn: How long.,source-imported; linguistic details pending
+src-05-012,wie oft,How often,questions,question word,,,Heute lernen wir: wie oft.,Today we learn: How often.,source-imported; linguistic details pending
+src-05-013,wie spät,What time,questions,question word,,,Heute lernen wir: wie spät.,Today we learn: What time.,source-imported; linguistic details pending
+src-05-014,welcher,Which,questions,question word,,,Heute lernen wir: welcher.,Today we learn: Which.,source-imported; linguistic details pending
+src-05-015,welche,Which,questions,question word,,,Heute lernen wir: welche.,Today we learn: Which.,source-imported; linguistic details pending
+src-05-016,welches,Which,questions,question word,,,Heute lernen wir: welches.,Today we learn: Which.,source-imported; linguistic details pending
+src-06-001,null,0,numbers,pending linguistic review,,,Heute lernen wir: null.,Today we learn: 0.,source-imported; linguistic details pending
+a1-06-001,eins,1,numbers,pending linguistic review,,,Heute lernen wir: eins.,Today we learn: 1.,source-imported; linguistic details pending
+a1-06-002,zwei,2,numbers,pending linguistic review,,,Heute lernen wir: zwei.,Today we learn: 2.,source-imported; linguistic details pending
+a1-06-003,drei,3,numbers,pending linguistic review,,,Heute lernen wir: drei.,Today we learn: 3.,source-imported; linguistic details pending
+src-06-005,vier,4,numbers,pending linguistic review,,,Heute lernen wir: vier.,Today we learn: 4.,source-imported; linguistic details pending
+src-06-006,fünf,5,numbers,pending linguistic review,,,Heute lernen wir: fünf.,Today we learn: 5.,source-imported; linguistic details pending
+src-06-007,sechs,6,numbers,pending linguistic review,,,Heute lernen wir: sechs.,Today we learn: 6.,source-imported; linguistic details pending
+src-06-008,sieben,7,numbers,pending linguistic review,,,Heute lernen wir: sieben.,Today we learn: 7.,source-imported; linguistic details pending
+src-06-009,acht,8,numbers,pending linguistic review,,,Heute lernen wir: acht.,Today we learn: 8.,source-imported; linguistic details pending
+src-06-010,neun,9,numbers,pending linguistic review,,,Heute lernen wir: neun.,Today we learn: 9.,source-imported; linguistic details pending
+a1-06-004,zehn,10,numbers,pending linguistic review,,,Heute lernen wir: zehn.,Today we learn: 10.,source-imported; linguistic details pending
+src-06-012,elf,11,numbers,pending linguistic review,,,Heute lernen wir: elf.,Today we learn: 11.,source-imported; linguistic details pending
+src-06-013,zwölf,12,numbers,pending linguistic review,,,Heute lernen wir: zwölf.,Today we learn: 12.,source-imported; linguistic details pending
+src-06-014,dreizehn,13,numbers,pending linguistic review,,,Heute lernen wir: dreizehn.,Today we learn: 13.,source-imported; linguistic details pending
+src-06-015,vierzehn,14,numbers,pending linguistic review,,,Heute lernen wir: vierzehn.,Today we learn: 14.,source-imported; linguistic details pending
+src-06-016,fünfzehn,15,numbers,pending linguistic review,,,Heute lernen wir: fünfzehn.,Today we learn: 15.,source-imported; linguistic details pending
+src-06-017,sechzehn,16,numbers,pending linguistic review,,,Heute lernen wir: sechzehn.,Today we learn: 16.,source-imported; linguistic details pending
+src-06-018,siebzehn,17,numbers,pending linguistic review,,,Heute lernen wir: siebzehn.,Today we learn: 17.,source-imported; linguistic details pending
+src-06-019,achtzehn,18,numbers,pending linguistic review,,,Heute lernen wir: achtzehn.,Today we learn: 18.,source-imported; linguistic details pending
+src-06-020,neunzehn,19,numbers,pending linguistic review,,,Heute lernen wir: neunzehn.,Today we learn: 19.,source-imported; linguistic details pending
+src-06-021,zwanzig,20,numbers,pending linguistic review,,,Heute lernen wir: zwanzig.,Today we learn: 20.,source-imported; linguistic details pending
+src-06-022,einundzwanzig,21,numbers,pending linguistic review,,,Heute lernen wir: einundzwanzig.,Today we learn: 21.,source-imported; linguistic details pending
+src-06-023,dreißig,30,numbers,pending linguistic review,,,Heute lernen wir: dreißig.,Today we learn: 30.,source-imported; linguistic details pending
+src-06-024,vierzig,40,numbers,pending linguistic review,,,Heute lernen wir: vierzig.,Today we learn: 40.,source-imported; linguistic details pending
+src-06-025,fünfzig,50,numbers,pending linguistic review,,,Heute lernen wir: fünfzig.,Today we learn: 50.,source-imported; linguistic details pending
+src-06-026,sechzig,60,numbers,pending linguistic review,,,Heute lernen wir: sechzig.,Today we learn: 60.,source-imported; linguistic details pending
+src-06-027,siebzig,70,numbers,pending linguistic review,,,Heute lernen wir: siebzig.,Today we learn: 70.,source-imported; linguistic details pending
+src-06-028,achtzig,80,numbers,pending linguistic review,,,Heute lernen wir: achtzig.,Today we learn: 80.,source-imported; linguistic details pending
+src-06-029,neunzig,90,numbers,pending linguistic review,,,Heute lernen wir: neunzig.,Today we learn: 90.,source-imported; linguistic details pending
+a1-06-005,hundert,100,numbers,pending linguistic review,,,Heute lernen wir: hundert.,Today we learn: 100.,source-imported; linguistic details pending
+src-06-031,tausend,"1,000",numbers,pending linguistic review,,,Heute lernen wir: tausend.,"Today we learn: 1,000.",source-imported; linguistic details pending
+src-06-032,eine Million,"1,000,000",numbers,pending linguistic review,,,Heute lernen wir: eine Million.,"Today we learn: 1,000,000.",source-imported; linguistic details pending
+src-07-001,die Zeit,Time,time,noun,die,,Das Wort heute ist: die Zeit.,Today's word is: Time.,source-imported; linguistic details pending
+a1-07-001,die Uhr,Clock / o'clock,time,noun,die,,Das Wort heute ist: die Uhr.,Today's word is: Clock / o'clock.,source-imported; linguistic details pending
+a1-07-002,die Stunde,Hour,time,noun,die,,Das Wort heute ist: die Stunde.,Today's word is: Hour.,source-imported; linguistic details pending
+src-07-004,die Minute,Minute,time,noun,die,,Das Wort heute ist: die Minute.,Today's word is: Minute.,source-imported; linguistic details pending
+src-07-005,die Sekunde,Second,time,noun,die,,Das Wort heute ist: die Sekunde.,Today's word is: Second.,source-imported; linguistic details pending
+src-07-006,der Tag,Day,time,noun,der,,Das Wort heute ist: der Tag.,Today's word is: Day.,source-imported; linguistic details pending
+src-07-007,die Woche,Week,time,noun,die,,Das Wort heute ist: die Woche.,Today's word is: Week.,source-imported; linguistic details pending
+src-07-008,der Monat,Month,time,noun,der,,Das Wort heute ist: der Monat.,Today's word is: Month.,source-imported; linguistic details pending
+src-07-009,das Jahr,Year,time,noun,das,,Das Wort heute ist: das Jahr.,Today's word is: Year.,source-imported; linguistic details pending
+a1-07-005,das Datum,Date,time,noun,das,,Das Wort heute ist: das Datum.,Today's word is: Date.,source-imported; linguistic details pending
+src-07-011,der Kalender,Calendar,time,noun,der,,Das Wort heute ist: der Kalender.,Today's word is: Calendar.,source-imported; linguistic details pending
+src-07-012,der Morgen,Morning,time,noun,der,,Das Wort heute ist: der Morgen.,Today's word is: Morning.,source-imported; linguistic details pending
+src-07-013,der Vormittag,Before noon,time,noun,der,,Das Wort heute ist: der Vormittag.,Today's word is: Before noon.,source-imported; linguistic details pending
+src-07-014,der Mittag,Noon,time,noun,der,,Das Wort heute ist: der Mittag.,Today's word is: Noon.,source-imported; linguistic details pending
+src-07-015,der Nachmittag,Afternoon,time,noun,der,,Das Wort heute ist: der Nachmittag.,Today's word is: Afternoon.,source-imported; linguistic details pending
+src-07-016,der Abend,Evening,time,noun,der,,Das Wort heute ist: der Abend.,Today's word is: Evening.,source-imported; linguistic details pending
+src-07-017,die Nacht,Night,time,noun,die,,Das Wort heute ist: die Nacht.,Today's word is: Night.,source-imported; linguistic details pending
+a1-07-003,heute,Today,time,pending linguistic review,,,Heute lernen wir: heute.,Today we learn: Today.,source-imported; linguistic details pending
+src-07-019,gestern,Yesterday,time,pending linguistic review,,,Heute lernen wir: gestern.,Today we learn: Yesterday.,source-imported; linguistic details pending
+a1-07-004,morgen,Tomorrow,time,pending linguistic review,,,Heute lernen wir: morgen.,Today we learn: Tomorrow.,source-imported; linguistic details pending
+src-07-021,übermorgen,Day after tomorrow,time,pending linguistic review,,,Heute lernen wir: übermorgen.,Today we learn: Day after tomorrow.,source-imported; linguistic details pending
+src-07-022,vorgestern,Day before yesterday,time,pending linguistic review,,,Heute lernen wir: vorgestern.,Today we learn: Day before yesterday.,source-imported; linguistic details pending
+src-07-023,jetzt,Now,time,pending linguistic review,,,Heute lernen wir: jetzt.,Today we learn: Now.,source-imported; linguistic details pending
+src-07-024,sofort,Immediately,time,pending linguistic review,,,Heute lernen wir: sofort.,Today we learn: Immediately.,source-imported; linguistic details pending
+src-07-025,gleich,Shortly / right away,time,pending linguistic review,,,Heute lernen wir: gleich.,Today we learn: Shortly / right away.,source-imported; linguistic details pending
+src-07-026,später,Later,time,pending linguistic review,,,Heute lernen wir: später.,Today we learn: Later.,source-imported; linguistic details pending
+src-07-027,früh,Early,time,pending linguistic review,,,Heute lernen wir: früh.,Today we learn: Early.,source-imported; linguistic details pending
+src-07-028,spät,Late,time,pending linguistic review,,,Heute lernen wir: spät.,Today we learn: Late.,source-imported; linguistic details pending
+src-07-029,bald,Soon,time,pending linguistic review,,,Heute lernen wir: bald.,Today we learn: Soon.,source-imported; linguistic details pending
+src-07-030,immer,Always,time,pending linguistic review,,,Heute lernen wir: immer.,Today we learn: Always.,source-imported; linguistic details pending
+src-07-031,oft,Often,time,pending linguistic review,,,Heute lernen wir: oft.,Today we learn: Often.,source-imported; linguistic details pending
+src-07-032,manchmal,Sometimes,time,pending linguistic review,,,Heute lernen wir: manchmal.,Today we learn: Sometimes.,source-imported; linguistic details pending
+src-07-033,selten,Rarely,time,pending linguistic review,,,Heute lernen wir: selten.,Today we learn: Rarely.,source-imported; linguistic details pending
+src-07-034,nie,Never,time,pending linguistic review,,,Heute lernen wir: nie.,Today we learn: Never.,source-imported; linguistic details pending
+src-07-035,täglich,Daily,time,pending linguistic review,,,Heute lernen wir: täglich.,Today we learn: Daily.,source-imported; linguistic details pending
+src-07-036,schon,Already,time,pending linguistic review,,,Heute lernen wir: schon.,Today we learn: Already.,source-imported; linguistic details pending
+src-07-037,noch,Still / yet,time,pending linguistic review,,,Heute lernen wir: noch.,Today we learn: Still / yet.,source-imported; linguistic details pending
+src-07-038,wieder,Again,time,pending linguistic review,,,Heute lernen wir: wieder.,Today we learn: Again.,source-imported; linguistic details pending
+src-07-039,zuerst,First,time,pending linguistic review,,,Heute lernen wir: zuerst.,Today we learn: First.,source-imported; linguistic details pending
+src-07-040,dann,Then,time,pending linguistic review,,,Heute lernen wir: dann.,Today we learn: Then.,source-imported; linguistic details pending
+src-07-041,danach,After that,time,pending linguistic review,,,Heute lernen wir: danach.,Today we learn: After that.,source-imported; linguistic details pending
+src-07-042,vorher,Beforehand,time,pending linguistic review,,,Heute lernen wir: vorher.,Today we learn: Beforehand.,source-imported; linguistic details pending
+src-07-043,das Wochenende,Weekend,time,noun,das,,Das Wort heute ist: das Wochenende.,Today's word is: Weekend.,source-imported; linguistic details pending
+src-07-044,der Feiertag,Public holiday,time,noun,der,,Das Wort heute ist: der Feiertag.,Today's word is: Public holiday.,source-imported; linguistic details pending
+src-07-045,der Termin,Appointment,time,noun,der,,Das Wort heute ist: der Termin.,Today's word is: Appointment.,source-imported; linguistic details pending
+src-07-046,pünktlich,On time,time,pending linguistic review,,,Heute lernen wir: pünktlich.,Today we learn: On time.,source-imported; linguistic details pending
+src-07-047,halb,Half,time,pending linguistic review,,,Heute lernen wir: halb.,Today we learn: Half.,source-imported; linguistic details pending
+src-07-048,das Viertel,Quarter,time,noun,das,,Das Wort heute ist: das Viertel.,Today's word is: Quarter.,source-imported; linguistic details pending
+src-08-001,Montag,Monday,calendar,pending linguistic review,,,Heute lernen wir: Montag.,Today we learn: Monday.,source-imported; linguistic details pending
+src-08-002,Dienstag,Tuesday,calendar,pending linguistic review,,,Heute lernen wir: Dienstag.,Today we learn: Tuesday.,source-imported; linguistic details pending
+src-08-003,Mittwoch,Wednesday,calendar,pending linguistic review,,,Heute lernen wir: Mittwoch.,Today we learn: Wednesday.,source-imported; linguistic details pending
+src-08-004,Donnerstag,Thursday,calendar,pending linguistic review,,,Heute lernen wir: Donnerstag.,Today we learn: Thursday.,source-imported; linguistic details pending
+src-08-005,Freitag,Friday,calendar,pending linguistic review,,,Heute lernen wir: Freitag.,Today we learn: Friday.,source-imported; linguistic details pending
+src-08-006,Samstag,Saturday,calendar,pending linguistic review,,,Heute lernen wir: Samstag.,Today we learn: Saturday.,source-imported; linguistic details pending
+src-08-007,Sonntag,Sunday,calendar,pending linguistic review,,,Heute lernen wir: Sonntag.,Today we learn: Sunday.,source-imported; linguistic details pending
+src-08-008,der Frühling,Spring,calendar,noun,der,,Das Wort heute ist: der Frühling.,Today's word is: Spring.,source-imported; linguistic details pending
+src-08-009,der Sommer,Summer,calendar,noun,der,,Das Wort heute ist: der Sommer.,Today's word is: Summer.,source-imported; linguistic details pending
+src-08-010,der Herbst,Autumn,calendar,noun,der,,Das Wort heute ist: der Herbst.,Today's word is: Autumn.,source-imported; linguistic details pending
+src-08-011,der Winter,Winter,calendar,noun,der,,Das Wort heute ist: der Winter.,Today's word is: Winter.,source-imported; linguistic details pending
+src-08-012,Januar,January,calendar,pending linguistic review,,,Heute lernen wir: Januar.,Today we learn: January.,source-imported; linguistic details pending
+src-08-013,Februar,February,calendar,pending linguistic review,,,Heute lernen wir: Februar.,Today we learn: February.,source-imported; linguistic details pending
+src-08-014,März,March,calendar,pending linguistic review,,,Heute lernen wir: März.,Today we learn: March.,source-imported; linguistic details pending
+src-08-015,April,April,calendar,pending linguistic review,,,Heute lernen wir: April.,Today we learn: April.,source-imported; linguistic details pending
+src-08-016,Mai,May,calendar,pending linguistic review,,,Heute lernen wir: Mai.,Today we learn: May.,source-imported; linguistic details pending
+src-08-017,Juni,June,calendar,pending linguistic review,,,Heute lernen wir: Juni.,Today we learn: June.,source-imported; linguistic details pending
+src-08-018,Juli,July,calendar,pending linguistic review,,,Heute lernen wir: Juli.,Today we learn: July.,source-imported; linguistic details pending
+src-08-019,August,August,calendar,pending linguistic review,,,Heute lernen wir: August.,Today we learn: August.,source-imported; linguistic details pending
+src-08-020,September,September,calendar,pending linguistic review,,,Heute lernen wir: September.,Today we learn: September.,source-imported; linguistic details pending
+src-08-021,Oktober,October,calendar,pending linguistic review,,,Heute lernen wir: Oktober.,Today we learn: October.,source-imported; linguistic details pending
+src-08-022,November,November,calendar,pending linguistic review,,,Heute lernen wir: November.,Today we learn: November.,source-imported; linguistic details pending
+src-08-023,Dezember,December,calendar,pending linguistic review,,,Heute lernen wir: Dezember.,Today we learn: December.,source-imported; linguistic details pending
+a1-09-001,sein,To be,verbs,verb,,,Heute lernen wir: sein.,Today we learn: To be.,source-imported; linguistic details pending
+a1-09-002,haben,To have,verbs,verb,,,Heute lernen wir: haben.,Today we learn: To have.,source-imported; linguistic details pending
+src-09-003,werden,To become,verbs,verb,,,Heute lernen wir: werden.,Today we learn: To become.,source-imported; linguistic details pending
+a1-09-004,machen,To do / make,verbs,verb,,,Heute lernen wir: machen.,Today we learn: To do / make.,source-imported; linguistic details pending
+a1-09-003,gehen,To go,verbs,verb,,,Heute lernen wir: gehen.,Today we learn: To go.,source-imported; linguistic details pending
+src-09-006,kommen,To come,verbs,verb,,,Heute lernen wir: kommen.,Today we learn: To come.,source-imported; linguistic details pending
+src-09-007,wohnen,To live / reside,verbs,verb,,,Heute lernen wir: wohnen.,Today we learn: To live / reside.,source-imported; linguistic details pending
+src-09-008,leben,To live,verbs,verb,,,Heute lernen wir: leben.,Today we learn: To live.,source-imported; linguistic details pending
+src-09-009,heißen,To be called,verbs,verb,,,Heute lernen wir: heißen.,Today we learn: To be called.,source-imported; linguistic details pending
+src-09-010,sprechen,To speak,verbs,verb,,,Heute lernen wir: sprechen.,Today we learn: To speak.,source-imported; linguistic details pending
+src-09-011,sagen,To say,verbs,verb,,,Heute lernen wir: sagen.,Today we learn: To say.,source-imported; linguistic details pending
+src-09-012,fragen,To ask,verbs,verb,,,Heute lernen wir: fragen.,Today we learn: To ask.,source-imported; linguistic details pending
+src-09-013,antworten,To answer,verbs,verb,,,Heute lernen wir: antworten.,Today we learn: To answer.,source-imported; linguistic details pending
+src-09-014,hören,To hear / listen,verbs,verb,,,Heute lernen wir: hören.,Today we learn: To hear / listen.,source-imported; linguistic details pending
+src-09-015,sehen,To see,verbs,verb,,,Heute lernen wir: sehen.,Today we learn: To see.,source-imported; linguistic details pending
+src-09-016,lesen,To read,verbs,verb,,,Heute lernen wir: lesen.,Today we learn: To read.,source-imported; linguistic details pending
+src-09-017,schreiben,To write,verbs,verb,,,Heute lernen wir: schreiben.,Today we learn: To write.,source-imported; linguistic details pending
+src-09-018,lernen,To learn,verbs,verb,,,Heute lernen wir: lernen.,Today we learn: To learn.,source-imported; linguistic details pending
+src-09-019,studieren,To study at university,verbs,verb,,,Heute lernen wir: studieren.,Today we learn: To study at university.,source-imported; linguistic details pending
+src-09-020,arbeiten,To work,verbs,verb,,,Heute lernen wir: arbeiten.,Today we learn: To work.,source-imported; linguistic details pending
+src-09-021,verstehen,To understand,verbs,verb,,,Heute lernen wir: verstehen.,Today we learn: To understand.,source-imported; linguistic details pending
+src-09-022,wissen,To know a fact,verbs,verb,,,Heute lernen wir: wissen.,Today we learn: To know a fact.,source-imported; linguistic details pending
+src-09-023,kennen,To know / be familiar with,verbs,verb,,,Heute lernen wir: kennen.,Today we learn: To know / be familiar with.,source-imported; linguistic details pending
+src-09-024,denken,To think,verbs,verb,,,Heute lernen wir: denken.,Today we learn: To think.,source-imported; linguistic details pending
+src-09-025,glauben,To believe,verbs,verb,,,Heute lernen wir: glauben.,Today we learn: To believe.,source-imported; linguistic details pending
+src-09-026,finden,To find,verbs,verb,,,Heute lernen wir: finden.,Today we learn: To find.,source-imported; linguistic details pending
+src-09-027,suchen,To search,verbs,verb,,,Heute lernen wir: suchen.,Today we learn: To search.,source-imported; linguistic details pending
+a1-09-005,brauchen,To need,verbs,verb,,,Heute lernen wir: brauchen.,Today we learn: To need.,source-imported; linguistic details pending
+src-09-029,nehmen,To take,verbs,verb,,,Heute lernen wir: nehmen.,Today we learn: To take.,source-imported; linguistic details pending
+src-09-030,geben,To give,verbs,verb,,,Heute lernen wir: geben.,Today we learn: To give.,source-imported; linguistic details pending
+src-09-031,bringen,To bring,verbs,verb,,,Heute lernen wir: bringen.,Today we learn: To bring.,source-imported; linguistic details pending
+src-09-032,holen,To fetch,verbs,verb,,,Heute lernen wir: holen.,Today we learn: To fetch.,source-imported; linguistic details pending
+src-09-033,bekommen,To receive,verbs,verb,,,Heute lernen wir: bekommen.,Today we learn: To receive.,source-imported; linguistic details pending
+src-09-034,kaufen,To buy,verbs,verb,,,Heute lernen wir: kaufen.,Today we learn: To buy.,source-imported; linguistic details pending
+src-09-035,verkaufen,To sell,verbs,verb,,,Heute lernen wir: verkaufen.,Today we learn: To sell.,source-imported; linguistic details pending
+src-09-036,bezahlen,To pay,verbs,verb,,,Heute lernen wir: bezahlen.,Today we learn: To pay.,source-imported; linguistic details pending
+src-09-037,kosten,To cost,verbs,verb,,,Heute lernen wir: kosten.,Today we learn: To cost.,source-imported; linguistic details pending
+src-09-038,bestellen,To order,verbs,verb,,,Heute lernen wir: bestellen.,Today we learn: To order.,source-imported; linguistic details pending
+src-09-039,essen,To eat,verbs,verb,,,Heute lernen wir: essen.,Today we learn: To eat.,source-imported; linguistic details pending
+src-09-040,trinken,To drink,verbs,verb,,,Heute lernen wir: trinken.,Today we learn: To drink.,source-imported; linguistic details pending
+src-09-041,kochen,To cook,verbs,verb,,,Heute lernen wir: kochen.,Today we learn: To cook.,source-imported; linguistic details pending
+src-09-042,backen,To bake,verbs,verb,,,Heute lernen wir: backen.,Today we learn: To bake.,source-imported; linguistic details pending
+src-09-043,schlafen,To sleep,verbs,verb,,,Heute lernen wir: schlafen.,Today we learn: To sleep.,source-imported; linguistic details pending
+src-09-044,aufstehen,To get up,verbs,verb,,,Heute lernen wir: aufstehen.,Today we learn: To get up.,source-imported; linguistic details pending
+src-09-045,aufwachen,To wake up,verbs,verb,,,Heute lernen wir: aufwachen.,Today we learn: To wake up.,source-imported; linguistic details pending
+src-09-046,duschen,To shower,verbs,verb,,,Heute lernen wir: duschen.,Today we learn: To shower.,source-imported; linguistic details pending
+src-09-047,baden,To bathe,verbs,verb,,,Heute lernen wir: baden.,Today we learn: To bathe.,source-imported; linguistic details pending
+src-09-048,waschen,To wash,verbs,verb,,,Heute lernen wir: waschen.,Today we learn: To wash.,source-imported; linguistic details pending
+src-09-049,putzen,To clean,verbs,verb,,,Heute lernen wir: putzen.,Today we learn: To clean.,source-imported; linguistic details pending
+src-09-050,anziehen,To put on clothes,verbs,verb,,,Heute lernen wir: anziehen.,Today we learn: To put on clothes.,source-imported; linguistic details pending
+src-09-051,tragen,To wear / carry,verbs,verb,,,Heute lernen wir: tragen.,Today we learn: To wear / carry.,source-imported; linguistic details pending
+src-09-052,fahren,To drive / travel,verbs,verb,,,Heute lernen wir: fahren.,Today we learn: To drive / travel.,source-imported; linguistic details pending
+src-09-053,fliegen,To fly,verbs,verb,,,Heute lernen wir: fliegen.,Today we learn: To fly.,source-imported; linguistic details pending
+src-09-054,laufen,To walk / run,verbs,verb,,,Heute lernen wir: laufen.,Today we learn: To walk / run.,source-imported; linguistic details pending
+src-09-055,reisen,To travel,verbs,verb,,,Heute lernen wir: reisen.,Today we learn: To travel.,source-imported; linguistic details pending
+src-09-056,bleiben,To stay,verbs,verb,,,Heute lernen wir: bleiben.,Today we learn: To stay.,source-imported; linguistic details pending
+src-09-057,warten,To wait,verbs,verb,,,Heute lernen wir: warten.,Today we learn: To wait.,source-imported; linguistic details pending
+src-09-058,besuchen,To visit,verbs,verb,,,Heute lernen wir: besuchen.,Today we learn: To visit.,source-imported; linguistic details pending
+src-09-059,treffen,To meet,verbs,verb,,,Heute lernen wir: treffen.,Today we learn: To meet.,source-imported; linguistic details pending
+src-09-060,helfen,To help,verbs,verb,,,Heute lernen wir: helfen.,Today we learn: To help.,source-imported; linguistic details pending
+src-09-061,zeigen,To show,verbs,verb,,,Heute lernen wir: zeigen.,Today we learn: To show.,source-imported; linguistic details pending
+src-09-062,erklären,To explain,verbs,verb,,,Heute lernen wir: erklären.,Today we learn: To explain.,source-imported; linguistic details pending
+src-09-063,erzählen,To tell,verbs,verb,,,Heute lernen wir: erzählen.,Today we learn: To tell.,source-imported; linguistic details pending
+src-09-064,spielen,To play,verbs,verb,,,Heute lernen wir: spielen.,Today we learn: To play.,source-imported; linguistic details pending
+src-09-065,tanzen,To dance,verbs,verb,,,Heute lernen wir: tanzen.,Today we learn: To dance.,source-imported; linguistic details pending
+src-09-066,singen,To sing,verbs,verb,,,Heute lernen wir: singen.,Today we learn: To sing.,source-imported; linguistic details pending
+src-09-067,schwimmen,To swim,verbs,verb,,,Heute lernen wir: schwimmen.,Today we learn: To swim.,source-imported; linguistic details pending
+src-09-068,feiern,To celebrate,verbs,verb,,,Heute lernen wir: feiern.,Today we learn: To celebrate.,source-imported; linguistic details pending
+src-09-069,lieben,To love,verbs,verb,,,Heute lernen wir: lieben.,Today we learn: To love.,source-imported; linguistic details pending
+src-09-070,mögen,To like,verbs,verb,,,Heute lernen wir: mögen.,Today we learn: To like.,source-imported; linguistic details pending
+src-09-071,gefallen,To be pleasing,verbs,verb,,,Heute lernen wir: gefallen.,Today we learn: To be pleasing.,source-imported; linguistic details pending
+src-09-072,lachen,To laugh,verbs,verb,,,Heute lernen wir: lachen.,Today we learn: To laugh.,source-imported; linguistic details pending
+src-09-073,öffnen,To open,verbs,verb,,,Heute lernen wir: öffnen.,Today we learn: To open.,source-imported; linguistic details pending
+src-09-074,schließen,To close,verbs,verb,,,Heute lernen wir: schließen.,Today we learn: To close.,source-imported; linguistic details pending
+src-09-075,anfangen,To begin,verbs,verb,,,Heute lernen wir: anfangen.,Today we learn: To begin.,source-imported; linguistic details pending
+src-09-076,beginnen,To begin,verbs,verb,,,Heute lernen wir: beginnen.,Today we learn: To begin.,source-imported; linguistic details pending
+src-09-077,aufhören,To stop,verbs,verb,,,Heute lernen wir: aufhören.,Today we learn: To stop.,source-imported; linguistic details pending
+src-09-078,enden,To end,verbs,verb,,,Heute lernen wir: enden.,Today we learn: To end.,source-imported; linguistic details pending
+src-09-079,sitzen,To sit,verbs,verb,,,Heute lernen wir: sitzen.,Today we learn: To sit.,source-imported; linguistic details pending
+src-09-080,stehen,To stand,verbs,verb,,,Heute lernen wir: stehen.,Today we learn: To stand.,source-imported; linguistic details pending
+src-09-081,liegen,To lie / be located,verbs,verb,,,Heute lernen wir: liegen.,Today we learn: To lie / be located.,source-imported; linguistic details pending
+src-09-082,stellen,To place upright,verbs,verb,,,Heute lernen wir: stellen.,Today we learn: To place upright.,source-imported; linguistic details pending
+src-09-083,legen,To lay / place horizontally,verbs,verb,,,Heute lernen wir: legen.,Today we learn: To lay / place horizontally.,source-imported; linguistic details pending
+src-09-084,setzen,To seat / place,verbs,verb,,,Heute lernen wir: setzen.,Today we learn: To seat / place.,source-imported; linguistic details pending
+src-09-085,vergessen,To forget,verbs,verb,,,Heute lernen wir: vergessen.,Today we learn: To forget.,source-imported; linguistic details pending
+src-09-086,verlieren,To lose,verbs,verb,,,Heute lernen wir: verlieren.,Today we learn: To lose.,source-imported; linguistic details pending
+src-09-087,gewinnen,To win,verbs,verb,,,Heute lernen wir: gewinnen.,Today we learn: To win.,source-imported; linguistic details pending
+src-09-088,wechseln,To change / exchange,verbs,verb,,,Heute lernen wir: wechseln.,Today we learn: To change / exchange.,source-imported; linguistic details pending
+src-09-089,passieren,To happen,verbs,verb,,,Heute lernen wir: passieren.,Today we learn: To happen.,source-imported; linguistic details pending
+src-09-090,fehlen,To be missing,verbs,verb,,,Heute lernen wir: fehlen.,Today we learn: To be missing.,source-imported; linguistic details pending
+src-09-091,dauern,To last,verbs,verb,,,Heute lernen wir: dauern.,Today we learn: To last.,source-imported; linguistic details pending
+src-09-092,gehören,To belong,verbs,verb,,,Heute lernen wir: gehören.,Today we learn: To belong.,source-imported; linguistic details pending
+src-09-093,passen,To fit,verbs,verb,,,Heute lernen wir: passen.,Today we learn: To fit.,source-imported; linguistic details pending
+src-09-094,schmecken,To taste,verbs,verb,,,Heute lernen wir: schmecken.,Today we learn: To taste.,source-imported; linguistic details pending
+src-09-095,wehtun,To hurt,verbs,verb,,,Heute lernen wir: wehtun.,Today we learn: To hurt.,source-imported; linguistic details pending
+src-09-096,mieten,To rent,verbs,verb,,,Heute lernen wir: mieten.,Today we learn: To rent.,source-imported; linguistic details pending
+src-09-097,buchen,To book,verbs,verb,,,Heute lernen wir: buchen.,Today we learn: To book.,source-imported; linguistic details pending
+src-09-098,reservieren,To reserve,verbs,verb,,,Heute lernen wir: reservieren.,Today we learn: To reserve.,source-imported; linguistic details pending
+src-09-099,schicken,To send,verbs,verb,,,Heute lernen wir: schicken.,Today we learn: To send.,source-imported; linguistic details pending
+src-09-100,senden,To send,verbs,verb,,,Heute lernen wir: senden.,Today we learn: To send.,source-imported; linguistic details pending
+src-09-101,unterschreiben,To sign,verbs,verb,,,Heute lernen wir: unterschreiben.,Today we learn: To sign.,source-imported; linguistic details pending
+src-09-102,buchstabieren,To spell,verbs,verb,,,Heute lernen wir: buchstabieren.,Today we learn: To spell.,source-imported; linguistic details pending
+src-09-103,wiederholen,To repeat,verbs,verb,,,Heute lernen wir: wiederholen.,Today we learn: To repeat.,source-imported; linguistic details pending
+src-09-104,üben,To practise,verbs,verb,,,Heute lernen wir: üben.,Today we learn: To practise.,source-imported; linguistic details pending
+src-09-105,zählen,To count,verbs,verb,,,Heute lernen wir: zählen.,Today we learn: To count.,source-imported; linguistic details pending
+src-09-106,rauchen,To smoke,verbs,verb,,,Heute lernen wir: rauchen.,Today we learn: To smoke.,source-imported; linguistic details pending
+src-09-107,regnen,To rain,verbs,verb,,,Heute lernen wir: regnen.,Today we learn: To rain.,source-imported; linguistic details pending
+src-09-108,schneien,To snow,verbs,verb,,,Heute lernen wir: schneien.,Today we learn: To snow.,source-imported; linguistic details pending
+src-09-109,gratulieren,To congratulate,verbs,verb,,,Heute lernen wir: gratulieren.,Today we learn: To congratulate.,source-imported; linguistic details pending
+src-09-110,wünschen,To wish,verbs,verb,,,Heute lernen wir: wünschen.,Today we learn: To wish.,source-imported; linguistic details pending
+src-09-111,hoffen,To hope,verbs,verb,,,Heute lernen wir: hoffen.,Today we learn: To hope.,source-imported; linguistic details pending
+src-09-112,anmelden,To register,verbs,verb,,,Heute lernen wir: anmelden.,Today we learn: To register.,source-imported; linguistic details pending
+src-09-113,abholen,To pick up,verbs,verb,,,Heute lernen wir: abholen.,Today we learn: To pick up.,source-imported; linguistic details pending
+src-09-114,abfahren,To depart,verbs,verb,,,Heute lernen wir: abfahren.,Today we learn: To depart.,source-imported; linguistic details pending
+src-09-115,ankommen,To arrive,verbs,verb,,,Heute lernen wir: ankommen.,Today we learn: To arrive.,source-imported; linguistic details pending
+src-09-116,einsteigen,To get in / board,verbs,verb,,,Heute lernen wir: einsteigen.,Today we learn: To get in / board.,source-imported; linguistic details pending
+src-09-117,aussteigen,To get out,verbs,verb,,,Heute lernen wir: aussteigen.,Today we learn: To get out.,source-imported; linguistic details pending
+src-09-118,umsteigen,To change trains/buses,verbs,verb,,,Heute lernen wir: umsteigen.,Today we learn: To change trains/buses.,source-imported; linguistic details pending
+src-09-119,einkaufen,To shop,verbs,verb,,,Heute lernen wir: einkaufen.,Today we learn: To shop.,source-imported; linguistic details pending
+src-09-120,einladen,To invite,verbs,verb,,,Heute lernen wir: einladen.,Today we learn: To invite.,source-imported; linguistic details pending
+src-09-121,anrufen,To call,verbs,verb,,,Heute lernen wir: anrufen.,Today we learn: To call.,source-imported; linguistic details pending
+src-09-122,fernsehen,To watch television,verbs,verb,,,Heute lernen wir: fernsehen.,Today we learn: To watch television.,source-imported; linguistic details pending
+src-09-123,mitkommen,To come along,verbs,verb,,,Heute lernen wir: mitkommen.,Today we learn: To come along.,source-imported; linguistic details pending
+src-09-124,mitbringen,To bring along,verbs,verb,,,Heute lernen wir: mitbringen.,Today we learn: To bring along.,source-imported; linguistic details pending
+src-09-125,mitnehmen,To take along,verbs,verb,,,Heute lernen wir: mitnehmen.,Today we learn: To take along.,source-imported; linguistic details pending
+src-09-126,aufmachen,To open,verbs,verb,,,Heute lernen wir: aufmachen.,Today we learn: To open.,source-imported; linguistic details pending
+src-09-127,zumachen,To close,verbs,verb,,,Heute lernen wir: zumachen.,Today we learn: To close.,source-imported; linguistic details pending
+src-09-128,aufräumen,To tidy up,verbs,verb,,,Heute lernen wir: aufräumen.,Today we learn: To tidy up.,source-imported; linguistic details pending
+src-09-129,aussehen,To look / appear,verbs,verb,,,Heute lernen wir: aussehen.,Today we learn: To look / appear.,source-imported; linguistic details pending
+src-09-130,zurückkommen,To come back,verbs,verb,,,Heute lernen wir: zurückkommen.,Today we learn: To come back.,source-imported; linguistic details pending
+src-09-131,einschlafen,To fall asleep,verbs,verb,,,Heute lernen wir: einschlafen.,Today we learn: To fall asleep.,source-imported; linguistic details pending
+src-09-132,kennenlernen,To get to know,verbs,verb,,,Heute lernen wir: kennenlernen.,Today we learn: To get to know.,source-imported; linguistic details pending
+a1-10-001,können,Can / be able to,modal,verb,,,Heute lernen wir: können.,Today we learn: Can / be able to.,source-imported; linguistic details pending
+a1-10-002,müssen,Must / have to,modal,verb,,,Heute lernen wir: müssen.,Today we learn: Must / have to.,source-imported; linguistic details pending
+a1-10-004,dürfen,May / be allowed to,modal,verb,,,Heute lernen wir: dürfen.,Today we learn: May / be allowed to.,source-imported; linguistic details pending
+src-10-004,sollen,Should / be supposed to,modal,verb,,,Heute lernen wir: sollen.,Today we learn: Should / be supposed to.,source-imported; linguistic details pending
+a1-10-003,wollen,To want,modal,verb,,,Heute lernen wir: wollen.,Today we learn: To want.,source-imported; linguistic details pending
+src-10-006,mögen,To like,modal,verb,,,Heute lernen wir: mögen.,Today we learn: To like.,source-imported; linguistic details pending
+a1-10-005,möchten,Would like,modal,verb,,,Heute lernen wir: möchten.,Today we learn: Would like.,source-imported; linguistic details pending
+src-11-001,das Essen,Food,food,noun,das,,Das Wort heute ist: das Essen.,Today's word is: Food.,source-imported; linguistic details pending
+src-11-002,das Getränk,Drink,food,noun,das,,Das Wort heute ist: das Getränk.,Today's word is: Drink.,source-imported; linguistic details pending
+src-11-003,das Frühstück,Breakfast,food,noun,das,,Das Wort heute ist: das Frühstück.,Today's word is: Breakfast.,source-imported; linguistic details pending
+src-11-004,das Mittagessen,Lunch,food,noun,das,,Das Wort heute ist: das Mittagessen.,Today's word is: Lunch.,source-imported; linguistic details pending
+src-11-005,das Abendessen,Dinner,food,noun,das,,Das Wort heute ist: das Abendessen.,Today's word is: Dinner.,source-imported; linguistic details pending
+a1-11-001,das Brot,Bread,food,noun,das,,Das Wort heute ist: das Brot.,Today's word is: Bread.,source-imported; linguistic details pending
+a1-11-002,das Brötchen,Bread roll,food,noun,das,,Das Wort heute ist: das Brötchen.,Today's word is: Bread roll.,source-imported; linguistic details pending
+src-11-008,die Butter,Butter,food,noun,die,,Das Wort heute ist: die Butter.,Today's word is: Butter.,source-imported; linguistic details pending
+src-11-009,der Käse,Cheese,food,noun,der,,Das Wort heute ist: der Käse.,Today's word is: Cheese.,source-imported; linguistic details pending
+src-11-010,die Milch,Milk,food,noun,die,,Das Wort heute ist: die Milch.,Today's word is: Milk.,source-imported; linguistic details pending
+src-11-011,das Ei,Egg,food,noun,das,,Das Wort heute ist: das Ei.,Today's word is: Egg.,source-imported; linguistic details pending
+src-11-012,der Joghurt,Yoghurt,food,noun,der,,Das Wort heute ist: der Joghurt.,Today's word is: Yoghurt.,source-imported; linguistic details pending
+src-11-013,das Fleisch,Meat,food,noun,das,,Das Wort heute ist: das Fleisch.,Today's word is: Meat.,source-imported; linguistic details pending
+src-11-014,das Hähnchen,Chicken,food,noun,das,,Das Wort heute ist: das Hähnchen.,Today's word is: Chicken.,source-imported; linguistic details pending
+src-11-015,der Fisch,Fish,food,noun,der,,Das Wort heute ist: der Fisch.,Today's word is: Fish.,source-imported; linguistic details pending
+src-11-016,die Wurst,Sausage,food,noun,die,,Das Wort heute ist: die Wurst.,Today's word is: Sausage.,source-imported; linguistic details pending
+src-11-017,der Schinken,Ham,food,noun,der,,Das Wort heute ist: der Schinken.,Today's word is: Ham.,source-imported; linguistic details pending
+src-11-018,der Reis,Rice,food,noun,der,,Das Wort heute ist: der Reis.,Today's word is: Rice.,source-imported; linguistic details pending
+src-11-019,die Nudeln,Pasta,food,noun,die,,Das Wort heute ist: die Nudeln.,Today's word is: Pasta.,source-imported; linguistic details pending
+src-11-020,die Kartoffel,Potato,food,noun,die,,Das Wort heute ist: die Kartoffel.,Today's word is: Potato.,source-imported; linguistic details pending
+src-11-021,das Gemüse,Vegetables,food,noun,das,,Das Wort heute ist: das Gemüse.,Today's word is: Vegetables.,source-imported; linguistic details pending
+src-11-022,das Obst,Fruit,food,noun,das,,Das Wort heute ist: das Obst.,Today's word is: Fruit.,source-imported; linguistic details pending
+a1-11-003,der Apfel,Apple,food,noun,der,,Das Wort heute ist: der Apfel.,Today's word is: Apple.,source-imported; linguistic details pending
+src-11-024,die Banane,Banana,food,noun,die,,Das Wort heute ist: die Banane.,Today's word is: Banana.,source-imported; linguistic details pending
+src-11-025,die Orange,Orange,food,noun,die,,Das Wort heute ist: die Orange.,Today's word is: Orange.,source-imported; linguistic details pending
+src-11-026,die Birne,Pear,food,noun,die,,Das Wort heute ist: die Birne.,Today's word is: Pear.,source-imported; linguistic details pending
+src-11-027,die Tomate,Tomato,food,noun,die,,Das Wort heute ist: die Tomate.,Today's word is: Tomato.,source-imported; linguistic details pending
+src-11-028,die Gurke,Cucumber,food,noun,die,,Das Wort heute ist: die Gurke.,Today's word is: Cucumber.,source-imported; linguistic details pending
+src-11-029,die Zwiebel,Onion,food,noun,die,,Das Wort heute ist: die Zwiebel.,Today's word is: Onion.,source-imported; linguistic details pending
+src-11-030,der Salat,Salad,food,noun,der,,Das Wort heute ist: der Salat.,Today's word is: Salad.,source-imported; linguistic details pending
+src-11-031,die Suppe,Soup,food,noun,die,,Das Wort heute ist: die Suppe.,Today's word is: Soup.,source-imported; linguistic details pending
+src-11-032,der Kuchen,Cake,food,noun,der,,Das Wort heute ist: der Kuchen.,Today's word is: Cake.,source-imported; linguistic details pending
+src-11-033,die Schokolade,Chocolate,food,noun,die,,Das Wort heute ist: die Schokolade.,Today's word is: Chocolate.,source-imported; linguistic details pending
+src-11-034,das Eis,Ice cream / ice,food,noun,das,,Das Wort heute ist: das Eis.,Today's word is: Ice cream / ice.,source-imported; linguistic details pending
+src-11-035,der Zucker,Sugar,food,noun,der,,Das Wort heute ist: der Zucker.,Today's word is: Sugar.,source-imported; linguistic details pending
+src-11-036,das Salz,Salt,food,noun,das,,Das Wort heute ist: das Salz.,Today's word is: Salt.,source-imported; linguistic details pending
+src-11-037,der Pfeffer,Pepper,food,noun,der,,Das Wort heute ist: der Pfeffer.,Today's word is: Pepper.,source-imported; linguistic details pending
+src-11-038,das Öl,Oil,food,noun,das,,Das Wort heute ist: das Öl.,Today's word is: Oil.,source-imported; linguistic details pending
+a1-11-004,das Wasser,Water,food,noun,das,,Das Wort heute ist: das Wasser.,Today's word is: Water.,source-imported; linguistic details pending
+a1-11-005,der Kaffee,Coffee,food,noun,der,,Das Wort heute ist: der Kaffee.,Today's word is: Coffee.,source-imported; linguistic details pending
+src-11-041,der Tee,Tea,food,noun,der,,Das Wort heute ist: der Tee.,Today's word is: Tea.,source-imported; linguistic details pending
+src-11-042,der Saft,Juice,food,noun,der,,Das Wort heute ist: der Saft.,Today's word is: Juice.,source-imported; linguistic details pending
+src-11-043,das Bier,Beer,food,noun,das,,Das Wort heute ist: das Bier.,Today's word is: Beer.,source-imported; linguistic details pending
+src-11-044,der Wein,Wine,food,noun,der,,Das Wort heute ist: der Wein.,Today's word is: Wine.,source-imported; linguistic details pending
+src-11-045,die Flasche,Bottle,food,noun,die,,Das Wort heute ist: die Flasche.,Today's word is: Bottle.,source-imported; linguistic details pending
+src-11-046,das Glas,Glass,food,noun,das,,Das Wort heute ist: das Glas.,Today's word is: Glass.,source-imported; linguistic details pending
+src-11-047,die Tasse,Cup,food,noun,die,,Das Wort heute ist: die Tasse.,Today's word is: Cup.,source-imported; linguistic details pending
+src-11-048,der Teller,Plate,food,noun,der,,Das Wort heute ist: der Teller.,Today's word is: Plate.,source-imported; linguistic details pending
+src-11-049,das Messer,Knife,food,noun,das,,Das Wort heute ist: das Messer.,Today's word is: Knife.,source-imported; linguistic details pending
+src-11-050,die Gabel,Fork,food,noun,die,,Das Wort heute ist: die Gabel.,Today's word is: Fork.,source-imported; linguistic details pending
+src-11-051,der Löffel,Spoon,food,noun,der,,Das Wort heute ist: der Löffel.,Today's word is: Spoon.,source-imported; linguistic details pending
+src-11-052,der Hunger,Hunger,food,noun,der,,Das Wort heute ist: der Hunger.,Today's word is: Hunger.,source-imported; linguistic details pending
+src-11-053,der Durst,Thirst,food,noun,der,,Das Wort heute ist: der Durst.,Today's word is: Thirst.,source-imported; linguistic details pending
+src-11-054,die Speisekarte,Menu,food,noun,die,,Das Wort heute ist: die Speisekarte.,Today's word is: Menu.,source-imported; linguistic details pending
+src-11-055,die Rechnung,Bill / invoice,food,noun,die,,Das Wort heute ist: die Rechnung.,Today's word is: Bill / invoice.,source-imported; linguistic details pending
+src-11-056,das Restaurant,Restaurant,food,noun,das,,Das Wort heute ist: das Restaurant.,Today's word is: Restaurant.,source-imported; linguistic details pending
+src-11-057,das Café,Café,food,noun,das,,Das Wort heute ist: das Café.,Today's word is: Café.,source-imported; linguistic details pending
+src-11-058,die Bäckerei,Bakery,food,noun,die,,Das Wort heute ist: die Bäckerei.,Today's word is: Bakery.,source-imported; linguistic details pending
+src-11-059,lecker,Delicious,food,pending linguistic review,,,Heute lernen wir: lecker.,Today we learn: Delicious.,source-imported; linguistic details pending
+src-11-060,süß,Sweet,food,pending linguistic review,,,Heute lernen wir: süß.,Today we learn: Sweet.,source-imported; linguistic details pending
+src-11-061,sauer,Sour,food,pending linguistic review,,,Heute lernen wir: sauer.,Today we learn: Sour.,source-imported; linguistic details pending
+src-11-062,frisch,Fresh,food,pending linguistic review,,,Heute lernen wir: frisch.,Today we learn: Fresh.,source-imported; linguistic details pending
+src-11-063,satt,Full (after eating),food,pending linguistic review,,,Heute lernen wir: satt.,Today we learn: Full (after eating).,source-imported; linguistic details pending
+src-11-064,hungrig,Hungry,food,pending linguistic review,,,Heute lernen wir: hungrig.,Today we learn: Hungry.,source-imported; linguistic details pending
+src-11-065,durstig,Thirsty,food,pending linguistic review,,,Heute lernen wir: durstig.,Today we learn: Thirsty.,source-imported; linguistic details pending
+a1-12-001,das Haus,House,home,noun,das,,Das Wort heute ist: das Haus.,Today's word is: House.,source-imported; linguistic details pending
+a1-12-002,die Wohnung,Apartment,home,noun,die,,Das Wort heute ist: die Wohnung.,Today's word is: Apartment.,source-imported; linguistic details pending
+src-12-003,das Zimmer,Room,home,noun,das,,Das Wort heute ist: das Zimmer.,Today's word is: Room.,source-imported; linguistic details pending
+src-12-004,das Wohnzimmer,Living room,home,noun,das,,Das Wort heute ist: das Wohnzimmer.,Today's word is: Living room.,source-imported; linguistic details pending
+src-12-005,das Schlafzimmer,Bedroom,home,noun,das,,Das Wort heute ist: das Schlafzimmer.,Today's word is: Bedroom.,source-imported; linguistic details pending
+src-12-006,das Kinderzimmer,Children's room,home,noun,das,,Das Wort heute ist: das Kinderzimmer.,Today's word is: Children's room.,source-imported; linguistic details pending
+src-12-007,die Küche,Kitchen,home,noun,die,,Das Wort heute ist: die Küche.,Today's word is: Kitchen.,source-imported; linguistic details pending
+src-12-008,das Bad,Bathroom,home,noun,das,,Das Wort heute ist: das Bad.,Today's word is: Bathroom.,source-imported; linguistic details pending
+src-12-009,die Toilette,Toilet,home,noun,die,,Das Wort heute ist: die Toilette.,Today's word is: Toilet.,source-imported; linguistic details pending
+src-12-010,der Balkon,Balcony,home,noun,der,,Das Wort heute ist: der Balkon.,Today's word is: Balcony.,source-imported; linguistic details pending
+src-12-011,der Garten,Garden,home,noun,der,,Das Wort heute ist: der Garten.,Today's word is: Garden.,source-imported; linguistic details pending
+src-12-012,die Garage,Garage,home,noun,die,,Das Wort heute ist: die Garage.,Today's word is: Garage.,source-imported; linguistic details pending
+src-12-013,der Keller,Basement,home,noun,der,,Das Wort heute ist: der Keller.,Today's word is: Basement.,source-imported; linguistic details pending
+src-12-014,der Flur,Hallway,home,noun,der,,Das Wort heute ist: der Flur.,Today's word is: Hallway.,source-imported; linguistic details pending
+src-12-015,die Tür,Door,home,noun,die,,Das Wort heute ist: die Tür.,Today's word is: Door.,source-imported; linguistic details pending
+src-12-016,das Fenster,Window,home,noun,das,,Das Wort heute ist: das Fenster.,Today's word is: Window.,source-imported; linguistic details pending
+src-12-017,die Wand,Wall,home,noun,die,,Das Wort heute ist: die Wand.,Today's word is: Wall.,source-imported; linguistic details pending
+src-12-018,der Boden,Floor / ground,home,noun,der,,Das Wort heute ist: der Boden.,Today's word is: Floor / ground.,source-imported; linguistic details pending
+src-12-019,das Dach,Roof,home,noun,das,,Das Wort heute ist: das Dach.,Today's word is: Roof.,source-imported; linguistic details pending
+src-12-020,die Treppe,Stairs,home,noun,die,,Das Wort heute ist: die Treppe.,Today's word is: Stairs.,source-imported; linguistic details pending
+src-12-021,der Aufzug,Lift,home,noun,der,,Das Wort heute ist: der Aufzug.,Today's word is: Lift.,source-imported; linguistic details pending
+src-12-022,das Stockwerk,Floor / storey,home,noun,das,,Das Wort heute ist: das Stockwerk.,Today's word is: Floor / storey.,source-imported; linguistic details pending
+a1-12-003,der Tisch,Table,home,noun,der,,Das Wort heute ist: der Tisch.,Today's word is: Table.,source-imported; linguistic details pending
+src-12-024,der Stuhl,Chair,home,noun,der,,Das Wort heute ist: der Stuhl.,Today's word is: Chair.,source-imported; linguistic details pending
+a1-12-004,das Bett,Bed,home,noun,das,,Das Wort heute ist: das Bett.,Today's word is: Bed.,source-imported; linguistic details pending
+src-12-026,der Schrank,Cupboard / wardrobe,home,noun,der,,Das Wort heute ist: der Schrank.,Today's word is: Cupboard / wardrobe.,source-imported; linguistic details pending
+src-12-027,das Sofa,Sofa,home,noun,das,,Das Wort heute ist: das Sofa.,Today's word is: Sofa.,source-imported; linguistic details pending
+src-12-028,die Lampe,Lamp,home,noun,die,,Das Wort heute ist: die Lampe.,Today's word is: Lamp.,source-imported; linguistic details pending
+src-12-029,das Licht,Light,home,noun,das,,Das Wort heute ist: das Licht.,Today's word is: Light.,source-imported; linguistic details pending
+src-12-030,der Schlüssel,Key,home,noun,der,,Das Wort heute ist: der Schlüssel.,Today's word is: Key.,source-imported; linguistic details pending
+a1-12-005,der Kühlschrank,Refrigerator,home,noun,der,,Das Wort heute ist: der Kühlschrank.,Today's word is: Refrigerator.,source-imported; linguistic details pending
+src-12-032,der Herd,Stove,home,noun,der,,Das Wort heute ist: der Herd.,Today's word is: Stove.,source-imported; linguistic details pending
+src-12-033,die Waschmaschine,Washing machine,home,noun,die,,Das Wort heute ist: die Waschmaschine.,Today's word is: Washing machine.,source-imported; linguistic details pending
+src-12-034,der Fernseher,Television,home,noun,der,,Das Wort heute ist: der Fernseher.,Today's word is: Television.,source-imported; linguistic details pending
+src-12-035,die Dusche,Shower,home,noun,die,,Das Wort heute ist: die Dusche.,Today's word is: Shower.,source-imported; linguistic details pending
+src-12-036,die Heizung,Heating,home,noun,die,,Das Wort heute ist: die Heizung.,Today's word is: Heating.,source-imported; linguistic details pending
+src-12-037,die Möbel,Furniture,home,noun,die,,Das Wort heute ist: die Möbel.,Today's word is: Furniture.,source-imported; linguistic details pending
+src-12-038,die Miete,Rent,home,noun,die,,Das Wort heute ist: die Miete.,Today's word is: Rent.,source-imported; linguistic details pending
+src-12-039,der Vermieter,Landlord,home,noun,der,,Das Wort heute ist: der Vermieter.,Today's word is: Landlord.,source-imported; linguistic details pending
+src-12-040,der Mieter,Tenant,home,noun,der,,Das Wort heute ist: der Mieter.,Today's word is: Tenant.,source-imported; linguistic details pending
+src-12-041,der Eingang,Entrance,home,noun,der,,Das Wort heute ist: der Eingang.,Today's word is: Entrance.,source-imported; linguistic details pending
+src-12-042,der Ausgang,Exit,home,noun,der,,Das Wort heute ist: der Ausgang.,Today's word is: Exit.,source-imported; linguistic details pending
+src-12-043,zu Hause,At home,home,pending linguistic review,,,Heute lernen wir: zu Hause.,Today we learn: At home.,source-imported; linguistic details pending
+src-12-044,nach Hause,Towards home,home,pending linguistic review,,,Heute lernen wir: nach Hause.,Today we learn: Towards home.,source-imported; linguistic details pending
+src-13-001,das Geschäft,Shop / business,shopping,noun,das,,Das Wort heute ist: das Geschäft.,Today's word is: Shop / business.,source-imported; linguistic details pending
+src-13-002,der Laden,Shop,shopping,noun,der,,Das Wort heute ist: der Laden.,Today's word is: Shop.,source-imported; linguistic details pending
+src-13-003,der Supermarkt,Supermarket,shopping,noun,der,,Das Wort heute ist: der Supermarkt.,Today's word is: Supermarket.,source-imported; linguistic details pending
+src-13-004,der Markt,Market,shopping,noun,der,,Das Wort heute ist: der Markt.,Today's word is: Market.,source-imported; linguistic details pending
+src-13-005,das Kaufhaus,Department store,shopping,noun,das,,Das Wort heute ist: das Kaufhaus.,Today's word is: Department store.,source-imported; linguistic details pending
+src-13-006,die Kasse,Checkout,shopping,noun,die,,Das Wort heute ist: die Kasse.,Today's word is: Checkout.,source-imported; linguistic details pending
+src-13-007,der Kunde,Customer,shopping,noun,der,,Das Wort heute ist: der Kunde.,Today's word is: Customer.,source-imported; linguistic details pending
+src-13-008,der Verkäufer,Salesperson,shopping,noun,der,,Das Wort heute ist: der Verkäufer.,Today's word is: Salesperson.,source-imported; linguistic details pending
+src-13-009,das Geld,Money,shopping,noun,das,,Das Wort heute ist: das Geld.,Today's word is: Money.,source-imported; linguistic details pending
+a1-13-001,der Euro,Euro,shopping,noun,der,,Das Wort heute ist: der Euro.,Today's word is: Euro.,source-imported; linguistic details pending
+src-13-011,der Cent,Cent,shopping,noun,der,,Das Wort heute ist: der Cent.,Today's word is: Cent.,source-imported; linguistic details pending
+a1-13-002,der Preis,Price,shopping,noun,der,,Das Wort heute ist: der Preis.,Today's word is: Price.,source-imported; linguistic details pending
+src-13-013,das Angebot,Offer,shopping,noun,das,,Das Wort heute ist: das Angebot.,Today's word is: Offer.,source-imported; linguistic details pending
+src-13-014,die Kreditkarte,Credit card,shopping,noun,die,,Das Wort heute ist: die Kreditkarte.,Today's word is: Credit card.,source-imported; linguistic details pending
+src-13-015,die Bank,Bank,shopping,noun,die,,Das Wort heute ist: die Bank.,Today's word is: Bank.,source-imported; linguistic details pending
+src-13-016,das Konto,Bank account,shopping,noun,das,,Das Wort heute ist: das Konto.,Today's word is: Bank account.,source-imported; linguistic details pending
+src-13-017,der Geldautomat,ATM,shopping,noun,der,,Das Wort heute ist: der Geldautomat.,Today's word is: ATM.,source-imported; linguistic details pending
+src-13-018,die Tasche,Bag,shopping,noun,die,,Das Wort heute ist: die Tasche.,Today's word is: Bag.,source-imported; linguistic details pending
+src-13-019,die Tüte,Carrier bag,shopping,noun,die,,Das Wort heute ist: die Tüte.,Today's word is: Carrier bag.,source-imported; linguistic details pending
+src-13-020,das Stück,Piece,shopping,noun,das,,Das Wort heute ist: das Stück.,Today's word is: Piece.,source-imported; linguistic details pending
+src-13-021,das Kilo,Kilogram,shopping,noun,das,,Das Wort heute ist: das Kilo.,Today's word is: Kilogram.,source-imported; linguistic details pending
+src-13-022,das Gramm,Gram,shopping,noun,das,,Das Wort heute ist: das Gramm.,Today's word is: Gram.,source-imported; linguistic details pending
+src-13-023,der Liter,Litre,shopping,noun,der,,Das Wort heute ist: der Liter.,Today's word is: Litre.,source-imported; linguistic details pending
+src-13-024,teuer,Expensive,shopping,pending linguistic review,,,Heute lernen wir: teuer.,Today we learn: Expensive.,source-imported; linguistic details pending
+a1-13-005,billig,Cheap,shopping,pending linguistic review,,,Heute lernen wir: billig.,Today we learn: Cheap.,source-imported; linguistic details pending
+src-13-026,günstig,Affordable,shopping,pending linguistic review,,,Heute lernen wir: günstig.,Today we learn: Affordable.,source-imported; linguistic details pending
+src-13-027,kostenlos,Free of charge,shopping,pending linguistic review,,,Heute lernen wir: kostenlos.,Today we learn: Free of charge.,source-imported; linguistic details pending
+src-13-028,offen,Open,shopping,pending linguistic review,,,Heute lernen wir: offen.,Today we learn: Open.,source-imported; linguistic details pending
+src-13-029,geschlossen,Closed,shopping,pending linguistic review,,,Heute lernen wir: geschlossen.,Today we learn: Closed.,source-imported; linguistic details pending
+src-13-030,bar,In cash,shopping,pending linguistic review,,,Heute lernen wir: bar.,Today we learn: In cash.,source-imported; linguistic details pending
+src-13-031,zusammen,Together,shopping,pending linguistic review,,,Heute lernen wir: zusammen.,Today we learn: Together.,source-imported; linguistic details pending
+src-13-032,getrennt,Separately,shopping,pending linguistic review,,,Heute lernen wir: getrennt.,Today we learn: Separately.,source-imported; linguistic details pending
+src-13-033,die Öffnungszeiten,Opening hours,shopping,noun,die,,Das Wort heute ist: die Öffnungszeiten.,Today's word is: Opening hours.,source-imported; linguistic details pending
+src-14-001,die Kleidung,Clothing,clothes,noun,die,,Das Wort heute ist: die Kleidung.,Today's word is: Clothing.,source-imported; linguistic details pending
+a1-14-002,die Hose,Trousers,clothes,noun,die,,Das Wort heute ist: die Hose.,Today's word is: Trousers.,source-imported; linguistic details pending
+a1-14-003,das Hemd,Shirt,clothes,noun,das,,Das Wort heute ist: das Hemd.,Today's word is: Shirt.,source-imported; linguistic details pending
+src-14-004,das T-Shirt,T-shirt,clothes,noun,das,,Das Wort heute ist: das T-Shirt.,Today's word is: T-shirt.,source-imported; linguistic details pending
+a1-14-001,die Jacke,Jacket,clothes,noun,die,,Das Wort heute ist: die Jacke.,Today's word is: Jacket.,source-imported; linguistic details pending
+src-14-006,der Mantel,Coat,clothes,noun,der,,Das Wort heute ist: der Mantel.,Today's word is: Coat.,source-imported; linguistic details pending
+src-14-007,der Pullover,Sweater,clothes,noun,der,,Das Wort heute ist: der Pullover.,Today's word is: Sweater.,source-imported; linguistic details pending
+src-14-008,das Kleid,Dress,clothes,noun,das,,Das Wort heute ist: das Kleid.,Today's word is: Dress.,source-imported; linguistic details pending
+src-14-009,der Rock,Skirt,clothes,noun,der,,Das Wort heute ist: der Rock.,Today's word is: Skirt.,source-imported; linguistic details pending
+src-14-010,der Schuh,Shoe,clothes,noun,der,,Das Wort heute ist: der Schuh.,Today's word is: Shoe.,source-imported; linguistic details pending
+src-14-011,die Socke,Sock,clothes,noun,die,,Das Wort heute ist: die Socke.,Today's word is: Sock.,source-imported; linguistic details pending
+src-14-012,der Hut,Hat,clothes,noun,der,,Das Wort heute ist: der Hut.,Today's word is: Hat.,source-imported; linguistic details pending
+src-14-013,die Mütze,Cap,clothes,noun,die,,Das Wort heute ist: die Mütze.,Today's word is: Cap.,source-imported; linguistic details pending
+src-14-014,der Schal,Scarf,clothes,noun,der,,Das Wort heute ist: der Schal.,Today's word is: Scarf.,source-imported; linguistic details pending
+src-14-015,die Brille,Glasses,clothes,noun,die,,Das Wort heute ist: die Brille.,Today's word is: Glasses.,source-imported; linguistic details pending
+src-14-016,die Größe,Size,clothes,noun,die,,Das Wort heute ist: die Größe.,Today's word is: Size.,source-imported; linguistic details pending
+src-14-017,die Farbe,Colour,clothes,noun,die,,Das Wort heute ist: die Farbe.,Today's word is: Colour.,source-imported; linguistic details pending
+a1-14-004,rot,Red,clothes,pending linguistic review,,,Heute lernen wir: rot.,Today we learn: Red.,source-imported; linguistic details pending
+a1-14-005,blau,Blue,clothes,pending linguistic review,,,Heute lernen wir: blau.,Today we learn: Blue.,source-imported; linguistic details pending
+src-14-020,grün,Green,clothes,pending linguistic review,,,Heute lernen wir: grün.,Today we learn: Green.,source-imported; linguistic details pending
+src-14-021,gelb,Yellow,clothes,pending linguistic review,,,Heute lernen wir: gelb.,Today we learn: Yellow.,source-imported; linguistic details pending
+src-14-022,schwarz,Black,clothes,pending linguistic review,,,Heute lernen wir: schwarz.,Today we learn: Black.,source-imported; linguistic details pending
+src-14-023,weiß,White,clothes,pending linguistic review,,,Heute lernen wir: weiß.,Today we learn: White.,source-imported; linguistic details pending
+src-14-024,grau,Grey,clothes,pending linguistic review,,,Heute lernen wir: grau.,Today we learn: Grey.,source-imported; linguistic details pending
+src-14-025,braun,Brown,clothes,pending linguistic review,,,Heute lernen wir: braun.,Today we learn: Brown.,source-imported; linguistic details pending
+src-14-026,orange,Orange,clothes,pending linguistic review,,,Heute lernen wir: orange.,Today we learn: Orange.,source-imported; linguistic details pending
+src-14-027,rosa,Pink,clothes,pending linguistic review,,,Heute lernen wir: rosa.,Today we learn: Pink.,source-imported; linguistic details pending
+src-14-028,lila,Purple,clothes,pending linguistic review,,,Heute lernen wir: lila.,Today we learn: Purple.,source-imported; linguistic details pending
+src-14-029,bunt,Colourful,clothes,pending linguistic review,,,Heute lernen wir: bunt.,Today we learn: Colourful.,source-imported; linguistic details pending
+src-14-030,hell,Light / bright,clothes,pending linguistic review,,,Heute lernen wir: hell.,Today we learn: Light / bright.,source-imported; linguistic details pending
+src-14-031,dunkel,Dark,clothes,pending linguistic review,,,Heute lernen wir: dunkel.,Today we learn: Dark.,source-imported; linguistic details pending
+src-15-001,die Reise,Journey,travel,noun,die,,Das Wort heute ist: die Reise.,Today's word is: Journey.,source-imported; linguistic details pending
+src-15-002,der Urlaub,Holiday,travel,noun,der,,Das Wort heute ist: der Urlaub.,Today's word is: Holiday.,source-imported; linguistic details pending
+src-15-003,die Ferien,Holidays,travel,noun,die,,Das Wort heute ist: die Ferien.,Today's word is: Holidays.,source-imported; linguistic details pending
+a1-15-002,der Bahnhof,Railway station,travel,noun,der,,Das Wort heute ist: der Bahnhof.,Today's word is: Railway station.,source-imported; linguistic details pending
+src-15-005,der Flughafen,Airport,travel,noun,der,,Das Wort heute ist: der Flughafen.,Today's word is: Airport.,source-imported; linguistic details pending
+src-15-006,die Haltestelle,Bus/tram stop,travel,noun,die,,Das Wort heute ist: die Haltestelle.,Today's word is: Bus/tram stop.,source-imported; linguistic details pending
+a1-15-001,der Zug,Train,travel,noun,der,,Das Wort heute ist: der Zug.,Today's word is: Train.,source-imported; linguistic details pending
+a1-15-003,der Bus,Bus,travel,noun,der,,Das Wort heute ist: der Bus.,Today's word is: Bus.,source-imported; linguistic details pending
+src-15-009,die Straßenbahn,Tram,travel,noun,die,,Das Wort heute ist: die Straßenbahn.,Today's word is: Tram.,source-imported; linguistic details pending
+src-15-010,die U-Bahn,Underground train,travel,noun,die,,Das Wort heute ist: die U-Bahn.,Today's word is: Underground train.,source-imported; linguistic details pending
+src-15-011,die S-Bahn,Suburban train,travel,noun,die,,Das Wort heute ist: die S-Bahn.,Today's word is: Suburban train.,source-imported; linguistic details pending
+src-15-012,das Auto,Car,travel,noun,das,,Das Wort heute ist: das Auto.,Today's word is: Car.,source-imported; linguistic details pending
+src-15-013,das Taxi,Taxi,travel,noun,das,,Das Wort heute ist: das Taxi.,Today's word is: Taxi.,source-imported; linguistic details pending
+src-15-014,das Fahrrad,Bicycle,travel,noun,das,,Das Wort heute ist: das Fahrrad.,Today's word is: Bicycle.,source-imported; linguistic details pending
+src-15-015,das Flugzeug,Aeroplane,travel,noun,das,,Das Wort heute ist: das Flugzeug.,Today's word is: Aeroplane.,source-imported; linguistic details pending
+src-15-016,das Schiff,Ship,travel,noun,das,,Das Wort heute ist: das Schiff.,Today's word is: Ship.,source-imported; linguistic details pending
+src-15-017,das Motorrad,Motorcycle,travel,noun,das,,Das Wort heute ist: das Motorrad.,Today's word is: Motorcycle.,source-imported; linguistic details pending
+a1-15-004,die Fahrkarte,Transport ticket,travel,noun,die,,Das Wort heute ist: die Fahrkarte.,Today's word is: Transport ticket.,source-imported; linguistic details pending
+src-15-019,das Ticket,Ticket,travel,noun,das,,Das Wort heute ist: das Ticket.,Today's word is: Ticket.,source-imported; linguistic details pending
+src-15-020,der Fahrplan,Timetable,travel,noun,der,,Das Wort heute ist: der Fahrplan.,Today's word is: Timetable.,source-imported; linguistic details pending
+src-15-021,das Gleis,Railway track / platform number,travel,noun,das,,Das Wort heute ist: das Gleis.,Today's word is: Railway track / platform number.,source-imported; linguistic details pending
+src-15-022,die Abfahrt,Departure,travel,noun,die,,Das Wort heute ist: die Abfahrt.,Today's word is: Departure.,source-imported; linguistic details pending
+src-15-023,die Ankunft,Arrival,travel,noun,die,,Das Wort heute ist: die Ankunft.,Today's word is: Arrival.,source-imported; linguistic details pending
+src-15-024,die Verspätung,Delay,travel,noun,die,,Das Wort heute ist: die Verspätung.,Today's word is: Delay.,source-imported; linguistic details pending
+src-15-025,der Verkehr,Traffic,travel,noun,der,,Das Wort heute ist: der Verkehr.,Today's word is: Traffic.,source-imported; linguistic details pending
+src-15-026,der Führerschein,Driving licence,travel,noun,der,,Das Wort heute ist: der Führerschein.,Today's word is: Driving licence.,source-imported; linguistic details pending
+src-15-027,der Parkplatz,Parking space,travel,noun,der,,Das Wort heute ist: der Parkplatz.,Today's word is: Parking space.,source-imported; linguistic details pending
+src-15-028,die Tankstelle,Petrol station,travel,noun,die,,Das Wort heute ist: die Tankstelle.,Today's word is: Petrol station.,source-imported; linguistic details pending
+src-15-029,die Ampel,Traffic light,travel,noun,die,,Das Wort heute ist: die Ampel.,Today's word is: Traffic light.,source-imported; linguistic details pending
+src-15-030,der Weg,Way / path,travel,noun,der,,Das Wort heute ist: der Weg.,Today's word is: Way / path.,source-imported; linguistic details pending
+src-15-031,die Kreuzung,Intersection,travel,noun,die,,Das Wort heute ist: die Kreuzung.,Today's word is: Intersection.,source-imported; linguistic details pending
+src-15-032,die Ecke,Corner,travel,noun,die,,Das Wort heute ist: die Ecke.,Today's word is: Corner.,source-imported; linguistic details pending
+src-15-033,die Richtung,Direction,travel,noun,die,,Das Wort heute ist: die Richtung.,Today's word is: Direction.,source-imported; linguistic details pending
+src-15-034,der Stadtplan,City map,travel,noun,der,,Das Wort heute ist: der Stadtplan.,Today's word is: City map.,source-imported; linguistic details pending
+src-15-035,die Information,Information,travel,noun,die,,Das Wort heute ist: die Information.,Today's word is: Information.,source-imported; linguistic details pending
+src-15-036,das Hotel,Hotel,travel,noun,das,,Das Wort heute ist: das Hotel.,Today's word is: Hotel.,source-imported; linguistic details pending
+src-15-037,die Rezeption,Reception,travel,noun,die,,Das Wort heute ist: die Rezeption.,Today's word is: Reception.,source-imported; linguistic details pending
+src-15-038,der Pass,Passport,travel,noun,der,,Das Wort heute ist: der Pass.,Today's word is: Passport.,source-imported; linguistic details pending
+src-15-039,der Ausweis,ID card,travel,noun,der,,Das Wort heute ist: der Ausweis.,Today's word is: ID card.,source-imported; linguistic details pending
+src-15-040,der Koffer,Suitcase,travel,noun,der,,Das Wort heute ist: der Koffer.,Today's word is: Suitcase.,source-imported; linguistic details pending
+src-15-041,das Gepäck,Luggage,travel,noun,das,,Das Wort heute ist: das Gepäck.,Today's word is: Luggage.,source-imported; linguistic details pending
+src-15-042,der Rucksack,Backpack,travel,noun,der,,Das Wort heute ist: der Rucksack.,Today's word is: Backpack.,source-imported; linguistic details pending
+src-15-043,links,Left,travel,pending linguistic review,,,Heute lernen wir: links.,Today we learn: Left.,source-imported; linguistic details pending
+src-15-044,rechts,Right,travel,pending linguistic review,,,Heute lernen wir: rechts.,Today we learn: Right.,source-imported; linguistic details pending
+src-15-045,geradeaus,Straight ahead,travel,pending linguistic review,,,Heute lernen wir: geradeaus.,Today we learn: Straight ahead.,source-imported; linguistic details pending
+src-15-046,zurück,Back,travel,pending linguistic review,,,Heute lernen wir: zurück.,Today we learn: Back.,source-imported; linguistic details pending
+src-15-047,zu Fuß,On foot,travel,pending linguistic review,,,Heute lernen wir: zu Fuß.,Today we learn: On foot.,source-imported; linguistic details pending
+src-15-048,unterwegs,On the way,travel,pending linguistic review,,,Heute lernen wir: unterwegs.,Today we learn: On the way.,source-imported; linguistic details pending
+src-15-049,nah,Near,travel,pending linguistic review,,,Heute lernen wir: nah.,Today we learn: Near.,source-imported; linguistic details pending
+src-15-050,weit,Far,travel,pending linguistic review,,,Heute lernen wir: weit.,Today we learn: Far.,source-imported; linguistic details pending
+src-15-051,einfach,One-way / simple,travel,pending linguistic review,,,Heute lernen wir: einfach.,Today we learn: One-way / simple.,source-imported; linguistic details pending
+src-15-052,hin und zurück,Round trip,travel,pending linguistic review,,,Heute lernen wir: hin und zurück.,Today we learn: Round trip.,source-imported; linguistic details pending
+a1-16-001,die Schule,School,education,noun,die,,Das Wort heute ist: die Schule.,Today's word is: School.,source-imported; linguistic details pending
+src-16-002,der Kindergarten,Kindergarten,education,noun,der,,Das Wort heute ist: der Kindergarten.,Today's word is: Kindergarten.,source-imported; linguistic details pending
+src-16-003,die Universität,University,education,noun,die,,Das Wort heute ist: die Universität.,Today's word is: University.,source-imported; linguistic details pending
+src-16-004,die Hochschule,Higher education institution,education,noun,die,,Das Wort heute ist: die Hochschule.,Today's word is: Higher education institution.,source-imported; linguistic details pending
+src-16-005,der Kurs,Course,education,noun,der,,Das Wort heute ist: der Kurs.,Today's word is: Course.,source-imported; linguistic details pending
+src-16-006,der Deutschkurs,German course,education,noun,der,,Das Wort heute ist: der Deutschkurs.,Today's word is: German course.,source-imported; linguistic details pending
+src-16-007,der Unterricht,Lesson / instruction,education,noun,der,,Das Wort heute ist: der Unterricht.,Today's word is: Lesson / instruction.,source-imported; linguistic details pending
+src-16-008,die Klasse,Class,education,noun,die,,Das Wort heute ist: die Klasse.,Today's word is: Class.,source-imported; linguistic details pending
+a1-16-002,der Lehrer,Male teacher,education,noun,der,,Das Wort heute ist: der Lehrer.,Today's word is: Male teacher.,source-imported; linguistic details pending
+a1-16-003,die Lehrerin,Female teacher,education,noun,die,,Das Wort heute ist: die Lehrerin.,Today's word is: Female teacher.,source-imported; linguistic details pending
+src-16-011,der Schüler,School student,education,noun,der,,Das Wort heute ist: der Schüler.,Today's word is: School student.,source-imported; linguistic details pending
+src-16-012,der Student,University student,education,noun,der,,Das Wort heute ist: der Student.,Today's word is: University student.,source-imported; linguistic details pending
+src-16-013,die Prüfung,Examination,education,noun,die,,Das Wort heute ist: die Prüfung.,Today's word is: Examination.,source-imported; linguistic details pending
+a1-16-005,die Aufgabe,Task,education,noun,die,,Das Wort heute ist: die Aufgabe.,Today's word is: Task.,source-imported; linguistic details pending
+src-16-015,die Hausaufgabe,Homework,education,noun,die,,Das Wort heute ist: die Hausaufgabe.,Today's word is: Homework.,source-imported; linguistic details pending
+src-16-016,die Übung,Exercise,education,noun,die,,Das Wort heute ist: die Übung.,Today's word is: Exercise.,source-imported; linguistic details pending
+src-16-017,die Frage,Question,education,noun,die,,Das Wort heute ist: die Frage.,Today's word is: Question.,source-imported; linguistic details pending
+src-16-018,die Antwort,Answer,education,noun,die,,Das Wort heute ist: die Antwort.,Today's word is: Answer.,source-imported; linguistic details pending
+src-16-019,das Beispiel,Example,education,noun,das,,Das Wort heute ist: das Beispiel.,Today's word is: Example.,source-imported; linguistic details pending
+src-16-020,das Buch,Book,education,noun,das,,Das Wort heute ist: das Buch.,Today's word is: Book.,source-imported; linguistic details pending
+src-16-021,das Heft,Notebook,education,noun,das,,Das Wort heute ist: das Heft.,Today's word is: Notebook.,source-imported; linguistic details pending
+src-16-022,das Papier,Paper,education,noun,das,,Das Wort heute ist: das Papier.,Today's word is: Paper.,source-imported; linguistic details pending
+src-16-023,der Stift,Pen,education,noun,der,,Das Wort heute ist: der Stift.,Today's word is: Pen.,source-imported; linguistic details pending
+src-16-024,der Bleistift,Pencil,education,noun,der,,Das Wort heute ist: der Bleistift.,Today's word is: Pencil.,source-imported; linguistic details pending
+src-16-025,das Wort,Word,education,noun,das,,Das Wort heute ist: das Wort.,Today's word is: Word.,source-imported; linguistic details pending
+src-16-026,der Satz,Sentence,education,noun,der,,Das Wort heute ist: der Satz.,Today's word is: Sentence.,source-imported; linguistic details pending
+src-16-027,der Text,Text,education,noun,der,,Das Wort heute ist: der Text.,Today's word is: Text.,source-imported; linguistic details pending
+src-16-028,der Buchstabe,Letter of the alphabet,education,noun,der,,Das Wort heute ist: der Buchstabe.,Today's word is: Letter of the alphabet.,source-imported; linguistic details pending
+src-16-029,die Nummer,Number,education,noun,die,,Das Wort heute ist: die Nummer.,Today's word is: Number.,source-imported; linguistic details pending
+src-16-030,die Seite,Page,education,noun,die,,Das Wort heute ist: die Seite.,Today's word is: Page.,source-imported; linguistic details pending
+src-16-031,die Pause,Break,education,noun,die,,Das Wort heute ist: die Pause.,Today's word is: Break.,source-imported; linguistic details pending
+src-16-032,die Gruppe,Group,education,noun,die,,Das Wort heute ist: die Gruppe.,Today's word is: Group.,source-imported; linguistic details pending
+src-16-033,der Fehler,Mistake,education,noun,der,,Das Wort heute ist: der Fehler.,Today's word is: Mistake.,source-imported; linguistic details pending
+src-16-034,richtig,Correct,education,pending linguistic review,,,Heute lernen wir: richtig.,Today we learn: Correct.,source-imported; linguistic details pending
+src-16-035,falsch,Wrong,education,pending linguistic review,,,Heute lernen wir: falsch.,Today we learn: Wrong.,source-imported; linguistic details pending
+a1-17-001,die Arbeit,Work,work,noun,die,,Das Wort heute ist: die Arbeit.,Today's word is: Work.,source-imported; linguistic details pending
+src-17-002,der Arbeitsplatz,Workplace,work,noun,der,,Das Wort heute ist: der Arbeitsplatz.,Today's word is: Workplace.,source-imported; linguistic details pending
+src-17-003,die Firma,Company,work,noun,die,,Das Wort heute ist: die Firma.,Today's word is: Company.,source-imported; linguistic details pending
+src-17-004,das Büro,Office,work,noun,das,,Das Wort heute ist: das Büro.,Today's word is: Office.,source-imported; linguistic details pending
+src-17-005,der Chef,Boss,work,noun,der,,Das Wort heute ist: der Chef.,Today's word is: Boss.,source-imported; linguistic details pending
+src-17-006,die Chefin,Female boss,work,noun,die,,Das Wort heute ist: die Chefin.,Today's word is: Female boss.,source-imported; linguistic details pending
+src-17-007,der Job,Job,work,noun,der,,Das Wort heute ist: der Job.,Today's word is: Job.,source-imported; linguistic details pending
+src-17-008,der Mitarbeiter,Employee,work,noun,der,,Das Wort heute ist: der Mitarbeiter.,Today's word is: Employee.,source-imported; linguistic details pending
+src-17-009,der Arbeiter,Worker,work,noun,der,,Das Wort heute ist: der Arbeiter.,Today's word is: Worker.,source-imported; linguistic details pending
+a1-17-003,der Arzt,Doctor,work,noun,der,,Das Wort heute ist: der Arzt.,Today's word is: Doctor.,source-imported; linguistic details pending
+src-17-011,die Ärztin,Female doctor,work,noun,die,,Das Wort heute ist: die Ärztin.,Today's word is: Female doctor.,source-imported; linguistic details pending
+src-17-012,der Ingenieur,Engineer,work,noun,der,,Das Wort heute ist: der Ingenieur.,Today's word is: Engineer.,source-imported; linguistic details pending
+src-17-013,der Fahrer,Driver,work,noun,der,,Das Wort heute ist: der Fahrer.,Today's word is: Driver.,source-imported; linguistic details pending
+src-17-014,der Koch,Cook,work,noun,der,,Das Wort heute ist: der Koch.,Today's word is: Cook.,source-imported; linguistic details pending
+src-17-015,der Bäcker,Baker,work,noun,der,,Das Wort heute ist: der Bäcker.,Today's word is: Baker.,source-imported; linguistic details pending
+src-17-016,der Kellner,Waiter,work,noun,der,,Das Wort heute ist: der Kellner.,Today's word is: Waiter.,source-imported; linguistic details pending
+src-17-017,der Polizist,Police officer,work,noun,der,,Das Wort heute ist: der Polizist.,Today's word is: Police officer.,source-imported; linguistic details pending
+src-17-018,der Mechaniker,Mechanic,work,noun,der,,Das Wort heute ist: der Mechaniker.,Today's word is: Mechanic.,source-imported; linguistic details pending
+src-17-019,der Krankenpfleger,Nurse,work,noun,der,,Das Wort heute ist: der Krankenpfleger.,Today's word is: Nurse.,source-imported; linguistic details pending
+src-17-020,der Rentner,Pensioner,work,noun,der,,Das Wort heute ist: der Rentner.,Today's word is: Pensioner.,source-imported; linguistic details pending
+src-17-021,der Feierabend,End of working day,work,noun,der,,Das Wort heute ist: der Feierabend.,Today's word is: End of working day.,source-imported; linguistic details pending
+src-17-022,arbeitslos,Unemployed,work,pending linguistic review,,,Heute lernen wir: arbeitslos.,Today we learn: Unemployed.,source-imported; linguistic details pending
+src-17-023,berufstätig,Employed,work,pending linguistic review,,,Heute lernen wir: berufstätig.,Today we learn: Employed.,source-imported; linguistic details pending
+src-17-024,frei,Free / off work,work,pending linguistic review,,,Heute lernen wir: frei.,Today we learn: Free / off work.,source-imported; linguistic details pending
+src-17-025,fertig,Finished / ready,work,pending linguistic review,,,Heute lernen wir: fertig.,Today we learn: Finished / ready.,source-imported; linguistic details pending
+src-18-001,der Körper,Body,health,noun,der,,Das Wort heute ist: der Körper.,Today's word is: Body.,source-imported; linguistic details pending
+a1-18-001,der Kopf,Head,health,noun,der,,Das Wort heute ist: der Kopf.,Today's word is: Head.,source-imported; linguistic details pending
+src-18-003,das Gesicht,Face,health,noun,das,,Das Wort heute ist: das Gesicht.,Today's word is: Face.,source-imported; linguistic details pending
+src-18-004,das Haar,Hair,health,noun,das,,Das Wort heute ist: das Haar.,Today's word is: Hair.,source-imported; linguistic details pending
+src-18-005,das Auge,Eye,health,noun,das,,Das Wort heute ist: das Auge.,Today's word is: Eye.,source-imported; linguistic details pending
+src-18-006,das Ohr,Ear,health,noun,das,,Das Wort heute ist: das Ohr.,Today's word is: Ear.,source-imported; linguistic details pending
+src-18-007,die Nase,Nose,health,noun,die,,Das Wort heute ist: die Nase.,Today's word is: Nose.,source-imported; linguistic details pending
+src-18-008,der Mund,Mouth,health,noun,der,,Das Wort heute ist: der Mund.,Today's word is: Mouth.,source-imported; linguistic details pending
+src-18-009,der Zahn,Tooth,health,noun,der,,Das Wort heute ist: der Zahn.,Today's word is: Tooth.,source-imported; linguistic details pending
+src-18-010,der Hals,Neck / throat,health,noun,der,,Das Wort heute ist: der Hals.,Today's word is: Neck / throat.,source-imported; linguistic details pending
+src-18-011,die Schulter,Shoulder,health,noun,die,,Das Wort heute ist: die Schulter.,Today's word is: Shoulder.,source-imported; linguistic details pending
+src-18-012,der Arm,Arm,health,noun,der,,Das Wort heute ist: der Arm.,Today's word is: Arm.,source-imported; linguistic details pending
+a1-18-002,die Hand,Hand,health,noun,die,,Das Wort heute ist: die Hand.,Today's word is: Hand.,source-imported; linguistic details pending
+src-18-014,der Finger,Finger,health,noun,der,,Das Wort heute ist: der Finger.,Today's word is: Finger.,source-imported; linguistic details pending
+a1-18-003,der Bauch,Stomach / belly,health,noun,der,,Das Wort heute ist: der Bauch.,Today's word is: Stomach / belly.,source-imported; linguistic details pending
+src-18-016,der Rücken,Back,health,noun,der,,Das Wort heute ist: der Rücken.,Today's word is: Back.,source-imported; linguistic details pending
+src-18-017,das Bein,Leg,health,noun,das,,Das Wort heute ist: das Bein.,Today's word is: Leg.,source-imported; linguistic details pending
+src-18-018,das Knie,Knee,health,noun,das,,Das Wort heute ist: das Knie.,Today's word is: Knee.,source-imported; linguistic details pending
+src-18-019,der Fuß,Foot,health,noun,der,,Das Wort heute ist: der Fuß.,Today's word is: Foot.,source-imported; linguistic details pending
+src-18-020,das Herz,Heart,health,noun,das,,Das Wort heute ist: das Herz.,Today's word is: Heart.,source-imported; linguistic details pending
+src-18-021,die Gesundheit,Health,health,noun,die,,Das Wort heute ist: die Gesundheit.,Today's word is: Health.,source-imported; linguistic details pending
+src-18-022,die Krankheit,Illness,health,noun,die,,Das Wort heute ist: die Krankheit.,Today's word is: Illness.,source-imported; linguistic details pending
+src-18-023,das Krankenhaus,Hospital,health,noun,das,,Das Wort heute ist: das Krankenhaus.,Today's word is: Hospital.,source-imported; linguistic details pending
+src-18-024,die Praxis,Medical practice,health,noun,die,,Das Wort heute ist: die Praxis.,Today's word is: Medical practice.,source-imported; linguistic details pending
+src-18-025,die Apotheke,Pharmacy,health,noun,die,,Das Wort heute ist: die Apotheke.,Today's word is: Pharmacy.,source-imported; linguistic details pending
+src-18-026,das Medikament,Medicine,health,noun,das,,Das Wort heute ist: das Medikament.,Today's word is: Medicine.,source-imported; linguistic details pending
+src-18-027,die Tablette,Tablet,health,noun,die,,Das Wort heute ist: die Tablette.,Today's word is: Tablet.,source-imported; linguistic details pending
+src-18-028,das Rezept,Prescription / recipe,health,noun,das,,Das Wort heute ist: das Rezept.,Today's word is: Prescription / recipe.,source-imported; linguistic details pending
+src-18-029,das Fieber,Fever,health,noun,das,,Das Wort heute ist: das Fieber.,Today's word is: Fever.,source-imported; linguistic details pending
+src-18-030,der Husten,Cough,health,noun,der,,Das Wort heute ist: der Husten.,Today's word is: Cough.,source-imported; linguistic details pending
+src-18-031,der Schnupfen,Runny nose,health,noun,der,,Das Wort heute ist: der Schnupfen.,Today's word is: Runny nose.,source-imported; linguistic details pending
+src-18-032,der Schmerz,Pain,health,noun,der,,Das Wort heute ist: der Schmerz.,Today's word is: Pain.,source-imported; linguistic details pending
+src-18-033,die Hilfe,Help,health,noun,die,,Das Wort heute ist: die Hilfe.,Today's word is: Help.,source-imported; linguistic details pending
+src-18-034,der Unfall,Accident,health,noun,der,,Das Wort heute ist: der Unfall.,Today's word is: Accident.,source-imported; linguistic details pending
+src-18-035,der Notfall,Emergency,health,noun,der,,Das Wort heute ist: der Notfall.,Today's word is: Emergency.,source-imported; linguistic details pending
+a1-18-005,gesund,Healthy,health,pending linguistic review,,,Heute lernen wir: gesund.,Today we learn: Healthy.,source-imported; linguistic details pending
+a1-18-004,krank,Sick,health,pending linguistic review,,,Heute lernen wir: krank.,Today we learn: Sick.,source-imported; linguistic details pending
+src-18-038,müde,Tired,health,pending linguistic review,,,Heute lernen wir: müde.,Today we learn: Tired.,source-imported; linguistic details pending
+src-18-039,besser,Better,health,pending linguistic review,,,Heute lernen wir: besser.,Today we learn: Better.,source-imported; linguistic details pending
+src-18-040,schlimm,Bad / serious,health,pending linguistic review,,,Heute lernen wir: schlimm.,Today we learn: Bad / serious.,source-imported; linguistic details pending
+a1-19-001,das Wetter,Weather,weather,noun,das,,Das Wort heute ist: das Wetter.,Today's word is: Weather.,source-imported; linguistic details pending
+a1-19-002,die Sonne,Sun,weather,noun,die,,Das Wort heute ist: die Sonne.,Today's word is: Sun.,source-imported; linguistic details pending
+a1-19-003,der Regen,Rain,weather,noun,der,,Das Wort heute ist: der Regen.,Today's word is: Rain.,source-imported; linguistic details pending
+src-19-004,der Schnee,Snow,weather,noun,der,,Das Wort heute ist: der Schnee.,Today's word is: Snow.,source-imported; linguistic details pending
+src-19-005,der Wind,Wind,weather,noun,der,,Das Wort heute ist: der Wind.,Today's word is: Wind.,source-imported; linguistic details pending
+src-19-006,die Wolke,Cloud,weather,noun,die,,Das Wort heute ist: die Wolke.,Today's word is: Cloud.,source-imported; linguistic details pending
+src-19-007,der Himmel,Sky,weather,noun,der,,Das Wort heute ist: der Himmel.,Today's word is: Sky.,source-imported; linguistic details pending
+src-19-008,die Luft,Air,weather,noun,die,,Das Wort heute ist: die Luft.,Today's word is: Air.,source-imported; linguistic details pending
+src-19-009,die Temperatur,Temperature,weather,noun,die,,Das Wort heute ist: die Temperatur.,Today's word is: Temperature.,source-imported; linguistic details pending
+src-19-010,das Grad,Degree,weather,noun,das,,Das Wort heute ist: das Grad.,Today's word is: Degree.,source-imported; linguistic details pending
+src-19-011,der Baum,Tree,weather,noun,der,,Das Wort heute ist: der Baum.,Today's word is: Tree.,source-imported; linguistic details pending
+src-19-012,die Blume,Flower,weather,noun,die,,Das Wort heute ist: die Blume.,Today's word is: Flower.,source-imported; linguistic details pending
+src-19-013,der Wald,Forest,weather,noun,der,,Das Wort heute ist: der Wald.,Today's word is: Forest.,source-imported; linguistic details pending
+src-19-014,der Berg,Mountain,weather,noun,der,,Das Wort heute ist: der Berg.,Today's word is: Mountain.,source-imported; linguistic details pending
+src-19-015,der See,Lake,weather,noun,der,,Das Wort heute ist: der See.,Today's word is: Lake.,source-imported; linguistic details pending
+src-19-016,die See,Sea,weather,noun,die,,Das Wort heute ist: die See.,Today's word is: Sea.,source-imported; linguistic details pending
+src-19-017,das Meer,Sea,weather,noun,das,,Das Wort heute ist: das Meer.,Today's word is: Sea.,source-imported; linguistic details pending
+src-19-018,der Fluss,River,weather,noun,der,,Das Wort heute ist: der Fluss.,Today's word is: River.,source-imported; linguistic details pending
+src-19-019,der Strand,Beach,weather,noun,der,,Das Wort heute ist: der Strand.,Today's word is: Beach.,source-imported; linguistic details pending
+src-19-020,das Tier,Animal,weather,noun,das,,Das Wort heute ist: das Tier.,Today's word is: Animal.,source-imported; linguistic details pending
+src-19-021,der Hund,Dog,weather,noun,der,,Das Wort heute ist: der Hund.,Today's word is: Dog.,source-imported; linguistic details pending
+src-19-022,die Katze,Cat,weather,noun,die,,Das Wort heute ist: die Katze.,Today's word is: Cat.,source-imported; linguistic details pending
+src-19-023,der Vogel,Bird,weather,noun,der,,Das Wort heute ist: der Vogel.,Today's word is: Bird.,source-imported; linguistic details pending
+a1-19-005,warm,Warm,weather,pending linguistic review,,,Heute lernen wir: warm.,Today we learn: Warm.,source-imported; linguistic details pending
+a1-19-004,kalt,Cold,weather,pending linguistic review,,,Heute lernen wir: kalt.,Today we learn: Cold.,source-imported; linguistic details pending
+src-19-026,heiß,Hot,weather,pending linguistic review,,,Heute lernen wir: heiß.,Today we learn: Hot.,source-imported; linguistic details pending
+src-19-027,kühl,Cool,weather,pending linguistic review,,,Heute lernen wir: kühl.,Today we learn: Cool.,source-imported; linguistic details pending
+src-19-028,sonnig,Sunny,weather,pending linguistic review,,,Heute lernen wir: sonnig.,Today we learn: Sunny.,source-imported; linguistic details pending
+src-19-029,windig,Windy,weather,pending linguistic review,,,Heute lernen wir: windig.,Today we learn: Windy.,source-imported; linguistic details pending
+src-19-030,nass,Wet,weather,pending linguistic review,,,Heute lernen wir: nass.,Today we learn: Wet.,source-imported; linguistic details pending
+src-19-031,trocken,Dry,weather,pending linguistic review,,,Heute lernen wir: trocken.,Today we learn: Dry.,source-imported; linguistic details pending
+src-20-001,die Freizeit,Free time,hobbies,noun,die,,Das Wort heute ist: die Freizeit.,Today's word is: Free time.,source-imported; linguistic details pending
+a1-20-001,das Hobby,Hobby,hobbies,noun,das,,Das Wort heute ist: das Hobby.,Today's word is: Hobby.,source-imported; linguistic details pending
+src-20-003,der Sport,Sport,hobbies,noun,der,,Das Wort heute ist: der Sport.,Today's word is: Sport.,source-imported; linguistic details pending
+src-20-004,der Fußball,Football,hobbies,noun,der,,Das Wort heute ist: der Fußball.,Today's word is: Football.,source-imported; linguistic details pending
+src-20-005,das Tennis,Tennis,hobbies,noun,das,,Das Wort heute ist: das Tennis.,Today's word is: Tennis.,source-imported; linguistic details pending
+src-20-006,das Spiel,Game,hobbies,noun,das,,Das Wort heute ist: das Spiel.,Today's word is: Game.,source-imported; linguistic details pending
+src-20-007,die Musik,Music,hobbies,noun,die,,Das Wort heute ist: die Musik.,Today's word is: Music.,source-imported; linguistic details pending
+src-20-008,das Lied,Song,hobbies,noun,das,,Das Wort heute ist: das Lied.,Today's word is: Song.,source-imported; linguistic details pending
+src-20-009,der Film,Film,hobbies,noun,der,,Das Wort heute ist: der Film.,Today's word is: Film.,source-imported; linguistic details pending
+src-20-010,das Kino,Cinema,hobbies,noun,das,,Das Wort heute ist: das Kino.,Today's word is: Cinema.,source-imported; linguistic details pending
+src-20-011,das Theater,Theatre,hobbies,noun,das,,Das Wort heute ist: das Theater.,Today's word is: Theatre.,source-imported; linguistic details pending
+src-20-012,das Museum,Museum,hobbies,noun,das,,Das Wort heute ist: das Museum.,Today's word is: Museum.,source-imported; linguistic details pending
+src-20-013,das Konzert,Concert,hobbies,noun,das,,Das Wort heute ist: das Konzert.,Today's word is: Concert.,source-imported; linguistic details pending
+src-20-014,das Schwimmbad,Swimming pool,hobbies,noun,das,,Das Wort heute ist: das Schwimmbad.,Today's word is: Swimming pool.,source-imported; linguistic details pending
+src-20-015,der Park,Park,hobbies,noun,der,,Das Wort heute ist: der Park.,Today's word is: Park.,source-imported; linguistic details pending
+src-20-016,das Foto,Photo,hobbies,noun,das,,Das Wort heute ist: das Foto.,Today's word is: Photo.,source-imported; linguistic details pending
+src-20-017,die Kamera,Camera,hobbies,noun,die,,Das Wort heute ist: die Kamera.,Today's word is: Camera.,source-imported; linguistic details pending
+src-20-018,das Fest,Festival / celebration,hobbies,noun,das,,Das Wort heute ist: das Fest.,Today's word is: Festival / celebration.,source-imported; linguistic details pending
+src-20-019,die Party,Party,hobbies,noun,die,,Das Wort heute ist: die Party.,Today's word is: Party.,source-imported; linguistic details pending
+src-20-020,die Einladung,Invitation,hobbies,noun,die,,Das Wort heute ist: die Einladung.,Today's word is: Invitation.,source-imported; linguistic details pending
+src-20-021,das Geschenk,Gift,hobbies,noun,das,,Das Wort heute ist: das Geschenk.,Today's word is: Gift.,source-imported; linguistic details pending
+src-20-022,der Spaß,Fun,hobbies,noun,der,,Das Wort heute ist: der Spaß.,Today's word is: Fun.,source-imported; linguistic details pending
+src-20-023,der Ausflug,Excursion,hobbies,noun,der,,Das Wort heute ist: der Ausflug.,Today's word is: Excursion.,source-imported; linguistic details pending
+src-20-024,der Spaziergang,Walk,hobbies,noun,der,,Das Wort heute ist: der Spaziergang.,Today's word is: Walk.,source-imported; linguistic details pending
+src-20-025,spazieren gehen,To go for a walk,hobbies,verb,,,Heute lernen wir: spazieren gehen.,Today we learn: To go for a walk.,source-imported; linguistic details pending
+src-20-026,fotografieren,To take photographs,hobbies,verb,,,Heute lernen wir: fotografieren.,Today we learn: To take photographs.,source-imported; linguistic details pending
+src-20-027,wandern,To hike,hobbies,verb,,,Heute lernen wir: wandern.,Today we learn: To hike.,source-imported; linguistic details pending
+src-21-001,das Telefon,Telephone,technology,noun,das,,Das Wort heute ist: das Telefon.,Today's word is: Telephone.,source-imported; linguistic details pending
+a1-21-001,das Handy,Mobile phone,technology,noun,das,,Das Wort heute ist: das Handy.,Today's word is: Mobile phone.,source-imported; linguistic details pending
+src-21-003,der Computer,Computer,technology,noun,der,,Das Wort heute ist: der Computer.,Today's word is: Computer.,source-imported; linguistic details pending
+a1-21-005,das Internet,Internet,technology,noun,das,,Das Wort heute ist: das Internet.,Today's word is: Internet.,source-imported; linguistic details pending
+a1-21-002,die E-Mail,Email,technology,noun,die,,Das Wort heute ist: die E-Mail.,Today's word is: Email.,source-imported; linguistic details pending
+src-21-006,die Nachricht,Message,technology,noun,die,,Das Wort heute ist: die Nachricht.,Today's word is: Message.,source-imported; linguistic details pending
+src-21-007,der Brief,Letter,technology,noun,der,,Das Wort heute ist: der Brief.,Today's word is: Letter.,source-imported; linguistic details pending
+src-21-008,die Post,Post office / mail,technology,noun,die,,Das Wort heute ist: die Post.,Today's word is: Post office / mail.,source-imported; linguistic details pending
+src-21-009,die Briefmarke,Postage stamp,technology,noun,die,,Das Wort heute ist: die Briefmarke.,Today's word is: Postage stamp.,source-imported; linguistic details pending
+src-21-010,die Postkarte,Postcard,technology,noun,die,,Das Wort heute ist: die Postkarte.,Today's word is: Postcard.,source-imported; linguistic details pending
+src-21-011,das Paket,Parcel,technology,noun,das,,Das Wort heute ist: das Paket.,Today's word is: Parcel.,source-imported; linguistic details pending
+src-21-012,das Radio,Radio,technology,noun,das,,Das Wort heute ist: das Radio.,Today's word is: Radio.,source-imported; linguistic details pending
+src-21-013,die Zeitung,Newspaper,technology,noun,die,,Das Wort heute ist: die Zeitung.,Today's word is: Newspaper.,source-imported; linguistic details pending
+src-21-014,die Zeitschrift,Magazine,technology,noun,die,,Das Wort heute ist: die Zeitschrift.,Today's word is: Magazine.,source-imported; linguistic details pending
+src-21-015,das Formular,Form,technology,noun,das,,Das Wort heute ist: das Formular.,Today's word is: Form.,source-imported; linguistic details pending
+src-21-016,die Anmeldung,Registration,technology,noun,die,,Das Wort heute ist: die Anmeldung.,Today's word is: Registration.,source-imported; linguistic details pending
+src-21-017,die Unterschrift,Signature,technology,noun,die,,Das Wort heute ist: die Unterschrift.,Today's word is: Signature.,source-imported; linguistic details pending
+src-21-018,der Anruf,Phone call,technology,noun,der,,Das Wort heute ist: der Anruf.,Today's word is: Phone call.,source-imported; linguistic details pending
+src-21-019,die Webseite,Website,technology,noun,die,,Das Wort heute ist: die Webseite.,Today's word is: Website.,source-imported; linguistic details pending
+a1-22-001,gut,Good,adjectives,adjective,,,Heute lernen wir: gut.,Today we learn: Good.,source-imported; linguistic details pending
+a1-22-002,schlecht,Bad,adjectives,adjective,,,Heute lernen wir: schlecht.,Today we learn: Bad.,source-imported; linguistic details pending
+a1-22-003,groß,Big / tall,adjectives,adjective,,,Heute lernen wir: groß.,Today we learn: Big / tall.,source-imported; linguistic details pending
+a1-22-004,klein,Small,adjectives,adjective,,,Heute lernen wir: klein.,Today we learn: Small.,source-imported; linguistic details pending
+src-22-005,lang,Long,adjectives,adjective,,,Heute lernen wir: lang.,Today we learn: Long.,source-imported; linguistic details pending
+src-22-006,kurz,Short,adjectives,adjective,,,Heute lernen wir: kurz.,Today we learn: Short.,source-imported; linguistic details pending
+src-22-007,alt,Old,adjectives,adjective,,,Heute lernen wir: alt.,Today we learn: Old.,source-imported; linguistic details pending
+src-22-008,jung,Young,adjectives,adjective,,,Heute lernen wir: jung.,Today we learn: Young.,source-imported; linguistic details pending
+a1-22-005,neu,New,adjectives,adjective,,,Heute lernen wir: neu.,Today we learn: New.,source-imported; linguistic details pending
+src-22-010,schön,Beautiful,adjectives,adjective,,,Heute lernen wir: schön.,Today we learn: Beautiful.,source-imported; linguistic details pending
+src-22-011,hässlich,Ugly,adjectives,adjective,,,Heute lernen wir: hässlich.,Today we learn: Ugly.,source-imported; linguistic details pending
+src-22-012,schnell,Fast,adjectives,adjective,,,Heute lernen wir: schnell.,Today we learn: Fast.,source-imported; linguistic details pending
+src-22-013,langsam,Slow,adjectives,adjective,,,Heute lernen wir: langsam.,Today we learn: Slow.,source-imported; linguistic details pending
+src-22-014,leicht,Easy / light,adjectives,adjective,,,Heute lernen wir: leicht.,Today we learn: Easy / light.,source-imported; linguistic details pending
+src-22-015,schwer,Difficult / heavy,adjectives,adjective,,,Heute lernen wir: schwer.,Today we learn: Difficult / heavy.,source-imported; linguistic details pending
+src-22-016,schwierig,Difficult,adjectives,adjective,,,Heute lernen wir: schwierig.,Today we learn: Difficult.,source-imported; linguistic details pending
+src-22-017,einfach,Easy / simple,adjectives,adjective,,,Heute lernen wir: einfach.,Today we learn: Easy / simple.,source-imported; linguistic details pending
+src-22-018,wichtig,Important,adjectives,adjective,,,Heute lernen wir: wichtig.,Today we learn: Important.,source-imported; linguistic details pending
+src-22-019,interessant,Interesting,adjectives,adjective,,,Heute lernen wir: interessant.,Today we learn: Interesting.,source-imported; linguistic details pending
+src-22-020,langweilig,Boring,adjectives,adjective,,,Heute lernen wir: langweilig.,Today we learn: Boring.,source-imported; linguistic details pending
+src-22-021,freundlich,Friendly,adjectives,adjective,,,Heute lernen wir: freundlich.,Today we learn: Friendly.,source-imported; linguistic details pending
+src-22-022,nett,Nice,adjectives,adjective,,,Heute lernen wir: nett.,Today we learn: Nice.,source-imported; linguistic details pending
+src-22-023,glücklich,Happy,adjectives,adjective,,,Heute lernen wir: glücklich.,Today we learn: Happy.,source-imported; linguistic details pending
+src-22-024,traurig,Sad,adjectives,adjective,,,Heute lernen wir: traurig.,Today we learn: Sad.,source-imported; linguistic details pending
+src-22-025,zufrieden,Satisfied,adjectives,adjective,,,Heute lernen wir: zufrieden.,Today we learn: Satisfied.,source-imported; linguistic details pending
+src-22-026,lustig,Funny,adjectives,adjective,,,Heute lernen wir: lustig.,Today we learn: Funny.,source-imported; linguistic details pending
+src-22-027,ruhig,Quiet,adjectives,adjective,,,Heute lernen wir: ruhig.,Today we learn: Quiet.,source-imported; linguistic details pending
+src-22-028,laut,Loud,adjectives,adjective,,,Heute lernen wir: laut.,Today we learn: Loud.,source-imported; linguistic details pending
+src-22-029,sauber,Clean,adjectives,adjective,,,Heute lernen wir: sauber.,Today we learn: Clean.,source-imported; linguistic details pending
+src-22-030,schmutzig,Dirty,adjectives,adjective,,,Heute lernen wir: schmutzig.,Today we learn: Dirty.,source-imported; linguistic details pending
+src-22-031,voll,Full,adjectives,adjective,,,Heute lernen wir: voll.,Today we learn: Full.,source-imported; linguistic details pending
+src-22-032,leer,Empty,adjectives,adjective,,,Heute lernen wir: leer.,Today we learn: Empty.,source-imported; linguistic details pending
+src-22-033,stark,Strong,adjectives,adjective,,,Heute lernen wir: stark.,Today we learn: Strong.,source-imported; linguistic details pending
+src-22-034,schwach,Weak,adjectives,adjective,,,Heute lernen wir: schwach.,Today we learn: Weak.,source-imported; linguistic details pending
+src-22-035,dick,Thick / fat,adjectives,adjective,,,Heute lernen wir: dick.,Today we learn: Thick / fat.,source-imported; linguistic details pending
+src-22-036,dünn,Thin,adjectives,adjective,,,Heute lernen wir: dünn.,Today we learn: Thin.,source-imported; linguistic details pending
+src-22-037,hoch,High,adjectives,adjective,,,Heute lernen wir: hoch.,Today we learn: High.,source-imported; linguistic details pending
+src-22-038,niedrig,Low,adjectives,adjective,,,Heute lernen wir: niedrig.,Today we learn: Low.,source-imported; linguistic details pending
+src-22-039,breit,Wide,adjectives,adjective,,,Heute lernen wir: breit.,Today we learn: Wide.,source-imported; linguistic details pending
+src-22-040,eng,Narrow / tight,adjectives,adjective,,,Heute lernen wir: eng.,Today we learn: Narrow / tight.,source-imported; linguistic details pending
+src-22-041,bequem,Comfortable,adjectives,adjective,,,Heute lernen wir: bequem.,Today we learn: Comfortable.,source-imported; linguistic details pending
+src-22-042,kaputt,Broken,adjectives,adjective,,,Heute lernen wir: kaputt.,Today we learn: Broken.,source-imported; linguistic details pending
+src-22-043,möglich,Possible,adjectives,adjective,,,Heute lernen wir: möglich.,Today we learn: Possible.,source-imported; linguistic details pending
+src-22-044,unmöglich,Impossible,adjectives,adjective,,,Heute lernen wir: unmöglich.,Today we learn: Impossible.,source-imported; linguistic details pending
+src-22-045,richtig,Correct,adjectives,adjective,,,Heute lernen wir: richtig.,Today we learn: Correct.,source-imported; linguistic details pending
+src-22-046,falsch,Incorrect,adjectives,adjective,,,Heute lernen wir: falsch.,Today we learn: Incorrect.,source-imported; linguistic details pending
+src-22-047,gleich,Same,adjectives,adjective,,,Heute lernen wir: gleich.,Today we learn: Same.,source-imported; linguistic details pending
+src-22-048,anders,Different,adjectives,adjective,,,Heute lernen wir: anders.,Today we learn: Different.,source-imported; linguistic details pending
+src-22-049,allein,Alone,adjectives,adjective,,,Heute lernen wir: allein.,Today we learn: Alone.,source-imported; linguistic details pending
+src-22-050,gemeinsam,Together,adjectives,adjective,,,Heute lernen wir: gemeinsam.,Today we learn: Together.,source-imported; linguistic details pending
+src-22-051,normal,Normal,adjectives,adjective,,,Heute lernen wir: normal.,Today we learn: Normal.,source-imported; linguistic details pending
+src-22-052,besonders,Special / especially,adjectives,adjective,,,Heute lernen wir: besonders.,Today we learn: Special / especially.,source-imported; linguistic details pending
+src-22-053,international,International,adjectives,adjective,,,Heute lernen wir: international.,Today we learn: International.,source-imported; linguistic details pending
+src-22-054,bekannt,Known / famous,adjectives,adjective,,,Heute lernen wir: bekannt.,Today we learn: Known / famous.,source-imported; linguistic details pending
+src-22-055,fremd,Foreign / unfamiliar,adjectives,adjective,,,Heute lernen wir: fremd.,Today we learn: Foreign / unfamiliar.,source-imported; linguistic details pending
+src-22-056,privat,Private,adjectives,adjective,,,Heute lernen wir: privat.,Today we learn: Private.,source-imported; linguistic details pending
+src-22-057,öffentlich,Public,adjectives,adjective,,,Heute lernen wir: öffentlich.,Today we learn: Public.,source-imported; linguistic details pending
+src-22-058,verboten,Forbidden,adjectives,adjective,,,Heute lernen wir: verboten.,Today we learn: Forbidden.,source-imported; linguistic details pending
+src-22-059,erlaubt,Allowed,adjectives,adjective,,,Heute lernen wir: erlaubt.,Today we learn: Allowed.,source-imported; linguistic details pending
+src-22-060,geschlossen,Closed,adjectives,adjective,,,Heute lernen wir: geschlossen.,Today we learn: Closed.,source-imported; linguistic details pending
+src-22-061,sicher,Safe / certain,adjectives,adjective,,,Heute lernen wir: sicher.,Today we learn: Safe / certain.,source-imported; linguistic details pending
+src-22-062,gefährlich,Dangerous,adjectives,adjective,,,Heute lernen wir: gefährlich.,Today we learn: Dangerous.,source-imported; linguistic details pending
+a1-23-001,in,In / into,prepositions,preposition,,,Heute lernen wir: in.,Today we learn: In / into.,source-imported; linguistic details pending
+src-23-002,an,At / on,prepositions,preposition,,,Heute lernen wir: an.,Today we learn: At / on.,source-imported; linguistic details pending
+a1-23-002,auf,On / onto,prepositions,preposition,,,Heute lernen wir: auf.,Today we learn: On / onto.,source-imported; linguistic details pending
+a1-23-003,unter,Under,prepositions,preposition,,,Heute lernen wir: unter.,Today we learn: Under.,source-imported; linguistic details pending
+src-23-005,über,Above / over / about,prepositions,preposition,,,Heute lernen wir: über.,Today we learn: Above / over / about.,source-imported; linguistic details pending
+a1-23-004,neben,Next to,prepositions,preposition,,,Heute lernen wir: neben.,Today we learn: Next to.,source-imported; linguistic details pending
+src-23-007,zwischen,Between,prepositions,preposition,,,Heute lernen wir: zwischen.,Today we learn: Between.,source-imported; linguistic details pending
+src-23-008,vor,In front of / before,prepositions,preposition,,,Heute lernen wir: vor.,Today we learn: In front of / before.,source-imported; linguistic details pending
+src-23-009,hinter,Behind,prepositions,preposition,,,Heute lernen wir: hinter.,Today we learn: Behind.,source-imported; linguistic details pending
+a1-23-005,mit,With,prepositions,preposition,,,Heute lernen wir: mit.,Today we learn: With.,source-imported; linguistic details pending
+src-23-011,ohne,Without,prepositions,preposition,,,Heute lernen wir: ohne.,Today we learn: Without.,source-imported; linguistic details pending
+src-23-012,für,For,prepositions,preposition,,,Heute lernen wir: für.,Today we learn: For.,source-imported; linguistic details pending
+src-23-013,gegen,Against / around,prepositions,preposition,,,Heute lernen wir: gegen.,Today we learn: Against / around.,source-imported; linguistic details pending
+src-23-014,durch,Through,prepositions,preposition,,,Heute lernen wir: durch.,Today we learn: Through.,source-imported; linguistic details pending
+src-23-015,um,Around / at (time),prepositions,preposition,,,Heute lernen wir: um.,Today we learn: Around / at (time).,source-imported; linguistic details pending
+src-23-016,aus,From / out of,prepositions,preposition,,,Heute lernen wir: aus.,Today we learn: From / out of.,source-imported; linguistic details pending
+src-23-017,bei,At / with,prepositions,preposition,,,Heute lernen wir: bei.,Today we learn: At / with.,source-imported; linguistic details pending
+src-23-018,nach,After / towards,prepositions,preposition,,,Heute lernen wir: nach.,Today we learn: After / towards.,source-imported; linguistic details pending
+src-23-019,von,From / of,prepositions,preposition,,,Heute lernen wir: von.,Today we learn: From / of.,source-imported; linguistic details pending
+src-23-020,zu,To,prepositions,preposition,,,Heute lernen wir: zu.,Today we learn: To.,source-imported; linguistic details pending
+src-23-021,seit,Since / for,prepositions,preposition,,,Heute lernen wir: seit.,Today we learn: Since / for.,source-imported; linguistic details pending
+src-23-022,bis,Until,prepositions,preposition,,,Heute lernen wir: bis.,Today we learn: Until.,source-imported; linguistic details pending
+src-23-023,ab,Starting from,prepositions,preposition,,,Heute lernen wir: ab.,Today we learn: Starting from.,source-imported; linguistic details pending
+a1-24-001,und,And,connectors,conjunction or adverb,,,Heute lernen wir: und.,Today we learn: And.,source-imported; linguistic details pending
+a1-24-003,oder,Or,connectors,conjunction or adverb,,,Heute lernen wir: oder.,Today we learn: Or.,source-imported; linguistic details pending
+a1-24-002,aber,But,connectors,conjunction or adverb,,,Heute lernen wir: aber.,Today we learn: But.,source-imported; linguistic details pending
+src-24-004,denn,Because,connectors,conjunction or adverb,,,Heute lernen wir: denn.,Today we learn: Because.,source-imported; linguistic details pending
+src-24-005,sondern,But rather,connectors,conjunction or adverb,,,Heute lernen wir: sondern.,Today we learn: But rather.,source-imported; linguistic details pending
+src-24-006,weil,Because,connectors,conjunction or adverb,,,Heute lernen wir: weil.,Today we learn: Because.,source-imported; linguistic details pending
+src-24-007,dass,That,connectors,conjunction or adverb,,,Heute lernen wir: dass.,Today we learn: That.,source-imported; linguistic details pending
+src-24-008,wenn,If / when,connectors,conjunction or adverb,,,Heute lernen wir: wenn.,Today we learn: If / when.,source-imported; linguistic details pending
+a1-24-004,auch,Also,connectors,conjunction or adverb,,,Heute lernen wir: auch.,Today we learn: Also.,source-imported; linguistic details pending
+src-24-010,nur,Only,connectors,conjunction or adverb,,,Heute lernen wir: nur.,Today we learn: Only.,source-imported; linguistic details pending
+src-24-011,sehr,Very,connectors,conjunction or adverb,,,Heute lernen wir: sehr.,Today we learn: Very.,source-imported; linguistic details pending
+src-24-012,so,So / like this,connectors,conjunction or adverb,,,Heute lernen wir: so.,Today we learn: So / like this.,source-imported; linguistic details pending
+src-24-013,zu,Too,connectors,conjunction or adverb,,,Heute lernen wir: zu.,Today we learn: Too.,source-imported; linguistic details pending
+src-24-014,genug,Enough,connectors,conjunction or adverb,,,Heute lernen wir: genug.,Today we learn: Enough.,source-imported; linguistic details pending
+src-24-015,mehr,More,connectors,conjunction or adverb,,,Heute lernen wir: mehr.,Today we learn: More.,source-imported; linguistic details pending
+src-24-016,weniger,Less,connectors,conjunction or adverb,,,Heute lernen wir: weniger.,Today we learn: Less.,source-imported; linguistic details pending
+src-24-017,viel,Much / a lot,connectors,conjunction or adverb,,,Heute lernen wir: viel.,Today we learn: Much / a lot.,source-imported; linguistic details pending
+src-24-018,wenig,Little,connectors,conjunction or adverb,,,Heute lernen wir: wenig.,Today we learn: Little.,source-imported; linguistic details pending
+src-24-019,viele,Many,connectors,conjunction or adverb,,,Heute lernen wir: viele.,Today we learn: Many.,source-imported; linguistic details pending
+src-24-020,vielleicht,Maybe,connectors,conjunction or adverb,,,Heute lernen wir: vielleicht.,Today we learn: Maybe.,source-imported; linguistic details pending
+src-24-021,wirklich,Really,connectors,conjunction or adverb,,,Heute lernen wir: wirklich.,Today we learn: Really.,source-imported; linguistic details pending
+src-24-022,leider,Unfortunately,connectors,conjunction or adverb,,,Heute lernen wir: leider.,Today we learn: Unfortunately.,source-imported; linguistic details pending
+src-24-023,deshalb,Therefore,connectors,conjunction or adverb,,,Heute lernen wir: deshalb.,Today we learn: Therefore.,source-imported; linguistic details pending
+src-24-024,hier,Here,connectors,conjunction or adverb,,,Heute lernen wir: hier.,Today we learn: Here.,source-imported; linguistic details pending
+src-24-025,da,There,connectors,conjunction or adverb,,,Heute lernen wir: da.,Today we learn: There.,source-imported; linguistic details pending
+src-24-026,dort,Over there,connectors,conjunction or adverb,,,Heute lernen wir: dort.,Today we learn: Over there.,source-imported; linguistic details pending
+src-24-027,oben,Above / upstairs,connectors,conjunction or adverb,,,Heute lernen wir: oben.,Today we learn: Above / upstairs.,source-imported; linguistic details pending
+src-24-028,unten,Below / downstairs,connectors,conjunction or adverb,,,Heute lernen wir: unten.,Today we learn: Below / downstairs.,source-imported; linguistic details pending
+src-24-029,draußen,Outside,connectors,conjunction or adverb,,,Heute lernen wir: draußen.,Today we learn: Outside.,source-imported; linguistic details pending
+src-24-030,drinnen,Inside,connectors,conjunction or adverb,,,Heute lernen wir: drinnen.,Today we learn: Inside.,source-imported; linguistic details pending
+src-24-031,überall,Everywhere,connectors,conjunction or adverb,,,Heute lernen wir: überall.,Today we learn: Everywhere.,source-imported; linguistic details pending
+src-24-032,irgendwo,Somewhere,connectors,conjunction or adverb,,,Heute lernen wir: irgendwo.,Today we learn: Somewhere.,source-imported; linguistic details pending
+a1-24-005,nicht,Not,connectors,conjunction or adverb,,,Heute lernen wir: nicht.,Today we learn: Not.,source-imported; linguistic details pending
+src-24-034,kein,No / not a,connectors,conjunction or adverb,,,Heute lernen wir: kein.,Today we learn: No / not a.,source-imported; linguistic details pending
+src-24-035,ja,Yes,connectors,conjunction or adverb,,,Heute lernen wir: ja.,Today we learn: Yes.,source-imported; linguistic details pending
+src-24-036,nein,No,connectors,conjunction or adverb,,,Heute lernen wir: nein.,Today we learn: No.,source-imported; linguistic details pending
+src-24-037,doch,Yes (contradicting a negative),connectors,conjunction or adverb,,,Heute lernen wir: doch.,Today we learn: Yes (contradicting a negative).,source-imported; linguistic details pending
+src-24-038,lieber,Preferably,connectors,conjunction or adverb,,,Heute lernen wir: lieber.,Today we learn: Preferably.,source-imported; linguistic details pending
+src-24-039,am liebsten,Most preferably,connectors,conjunction or adverb,,,Heute lernen wir: am liebsten.,Today we learn: Most preferably.,source-imported; linguistic details pending
+src-24-040,circa,Approximately,connectors,conjunction or adverb,,,Heute lernen wir: circa.,Today we learn: Approximately.,source-imported; linguistic details pending
+src-24-041,etwa,About / approximately,connectors,conjunction or adverb,,,Heute lernen wir: etwa.,Today we learn: About / approximately.,source-imported; linguistic details pending
+src-25-001,die Polizei,Police,public,noun,die,,Das Wort heute ist: die Polizei.,Today's word is: Police.,source-imported; linguistic details pending
+a1-25-004,das Rathaus,Town hall,public,noun,das,,Das Wort heute ist: das Rathaus.,Today's word is: Town hall.,source-imported; linguistic details pending
+src-25-003,das Amt,Government office,public,noun,das,,Das Wort heute ist: das Amt.,Today's word is: Government office.,source-imported; linguistic details pending
+src-25-004,die Bibliothek,Library,public,noun,die,,Das Wort heute ist: die Bibliothek.,Today's word is: Library.,source-imported; linguistic details pending
+src-25-005,die Kirche,Church,public,noun,die,,Das Wort heute ist: die Kirche.,Today's word is: Church.,source-imported; linguistic details pending
+src-25-006,die Stadtmitte,City centre,public,noun,die,,Das Wort heute ist: die Stadtmitte.,Today's word is: City centre.,source-imported; linguistic details pending
+src-25-007,das Zentrum,Centre,public,noun,das,,Das Wort heute ist: das Zentrum.,Today's word is: Centre.,source-imported; linguistic details pending
+src-25-008,der Platz,Square / place / seat,public,noun,der,,Das Wort heute ist: der Platz.,Today's word is: Square / place / seat.,source-imported; linguistic details pending
+src-25-009,das Dorf,Village,public,noun,das,,Das Wort heute ist: das Dorf.,Today's word is: Village.,source-imported; linguistic details pending
+src-25-010,die Brücke,Bridge,public,noun,die,,Das Wort heute ist: die Brücke.,Today's word is: Bridge.,source-imported; linguistic details pending
+src-25-011,die Grenze,Border,public,noun,die,,Das Wort heute ist: die Grenze.,Today's word is: Border.,source-imported; linguistic details pending
+src-25-012,die Hauptstadt,Capital city,public,noun,die,,Das Wort heute ist: die Hauptstadt.,Today's word is: Capital city.,source-imported; linguistic details pending
+src-25-013,die Welt,World,public,noun,die,,Das Wort heute ist: die Welt.,Today's word is: World.,source-imported; linguistic details pending
+src-25-014,der Automat,Vending machine,public,noun,der,,Das Wort heute ist: der Automat.,Today's word is: Vending machine.,source-imported; linguistic details pending
+src-25-015,die Werkstatt,Workshop,public,noun,die,,Das Wort heute ist: die Werkstatt.,Today's word is: Workshop.,source-imported; linguistic details pending
+src-25-016,die Reparatur,Repair,public,noun,die,,Das Wort heute ist: die Reparatur.,Today's word is: Repair.,source-imported; linguistic details pending
+src-25-017,der Friseur,Hairdresser,public,noun,der,,Das Wort heute ist: der Friseur.,Today's word is: Hairdresser.,source-imported; linguistic details pending
+src-25-018,die Reiseagentur,Travel agency,public,noun,die,,Das Wort heute ist: die Reiseagentur.,Today's word is: Travel agency.,source-imported; linguistic details pending
+src-25-019,die Auskunft,Information,public,noun,die,,Das Wort heute ist: die Auskunft.,Today's word is: Information.,source-imported; linguistic details pending
+src-25-020,das Schild,Sign,public,noun,das,,Das Wort heute ist: das Schild.,Today's word is: Sign.,source-imported; linguistic details pending
+src-25-021,der Verein,Club / association,public,noun,der,,Das Wort heute ist: der Verein.,Today's word is: Club / association.,source-imported; linguistic details pending
+src-26-001,Wie heißen Sie?,What is your name?,sentences,expression,,,Wie heißen Sie?,What is your name?,source-imported; linguistic details pending
+src-26-002,Ich heiße …,My name is …,sentences,expression,,,Ich heiße …,My name is …,source-imported; linguistic details pending
+src-26-003,Woher kommen Sie?,Where are you from?,sentences,expression,,,Woher kommen Sie?,Where are you from?,source-imported; linguistic details pending
+src-26-004,Ich komme aus Indien.,I come from India.,sentences,expression,,,Ich komme aus Indien.,I come from India.,source-imported; linguistic details pending
+src-26-005,Wo wohnen Sie?,Where do you live?,sentences,expression,,,Wo wohnen Sie?,Where do you live?,source-imported; linguistic details pending
+src-26-006,Ich wohne in Deutschland.,I live in Germany.,sentences,expression,,,Ich wohne in Deutschland.,I live in Germany.,source-imported; linguistic details pending
+a1-26-001,Wie geht es Ihnen?,How are you?,sentences,expression,,,Wie geht es Ihnen?,How are you?,source-imported; linguistic details pending
+src-26-008,Mir geht es gut.,I am fine.,sentences,expression,,,Mir geht es gut.,I am fine.,source-imported; linguistic details pending
+src-26-009,Was machen Sie beruflich?,What do you do for work?,sentences,expression,,,Was machen Sie beruflich?,What do you do for work?,source-imported; linguistic details pending
+src-26-010,Ich spreche ein bisschen Deutsch.,I speak a little German.,sentences,expression,,,Ich spreche ein bisschen Deutsch.,I speak a little German.,source-imported; linguistic details pending
+src-26-011,Ich verstehe das nicht.,I don't understand that.,sentences,expression,,,Ich verstehe das nicht.,I don't understand that.,source-imported; linguistic details pending
+src-26-012,Können Sie das bitte wiederholen?,Can you please repeat that?,sentences,expression,,,Können Sie das bitte wiederholen?,Can you please repeat that?,source-imported; linguistic details pending
+src-26-013,Können Sie langsamer sprechen?,Can you speak more slowly?,sentences,expression,,,Können Sie langsamer sprechen?,Can you speak more slowly?,source-imported; linguistic details pending
+src-26-014,Was bedeutet das?,What does that mean?,sentences,expression,,,Was bedeutet das?,What does that mean?,source-imported; linguistic details pending
+src-26-015,Wie schreibt man das?,How do you spell that?,sentences,expression,,,Wie schreibt man das?,How do you spell that?,source-imported; linguistic details pending
+a1-26-004,Wie viel kostet das?,How much does that cost?,sentences,expression,,,Wie viel kostet das?,How much does that cost?,source-imported; linguistic details pending
+src-26-017,Ich hätte gern einen Kaffee.,I would like a coffee.,sentences,expression,,,Ich hätte gern einen Kaffee.,I would like a coffee.,source-imported; linguistic details pending
+src-26-018,Ich möchte bezahlen.,I would like to pay.,sentences,expression,,,Ich möchte bezahlen.,I would like to pay.,source-imported; linguistic details pending
+a1-26-005,Wo ist der Bahnhof?,Where is the railway station?,sentences,expression,,,Wo ist der Bahnhof?,Where is the railway station?,source-imported; linguistic details pending
+src-26-020,Wann fährt der Zug?,When does the train leave?,sentences,expression,,,Wann fährt der Zug?,When does the train leave?,source-imported; linguistic details pending
+src-26-021,Wie spät ist es?,What time is it?,sentences,expression,,,Wie spät ist es?,What time is it?,source-imported; linguistic details pending
+src-26-022,Können Sie mir helfen?,Can you help me?,sentences,expression,,,Können Sie mir helfen?,Can you help me?,source-imported; linguistic details pending
+src-26-023,Ich brauche Hilfe.,I need help.,sentences,expression,,,Ich brauche Hilfe.,I need help.,source-imported; linguistic details pending
+src-26-024,Ich habe einen Termin.,I have an appointment.,sentences,expression,,,Ich habe einen Termin.,I have an appointment.,source-imported; linguistic details pending
+src-26-025,Ich habe keine Zeit.,I don't have time.,sentences,expression,,,Ich habe keine Zeit.,I don't have time.,source-imported; linguistic details pending
+src-26-026,Das weiß ich nicht.,I don't know that.,sentences,noun,das,,Das weiß ich nicht.,I don't know that.,source-imported; linguistic details pending
+src-26-027,Das macht nichts.,That doesn't matter.,sentences,noun,das,,Das macht nichts.,That doesn't matter.,source-imported; linguistic details pending
+src-26-028,Was machst du heute?,What are you doing today?,sentences,expression,,,Was machst du heute?,What are you doing today?,source-imported; linguistic details pending
+src-26-029,Hast du morgen Zeit?,Do you have time tomorrow?,sentences,expression,,,Hast du morgen Zeit?,Do you have time tomorrow?,source-imported; linguistic details pending
+src-26-030,Ich freue mich.,I am happy / looking forward to it.,sentences,expression,,,Ich freue mich.,I am happy / looking forward to it.,source-imported; linguistic details pending
+a1-01-003,wohnen,to live,personal,pending,,,Heute lernen wir: wohnen.,Today we learn: to live.,supplementary-reviewed
+a1-01-004,heißen,to be called,personal,pending,,,Heute lernen wir: heißen.,Today we learn: to be called.,supplementary-reviewed
+a1-01-005,kommen,to come,personal,pending,,,Heute lernen wir: kommen.,Today we learn: to come.,supplementary-reviewed
+a1-08-001,der Montag,Monday,calendar,noun,der,,Heute lernen wir: der Montag.,Today we learn: Monday.,supplementary-reviewed
+a1-08-002,der Freitag,Friday,calendar,noun,der,,Heute lernen wir: der Freitag.,Today we learn: Friday.,supplementary-reviewed
+a1-08-003,der Januar,January,calendar,noun,der,,Heute lernen wir: der Januar.,Today we learn: January.,supplementary-reviewed
+a1-08-004,der Mai,May,calendar,noun,der,,Heute lernen wir: der Mai.,Today we learn: May.,supplementary-reviewed
+a1-08-005,der Dezember,December,calendar,noun,der,,Heute lernen wir: der Dezember.,Today we learn: December.,supplementary-reviewed
+a1-13-003,kaufen,to buy,shopping,pending,,,Heute lernen wir: kaufen.,Today we learn: to buy.,supplementary-reviewed
+a1-13-004,bezahlen,to pay,shopping,pending,,,Heute lernen wir: bezahlen.,Today we learn: to pay.,supplementary-reviewed
+a1-15-005,fahren,to travel / drive,travel,pending,,,Heute lernen wir: fahren.,Today we learn: to travel / drive.,supplementary-reviewed
+a1-16-004,lernen,to learn,education,pending,,,Heute lernen wir: lernen.,Today we learn: to learn.,supplementary-reviewed
+a1-17-002,der Beruf,profession,work,noun,der,,Heute lernen wir: der Beruf.,Today we learn: profession.,supplementary-reviewed
+a1-17-004,die Verkäuferin,female salesperson,work,noun,die,,Heute lernen wir: die Verkäuferin.,Today we learn: female salesperson.,supplementary-reviewed
+a1-17-005,arbeiten,to work,work,pending,,,Heute lernen wir: arbeiten.,Today we learn: to work.,supplementary-reviewed
+a1-20-002,lesen,to read,hobbies,pending,,,Heute lernen wir: lesen.,Today we learn: to read.,supplementary-reviewed
+a1-20-003,schwimmen,to swim,hobbies,pending,,,Heute lernen wir: schwimmen.,Today we learn: to swim.,supplementary-reviewed
+a1-20-004,Musik hören,to listen to music,hobbies,pending,,,Heute lernen wir: Musik hören.,Today we learn: to listen to music.,supplementary-reviewed
+a1-20-005,Fußball spielen,to play football,hobbies,pending,,,Heute lernen wir: Fußball spielen.,Today we learn: to play football.,supplementary-reviewed
+a1-21-003,anrufen,to call,technology,pending,,,Heute lernen wir: anrufen.,Today we learn: to call.,supplementary-reviewed
+a1-21-004,schreiben,to write,technology,pending,,,Heute lernen wir: schreiben.,Today we learn: to write.,supplementary-reviewed
+a1-25-001,die Post,post office,public,noun,die,,Heute lernen wir: die Post.,Today we learn: post office.,supplementary-reviewed
+a1-25-002,die Bank,bank,public,noun,die,,Heute lernen wir: die Bank.,Today we learn: bank.,supplementary-reviewed
+a1-25-003,die Apotheke,pharmacy,public,noun,die,,Heute lernen wir: die Apotheke.,Today we learn: pharmacy.,supplementary-reviewed
+a1-25-005,der Supermarkt,supermarket,public,noun,der,,Heute lernen wir: der Supermarkt.,Today we learn: supermarket.,supplementary-reviewed
+a1-26-002,Ich verstehe nicht.,I do not understand.,sentences,pending,,,Heute lernen wir: Ich verstehe nicht..,Today we learn: I do not understand..,supplementary-reviewed
+a1-26-003,Bitte sprechen Sie langsam.,Please speak slowly.,sentences,pending,,,Heute lernen wir: Bitte sprechen Sie langsam..,Today we learn: Please speak slowly..,supplementary-reviewed
+world-supp-001,der Teppich,carpet,home,noun,der,,Das Wort heute ist: der Teppich.,Today's word is: carpet.,supplementary-reviewed
+world-supp-002,der Vorhang,curtain,home,noun,der,,Das Wort heute ist: der Vorhang.,Today's word is: curtain.,supplementary-reviewed
+world-supp-003,das Regal,shelf,home,noun,das,,Das Wort heute ist: das Regal.,Today's word is: shelf.,supplementary-reviewed
+world-supp-004,das Bücherregal,bookcase,home,noun,das,,Das Wort heute ist: das Bücherregal.,Today's word is: bookcase.,supplementary-reviewed
+world-supp-005,das Bild,picture,home,noun,das,,Das Wort heute ist: das Bild.,Today's word is: picture.,supplementary-reviewed
+world-supp-006,die Pflanze,plant,home,noun,die,,Das Wort heute ist: die Pflanze.,Today's word is: plant.,supplementary-reviewed
+world-supp-007,das Kissen,pillow,home,noun,das,,Das Wort heute ist: das Kissen.,Today's word is: pillow.,supplementary-reviewed
+world-supp-008,die Decke,blanket,home,noun,die,,Das Wort heute ist: die Decke.,Today's word is: blanket.,supplementary-reviewed
+world-supp-009,die Matratze,mattress,home,noun,die,,Das Wort heute ist: die Matratze.,Today's word is: mattress.,supplementary-reviewed
+world-supp-010,der Spiegel,mirror,home,noun,der,,Das Wort heute ist: der Spiegel.,Today's word is: mirror.,supplementary-reviewed
+world-supp-011,der Wecker,alarm clock,home,noun,der,,Das Wort heute ist: der Wecker.,Today's word is: alarm clock.,supplementary-reviewed
+world-supp-012,der Nachttisch,bedside table,home,noun,der,,Das Wort heute ist: der Nachttisch.,Today's word is: bedside table.,supplementary-reviewed
+world-supp-013,die Schuhe,shoes,clothes,noun,die,,Das Wort heute ist: die Schuhe.,Today's word is: shoes.,supplementary-reviewed
+world-supp-014,der Backofen,oven,home,noun,der,,Das Wort heute ist: der Backofen.,Today's word is: oven.,supplementary-reviewed
+world-supp-015,die Spüle,sink,home,noun,die,,Das Wort heute ist: die Spüle.,Today's word is: sink.,supplementary-reviewed
+world-supp-016,der Topf,pot,home,noun,der,,Das Wort heute ist: der Topf.,Today's word is: pot.,supplementary-reviewed
+world-supp-017,die Pfanne,frying pan,home,noun,die,,Das Wort heute ist: die Pfanne.,Today's word is: frying pan.,supplementary-reviewed
+world-supp-018,die Badewanne,bathtub,home,noun,die,,Das Wort heute ist: die Badewanne.,Today's word is: bathtub.,supplementary-reviewed
+world-supp-019,das Waschbecken,washbasin,home,noun,das,,Das Wort heute ist: das Waschbecken.,Today's word is: washbasin.,supplementary-reviewed
+world-supp-020,das Handtuch,towel,home,noun,das,,Das Wort heute ist: das Handtuch.,Today's word is: towel.,supplementary-reviewed
+world-supp-021,die Seife,soap,health,noun,die,,Das Wort heute ist: die Seife.,Today's word is: soap.,supplementary-reviewed
+world-supp-022,die Zahnbürste,toothbrush,health,noun,die,,Das Wort heute ist: die Zahnbürste.,Today's word is: toothbrush.,supplementary-reviewed
+world-supp-023,die Zahnpasta,toothpaste,health,noun,die,,Das Wort heute ist: die Zahnpasta.,Today's word is: toothpaste.,supplementary-reviewed
+world-supp-024,das Shampoo,shampoo,health,noun,das,,Das Wort heute ist: das Shampoo.,Today's word is: shampoo.,supplementary-reviewed
+world-supp-025,die Brezel,pretzel,food,noun,die,,Das Wort heute ist: die Brezel.,Today's word is: pretzel.,supplementary-reviewed
+world-supp-026,das Croissant,croissant,food,noun,das,,Das Wort heute ist: das Croissant.,Today's word is: croissant.,supplementary-reviewed
+world-supp-027,das Mehl,flour,food,noun,das,,Das Wort heute ist: das Mehl.,Today's word is: flour.,supplementary-reviewed
+world-supp-028,der Korb,basket,shopping,noun,der,,Das Wort heute ist: der Korb.,Today's word is: basket.,supplementary-reviewed
+world-supp-029,der Ofen,oven,food,noun,der,,Das Wort heute ist: der Ofen.,Today's word is: oven.,supplementary-reviewed
+world-supp-030,der Einkaufswagen,shopping cart,shopping,noun,der,,Das Wort heute ist: der Einkaufswagen.,Today's word is: shopping cart.,supplementary-reviewed

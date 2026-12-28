@@ -1,0 +1,470 @@
+{
+  "source": "99c7617002fc536ffef157b17c1334a7ac6ba5cd",
+  "baseline": "6d6dbdc412e4490fb11d1d3dbf8401ab6ed2d48d",
+  "version": "159.0.8154.109",
+  "renderer": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x00009A49) Direct3D11 vs_5_0 ps_5_0, D3D11-30.0.101.3111)",
+  "inventory": [
+    247,
+    104,
+    {
+      "ShaderMaterial code=1088136392": 1,
+      "ShaderMaterial code=4237417640": 1,
+      "ShaderMaterial code=779053798": 1,
+      "StandardMaterial3D tex=false color=false shading=0 alpha=1": 54,
+      "StandardMaterial3D tex=false color=false shading=1 alpha=0": 64,
+      "StandardMaterial3D tex=false color=false shading=1 alpha=4": 2,
+      "StandardMaterial3D tex=false color=true shading=1 alpha=0": 3,
+      "StandardMaterial3D tex=true color=false shading=1 alpha=0": 75
+    },
+    false,
+    false
+  ],
+  "trials": [
+    {
+      "name": "control-one",
+      "menu": 4856,
+      "menuTask": 4348,
+      "control": 4261,
+      "task": 3216,
+      "movement": 179,
+      "callbacks": 60.01,
+      "links": 8,
+      "slow": 2,
+      "wait": 3084,
+      "khr": true,
+      "polls": 0,
+      "instancedOver500": 1,
+      "errors": []
+    },
+    {
+      "name": "control-many",
+      "menu": 4856,
+      "menuTask": 4441,
+      "control": 37092,
+      "task": 36014,
+      "movement": 182,
+      "callbacks": 60.01,
+      "links": 50,
+      "slow": 16,
+      "wait": 34934,
+      "khr": true,
+      "polls": 0,
+      "instancedOver500": 8,
+      "errors": []
+    },
+    {
+      "name": "control-town",
+      "menu": 4611,
+      "menuTask": 4277,
+      "control": 39724,
+      "task": 38547,
+      "movement": 186,
+      "callbacks": 60.01,
+      "links": 69,
+      "slow": 16,
+      "wait": 37305,
+      "khr": true,
+      "polls": 0,
+      "instancedOver500": 8,
+      "errors": []
+    },
+    {
+      "name": "control-town-repeat",
+      "menu": 4624,
+      "menuTask": 4235,
+      "control": 40944,
+      "task": 39822,
+      "movement": 211,
+      "callbacks": 59.01,
+      "links": 69,
+      "slow": 16,
+      "wait": 38685,
+      "khr": true,
+      "polls": 0,
+      "instancedOver500": 8,
+      "errors": []
+    },
+    {
+      "name": "lambert-town",
+      "menu": 4982,
+      "menuTask": 4607,
+      "control": 41159,
+      "task": 40098,
+      "movement": 212,
+      "callbacks": 58.35,
+      "links": 69,
+      "slow": 16,
+      "wait": 38634,
+      "khr": true,
+      "polls": 0,
+      "instancedOver500": 8,
+      "errors": []
+    },
+    {
+      "name": "vertex-town",
+      "menu": 2058,
+      "menuTask": 1726,
+      "control": 6499,
+      "task": 5413,
+      "movement": 221,
+      "callbacks": 60.01,
+      "links": 69,
+      "slow": 0,
+      "wait": 4552,
+      "khr": true,
+      "polls": 0,
+      "instancedOver500": 0,
+      "errors": []
+    },
+    {
+      "name": "candidate-town-1",
+      "menu": 2133,
+      "menuTask": 1713,
+      "control": 7089,
+      "task": 1265,
+      "movement": 192,
+      "callbacks": 60.01,
+      "links": 69,
+      "slow": 0,
+      "wait": 5055,
+      "khr": true,
+      "polls": 0,
+      "instancedOver500": 0,
+      "errors": []
+    },
+    {
+      "name": "candidate-town-2",
+      "menu": 2075,
+      "menuTask": 1697,
+      "control": 6160,
+      "task": 1093,
+      "movement": 216,
+      "callbacks": 60.01,
+      "links": 69,
+      "slow": 0,
+      "wait": 4236,
+      "khr": true,
+      "polls": 0,
+      "instancedOver500": 0,
+      "errors": []
+    },
+    {
+      "name": "candidate-town-3",
+      "menu": 2010,
+      "menuTask": 1655,
+      "control": 6481,
+      "task": 1095,
+      "movement": 201,
+      "callbacks": 60.01,
+      "links": 69,
+      "slow": 0,
+      "wait": 4493,
+      "khr": true,
+      "polls": 0,
+      "instancedOver500": 0,
+      "errors": []
+    },
+    {
+      "name": "control-town-high",
+      "menu": 4523,
+      "menuTask": 4156,
+      "control": 30032,
+      "task": 28900,
+      "movement": 231,
+      "callbacks": 51.05,
+      "links": 75,
+      "slow": 18,
+      "wait": 28074,
+      "khr": true,
+      "polls": 0,
+      "maxTownGap": 28960,
+      "instancedOver500": 9,
+      "errors": []
+    },
+    {
+      "name": "candidate-town-high",
+      "menu": 2152,
+      "menuTask": 1790,
+      "control": 10629,
+      "task": 2214,
+      "movement": 227,
+      "callbacks": 42.2,
+      "links": 75,
+      "slow": 0,
+      "wait": 7990,
+      "khr": true,
+      "polls": 0,
+      "maxTownGap": 3426,
+      "instancedOver500": 0,
+      "errors": []
+    },
+    {
+      "name": "candidate-town-final1",
+      "menu": 2199,
+      "menuTask": 1860,
+      "control": 6530,
+      "task": 1108,
+      "movement": 200,
+      "callbacks": 60.01,
+      "links": 69,
+      "slow": 0,
+      "wait": 4342,
+      "khr": true,
+      "polls": 0,
+      "maxTownGap": 1121,
+      "instancedOver500": 0,
+      "errors": []
+    },
+    {
+      "name": "candidate-town-final2",
+      "menu": 1888,
+      "menuTask": 1555,
+      "control": 6378,
+      "task": 1079,
+      "movement": 196,
+      "callbacks": 60.01,
+      "links": 69,
+      "slow": 0,
+      "wait": 4234,
+      "khr": true,
+      "polls": 0,
+      "maxTownGap": 1082,
+      "instancedOver500": 0,
+      "errors": []
+    },
+    {
+      "name": "candidate-town-final3",
+      "menu": 1951,
+      "menuTask": 1614,
+      "control": 7547,
+      "task": 1565,
+      "movement": 198,
+      "callbacks": 60.01,
+      "links": 69,
+      "slow": 0,
+      "wait": 5259,
+      "khr": true,
+      "polls": 0,
+      "maxTownGap": 1578,
+      "instancedOver500": 0,
+      "errors": []
+    },
+    {
+      "name": "candidate-town-high-final",
+      "menu": 2029,
+      "menuTask": 1684,
+      "control": 7376,
+      "task": 1161,
+      "movement": 230,
+      "callbacks": 52.38,
+      "links": 75,
+      "slow": 0,
+      "wait": 5126,
+      "khr": true,
+      "polls": 0,
+      "maxTownGap": 1163,
+      "instancedOver500": 0,
+      "errors": []
+    },
+    {
+      "name": "candidate-town-high-final2",
+      "menu": 2355,
+      "menuTask": 1807,
+      "control": 11437,
+      "task": 2159,
+      "movement": 229,
+      "callbacks": 48.4,
+      "links": 75,
+      "slow": 0,
+      "wait": 8520,
+      "khr": true,
+      "polls": 0,
+      "maxTownGap": 2194,
+      "instancedOver500": 0,
+      "errors": []
+    },
+    {
+      "name": "candidate-town-high-final3",
+      "menu": 1849,
+      "menuTask": 1510,
+      "control": 10397,
+      "task": 1968,
+      "movement": 239,
+      "callbacks": 43.1,
+      "links": 75,
+      "slow": 0,
+      "wait": 7732,
+      "khr": true,
+      "polls": 0,
+      "maxTownGap": 2016,
+      "instancedOver500": 0,
+      "errors": []
+    }
+  ],
+  "chromium": [
+    {
+      "version": "159.0.8154.6",
+      "renderer": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x00009A49) Direct3D11 vs_5_0 ps_5_0, D3D11-30.0.101.3111)",
+      "menus": [
+        {
+          "phase": "cold",
+          "readyMs": 2068,
+          "maxTask": 1711,
+          "errors": []
+        },
+        {
+          "phase": "warm",
+          "readyMs": 1303,
+          "maxTask": 1033,
+          "errors": []
+        }
+      ],
+      "townPeak": 1119,
+      "townHeartbeatGap": 1136,
+      "callbacksPerSecond": 59.88,
+      "progress": [
+        926,
+        1287,
+        1930,
+        2595,
+        3312,
+        3446,
+        4045,
+        5212,
+        5467,
+        6028
+      ]
+    },
+    {
+      "version": "159.0.8154.6",
+      "renderer": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x00009A49) Direct3D11 vs_5_0 ps_5_0, D3D11-30.0.101.3111)",
+      "menus": [
+        {
+          "phase": "cold",
+          "readyMs": 1855,
+          "maxTask": 1477,
+          "errors": []
+        },
+        {
+          "phase": "warm",
+          "readyMs": 1204,
+          "maxTask": 953,
+          "errors": []
+        }
+      ],
+      "townPeak": 1775,
+      "townHeartbeatGap": 1780,
+      "callbacksPerSecond": 60.01,
+      "progress": [
+        1004,
+        1618,
+        2534,
+        3618,
+        4551,
+        4701,
+        5700,
+        7518,
+        7917,
+        9000
+      ]
+    },
+    {
+      "version": "159.0.8154.6",
+      "renderer": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x00009A49) Direct3D11 vs_5_0 ps_5_0, D3D11-30.0.101.3111)",
+      "menus": [
+        {
+          "phase": "cold",
+          "readyMs": 1887,
+          "maxTask": 1530,
+          "errors": []
+        },
+        {
+          "phase": "warm",
+          "readyMs": 1240,
+          "maxTask": 982,
+          "errors": []
+        }
+      ],
+      "townPeak": 1900,
+      "townHeartbeatGap": 1909,
+      "callbacksPerSecond": 59.38,
+      "progress": [
+        1024,
+        1612,
+        2544,
+        3544,
+        4444,
+        4565,
+        5531,
+        7477,
+        7897,
+        8860
+      ]
+    }
+  ],
+  "low": {
+    "menuMs": 2654,
+    "worldMs": 10031,
+    "materialFrames": [
+      {
+        "label": "wortopia:Preparing town materials 1 / 10",
+        "ms": 12194.745000123978
+      },
+      {
+        "label": "wortopia:Preparing town materials 2 / 10",
+        "ms": 12748.740000009537
+      },
+      {
+        "label": "wortopia:Preparing town materials 3 / 10",
+        "ms": 13714.925000190735
+      },
+      {
+        "label": "wortopia:Preparing town materials 4 / 10",
+        "ms": 14798.200000047684
+      },
+      {
+        "label": "wortopia:Preparing town materials 5 / 10",
+        "ms": 15750.810000181198
+      },
+      {
+        "label": "wortopia:Preparing town materials 6 / 10",
+        "ms": 15948.060000181198
+      },
+      {
+        "label": "wortopia:Preparing town materials 7 / 10",
+        "ms": 16847.515000104904
+      },
+      {
+        "label": "wortopia:Preparing town materials 8 / 10",
+        "ms": 18797.15499997139
+      },
+      {
+        "label": "wortopia:Preparing town materials 9 / 10",
+        "ms": 19248.265000104904
+      },
+      {
+        "label": "wortopia:Preparing town materials 10 / 10",
+        "ms": 20130.115000009537
+      }
+    ],
+    "areaMs": 299,
+    "interiorSample": {
+      "callbacksPerSecond": 30.258661791924204,
+      "jsHeapBytes": 37249338
+    },
+    "menuHeartbeatMaxMs": 166.1399998664856,
+    "restored": {
+      "loadedAreas": 1,
+      "nearest": "mission_station",
+      "quality": "Low",
+      "room": "railway_learning",
+      "screen": "play",
+      "title": "Platform challenge · find die Fahrkarte",
+      "vocabularyObjects": 30,
+      "worldReady": true,
+      "x": 276,
+      "z": 7
+    },
+    "errors": []
+  }
+}

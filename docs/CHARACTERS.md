@@ -559,4 +559,4 @@ Tiger is a mischievous cat who belongs to Monica but spends most time wandering 
 
 ---
 
-**Next Document:** See [STORYLINE.md](STORYLINE.md) for chapter-by-chapter mission breakdown.
+**Next document:** [Story foundation](V061_STORY_FOUNDATION.md) and [chapter revision notes](learning/a1/README.md).

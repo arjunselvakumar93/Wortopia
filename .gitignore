@@ -1,5 +1,10 @@
 # Godot
 tools/*
+!tools/verify-pages.cjs
+!tools/pages-package.json
+!tools/shader-lab/
+!tools/generate_learning_resources.py
+!tools/test_generate_learning_resources.py
 !tools/browser/
 tools/browser/*
 !tools/browser/package.json
@@ -9,6 +14,22 @@ tools/browser/*
 !tools/browser/static-server.cjs
 !tools/browser/quality-presets-test.cjs
 !tools/browser/ask-john-test.cjs
+!tools/browser/chapter-02-test.cjs
+!tools/browser/chapter-03-test.cjs
+!tools/browser/chapter-04-test.cjs
+!tools/browser/chapter-05-test.cjs
+!tools/browser/chapter-06-test.cjs
+!tools/browser/chapter-07-test.cjs
+!tools/browser/chapter-08-test.cjs
+!tools/browser/chapter-09-test.cjs
+!tools/browser/chapter-10-test.cjs
+!tools/browser/startup-audit.cjs
+!tools/browser/startup-responsiveness-test.cjs
+!tools/browser/public-service-test.cjs
+!tools/browser/community-location-test.cjs
+!tools/browser/study-library-test.cjs
+!tools/browser/continuous-campaign-test.cjs
+!tools/browser/trace-startup.cjs
 .tools/
 evidence/
 *.import

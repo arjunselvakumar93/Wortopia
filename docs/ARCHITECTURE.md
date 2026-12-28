@@ -1,5 +1,7 @@
 # Wortopia — Architecture Document
 
+For the v0.6.1 development revision, see the [story foundation](V061_STORY_FOUNDATION.md), [Study Library and generation architecture](LEARNING_RESOURCES.md), [performance audit](V061_PERFORMANCE_AUDIT.md) and [technical interview guide](TECHNICAL_GUIDE.md). The diagram below describes the earlier foundation; the current adventure renders in 3D.
+
 **Version:** 1.0  
 **Last Updated:** 2026-12-01
 

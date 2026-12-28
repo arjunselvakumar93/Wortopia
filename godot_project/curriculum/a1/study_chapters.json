@@ -1,0 +1,12 @@
+{
+  "chapter-01": ["personal", "greetings", "home"],
+  "chapter-02": ["food", "numbers"],
+  "chapter-03": ["shopping", "food", "numbers"],
+  "chapter-04": ["pronouns", "verbs", "questions"],
+  "chapter-05": ["hobbies", "time", "calendar"],
+  "chapter-06": ["public", "prepositions", "personal"],
+  "chapter-07": ["travel", "time", "numbers"],
+  "chapter-08": ["food", "verbs", "connectors"],
+  "chapter-09": ["weather", "adjectives", "prepositions"],
+  "chapter-10": ["food", "hobbies", "travel", "sentences"]
+}

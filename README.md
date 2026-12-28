@@ -1,19 +1,23 @@
 # Wortopia
 
+The **v0.6.1 release candidate** packages ten chapters, schema 5 saves and the Study Library. [Study resources](docs/learning/a1/README.md) · [Performance audit](docs/V061_PERFORMANCE_AUDIT.md) · [Release and verification guide](docs/V061_RELEASE_READINESS.md)
+
+The [world design review](docs/V061_WORLD_DESIGN_POLISH.md) covers 14 learning areas and all 535 discoveries. [First-town rendering improved on Intel Iris Xe](docs/V061_SHADER_STARTUP.md). High settings can still block input during startup.
+
 > **Don't just learn German. Live it.**
 
 [![Play Wortopia](https://img.shields.io/badge/PLAY-WORTOPIA-2e6254?style=for-the-badge)](https://arjunselvakumar93.github.io/Wortopia/)
-[![Version](https://img.shields.io/badge/version-0.5.0--preview-d8ab56)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/candidate-0.6.1-d8ab56)](CHANGELOG.md)
 [![Validate and export Wortopia](https://github.com/arjunselvakumar93/Wortopia/actions/workflows/build-and-deploy.yml/badge.svg)](https://github.com/arjunselvakumar93/Wortopia/actions/workflows/build-and-deploy.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-2e6254.svg)](LICENSE)
 
 Wortopia is a cozy, browser-playable 3D German-learning adventure built with Godot. Walk through Lindenhof, meet its residents, inspect objects in context, and turn vocabulary practice into physical missions. Core play needs no account or backend; progress stays on the player's device. The v0.5.0 preview adds an optional, privacy-minimizing Ask John tutor gateway while retaining a reviewed offline reference.
 
-**[Play in your browser](https://arjunselvakumar93.github.io/Wortopia/)** · [Release evidence](docs/RELEASE_0_4_2.md) · [Curriculum reconciliation](docs/CURRICULUM_RECONCILIATION.md) · [Asset licenses](docs/ASSET_LICENSES.md)
+**[Play the public build](https://arjunselvakumar93.github.io/Wortopia/)** · [Live version](https://arjunselvakumar93.github.io/Wortopia/build.json) · [Curriculum reconciliation](docs/CURRICULUM_RECONCILIATION.md) · [Asset licenses](docs/ASSET_LICENSES.md)
 
 ![Wortopia town square with Leo, Monica, Angel, Joseph and Tiger](docs/screenshots/v031-web-gameplay.png)
 
-## What is playable
+## Original preview (v0.5.0)
 
 - An opening story chapter: arrive by train, meet Monica, explore Leo's home, introduce yourself to Angel, and order from Joseph.
 - Physical vocabulary discovery across a four-room apartment, bakery, supermarket, railway station, school, hospital, restaurant, library, post office, town hall, clothing shop, workplace, police station, and park.
@@ -25,7 +29,17 @@ Wortopia is a cozy, browser-playable 3D German-learning adventure built with God
 - Schema-4 local saves for story state, inventory, rewards, learning history, graphics preferences, and discoveries.
 - An Ask John preview at the German school and Academy: cited vocabulary/grammar help, supported sentence corrections, contextual exercise suggestions, and an offline Wortopedia fallback.
 
-The current release is an A1 foundation and one complete opening chapter—not full A1/A2 coverage. Ask John is a first constrained vertical slice, not a general chatbot or comprehensive writing assessor. Speaking assessment, cloud accounts, human linguistic sign-off for generated answers, and advanced analytics remain roadmap work.
+The original preview covered an A1 foundation and one complete opening chapter. Ask John provides a constrained reference and correction workflow. Speaking assessment, cloud accounts, independent linguistic sign-off and advanced analytics remain roadmap work.
+
+## v0.6.1 development
+
+The ten completed story chapters span arrival in Lindenhof, bakery and shopping missions, grammar and friendships, postal delivery, train travel, cooking, the search for Tiger and the town festival. The schema 5 save stores chapter history and one-time rewards. The Study Library allows topic and word-type filtering, German and English search, grammar and chapter revision, persistent bookmarks and contextual tutor prompts. Vocabulary CSV and Anki TSV downloads are created on demand from the runtime catalog. The final development regression suite passed all ten Chromium chapter journeys and the Study Library. [Validation](https://github.com/arjunselvakumar93/Wortopia/actions/runs/50627915570) · [Release readiness](docs/V061_RELEASE_READINESS.md).
+
+![Study Library navigation](docs/screenshots/v061-study-library.png)
+
+[Browse A1 learning materials](docs/learning/a1/README.md) · [Study architecture](docs/LEARNING_RESOURCES.md) · [A1 coverage matrix](docs/V061_A1_COVERAGE_MATRIX.md) · [Technical interview guide](docs/TECHNICAL_GUIDE.md)
+
+The world polish branch is improving the existing interiors while preserving lazy web loading and the ten chapters. [World audit and visual checkpoints](docs/V061_WORLD_DESIGN_POLISH.md).
 
 ## See the world
 
@@ -74,10 +88,11 @@ flowchart LR
     Academy -->|minimal context| Tutor[Optional FastAPI Ask John]
     Tutor --> RAG[LangGraph + Chroma retrieval]
     RAG --> Catalog
-    World --> Save[Schema-4 local save]
+    World --> Save[Local save · schema 5 in development]
     Academy --> Save
     Source[960-row source] --> Reconcile[Import + reconciliation]
     Reconcile --> Catalog
+    Catalog --> Library[Study Library and generated notes]
     Actions[GitHub Actions] --> Tests[Godot + browser gates]
     Tests --> Pages[GitHub Pages]
 ```
@@ -150,12 +165,12 @@ feature branch → Godot tests → web export → browser smoke test
                → reviewed docs/ package → main → GitHub Pages
 ```
 
-The live site publishes the validated static Godot files in `docs/`. A green export job alone is not considered gameplay verification; release acceptance also uses keyboard/mouse journeys, screenshots, runtime logs, resource checks, and save migration tests.
+Pages publishes `main/docs` independently of validation. PR #2 stages the export from source `579e62f`. Run `node tools/verify-pages.cjs` from the repository root to verify the checked-in files. Merging can update the public site immediately.
 
 ## Current limitations and roadmap
 
 - The v0.4.x town interiors are functional learning spaces built from the current CC0 asset library; bespoke medical, postal, civic, and clothing models remain a visual-art refinement opportunity.
-- Only Chapter 1 currently has a complete playable mission chain; Chapters 2–10 are planned story expansions.
+- Chapter journeys use fixture saves, with a separate continuous Chapter 1 to 2 transition. Independent German review remains open.
 - Browser speech availability varies by operating system and installed voices; prerecorded audio covers 60 listening prompts.
 - Writing evaluation is deterministic and structured. It is not comprehensive free-form or AI assessment.
 - Speaking practice and assessment are not implemented.
